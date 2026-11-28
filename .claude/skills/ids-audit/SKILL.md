@@ -24,7 +24,16 @@ Audit only the components, entry points or groups the user named. If none were n
 ## Static audit
 
 1. Read `STANDARD.md`.
-2. Run `npx ng lint irr-design-system`, `npx ng build irr-design-system` and `npx ng test irr-design-system --watch=false` (from `frontend/`; the whole project is fast, don't filter). Rules whose `Check:` they cover pass or fail by their result - don't verify those by hand.
+2. Run all of these from `frontend/` (they are fast, don't filter):
+   - lint: `npx ng lint irr-design-system`
+   - build: `npx ng build irr-design-system`
+   - unit tests: `npx ng test irr-design-system --watch=false`
+   - story tests (axe in a real browser, both themes): `npx vitest run --config projects/storybook-doc/vitest.config.mts`
+
+   Then:
+   - rules whose `Check:` these cover pass or fail by their result - don't verify those by hand,
+   - report only story test failures of the audited components,
+   - if something cannot run (e.g. Chromium is missing), list it under "Not verified" and install nothing.
 3. Go through the categories one at a time. For each, read only the files its checks need (component class, template, stylesheets, spec, story, `public-api.ts`).
 4. While reading, note anything that looks wrong or improvable even if no rule covers it.
 5. Apply the heuristics below.

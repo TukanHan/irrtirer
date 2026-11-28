@@ -1,12 +1,14 @@
+import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@analogjs/storybook-angular';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
     stories: ['../../irrtirer/src/**/*.mdx', '../../irrtirer/src/**/*.stories.ts', '../../irr-design-system/**/*.stories.ts'],
-    addons: ['@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-themes', 'storybook-addon-pseudo-states'],
+    addons: ['@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-vitest', 'storybook-addon-pseudo-states'],
     framework: {
         name: '@analogjs/storybook-angular',
-        options: {},
+        // Absolute, because the Vitest addon runs without the Angular builder that would resolve it.
+        options: { tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)) },
     },
     staticDirs: [{ from: '../../irrtirer/src/assets/i18n', to: 'assets/i18n' }],
     viteFinal: async (viteConfig) =>

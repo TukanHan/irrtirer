@@ -16,6 +16,11 @@ let CURRENT_LANG = 'pl';
 
 const preview: Preview = {
     parameters: {
+        a11y: {
+            test: 'error',
+            // Gives random results on icon-only buttons: the ligature text of the icon counts as visible text.
+            config: { rules: [{ id: 'label-content-name-mismatch', enabled: false }] },
+        },
         controls: {
             matchers: {
                 color: /(background|color)$/i,

@@ -2,6 +2,10 @@
 
 Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
+## accessibility/native-first, accessibility/accessible-name
+
+- [ ] `side-nav-item`: disabled item renders `<a>` without `href`, so it loses the link role, and `aria-label` is not allowed on an element without a role - found by axe (`aria-prohibited-attr`) on the `side-nav` `Default` and `States` stories
+
 ## accessibility/apg-pattern, accessibility/keyboard
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover
@@ -52,12 +56,11 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Overlay intensity per state (currently hover 0.05, focus 0.1, active 0.15)
 - [ ] Disabled look (currently `opacity: 0.5`)
+- [ ] `flat-button` `danger` text contrast is below WCAG AA in both themes (story tests fail on its `States` story) - decide once the visual style rules are written
 - [ ] Visibility of the flat-button focus indicator (only a 0.1 overlay, `outline: none`) - check against WCAG
 
 ## Tooling idea: automated a11y checks (axe)
 
-`@storybook/addon-a11y` (axe) is installed but only shows a panel - easy to miss. Evaluate a failing check instead:
+Story tests (`projects/storybook-doc/vitest.config.mts`) fail on a11y violations in both themes; the `ids-audit` skill runs them.
 
-- [ ] `vitest-axe` in specs (jsdom - no contrast check)
-- [ ] Storybook stories run as Vitest tests (`@storybook/addon-vitest`) with a11y violations failing the run (real browser - includes contrast)
-- [ ] Think about a `storybook/a11y-clean` rule (no a11y panel violations in any theme) - the panel currently reports many errors
+- [ ] Run them in CI and block the deploy on failure - only once they pass
