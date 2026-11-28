@@ -166,7 +166,7 @@ Every combination of a persistent and an interaction state is distinguishable: `
 
 ### disabled-marker · MUST
 
-A native control uses the native `disabled` attribute. An element without one (e.g. a link) uses `aria-disabled="true"` and `tabindex="-1"`, and styles target `[aria-disabled='true']`.
+A native control uses the native `disabled` attribute. An element without one (e.g. a link) uses `aria-disabled="true"` and `tabindex="-1"`, and styles target `[aria-disabled='true']`. A disabled element keeps its role and accessible name.
 
 **Check:** review templates of disabled-capable components.
 

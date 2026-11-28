@@ -2,10 +2,6 @@
 
 Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
-## accessibility/native-first, accessibility/accessible-name
-
-- [ ] `side-nav-item`: disabled item renders `<a>` without `href`, so it loses the link role, and `aria-label` is not allowed on an element without a role - found by axe (`aria-prohibited-attr`) on the `side-nav` `Default` and `States` stories
-
 ## accessibility/apg-pattern, accessibility/keyboard
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover

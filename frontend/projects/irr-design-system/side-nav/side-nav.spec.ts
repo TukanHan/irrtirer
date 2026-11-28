@@ -15,4 +15,16 @@ describe('IdsSideNav', () => {
 
         expect(navigation.contains(screen.getByRole('link', { name: 'Ipsum' }))).toBe(true);
     });
+
+    it('keeps a disabled item a named link that leads nowhere', async () => {
+        await render('<ids-side-nav-item link="/ipsum" label="Ipsum" icon="folder" disabled />', {
+            imports: [IdsSideNavItem],
+            providers: [provideRouter([])],
+        });
+
+        const link = screen.getByRole('link', { name: 'Ipsum' });
+
+        expect(link.getAttribute('aria-disabled')).toBe('true');
+        expect(link.getAttribute('href')).toBeNull();
+    });
 });

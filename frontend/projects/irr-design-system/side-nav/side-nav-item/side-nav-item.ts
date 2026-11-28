@@ -16,6 +16,7 @@ import { IdsTooltip } from 'irr-design-system/tooltip';
             [routerLink]="disabled() ? null : link()"
             routerLinkActive
             ariaCurrentWhenActive="page"
+            [attr.role]="disabled() ? 'link' : null"
             [attr.aria-disabled]="disabled() ? 'true' : null"
             [attr.aria-label]="label() || null"
             [attr.tabindex]="disabled() ? -1 : null"
