@@ -1,4 +1,6 @@
 :host {
+    display: block;
+
     .ids-form-field-label {
         display: block;
         margin-bottom: var(--ids-space-sm);

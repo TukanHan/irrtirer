@@ -334,6 +334,17 @@ Exception: typography recipes in `styles/shared/typography/` describe a text rol
 
 **Check:** grep library templates for classes without the `ids-` prefix or with `__`/`--`.
 
+### host-sizing · MUST
+
+A component's default width follows its kind, set with `display` on `:host`:
+
+- **Actions and inline elements** (button, link, icon) take the width of their content: `inline-block`.
+- **Form controls, rows and containers** fill the available width: `block`.
+
+Every component with a template declares `display`; one that renders nothing in place (its content lives in an overlay) uses `none`. A component sets no fixed width of its own to fill or fit; the parent layout limits it.
+
+**Check:** every component's styles, shared ones included, declare `display` on `:host`.
+
 ### variant-attributes · MUST
 
 A variant (a value of an `input()` that changes the look, e.g. `variant`, `size`) is reflected as `data-<input>` on the host (`host: { '[attr.data-variant]': 'variant()' }`) and styled with `:host([data-<input>='<value>'])`. States use ARIA and pseudo-classes (`states/aria-state`).
