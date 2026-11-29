@@ -5,13 +5,13 @@
         --ids-menu-action-overlay-opacity: 0;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: var(--ids-space-sm);
         width: 100%;
-        border-radius: var(--ids-radius-medium);
+        border-radius: var(--ids-radius-md);
         outline: 0;
         position: relative;
         isolation: isolate;
-        padding: 0.25rem 0.75rem;
+        padding: var(--ids-space-xs) var(--ids-space-md);
         cursor: pointer;
         color: var(--ids-color-text-muted);
         white-space: nowrap;

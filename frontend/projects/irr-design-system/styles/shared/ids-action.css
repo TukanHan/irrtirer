@@ -1,5 +1,5 @@
 :host {
     display: inline-block;
 
-    --ids-action-radius: 9999px;
+    --ids-action-radius: var(--ids-radius-full);
 }

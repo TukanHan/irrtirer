@@ -12,7 +12,7 @@
         display: block;
         width: 100%;
         border-radius: var(--ids-action-radius);
-        border: 1px solid var(--ids-button-border-color);
+        border: var(--ids-border-width) solid var(--ids-button-border-color);
         cursor: pointer;
         padding: 0;
         outline: none;
@@ -114,7 +114,7 @@
             z-index: 1;
             background-color: var(--ids-color-surface-control);
             border-radius: inherit;
-            padding: 0.5rem 1rem;
+            padding: var(--ids-space-sm) var(--ids-space-lg);
             color: var(--ids-button-content-color);
             text-shadow: var(--ids-button-text-shadow);
             transition:

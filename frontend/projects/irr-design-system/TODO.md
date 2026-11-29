@@ -27,7 +27,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 ## Open: Styles (continue later)
 
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
-- [ ] Units: a solid rule for what is in `rem` and what in `px`
+- [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
 - [ ] `:host` `display`: set inconsistently (some components rely on the default `inline`) - decide whether every component declares it
 - [ ] Bug: `framed-button.css` reads undefined `--ids-shadow-layer-1-transparent-mix` and `--ids-shadow-layer-2-transparent-mix`, so its text shadows most likely do not render
 - [ ] Visual style: only an intro exists. Rule candidates discussed but not accepted:

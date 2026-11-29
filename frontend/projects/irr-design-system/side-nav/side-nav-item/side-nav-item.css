@@ -3,9 +3,9 @@
 
     .ids-side-nav-item {
         --ids-side-nav-overlay-opacity: 0;
-        --ids-icon-size: 32px;
+        --ids-icon-size: 2rem;
         display: flex;
-        padding: 12px;
+        padding: var(--ids-space-md);
         border-radius: var(--ids-radius-none);
         outline: 0;
         position: relative;

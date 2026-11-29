@@ -5,7 +5,7 @@
     justify-content: center;
     box-sizing: border-box;
     cursor: pointer;
-    padding: max(0px, calc((var(--ids-flat-button-size, 36px) - var(--ids-font-size-base) * var(--ids-line-height-base)) / 2));
+    padding: max(0px, calc((var(--ids-flat-button-size, 2.25rem) - var(--ids-font-size-base) * var(--ids-line-height-base)) / 2));
     border: 0;
     outline: none;
     position: relative;
@@ -58,8 +58,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        padding: 0 6px;
+        gap: var(--ids-space-sm);
+        padding: 0 var(--ids-space-xs);
         position: relative;
         z-index: 1;
         color: var(--ids-flat-action-content-color);
@@ -69,6 +69,6 @@
             font-weight 0.2s ease,
             text-shadow 0.2s ease;
 
-        --ids-icon-container-margin-inline: -6px;
+        --ids-icon-container-margin-inline: calc(-1 * var(--ids-space-xs));
     }
 }

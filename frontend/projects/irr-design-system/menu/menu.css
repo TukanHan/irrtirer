@@ -3,10 +3,10 @@
 }
 
 .ids-menu-panel {
-    --ids-panel-padding: var(--ids-menu-padding, 0.25rem 0.25rem);
+    --ids-panel-padding: var(--ids-menu-padding, var(--ids-space-xs));
 
     display: flex;
     flex-direction: column;
 
-    min-width: 200px;
+    --ids-panel-min-inline-size: 12.5rem;
 }

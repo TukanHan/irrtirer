@@ -1,13 +1,13 @@
 :host {
     display: block;
     /* Transparent gap: the panel touches its host, so the pointer can move onto it (WCAG 1.4.13). */
-    padding: 0.5rem;
+    padding: var(--ids-space-sm);
 
     .ids-tooltip-panel {
-        --ids-panel-padding: 0.375rem 0.5rem;
+        --ids-panel-padding: var(--ids-space-xs) var(--ids-space-sm);
         --ids-panel-background-color: var(--ids-color-surface-floating);
 
-        max-width: 15rem;
+        --ids-panel-max-inline-size: 15rem;
         color: var(--ids-color-text-secondary);
         text-align: center;
     }

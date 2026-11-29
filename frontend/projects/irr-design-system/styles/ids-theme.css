@@ -53,8 +53,19 @@
     --ids-line-height-lg: calc(1.75 / 1.125);
     --ids-line-height-xl: calc(1.75 / 1.25);
 
-    --ids-radius-medium: 6px;
+    --ids-space-2xs: 0.125rem;
+    --ids-space-xs: 0.25rem;
+    --ids-space-sm: 0.5rem;
+    --ids-space-md: 0.75rem;
+    --ids-space-lg: 1rem;
+    --ids-space-xl: 1.5rem;
+    --ids-space-2xl: 2rem;
+
     --ids-radius-none: 0;
+    --ids-radius-md: 6px;
+    --ids-radius-full: 9999px;
+
+    --ids-border-width: 1px;
 
     --ids-shadow-strength-faint: 20%;
     --ids-shadow-strength-subtle: 40%;

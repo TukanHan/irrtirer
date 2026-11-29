@@ -348,9 +348,20 @@ Components read only semantic tokens and component tokens, never primitives.
 
 ### no-literals · MUST
 
-Colors in component styles always come from tokens. Other values (spacing, sizes, radii, typography, motion) SHOULD come from tokens; those token sets grow as needed.
+Colors, spacing, typography, radii and border widths in component styles always come from tokens. Other values (sizes, motion) SHOULD come from tokens; those token sets grow as needed.
 
-**Check:** grep component styles for hex, `rgb(`, `hsl(` and named colors.
+**Check:** grep component styles for hex, `rgb(`, `hsl(` and named colors, and for literal values in `padding`, `margin`, `gap`, `font-size`, `border-radius` and border widths.
+
+### units · MUST
+
+A value's unit follows whether it should grow with the user's font size setting, both in token definitions and in one-off literals:
+
+- `rem` - what scales with text: font sizes, spacing, control and icon sizes, min/max widths.
+- `em` - what follows the element's own font size: an inline icon (`1em`), `letter-spacing`.
+- `px` - details that must not thicken: borders, outlines, shadows, `blur()`, radii, decorative offsets.
+- `line-height` is unitless, so children recompute it from their own font size.
+
+**Check:** grep library styles for `px` outside the listed properties and for `line-height` with a unit.
 
 ### component-token-scope · MUST
 
