@@ -11,8 +11,8 @@
     .ids-top-nav-indicator {
         position: absolute;
         bottom: 0;
-        left: calc(var(--ids-top-nav-indicator-x, 0px) + var(--ids-space-sm));
-        width: max(0px, calc(var(--ids-top-nav-indicator-width, 0px) - 2 * var(--ids-space-sm)));
+        left: var(--ids-top-nav-indicator-x, 0px);
+        width: var(--ids-top-nav-indicator-width, 0px);
         height: var(--ids-light-line-width);
         border-radius: var(--ids-light-line-width);
         background-color: var(--ids-color-indicator);

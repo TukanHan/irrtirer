@@ -40,6 +40,22 @@ describe('IdsTopNav', () => {
         );
     });
 
+    it('watches the size of the nav and each link', async () => {
+        const observe = vi.fn<(element: Element) => void>();
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                public observe = observe;
+                public disconnect = vi.fn();
+            },
+        );
+
+        await renderTopNav();
+
+        const observed = observe.mock.calls.map(([element]) => element.tagName);
+        expect(observed).toEqual(['NAV', 'IDS-FLAT-LINK', 'IDS-FLAT-LINK']);
+    });
+
     it('renders a labelled navigation landmark with its links', async () => {
         await renderTopNav();
 

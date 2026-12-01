@@ -1,4 +1,5 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, input, viewChild } from '@angular/core';
+import { afterNextRender, afterRenderEffect, Component, contentChildren, DestroyRef, ElementRef, inject, input, viewChild } from '@angular/core';
+import { IdsFlatLink } from 'irr-design-system/action';
 
 /**
  * Horizontal row of `ids-flat-link` links with one line of light under the current link, which slides when the user switches links.
@@ -22,31 +23,36 @@ export class IdsTopNav {
 
     private readonly indicator = viewChild.required<ElementRef<HTMLElement>>('indicator');
 
+    private readonly links = contentChildren(IdsFlatLink, { read: ElementRef });
+
     private readonly destroyRef = inject(DestroyRef);
 
     private hasCurrent = false;
 
     constructor() {
+        this.trackLayout();
         afterNextRender(() => this.trackCurrentLink());
     }
 
-    private trackCurrentLink(): void {
-        const nav = this.nav().nativeElement;
-        this.placeIndicator(false);
+    /** Snaps the indicator whenever the nav or a link changes size; observing also reports the first layout. */
+    private trackLayout(): void {
+        const observer = new ResizeObserver(() => this.placeIndicator(false));
+        this.destroyRef.onDestroy(() => observer.disconnect());
 
-        const currentObserver = new MutationObserver(() => this.placeIndicator(true));
-        currentObserver.observe(nav, { subtree: true, attributeFilter: ['aria-current'] });
-
-        const layoutObserver = new ResizeObserver(() => this.placeIndicator(false));
-        layoutObserver.observe(nav);
-
-        this.destroyRef.onDestroy(() => {
-            currentObserver.disconnect();
-            layoutObserver.disconnect();
+        afterRenderEffect(() => {
+            observer.disconnect();
+            observer.observe(this.nav().nativeElement);
+            this.links().forEach((link) => observer.observe(link.nativeElement));
         });
     }
 
-    /** The indicator slides only when the user switches links; first render and layout changes snap it into place. */
+    /** Slides the indicator when another link becomes current. */
+    private trackCurrentLink(): void {
+        const observer = new MutationObserver(() => this.placeIndicator(true));
+        observer.observe(this.nav().nativeElement, { subtree: true, attributeFilter: ['aria-current'] });
+        this.destroyRef.onDestroy(() => observer.disconnect());
+    }
+
     private placeIndicator(slide: boolean): void {
         const nav = this.nav().nativeElement;
         const indicator = this.indicator().nativeElement;
