@@ -23,9 +23,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
-- [ ] Rewrite component styles against the `visual/*` rules (most of them do not comply yet)
 - [ ] `menu-item`: danger tone (danger text and red focus ring through the `ids-focus-ring` color and bloom knobs) for destructive actions
-- [ ] Disabled opacity: `flat-button` still uses a literal `0.5` instead of `--ids-opacity-disabled`
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Extraordinary state (arc of light along the border, `--ids-gradient-extraordinary`): no recipe yet
 - [ ] Remove deprecated aliases from the theme file
@@ -53,11 +51,10 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
 - [ ] Page character: the whole still lacks character
+- [ ] Buttons look too plain - too little happens in them
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
-- [ ] `flat-button` `danger` text contrast is below WCAG AA in both themes (story tests fail on its `States` story) - decide with typography
 - [ ] `ids-error` text (`--ids-color-danger`) is below WCAG AA in the dark theme (3.7:1 on the raised surface, 4.1:1 on the base) - no story shows an error, so story tests miss it; decide with typography
-- [ ] Visibility of the flat-button focus indicator (only a 0.1 overlay, `outline: none`) - check against WCAG
 
 ## Tooling idea: automated a11y checks (axe)
 

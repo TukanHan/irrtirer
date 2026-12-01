@@ -26,7 +26,6 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
         <span class="flex-1"></span>
 
         <ids-flat-button
-            variant="accent"
             class="toolbar-item"
             [ariaLabel]="(themeMode() === 'dark' ? 'toolbar.theme.toLight' : 'toolbar.theme.toDark') | translate"
             (clicked)="toggleTheme()"
@@ -34,7 +33,7 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
             <ids-icon class="icon-weight-300" [name]="themeMode() === 'dark' ? 'dark_mode' : 'light_mode'" />
         </ids-flat-button>
 
-        <ids-flat-button variant="accent" class="toolbar-item" [idsMenuTriggerFor]="menu">
+        <ids-flat-button class="toolbar-item" [idsMenuTriggerFor]="menu">
             <ids-icon class="icon-weight-400" name="language" />
             <span class="block min-w-5">{{ selectedLanguage() | titlecase }}</span>
         </ids-flat-button>

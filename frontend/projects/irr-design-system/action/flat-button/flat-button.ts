@@ -1,10 +1,8 @@
 import { booleanAttribute, Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-design-system/internal';
 
-export type IdsFlatButtonVariant = 'accent' | 'neutral' | 'danger';
-
 /**
- * Borderless button whose surface shows only on hover, focus and press. Fits icon-only actions and actions inside other controls.
+ * Borderless pill button whose surface shows only on hover. Fits icon-only actions and actions inside other controls.
  * Renders a native `<button>`.
  */
 @Component({
@@ -13,20 +11,18 @@ export type IdsFlatButtonVariant = 'accent' | 'neutral' | 'danger';
     template: `
         <button
             #control
-            class="ids-flat-action ids-flat-button--{{ variant() }}"
+            class="ids-action ids-focus-ring ids-type-label-lg"
             [disabled]="disabled()"
             [type]="type()"
             [attr.aria-label]="ariaLabel() || null"
             (click)="clicked.emit($event)"
         >
-            <span class="ids-flat-action-content ids-type-label-lg">
-                <ng-content />
-            </span>
+            <ng-content />
         </button>
     `,
     styleUrls: [
-        '../../styles/shared/ids-flat-action.css',
         '../../styles/shared/ids-action.css',
+        '../../styles/shared/ids-focus-ring.css',
         '../../styles/shared/typography/ids-type-label-lg.css',
         './flat-button.css',
     ],
@@ -37,9 +33,6 @@ export class IdsFlatButton implements Clickable, NativeControlHost {
 
     /** Blocks the button and dims it. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
-
-    /** Color of the content and of the hover, focus and press surface. */
-    public readonly variant = input<IdsFlatButtonVariant>('neutral');
 
     /** Native `type` of the inner button; `submit` and `reset` act on the enclosing form. */
     public readonly type = input<'button' | 'submit' | 'reset'>('button');

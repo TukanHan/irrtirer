@@ -74,20 +74,4 @@ describe('IdsFlatButton', () => {
 
         expect(screen.getByRole<HTMLButtonElement>('button').type).toBe(type);
     });
-
-    // Variants are purely visual - the modifier class is the only observable effect in the DOM.
-    it('defaults to the neutral variant', async () => {
-        await render('<ids-flat-button>Lorem ipsum</ids-flat-button>', { imports: [IdsFlatButton] });
-
-        expect(screen.getByRole('button').classList).toContain('ids-flat-button--neutral');
-    });
-
-    it.each(['accent', 'danger'] as const)('applies the %s variant', async (variant) => {
-        await render('<ids-flat-button [variant]="variant">Lorem ipsum</ids-flat-button>', {
-            imports: [IdsFlatButton],
-            componentProperties: { variant },
-        });
-
-        expect(screen.getByRole('button').classList).toContain(`ids-flat-button--${variant}`);
-    });
 });
