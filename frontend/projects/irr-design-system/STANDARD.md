@@ -256,7 +256,7 @@ States form three layers, applied in this order.
     1. `invalid`
     2. `current` (later: selected, checked)
     3. `open` (later: expanded)
-3. **Interaction** - transient; exactly one is shown, layered on top of the persistent state.
+3. **Interaction** - transient, layered on top of the persistent state. They combine, since each has its own channel (`visual/channel-meaning`); where two share a channel, the higher one wins (`:active` over `:hover` on the overlay).
     1. `:active`
     2. `:focus-visible` (text fields: `:focus`)
     3. `:hover`
@@ -264,7 +264,7 @@ States form three layers, applied in this order.
 
 Every combination of a persistent and an interaction state is distinguishable: `invalid` + `:hover` differs both from `invalid` at rest and from `:hover` alone.
 
-**Check:** selectors exclude stronger states (`:not(:disabled)`, `:not(:active)`, `:not(:focus-visible)`); a story or test shows each persistent state under each interaction state.
+**Check:** selectors exclude `disabled` and stronger states on the same channel (`:not(:disabled)`, `:not(:active)`); a story or test shows each persistent state under each interaction state.
 
 ### disabled-marker · MUST
 

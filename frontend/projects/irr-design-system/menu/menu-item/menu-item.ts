@@ -9,7 +9,7 @@ import { Clickable, NativeControlHost } from 'irr-design-system/internal';
             #control
             role="menuitem"
             tabindex="-1"
-            class="ids-menu-item ids-type-label-md"
+            class="ids-menu-item ids-item ids-focus-ring ids-type-label-md"
             type="button"
             [disabled]="disabled()"
             (click)="clicked.emit($event)"
@@ -17,7 +17,12 @@ import { Clickable, NativeControlHost } from 'irr-design-system/internal';
             <ng-content />
         </button>
     `,
-    styleUrls: ['../../styles/shared/typography/ids-type-label-md.css', './menu-item.css'],
+    styleUrls: [
+        '../../styles/shared/typography/ids-type-label-md.css',
+        '../../styles/shared/ids-item.css',
+        '../../styles/shared/ids-focus-ring.css',
+        './menu-item.css',
+    ],
 })
 export class IdsMenuItem implements Clickable, NativeControlHost {
     /** Emitted when the item is activated by click, `Enter` or `Space`. */

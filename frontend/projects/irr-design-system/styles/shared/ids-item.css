@@ -1,0 +1,62 @@
+.ids-item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    border: 0;
+    border-radius: var(--ids-radius-md);
+    background-color: transparent;
+    color: var(--ids-color-text-muted);
+    cursor: pointer;
+    transition-property: color, background-color, text-shadow, transform;
+    transition-duration: var(--ids-duration-base);
+    transition-timing-function: var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-standard);
+    /* Items sit tightly packed in clipping containers, so the focus ring is drawn inside. */
+    --ids-focus-ring-inset: 0;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background-color: var(--ids-color-overlay);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
+    }
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+        color: var(--ids-color-text);
+
+        &::before {
+            opacity: var(--ids-overlay-hover);
+        }
+    }
+
+    &:active:not(:disabled, [aria-disabled='true']) {
+        transform: var(--ids-press-transform);
+        transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
+
+        &::before {
+            opacity: var(--ids-overlay-press);
+        }
+    }
+
+    &[aria-current]:not(:disabled, [aria-disabled='true']) {
+        background-color: var(--ids-color-indicator-fill);
+        color: var(--ids-item-current-color, var(--ids-color-text-strong));
+        text-shadow: var(--ids-item-current-text-shadow, none);
+    }
+
+    &:is(:disabled, [aria-disabled='true']) {
+        cursor: default;
+        opacity: var(--ids-opacity-disabled);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ids-item:active {
+        transform: none;
+    }
+}

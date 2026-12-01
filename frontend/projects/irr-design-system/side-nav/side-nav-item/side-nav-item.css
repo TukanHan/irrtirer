@@ -2,64 +2,11 @@
     display: block;
 
     .ids-side-nav-item {
-        --ids-side-nav-overlay-opacity: 0;
+        justify-content: center;
+        padding: var(--ids-space-sm);
+
         --ids-icon-size: 2rem;
-        display: flex;
-        padding: var(--ids-space-md);
-        border-radius: var(--ids-radius-none);
-        outline: 0;
-        position: relative;
-        isolation: isolate;
-        color: var(--ids-color-text-muted);
-        cursor: pointer;
-        transition:
-            --ids-icon-weight 0.2s ease,
-            color 0.2s ease,
-            text-shadow 0.2s ease;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background-color: var(--ids-color-highlight);
-            opacity: var(--ids-side-nav-overlay-opacity);
-            pointer-events: none;
-            transition:
-                opacity 0.2s ease,
-                background-color 0.2s ease;
-        }
-
-        &:hover:not([aria-disabled='true']),
-        &:focus-visible:not([aria-disabled='true']) {
-            color: var(--ids-color-text-strong);
-        }
-
-        &:hover:not([aria-disabled='true']):not(:active) {
-            --ids-side-nav-overlay-opacity: 0.05;
-        }
-
-        &:focus-visible:not([aria-disabled='true']) {
-            --ids-side-nav-overlay-opacity: 0.1;
-        }
-
-        &:active:not([aria-disabled='true']) {
-            --ids-icon-weight: 300;
-            --ids-side-nav-overlay-opacity: 0.15;
-        }
-
-        &[aria-current='page'] {
-            --ids-icon-weight: 300;
-            color: var(--ids-color-text-highlight);
-            background-color: color-mix(in srgb, var(--ids-color-highlight) 10%, transparent);
-            text-shadow:
-                0 0 4px color-mix(in srgb, var(--ids-color-highlight) var(--ids-shadow-strength-faint), transparent),
-                0 0 8px color-mix(in srgb, var(--ids-color-highlight) var(--ids-shadow-strength-subtle), transparent);
-        }
-
-        &[aria-disabled='true'] {
-            cursor: default;
-            opacity: 0.5;
-        }
+        --ids-item-current-color: var(--ids-color-indicator);
+        --ids-item-current-text-shadow: var(--ids-glow-indicator-icon);
     }
 }

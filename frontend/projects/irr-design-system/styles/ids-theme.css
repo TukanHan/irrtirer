@@ -64,6 +64,7 @@
     --ids-overlay-press: 0.1;
     --ids-press-scale: 0.97;
     --ids-press-transform: scale(var(--ids-press-scale));
+    --ids-opacity-disabled: 0.45;
 
     --ids-color-focus: var(--ids-color-accent);
     --ids-focus-ring-width: 2px;

@@ -1,0 +1,23 @@
+.ids-focus-ring {
+    position: relative;
+    outline: none;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: var(--ids-focus-ring-inset, calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width))));
+        border: var(--ids-focus-ring-width) solid var(--ids-focus-ring-color, var(--ids-color-focus));
+        border-radius: inherit;
+        filter: var(--ids-focus-ring-bloom, var(--ids-bloom-accent));
+        /* Own compositing layer: at fractional display scaling the ring is otherwise snapped unevenly. */
+        will-change: transform;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--ids-duration-exit) var(--ids-easing-fade);
+    }
+
+    &:focus-visible:not(:disabled, [aria-disabled='true'])::after {
+        opacity: 1;
+        transition-duration: var(--ids-duration-base);
+    }
+}

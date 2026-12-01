@@ -9,7 +9,6 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 ## states/state-model
 
 - [ ] `flat-link`: `current` is lost under `:focus-visible` (focus overlay 0.1 overrides current 0.15) and `:active` (same 0.15 + bold as current) - see its `States` story
-- [ ] `side-nav-item`: `current` loses its highlight icon color under `:hover` and `:focus-visible` (the muted hover color overrides it) - see the `side-nav` `States` story
 
 ## Open: Standard
 
@@ -21,6 +20,8 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
 - [ ] Bug: `framed-button.css` reads undefined `--ids-shadow-layer-1-transparent-mix` and `--ids-shadow-layer-2-transparent-mix`, so its text shadows most likely do not render
 - [ ] Rewrite component styles against the `visual/*` rules (most of them do not comply yet)
+- [ ] `menu-item`: danger tone (danger text and red focus ring through the `ids-focus-ring` color and bloom knobs) for destructive actions
+- [ ] Disabled opacity: `flat-button`, `framed-button`, `form-field` still use a literal `0.5` instead of `--ids-opacity-disabled`
 - [ ] Remove deprecated aliases from the theme file
 - [ ] Remove `visual-draft/`
 
