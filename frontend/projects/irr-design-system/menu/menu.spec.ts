@@ -74,6 +74,13 @@ describe('IdsMenu', () => {
         await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
     });
 
+    it('marks the panel with the side of the trigger it opens on', async () => {
+        await openMenu(threeItems);
+
+        // Purely visual: the side only steers the direction the panel unrolls in.
+        expect(screen.getByRole('menu').dataset['side']).toBe('bottom');
+    });
+
     it('closes when an item is clicked and returns focus to the trigger', async () => {
         const user = await openMenu(threeItems);
 

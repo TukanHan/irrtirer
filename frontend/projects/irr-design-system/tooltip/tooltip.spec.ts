@@ -176,6 +176,17 @@ describe('IdsTooltip', () => {
         expect([...tooltip.classList]).toEqual(expect.arrayContaining(['dolor', 'amet', 'ids-tooltip-panel']));
     });
 
+    it('marks the panel with the side of the host it opens on', async () => {
+        const user = userEvent.setup();
+        await render('<input aria-label="Name" idsTooltip="Lorem ipsum" idsTooltipPosition="top" />', { imports: [IdsTooltip] });
+
+        await user.tab();
+        const tooltip = await screen.findByRole('tooltip');
+
+        // Purely visual: the side only steers the direction the panel unrolls in.
+        expect(tooltip.dataset['side']).toBe('top');
+    });
+
     it('updates the text and classes while open', async () => {
         const user = userEvent.setup();
         const { fixture, rerender } = await render('<input aria-label="Name" [idsTooltip]="text" [idsTooltipPanelClass]="panelClass" />', {

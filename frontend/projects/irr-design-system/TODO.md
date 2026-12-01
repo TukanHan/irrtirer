@@ -9,7 +9,6 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 ## visual/motion
 
 - [ ] `flat-link`: the current line fades in and out per link instead of sliding between links - needs a horizontal group container (e.g. a `<nav>` landmark around the toolbar links) that owns and moves one indicator
-- [ ] Floating layers (`menu`, `tooltip`) appear and leave without motion - unroll from the trigger side and leave the same way (CDK overlay animation hooks)
 
 ## archetype-recipe
 

@@ -1,4 +1,12 @@
 .ids-floating-layer {
+    /* Room for the whole shadow outside the clip; the layer stays clipped at rest, so nothing jumps when unrolling ends. */
+    --ids-floating-layer-shadow-room: -64px;
+    --ids-floating-layer-reveal: inset(var(--ids-floating-layer-shadow-room));
+    --ids-floating-layer-hidden-clip: inset(
+        var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room) 100% var(--ids-floating-layer-shadow-room)
+    );
+    --ids-floating-layer-hidden-shift: 0 -6px;
+
     padding: var(--ids-floating-layer-padding, unset);
     min-inline-size: min(var(--ids-floating-layer-min-inline-size, 0rem), calc(100vw - 2 * var(--ids-space-sm)));
     max-inline-size: min(var(--ids-floating-layer-max-inline-size, 100vw), calc(100vw - 2 * var(--ids-space-sm)));
@@ -7,4 +15,81 @@
     background-color: color-mix(in srgb, var(--ids-color-surface-floating) 65%, transparent);
     backdrop-filter: blur(var(--ids-blur-floating)) saturate(1.35);
     box-shadow: var(--ids-shadow-floating);
+    clip-path: var(--ids-floating-layer-reveal);
+}
+
+.ids-floating-layer[data-side='top'] {
+    --ids-floating-layer-hidden-clip: inset(
+        100% var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room)
+    );
+    --ids-floating-layer-hidden-shift: 0 6px;
+}
+
+.ids-floating-layer[data-side='right'] {
+    --ids-floating-layer-hidden-clip: inset(
+        var(--ids-floating-layer-shadow-room) 100% var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room)
+    );
+    --ids-floating-layer-hidden-shift: -6px 0;
+}
+
+.ids-floating-layer[data-side='left'] {
+    --ids-floating-layer-hidden-clip: inset(
+        var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room) 100%
+    );
+    --ids-floating-layer-hidden-shift: 6px 0;
+}
+
+/* Opacity settles in half the entry time, so the direction stays visible. */
+.ids-floating-layer-enter {
+    animation:
+        ids-floating-layer-fade-in calc(var(--ids-duration-layer) / 2) var(--ids-easing-fade),
+        ids-floating-layer-unroll var(--ids-duration-layer) var(--ids-easing-standard);
+}
+
+.ids-floating-layer-leave {
+    animation:
+        ids-floating-layer-fade-out var(--ids-duration-layer-exit) var(--ids-easing-fade) forwards,
+        ids-floating-layer-roll-up var(--ids-duration-layer-exit) var(--ids-easing-exit) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ids-floating-layer-enter {
+        animation: ids-floating-layer-fade-in calc(var(--ids-duration-layer) / 2) var(--ids-easing-fade);
+    }
+
+    .ids-floating-layer-leave {
+        animation: ids-floating-layer-fade-out var(--ids-duration-layer-exit) var(--ids-easing-fade) forwards;
+    }
+}
+
+@keyframes ids-floating-layer-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ids-floating-layer-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes ids-floating-layer-unroll {
+    from {
+        clip-path: var(--ids-floating-layer-hidden-clip);
+        translate: var(--ids-floating-layer-hidden-shift);
+    }
+    to {
+        clip-path: var(--ids-floating-layer-reveal);
+    }
+}
+
+@keyframes ids-floating-layer-roll-up {
+    from {
+        clip-path: var(--ids-floating-layer-reveal);
+    }
+    to {
+        clip-path: var(--ids-floating-layer-hidden-clip);
+        translate: var(--ids-floating-layer-hidden-shift);
+    }
 }

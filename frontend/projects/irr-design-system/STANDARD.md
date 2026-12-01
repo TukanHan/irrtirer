@@ -95,7 +95,7 @@ Glow sits on a line or on the text or icon itself, never as a halo around a box.
 
 ### motion · MUST
 
-- Fades (color, overlay, light) are linear; movement (press, indicator, chevron, layers) decelerates. No springiness or overshoot.
+- Fades (color, overlay, light) are linear; movement (press, indicator, chevron, layers) decelerates. An element that leaves accelerates instead, so it fades before it moves. No springiness or overshoot.
 - Light fades in and out, never jumps.
 - What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
 - The group indicator moves only when the user switches items, not on first render or layout change.

@@ -121,6 +121,7 @@
     --ids-duration-layer: 220ms;
     --ids-duration-layer-exit: 120ms;
     --ids-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ids-easing-exit: cubic-bezier(0.4, 0, 1, 1);
     --ids-easing-fade: linear;
 }
 

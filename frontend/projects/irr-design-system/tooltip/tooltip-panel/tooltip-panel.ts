@@ -1,9 +1,19 @@
-import { Component, input } from '@angular/core';
+import { AnimationCallbackEvent, Component, ElementRef, input, viewChild } from '@angular/core';
+import { OverlaySide } from 'irr-design-system/internal';
 
 @Component({
     selector: 'ids-tooltip-panel',
+    host: { '(animate.leave)': 'leave($event)' },
     template: `
-        <div class="ids-floating-layer ids-tooltip-panel ids-type-label-sm" role="tooltip" [class]="panelClass()" [id]="panelId()">
+        <div
+            #layer
+            class="ids-floating-layer ids-tooltip-panel ids-type-label-sm"
+            role="tooltip"
+            animate.enter="ids-floating-layer-enter"
+            [class]="panelClass()"
+            [id]="panelId()"
+            [attr.data-side]="side()"
+        >
             {{ text() }}
         </div>
     `,
@@ -15,4 +25,16 @@ export class IdsTooltipPanel {
     public readonly text = input.required<string>();
 
     public readonly panelClass = input<string>();
+
+    public readonly side = input<OverlaySide>();
+
+    private readonly layer = viewChild.required<ElementRef<HTMLElement>>('layer');
+
+    // Angular runs leave animations only on the removed root node, which is this host, not the layer inside it.
+    protected leave(event: AnimationCallbackEvent): void {
+        const layer = this.layer().nativeElement;
+        layer.classList.add('ids-floating-layer-leave');
+        const animations = layer.getAnimations().map((animation) => animation.finished);
+        Promise.allSettled(animations).then(() => event.animationComplete());
+    }
 }

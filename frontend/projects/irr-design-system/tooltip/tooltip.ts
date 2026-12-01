@@ -1,8 +1,8 @@
 import { hasModifierKey } from '@angular/cdk/keycodes';
 import { ConnectedPosition, FlexibleConnectedPositionStrategy, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { afterRenderEffect, ComponentRef, DestroyRef, Directive, ElementRef, inject, input, untracked } from '@angular/core';
-import { IdentityCounter } from 'irr-design-system/internal';
+import { afterRenderEffect, ComponentRef, DestroyRef, Directive, ElementRef, inject, input, untracked, ViewContainerRef } from '@angular/core';
+import { getOverlaySide, IdentityCounter } from 'irr-design-system/internal';
 import { IdsTooltipPanel } from './tooltip-panel/tooltip-panel';
 
 export type IdsTooltipPosition = 'auto' | 'top' | 'right' | 'bottom' | 'left';
@@ -44,17 +44,22 @@ export class IdsTooltip {
 
     private readonly host = inject(ElementRef<HTMLElement>);
     private readonly overlay = inject(Overlay);
+    private readonly viewContainerRef = inject(ViewContainerRef);
     private readonly destroyRef = inject(DestroyRef);
     private readonly panelId = `ids-tooltip-${inject(IdentityCounter).getNextIdNumber()}`;
 
     private overlayRef: OverlayRef | undefined;
+    private leavingOverlayRef: OverlayRef | undefined;
     private positionStrategy: FlexibleConnectedPositionStrategy | undefined;
     private panel: ComponentRef<IdsTooltipPanel> | undefined;
     private focusedElement: Element | undefined;
     private describedElement: Element | undefined;
 
     constructor() {
-        this.destroyRef.onDestroy(() => this.closePanel());
+        this.destroyRef.onDestroy(() => {
+            this.closePanel();
+            this.leavingOverlayRef?.dispose();
+        });
         this.refreshPanelOnInputChanges();
     }
 
@@ -91,7 +96,15 @@ export class IdsTooltip {
             return;
         }
 
+        // A panel still leaving would sit next to the new one, so it goes at once.
+        this.leavingOverlayRef?.dispose();
+        this.leavingOverlayRef = undefined;
+
         this.positionStrategy = this.overlay.position().flexibleConnectedTo(this.host).withPositions(this.getPositions()).withPush(true);
+        this.positionStrategy.positionChanges.subscribe((change) => {
+            this.panel?.setInput('side', getOverlaySide(change.connectionPair));
+            this.panel?.changeDetectorRef.detectChanges();
+        });
 
         this.overlayRef = this.overlay.create({
             positionStrategy: this.positionStrategy,
@@ -99,7 +112,7 @@ export class IdsTooltip {
             hasBackdrop: false,
         });
 
-        const portal = new ComponentPortal(IdsTooltipPanel);
+        const portal = new ComponentPortal(IdsTooltipPanel, this.viewContainerRef);
         this.panel = this.overlayRef.attach(portal);
         this.renderPanel();
 
@@ -151,7 +164,9 @@ export class IdsTooltip {
 
     private closePanel(): void {
         this.removeDescription();
-        this.overlayRef?.dispose();
+        // Detach, not dispose: the panel plays its leave animation before CDK removes the overlay.
+        this.overlayRef?.detach();
+        this.leavingOverlayRef = this.overlayRef ?? this.leavingOverlayRef;
         this.overlayRef = undefined;
         this.positionStrategy = undefined;
         this.panel = undefined;
