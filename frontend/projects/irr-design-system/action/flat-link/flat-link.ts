@@ -21,7 +21,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         } @else {
             <a class="ids-flat-link ids-item ids-focus-ring ids-type-label-lg" [routerLink]="link()" routerLinkActive ariaCurrentWhenActive="page">
                 <ng-container [ngTemplateOutlet]="linkContent" />
-                <span class="ids-item-indicator" aria-hidden="true"></span>
             </a>
         }
     `,

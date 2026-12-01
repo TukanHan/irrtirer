@@ -1,0 +1,36 @@
+:host {
+    display: block;
+
+    .ids-top-nav {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: var(--ids-space-2xs);
+    }
+
+    .ids-top-nav-indicator {
+        position: absolute;
+        bottom: 0;
+        left: calc(var(--ids-top-nav-indicator-x, 0px) + var(--ids-space-sm));
+        width: max(0px, calc(var(--ids-top-nav-indicator-width, 0px) - 2 * var(--ids-space-sm)));
+        height: var(--ids-light-line-width);
+        border-radius: var(--ids-light-line-width);
+        background-color: var(--ids-color-indicator);
+        filter: var(--ids-bloom-indicator);
+        opacity: 0;
+        pointer-events: none;
+        transition-property: left, width, opacity;
+        transition-duration: var(--ids-duration-base);
+        transition-timing-function: var(--ids-easing-standard), var(--ids-easing-standard), var(--ids-easing-fade);
+    }
+
+    .ids-top-nav:has([aria-current]:not([aria-disabled='true'])) .ids-top-nav-indicator {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host .ids-top-nav-indicator {
+        transition-property: opacity;
+    }
+}

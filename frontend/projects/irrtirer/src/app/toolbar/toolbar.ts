@@ -6,21 +6,22 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton, IdsFlatLink } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuTrigger } from 'irr-design-system/menu';
+import { IdsTopNav } from 'irr-design-system/top-nav';
 import { ThemeMode } from '../core/models/user-preferences.interface';
 import { ThemeSwitcher } from '../core/services/theme-switcher/theme-switcher';
 import { UserPreferencesActions } from '../core/state/user-preferences/user-preferences.actions';
 
 @Component({
     selector: 'app-toolbar',
-    imports: [IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsMenu, IdsMenuTrigger],
+    imports: [IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsTopNav, IdsMenu, IdsMenuTrigger],
     template: `
         <span class="mr-8 text-xl font-medium tracking-wide text-(--ids-color-text-strong)">{{ 'title' | translate }}</span>
 
-        <ids-flat-link link="/tool" linkType="internal"> {{ 'toolbar.editor' | translate }} </ids-flat-link>
-
-        <ids-flat-link link="/project" linkType="internal"> {{ 'aboutProject.header' | translate }} </ids-flat-link>
-
-        <ids-flat-link link="/author" linkType="internal"> {{ 'aboutAuthor.header' | translate }} </ids-flat-link>
+        <ids-top-nav [ariaLabel]="'toolbar.navigation' | translate">
+            <ids-flat-link link="/tool"> {{ 'toolbar.editor' | translate }} </ids-flat-link>
+            <ids-flat-link link="/project"> {{ 'aboutProject.header' | translate }} </ids-flat-link>
+            <ids-flat-link link="/author"> {{ 'aboutAuthor.header' | translate }} </ids-flat-link>
+        </ids-top-nav>
 
         <span class="flex-1"></span>
 

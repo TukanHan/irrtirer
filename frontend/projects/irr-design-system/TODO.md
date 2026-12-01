@@ -6,14 +6,6 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover
 
-## visual/motion
-
-- [ ] `flat-link`: the current line fades in and out per link instead of sliding between links - needs a horizontal group container (e.g. a `<nav>` landmark around the toolbar links) that owns and moves one indicator
-
-## archetype-recipe
-
-- [ ] `flat-link` is an item in a horizontal group but lives in the `action` entry point - move it once the group container exists
-
 ## Open: Standard
 
 - [ ] On the standard refactor: make every `Check:` say whether ESLint/build covers it or it needs review, so `ids-audit` does not verify tooling-enforced rules by hand
