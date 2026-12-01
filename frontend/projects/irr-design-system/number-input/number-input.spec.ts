@@ -32,6 +32,15 @@ describe('IdsNumberInput', () => {
         expect(value()).toBeNull();
     });
 
+    it.each([{ disabled: true }, { disabled: false }])('disables the field: $disabled', async ({ disabled }) => {
+        await render('<ids-number-input label="Lorem" [disabled]="disabled" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { disabled },
+        });
+
+        expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' }).disabled).toBe(disabled);
+    });
+
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
         await render('<ids-number-input label="Lorem" [required]="required" />', {
             imports: [IdsNumberInput],

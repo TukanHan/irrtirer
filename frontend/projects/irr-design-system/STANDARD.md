@@ -26,7 +26,7 @@ Every component belongs to one archetype and takes its recipe; it gets no look o
 | Floating layer | menu, tooltip, hover card, dialog, toast             | Glass and a clear shadow; emerges from its trigger (toast: from its screen edge).                                                                                  |
 | Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                 |
 
-**Check:** each component's styles include its archetype's shared recipe; no component-specific colors, borders or effects beyond the recipe's knobs.
+**Check:** each component takes its archetype's recipe, included or through a composed component (`styles/shared-recipes`); no component-specific colors, borders or effects beyond the recipe's knobs.
 
 ### channel-meaning · MUST
 
@@ -394,9 +394,12 @@ Global library stylesheets (the theme file and what it imports) define only cust
 
 ### shared-recipes · MUST
 
-A style shared by several components (a recipe: state overlay, glass panel, glow) lives in `styles/shared/`, one recipe per file, and is included through `styleUrls` with a relative path.
+A look used by several components is written once and reused in one of two ways:
 
-**Check:** each file in `styles/shared/` covers one recipe; no rule block is copied between component stylesheets.
+- **Composition:** components that share a structure use one component that carries the look (`ids-form-field` inside text and number inputs).
+- **Recipe:** otherwise, a recipe in `styles/shared/` (one per file), included through `styleUrls` with a relative path (state overlay, glass panel, glow).
+
+**Check:** no rule block is copied between component stylesheets; each file in `styles/shared/` covers one recipe.
 
 ### recipe-knobs · MUST
 

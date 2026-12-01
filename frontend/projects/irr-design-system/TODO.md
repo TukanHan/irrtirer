@@ -25,7 +25,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Bug: `framed-button.css` reads undefined `--ids-shadow-layer-1-transparent-mix` and `--ids-shadow-layer-2-transparent-mix`, so its text shadows most likely do not render
 - [ ] Rewrite component styles against the `visual/*` rules (most of them do not comply yet)
 - [ ] `menu-item`: danger tone (danger text and red focus ring through the `ids-focus-ring` color and bloom knobs) for destructive actions
-- [ ] Disabled opacity: `flat-button`, `framed-button`, `form-field` still use a literal `0.5` instead of `--ids-opacity-disabled`
+- [ ] Disabled opacity: `flat-button`, `framed-button` still use a literal `0.5` instead of `--ids-opacity-disabled`
 - [ ] Remove deprecated aliases from the theme file
 - [ ] Remove `visual-draft/`
 
@@ -54,6 +54,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
 - [ ] `flat-button` `danger` text contrast is below WCAG AA in both themes (story tests fail on its `States` story) - decide once the visual style rules are written
+- [ ] `ids-error` text (`--ids-color-danger`) is below WCAG AA in the dark theme (3.7:1 on the raised surface, 4.1:1 on the base) - no story shows an error, so story tests miss it; decide together with the `flat-button` danger contrast
 - [ ] Visibility of the flat-button focus indicator (only a 0.1 overlay, `outline: none`) - check against WCAG
 
 ## Tooling idea: automated a11y checks (axe)

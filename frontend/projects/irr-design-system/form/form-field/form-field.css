@@ -4,7 +4,7 @@
     .ids-form-field-label {
         display: block;
         margin-bottom: var(--ids-space-sm);
-        font-size: var(--ids-font-size-sm);
+        color: var(--ids-color-text-secondary);
         font-weight: 500;
         pointer-events: none;
 
@@ -14,78 +14,89 @@
         }
     }
 
+    /* States come from the native control (`:has()`), not from other content such as a suffix button. */
     .ids-form-field-frame {
+        position: relative;
         display: flex;
         align-items: center;
         gap: var(--ids-space-sm);
-
-        height: calc(1.5rem + 2 * var(--ids-space-sm));
-
-        border: var(--ids-border-width) solid var(--ids-color-border-field);
-        box-shadow: var(--ids-form-field-shadow);
-        background-color: var(--ids-color-surface-field);
+        box-sizing: border-box;
+        height: var(--ids-size-control);
+        padding-inline: var(--ids-space-md);
+        border: var(--ids-border-width) solid var(--ids-color-border);
         border-radius: var(--ids-radius-md);
-        padding: var(--ids-space-sm) var(--ids-space-lg);
-        transition: box-shadow 0.25s ease;
+        background-color: var(--ids-color-surface-field);
+        color: var(--ids-color-text);
+        transition: border-color var(--ids-duration-base) var(--ids-easing-fade);
 
-        .ids-form-field-control {
-            display: grid;
-            flex: 1 1 auto;
-            min-width: 0;
+        --ids-form-field-line-color: var(--ids-color-focus);
+        --ids-form-field-line-bloom: var(--ids-bloom-accent);
 
-            .ids-form-field-placeholder {
-                opacity: 0.5;
-                pointer-events: none;
-                text-wrap: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            > * {
-                grid-area: 1 / 1;
-            }
+        /* Light line along the bottom: focus, red when invalid. */
+        &::after {
+            content: '';
+            position: absolute;
+            inset-inline: var(--ids-space-md);
+            bottom: calc(-1 * var(--ids-border-width));
+            height: var(--ids-light-line-width);
+            border-radius: var(--ids-light-line-width);
+            background: linear-gradient(90deg, transparent, var(--ids-form-field-line-color) 15%, var(--ids-form-field-line-color) 85%, transparent);
+            filter: var(--ids-form-field-line-bloom);
+            /* Own compositing layer: at fractional display scaling the line is otherwise snapped unevenly. */
+            will-change: transform;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--ids-duration-exit) var(--ids-easing-fade);
         }
+
+        &:has(:is(input, textarea, select):hover:not(:disabled)) {
+            border-color: var(--ids-color-border-hover);
+        }
+
+        &:has(:is(input, textarea, select)[aria-invalid='true']:not(:disabled)) {
+            --ids-form-field-line-color: var(--ids-color-danger);
+            --ids-form-field-line-bloom: none;
+        }
+
+        /* Kept at one nesting level: Angular adds its scoping attribute on every level, which would outrank the focus rule below. */
+        &:has(:is(input, textarea, select)[aria-invalid='true']:not(:disabled))::after {
+            opacity: 0.4;
+        }
+
+        &:has(:is(input, textarea, select)[aria-invalid='true']:focus:not(:disabled)) {
+            --ids-form-field-line-bloom: var(--ids-bloom-danger);
+        }
+
+        &:has(:is(input, textarea, select):focus:not(:disabled))::after {
+            opacity: 1;
+            transition-duration: var(--ids-duration-base);
+        }
+
+        &:has(:is(input, textarea, select):disabled) {
+            opacity: var(--ids-opacity-disabled);
+            pointer-events: none;
+        }
+    }
+
+    .ids-form-field-control {
+        display: grid;
+        flex: 1 1 auto;
+        min-width: 0;
+
+        > * {
+            grid-area: 1 / 1;
+        }
+    }
+
+    .ids-form-field-placeholder {
+        color: var(--ids-color-text-muted);
+        pointer-events: none;
+        text-wrap: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .ids-form-field-errors {
         margin-top: var(--ids-space-sm);
-    }
-}
-
-:host:has(.input:disabled) {
-    .ids-form-field-frame {
-        opacity: 0.5;
-        pointer-events: none;
-    }
-}
-
-:host:has(input[aria-invalid='true']) {
-    --ids-form-field-shadow:
-        0 0 0 1px color-mix(in srgb, var(--ids-color-danger) 60%, transparent),
-        0 2px 6px 2px color-mix(in srgb, var(--ids-color-danger) var(--ids-shadow-strength-faint), transparent);
-
-    :has(.input:hover:not(:disabled):not(:focus)) {
-        --ids-form-field-shadow:
-            0 0 0 1px color-mix(in srgb, var(--ids-color-danger) 80%, transparent),
-            0 2px 6px 4px color-mix(in srgb, var(--ids-color-danger) var(--ids-shadow-strength-faint), transparent);
-    }
-    :has(.input:focus:not(:disabled)) {
-        --ids-form-field-shadow:
-            0 0 0 1px var(--ids-color-danger),
-            0 2px 6px 4px color-mix(in srgb, var(--ids-color-danger) var(--ids-shadow-strength-subtle), transparent);
-    }
-}
-
-:host:not(:has(input[aria-invalid='true'])) {
-    :has(.input:hover:not(:disabled):not(:focus)) {
-        --ids-form-field-shadow:
-            0 0 0 1px color-mix(in srgb, var(--ids-color-highlight) 60%, transparent),
-            0 2px 6px 4px color-mix(in srgb, var(--ids-color-highlight) var(--ids-shadow-strength-faint), transparent);
-    }
-
-    :has(.input:focus:not(:disabled)) {
-        --ids-form-field-shadow:
-            0 0 0 1px var(--ids-color-highlight),
-            0 2px 6px 4px color-mix(in srgb, var(--ids-color-highlight) var(--ids-shadow-strength-subtle), transparent);
     }
 }

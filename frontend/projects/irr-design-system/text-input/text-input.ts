@@ -31,7 +31,7 @@ import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-desig
                 [attr.aria-invalid]="showError() ? 'true' : null"
                 [attr.aria-describedby]="showError() ? errorsId : null"
                 type="text"
-                class="input"
+                class="ids-text-input-control"
                 [id]="identifier"
             />
             <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />

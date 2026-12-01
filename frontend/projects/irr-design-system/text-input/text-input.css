@@ -1,7 +1,7 @@
 :host {
     display: block;
 
-    .input {
+    .ids-text-input-control {
         width: 100%;
         outline: none;
     }
