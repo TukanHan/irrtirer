@@ -8,7 +8,7 @@
     --ids-palette-gray-9: #e8eaed;
     --ids-palette-gray-41: #8f959d;
     --ids-palette-gray-59: #5f6673;
-    --ids-palette-gray-79: #31353b;
+    --ids-palette-gray-77: #38393b;
     --ids-palette-gray-81: #2b2e33;
     --ids-palette-gray-84: #25282c;
     --ids-palette-gray-87: #1e2023;
@@ -28,7 +28,7 @@
     --ids-color-surface-base: light-dark(var(--ids-palette-gray-6), var(--ids-palette-gray-87));
     --ids-color-surface-raised: light-dark(var(--ids-palette-white), var(--ids-palette-gray-84));
     --ids-color-surface-field: light-dark(var(--ids-palette-gray-3), var(--ids-palette-gray-81));
-    --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-gray-79));
+    --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-gray-77));
     --ids-color-surface-content: light-dark(var(--ids-palette-gray-3), var(--ids-palette-gray-92));
     --ids-color-surface-bar: light-dark(var(--ids-palette-gray-3), var(--ids-palette-neutral-84));
     --ids-color-surface-rail: light-dark(var(--ids-palette-white), var(--ids-palette-neutral-80));
@@ -84,7 +84,7 @@
     --ids-shadow-floating:
         0 2px 6px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
         0 14px 36px color-mix(in srgb, var(--ids-color-shadow) calc(45% * var(--ids-shadow-strength)), transparent);
-    --ids-blur-floating: 14px;
+    --ids-blur-floating: 8px;
 
     --ids-radius-none: 0;
     --ids-radius-sm: 4px;

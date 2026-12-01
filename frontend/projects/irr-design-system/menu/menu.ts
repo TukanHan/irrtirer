@@ -26,7 +26,7 @@ import { IdsMenuItem } from './menu-item/menu-item';
             <div
                 role="menu"
                 tabindex="-1"
-                class="ids-panel ids-menu-panel"
+                class="ids-floating-layer ids-menu-panel"
                 [class]="panelClass()"
                 [id]="panelId"
                 [attr.aria-labelledby]="labelledBy()"
@@ -36,7 +36,7 @@ import { IdsMenuItem } from './menu-item/menu-item';
             </div>
         </ng-template>
     `,
-    styleUrls: ['../styles/shared/ids-panel.css', './menu.css'],
+    styleUrls: ['../styles/shared/ids-floating-layer.css', './menu.css'],
 })
 export class IdsMenu {
     /** Classes for the floating panel, which is rendered outside the `ids-menu` element. */

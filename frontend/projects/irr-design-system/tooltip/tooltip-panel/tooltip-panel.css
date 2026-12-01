@@ -4,10 +4,9 @@
     padding: var(--ids-space-sm);
 
     .ids-tooltip-panel {
-        --ids-panel-padding: var(--ids-space-xs) var(--ids-space-sm);
-        --ids-panel-background-color: var(--ids-color-surface-floating);
+        --ids-floating-layer-padding: var(--ids-space-xs) var(--ids-space-sm);
+        --ids-floating-layer-max-inline-size: 15rem;
 
-        --ids-panel-max-inline-size: 15rem;
         color: var(--ids-color-text-secondary);
         text-align: center;
     }

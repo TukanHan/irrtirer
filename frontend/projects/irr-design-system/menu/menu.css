@@ -3,10 +3,9 @@
 }
 
 .ids-menu-panel {
-    --ids-panel-padding: var(--ids-menu-padding, var(--ids-space-xs));
+    --ids-floating-layer-padding: var(--ids-menu-padding, var(--ids-space-xs));
+    --ids-floating-layer-min-inline-size: 12.5rem;
 
     display: flex;
     flex-direction: column;
-
-    --ids-panel-min-inline-size: 12.5rem;
 }
