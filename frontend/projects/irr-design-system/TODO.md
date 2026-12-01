@@ -19,10 +19,10 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
-- [ ] Accent naming: blue takes `--ids-color-accent` (drop `--ids-color-highlight`), orange stays a palette reserve without a semantic role; `variant="accent"` means blue in every component (orange in `framed-button` today)
 - [ ] Bug: `framed-button.css` reads undefined `--ids-shadow-layer-1-transparent-mix` and `--ids-shadow-layer-2-transparent-mix`, so its text shadows most likely do not render
 - [ ] Rewrite component styles against the `visual/*` rules (most of them do not comply yet)
-- [ ] Turn `visual-draft/tokens.css` into the theme file, then remove `visual-draft/`
+- [ ] Remove deprecated aliases from the theme file
+- [ ] Remove `visual-draft/`
 
 ## Open: Accessibility
 
@@ -41,7 +41,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Overlay intensity per state (currently hover 0.05, focus 0.1, active 0.15)
 - [ ] Neutral drift strength
-- [ ] Rename gray palette steps once the gray scale is set (names do not match lightness)
+- [ ] Rename gray and neutral palette steps to their OKLCH lightness (`styles/token-naming`) once the gray scale is set
 - [ ] Field label on focus: unchanged, slightly brighter or full brightness
 - [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line

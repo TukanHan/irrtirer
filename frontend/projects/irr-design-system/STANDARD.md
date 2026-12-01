@@ -15,7 +15,7 @@ Quiet, crafted controls; light is a rare channel that carries meaning. Dark is t
 
 ### archetype-recipe · MUST
 
-Every component belongs to one archetype and takes its recipe; it gets no look of its own. A composite (e.g. combobox: field + floating layer + items) combines archetypes without a new recipe.
+Every component belongs to one archetype and takes its recipe; it gets no look of its own. A composite (e.g. combobox: field + floating layer + items) combines archetypes without a new recipe. Content primitives (icon) have no archetype and inherit their color.
 
 | Archetype      | Members                                              | Recipe                                                                                                                                                             |
 | -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -423,7 +423,7 @@ Each layer has its own name pattern:
 | Semantic  | `--ids-<category>-<role>[-<variant>]`   | `--ids-color-text-muted`, `--ids-radius-md` |
 | Component | `--ids-<component>[-<part>]-<property>` | `--ids-flat-button-content-color`           |
 
-A higher primitive `<step>` is darker. `--ids-palette-white` and `--ids-palette-black` stand outside the color scales and have no step.
+A primitive's `<step>` is its OKLCH lightness × 100 (`oklch(0.62 …)` → `-62`), so a higher step is lighter. `--ids-palette-white` and `--ids-palette-black` stand outside the color scales and have no step.
 
 **Check:** compare token names in the theme file and component styles with the patterns.
 
