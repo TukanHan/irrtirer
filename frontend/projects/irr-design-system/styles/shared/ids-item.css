@@ -11,7 +11,7 @@
     transition-property: color, background-color, text-shadow, transform;
     transition-duration: var(--ids-duration-base);
     transition-timing-function: var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-standard);
-    /* Items sit tightly packed in clipping containers, so the focus ring is drawn inside. */
+    /* Borderless form: the focus ring lies on the edge of the hover surface. */
     --ids-focus-ring-inset: 0;
 
     &::before {

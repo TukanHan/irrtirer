@@ -49,8 +49,8 @@ Each visual channel has one meaning across the library. This is how the states o
 
 Focus is signalled by color: an accent light (red in the danger tone) on the element's outline. Its shape follows the archetype:
 
-- **Action, value control:** a ring around the shape (slider: around the thumb), offset from it.
-- **Item in group:** the same ring drawn inside the item, since items are packed tightly in clipping containers.
+- **Framed or filled form, value control:** a ring around the shape (slider: around the thumb), offset from it.
+- **Borderless form (borderless action, item):** the same ring on the edge of the hover surface, drawn inside, so it reaches no further than the element looks.
 - **Field:** a line along the bottom; the field border stays unchanged.
 
 **Check:** focus styles of each archetype's recipe; keyboard walk-through in Storybook.
@@ -480,6 +480,7 @@ A value's unit follows whether it should grow with the user's font size setting,
 
 - `rem` - what scales with text: font sizes, spacing, control and icon sizes, min/max widths.
 - `em` - what follows the element's own font size: an inline icon (`1em`), `letter-spacing`.
+- `lh` - what follows the surrounding line of text: an icon's default size (`font-size: 1lh` reads the parent's line height), so an icon is one line tall.
 - `px` - details that must not thicken: borders, outlines, shadows, `blur()`, radii, decorative offsets.
 - `line-height` is unitless, so children recompute it from their own font size.
 

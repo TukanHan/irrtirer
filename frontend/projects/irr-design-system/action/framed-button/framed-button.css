@@ -3,6 +3,8 @@
     --ids-action-border-color: var(--ids-color-border-control);
     --ids-action-border-color-hover: var(--ids-color-border-control-hover);
     --ids-action-fill: var(--ids-color-surface-field);
+    /* The visible edge gets the ring outside it; the absolutely positioned ring does not include the border. */
+    --ids-action-focus-ring-inset: calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)));
 }
 
 :host([data-variant='accent']),
