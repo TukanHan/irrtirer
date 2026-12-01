@@ -50,7 +50,7 @@ const meta: Meta<IdsFlatButtonStoryArgs> = {
                 defaultValue: 'var(--ids-color-text-muted)',
             },
             '--ids-flat-button-size': {
-                description: 'Width and height of an icon-only button.',
+                description: 'Height of the button; an icon-only button is as wide as it is tall.',
                 syntax: '<length>',
                 defaultValue: 'var(--ids-size-control)',
             },

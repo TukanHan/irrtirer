@@ -450,6 +450,12 @@ Every component with a template declares `display`; one that renders nothing in 
 
 **Check:** every component's styles, shared ones included, declare `display` on `:host`.
 
+### control-height · SHOULD
+
+A control one row tall (button, link, single-line field) is `--ids-size-control` high, so controls placed side by side line up. The height comes from that token, not from padding and line-height, so typography changes do not move it. Multi-row controls (textarea, color picker) and deliberately compact or large ones (e.g. a button inside a field, a nav rail) size themselves, ideally through a public size token.
+
+**Check:** one-row controls in a row line up at `--ids-size-control`.
+
 ### variant-attributes · MUST
 
 A variant (a value of an `input()` that changes the look, e.g. `variant`, `size`) is reflected as `data-<input>` on the host (`host: { '[attr.data-variant]': 'variant()' }`) and styled with `:host([data-<input>='<value>'])`. States use ARIA and pseudo-classes (`states/aria-state`).

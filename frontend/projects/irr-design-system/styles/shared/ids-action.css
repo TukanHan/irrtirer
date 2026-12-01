@@ -12,7 +12,8 @@
     justify-content: center;
     gap: var(--ids-space-sm);
     box-sizing: border-box;
-    padding-block: var(--ids-action-padding-block, var(--ids-space-sm));
+    min-height: var(--ids-action-size, var(--ids-size-control));
+    padding-block: 0;
     padding-inline: var(--ids-action-padding-inline, var(--ids-space-lg));
     border: var(--ids-action-border-width, 0) solid var(--ids-action-border-color, transparent);
     border-radius: var(--ids-action-radius);

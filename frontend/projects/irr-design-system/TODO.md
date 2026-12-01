@@ -39,14 +39,15 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Overlay intensity per state (`--ids-overlay-hover`, `--ids-overlay-press` per theme)
 - [ ] Neutral drift strength
 - [ ] Rename gray and neutral palette steps to their OKLCH lightness (`styles/token-naming`) once the gray scale is set
-- [ ] Typography: font family (beyond Roboto), text colors and contrast, how text reacts to states (e.g. field label on focus)
+- [ ] Typography: font family (beyond Roboto)
+- [ ] Text colors and contrast
 - [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
 - [ ] Page character: the whole still lacks character
 - [ ] Buttons look too plain - too little happens in them
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
-- [ ] `ids-error` text (`--ids-color-danger`) is below WCAG AA in the dark theme (3.7:1 on the raised surface, 4.1:1 on the base) - no story shows an error, so story tests miss it; decide with typography
+- [ ] `ids-error` text (`--ids-color-danger`) is below WCAG AA in the dark theme (3.7:1 on the raised surface, 4.1:1 on the base) - no story shows an error, so story tests miss it; decide with text colors
 
 ## Tooling idea: automated a11y checks (axe)
 

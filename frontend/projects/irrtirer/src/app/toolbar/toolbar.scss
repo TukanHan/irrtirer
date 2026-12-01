@@ -3,7 +3,6 @@
     height: 55px;
     width: 100%;
     align-items: center;
-    gap: 2px;
 
     padding: 0 24px;
     z-index: 1;
@@ -12,14 +11,6 @@
 
     .brand-icon {
         --ids-icon-size: 1rem;
-    }
-
-    .toolbar-item {
-        --ids-icon-size: 22px;
-
-        &.active-button {
-            background: color-mix(in srgb, var(--color-primary), transparent 90%);
-        }
     }
 }
 
