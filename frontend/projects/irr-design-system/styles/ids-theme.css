@@ -124,20 +124,6 @@
     --ids-easing-fade: linear;
 }
 
-/* Deprecated aliases - removed in the cleanup step */
-:root,
-[data-theme] {
-    --ids-color-highlight: var(--ids-color-accent);
-    --ids-color-text-highlight: var(--ids-color-accent);
-    --ids-color-text-danger: var(--ids-color-danger);
-    --ids-color-surface-panel: var(--ids-color-surface-raised);
-    --ids-color-surface-control: var(--ids-color-surface-field);
-    --ids-color-border-field: var(--ids-color-border);
-    --ids-color-border-panel: var(--ids-color-border);
-    --ids-shadow-strength-faint: 20%;
-    --ids-shadow-strength-subtle: 40%;
-}
-
 [data-theme='dark'] {
     color-scheme: dark;
 }
@@ -159,8 +145,4 @@
 
     --ids-light-line-width: 2px;
     --ids-glow-indicator-icon: none;
-
-    /* Deprecated aliases - removed in the cleanup step */
-    --ids-shadow-strength-faint: 10%;
-    --ids-shadow-strength-subtle: 20%;
 }
