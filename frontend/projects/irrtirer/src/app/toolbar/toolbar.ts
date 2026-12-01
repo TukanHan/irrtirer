@@ -1,4 +1,3 @@
-import { TitleCasePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatRadioButton, MatRadioChange, MatRadioGroup } from '@angular/material/radio';
@@ -13,11 +12,11 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
 
 @Component({
     selector: 'app-toolbar',
-    imports: [IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, TitleCasePipe, IdsFlatButton, IdsFlatLink, IdsMenu, IdsMenuTrigger],
+    imports: [IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsMenu, IdsMenuTrigger],
     template: `
-        <ids-flat-link link="/tool" linkType="internal">
-            <span class="text-base">{{ 'title' | translate }}</span>
-        </ids-flat-link>
+        <span class="mr-8 text-xl font-medium tracking-wide text-(--ids-color-text-strong)">{{ 'title' | translate }}</span>
+
+        <ids-flat-link link="/tool" linkType="internal"> {{ 'toolbar.editor' | translate }} </ids-flat-link>
 
         <ids-flat-link link="/project" linkType="internal"> {{ 'aboutProject.header' | translate }} </ids-flat-link>
 
@@ -25,17 +24,28 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
 
         <span class="flex-1"></span>
 
+        <ids-flat-link link="https://github.com/TukanHan/irrtirer" linkType="external">
+            <ids-icon class="brand-icon" svg="github" />
+            {{ 'toolbar.github' | translate }}
+        </ids-flat-link>
+
+        <ids-flat-link link="https://www.linkedin.com/" linkType="external">
+            <ids-icon class="brand-icon" svg="linkedin" />
+            {{ 'toolbar.linkedin' | translate }}
+        </ids-flat-link>
+
+        <span class="mx-1 h-5 w-px bg-(--ids-color-border-control)" aria-hidden="true"></span>
+
+        <ids-flat-button class="toolbar-item" [ariaLabel]="'toolbar.language' | translate" [idsMenuTriggerFor]="menu">
+            <ids-icon class="icon-weight-300" name="translate" />
+        </ids-flat-button>
+
         <ids-flat-button
             class="toolbar-item"
             [ariaLabel]="(themeMode() === 'dark' ? 'toolbar.theme.toLight' : 'toolbar.theme.toDark') | translate"
             (clicked)="toggleTheme()"
         >
             <ids-icon class="icon-weight-300" [name]="themeMode() === 'dark' ? 'dark_mode' : 'light_mode'" />
-        </ids-flat-button>
-
-        <ids-flat-button class="toolbar-item" [idsMenuTriggerFor]="menu">
-            <ids-icon class="icon-weight-400" name="language" />
-            <span class="block min-w-5">{{ selectedLanguage() | titlecase }}</span>
         </ids-flat-button>
 
         <ids-menu #menu panelClass="[--ids-menu-padding:0.5rem_1rem]">
@@ -50,11 +60,6 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
                 </mat-radio-button>
             </mat-radio-group>
         </ids-menu>
-
-        <ids-flat-link link="https://github.com/TukanHan/irrtirer" linkType="external">
-            <ids-icon svg="github" />
-            {{ 'toolbar.github' | translate }}
-        </ids-flat-link>
     `,
     styleUrl: './toolbar.scss',
 })

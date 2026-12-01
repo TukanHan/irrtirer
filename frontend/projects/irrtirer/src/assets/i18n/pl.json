@@ -24,7 +24,10 @@
             "polish": "Polski",
             "english": "Angielski"
         },
+        "editor": "Edytor",
         "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "language": "Zmień język",
         "theme": {
             "toLight": "Włącz jasny motyw",
             "toDark": "Włącz ciemny motyw"

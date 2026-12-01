@@ -24,7 +24,10 @@
             "polish": "Polish",
             "english": "English"
         },
+        "editor": "Editor",
         "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "language": "Change language",
         "theme": {
             "toLight": "Switch to light mode",
             "toDark": "Switch to dark mode"
