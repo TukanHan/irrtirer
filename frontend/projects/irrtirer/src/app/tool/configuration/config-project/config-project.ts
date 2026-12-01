@@ -1,12 +1,12 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { disabled, FieldState, form, FormField, max, min, required } from '@angular/forms/signals';
-import { MatFormField, MatLabel, MatError, MatSuffix } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsError, IdsSuffix } from 'irr-design-system/form';
+import { IdsNumberInput } from 'irr-design-system/number-input';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { MosaicProjectModel } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
@@ -23,7 +23,7 @@ interface ProjectConfigForm {
 
 @Component({
     selector: 'app-config-project',
-    imports: [TranslatePipe, IdsFramedButton, MatFormField, MatLabel, MatError, MatSuffix, MatInput, FormField],
+    imports: [TranslatePipe, IdsFramedButton, IdsNumberInput, IdsError, IdsSuffix, FormField],
     template: `
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="navigateToConfiguration()"> {{ 'common.return' | translate }} </ids-framed-button>
@@ -49,12 +49,12 @@ interface ProjectConfigForm {
                 {{ (form.mosaicImage().valid() ? 'tool.config.project.changeImage' : 'tool.config.project.chooseImage') | translate }}
             </ids-framed-button>
 
-            <mat-form-field class="density-3">
-                <mat-label>{{ 'tool.config.project.mosaicWidth' | translate }}</mat-label>
-                <input matInput type="number" [formField]="form.mosaicWidth" />
-                <span matTextSuffix>{{ 'common.cm' | translate }}</span>
-                <mat-error>{{ getFieldErrorLabel(form.mosaicWidth()) }}</mat-error>
-            </mat-form-field>
+            <ids-number-input [formField]="form.mosaicWidth" [label]="'tool.config.project.mosaicWidth' | translate">
+                <span idsSuffix>{{ 'common.cm' | translate }}</span>
+                @if (getFieldErrorLabel(form.mosaicWidth()); as error) {
+                    <ids-error>{{ error }}</ids-error>
+                }
+            </ids-number-input>
         </form>
     `,
     host: { class: 'flex flex-col gap-5' },

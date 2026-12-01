@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, pattern, required } from '@angular/forms/signals';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
-import { MatError, MatFormField } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
+import { IdsError } from 'irr-design-system/form';
+import { IdsTextInput } from 'irr-design-system/text-input';
 
 export interface ProjectNameDialogData {
     defaultName: string;
@@ -16,15 +16,14 @@ interface FileNameFormData {
 
 @Component({
     selector: 'app-project-name-dialog',
-    imports: [MatFormField, MatError, MatInput, MatDialogTitle, MatDialogActions, TranslatePipe, FormField, IdsFlatButton],
+    imports: [IdsTextInput, IdsError, MatDialogTitle, MatDialogActions, TranslatePipe, FormField, IdsFlatButton],
     template: `
         <h2 mat-dialog-title>{{ 'tool.config.menu.chooseFileName' | translate }}</h2>
 
         <div class="mx-6 my-1.5 flex w-[300px]">
-            <mat-form-field class="density-3 w-full" subscriptSizing="dynamic">
-                <input matInput [formField]="form.name" />
-                <mat-error>{{ 'tool.config.menu.enterValidName' | translate }}</mat-error>
-            </mat-form-field>
+            <ids-text-input class="w-full" [formField]="form.name">
+                <ids-error>{{ 'tool.config.menu.enterValidName' | translate }}</ids-error>
+            </ids-text-input>
         </div>
         <div mat-dialog-actions align="end">
             <ids-flat-button (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-flat-button>

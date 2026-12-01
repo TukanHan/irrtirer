@@ -23,6 +23,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
 - [ ] `menu-item`: danger tone (danger text and red focus ring through the `ids-focus-ring` color and bloom knobs) for destructive actions
+- [ ] `number-input`: own increment/decrement arrows (spinbutton pattern: arrow keys, optional `min`/`max`/`step`); native spin buttons are not hidden yet
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Extraordinary state (arc of light along the border, `--ids-gradient-extraordinary`): no recipe yet
 - [ ] Remove `visual-draft/`
@@ -31,6 +32,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Toggle state on buttons: `flat-button` cannot expose `aria-expanded` (disclosure) or `aria-pressed` (toggle), so app toggles (chevrons, tile visibility, theme) swap their `label` instead - consider state inputs with a stable label
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
+- [ ] `text-input`, `number-input`: no accessible name without a visible `label` (e.g. the project name field in a dialog, where the title acts as the label) - consider `aria-label` / `aria-labelledby` inputs
 
 ## Open: Translations
 
