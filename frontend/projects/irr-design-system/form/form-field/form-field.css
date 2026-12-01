@@ -5,12 +5,10 @@
         display: block;
         margin-bottom: var(--ids-space-sm);
         color: var(--ids-color-text-secondary);
-        font-weight: var(--ids-font-weight-medium);
         pointer-events: none;
 
         &[data-required]::after {
             content: '*' / '';
-            margin-inline-start: var(--ids-space-2xs);
         }
     }
 
