@@ -1,17 +1,15 @@
 :host {
-    --ids-glow-color: var(--ids-color-highlight);
-    --ids-flat-action-content-color: var(--ids-color-text-highlight);
+    display: inline-block;
 
-    .ids-flat-action {
-        --ids-button-text-shadow-idle: var(--ids-button-text-shadow-layer-1);
-        --ids-button-text-shadow-hover: var(--ids-button-text-shadow-layer-1), var(--ids-button-text-shadow-layer-2);
+    .ids-flat-link {
+        gap: var(--ids-space-sm);
+        height: var(--ids-size-control);
+        box-sizing: border-box;
+        padding: 0 var(--ids-space-md);
+        white-space: nowrap;
+        text-decoration: none;
 
-        &[aria-current='page'] {
-            --ids-flat-action-overlay-opacity: 0.15;
-
-            .ids-flat-action-content {
-                font-weight: 700;
-            }
-        }
+        --ids-item-radius: var(--ids-radius-full);
+        --ids-item-current-fill: transparent;
     }
 }

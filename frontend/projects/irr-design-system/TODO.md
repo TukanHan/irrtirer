@@ -6,9 +6,13 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover
 
-## states/state-model
+## visual/motion
 
-- [ ] `flat-link`: `current` is lost under `:focus-visible` (focus overlay 0.1 overrides current 0.15) and `:active` (same 0.15 + bold as current) - see its `States` story
+- [ ] `flat-link`: the current line fades in and out per link instead of sliding between links - needs a horizontal group container (e.g. a `<nav>` landmark around the toolbar links) that owns and moves one indicator
+
+## archetype-recipe
+
+- [ ] `flat-link` is an item in a horizontal group but lives in the `action` entry point - move it once the group container exists
 
 ## Open: Standard
 

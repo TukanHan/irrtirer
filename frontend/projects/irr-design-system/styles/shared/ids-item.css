@@ -4,7 +4,7 @@
     display: flex;
     align-items: center;
     border: 0;
-    border-radius: var(--ids-radius-md);
+    border-radius: var(--ids-item-radius, var(--ids-radius-md));
     background-color: transparent;
     color: var(--ids-color-text-muted);
     cursor: pointer;
@@ -44,9 +44,27 @@
     }
 
     &[aria-current]:not(:disabled, [aria-disabled='true']) {
-        background-color: var(--ids-color-indicator-fill);
+        background-color: var(--ids-item-current-fill, var(--ids-color-indicator-fill));
         color: var(--ids-item-current-color, var(--ids-color-text-strong));
         text-shadow: var(--ids-item-current-text-shadow, none);
+    }
+
+    /* Group indicator of horizontal groups: a line under the current item. Vertical items do not render this part. */
+    .ids-item-indicator {
+        position: absolute;
+        inset-inline: var(--ids-space-sm);
+        bottom: 0;
+        height: var(--ids-light-line-width);
+        border-radius: var(--ids-light-line-width);
+        background-color: var(--ids-color-indicator);
+        filter: var(--ids-bloom-indicator);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
+    }
+
+    &[aria-current]:not(:disabled, [aria-disabled='true']) .ids-item-indicator {
+        opacity: 1;
     }
 
     &:is(:disabled, [aria-disabled='true']) {

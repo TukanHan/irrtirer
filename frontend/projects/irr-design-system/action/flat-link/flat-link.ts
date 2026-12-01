@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 /**
- * Link that looks like `ids-flat-button`: borderless, its surface shows only on hover, focus and press.
+ * Borderless link for a horizontal row of links, e.g. a toolbar. An internal link to the current page is underlined by a line of light.
  * Renders a native `<a>`.
  */
 @Component({
@@ -11,24 +11,23 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     imports: [NgTemplateOutlet, RouterLink, RouterLinkActive],
     template: `
         <ng-template #linkContent>
-            <span class="ids-flat-action-content ids-type-label-lg">
-                <ng-content />
-            </span>
+            <ng-content />
         </ng-template>
 
         @if (linkType() === 'external') {
-            <a class="ids-flat-action ids-flat-link" [href]="link()" target="_blank" rel="noopener noreferrer">
+            <a class="ids-flat-link ids-item ids-focus-ring ids-type-label-lg" [href]="link()" target="_blank" rel="noopener noreferrer">
                 <ng-container [ngTemplateOutlet]="linkContent" />
             </a>
         } @else {
-            <a class="ids-flat-action ids-flat-link" [routerLink]="link()" routerLinkActive ariaCurrentWhenActive="page">
+            <a class="ids-flat-link ids-item ids-focus-ring ids-type-label-lg" [routerLink]="link()" routerLinkActive ariaCurrentWhenActive="page">
                 <ng-container [ngTemplateOutlet]="linkContent" />
+                <span class="ids-item-indicator" aria-hidden="true"></span>
             </a>
         }
     `,
     styleUrls: [
-        '../../styles/shared/ids-flat-action.css',
-        '../../styles/shared/ids-action.css',
+        '../../styles/shared/ids-item.css',
+        '../../styles/shared/ids-focus-ring.css',
         '../../styles/shared/typography/ids-type-label-lg.css',
         './flat-link.css',
     ],
