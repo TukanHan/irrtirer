@@ -11,15 +11,6 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] `flat-link`: `current` is lost under `:focus-visible` (focus overlay 0.1 overrides current 0.15) and `:active` (same 0.15 + bold as current) - see its `States` story
 - [ ] `side-nav-item`: `current` loses its highlight icon color under `:hover` and `:focus-visible` (the muted hover color overrides it) - see the `side-nav` `States` story
 
-## styles/shared-recipes
-
-- [ ] `styles/shared/ids-flat-action.css` mixes several recipes (layout, state overlay, text shadow) - split into one file per recipe
-- [ ] Repeated state overlay (`::before` + opacity per interaction state) in `menu-item.css` and `side-nav-item.css` - candidate for a shared recipe
-
-## styles/recipe-knobs
-
-- [ ] `flat-link.css` overrides `--ids-flat-action-overlay-opacity` and the content `font-weight` of the flat-action recipe for `[aria-current]` (cause of the `flat-link` `states/state-model` item)
-
 ## Open: Standard
 
 - [ ] On the standard refactor: make every `Check:` say whether ESLint/build covers it or it needs review, so `ids-audit` does not verify tooling-enforced rules by hand
@@ -28,11 +19,10 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
+- [ ] Accent naming: blue takes `--ids-color-accent` (drop `--ids-color-highlight`), orange stays a palette reserve without a semantic role; `variant="accent"` means blue in every component (orange in `framed-button` today)
 - [ ] Bug: `framed-button.css` reads undefined `--ids-shadow-layer-1-transparent-mix` and `--ids-shadow-layer-2-transparent-mix`, so its text shadows most likely do not render
-- [ ] Visual style: only an intro exists. Rule candidates discussed but not accepted:
-    - `surface-kinds`: floating elements (menu, tooltip) are glass, in-flow controls are solid - intentional or accidental?
-    - `glow-color`: glow color expressed through one token per variant (outdated wording: `--ids-glow-color` is internal now and must follow `styles/token-naming` - restate when visual style is discussed)
-    - `reduced-motion`: animations respect `prefers-reduced-motion` (`framed-button` border animation does not)
+- [ ] Rewrite component styles against the `visual/*` rules (most of them do not comply yet)
+- [ ] Turn `visual-draft/tokens.css` into the theme file, then remove `visual-draft/`
 
 ## Open: Accessibility
 
@@ -50,7 +40,14 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 ## Design decisions to make (UX sessions)
 
 - [ ] Overlay intensity per state (currently hover 0.05, focus 0.1, active 0.15)
-- [ ] Disabled look (currently `opacity: 0.5`)
+- [ ] Neutral drift strength
+- [ ] Rename gray palette steps once the gray scale is set (names do not match lightness)
+- [ ] Field label on focus: unchanged, slightly brighter or full brightness
+- [ ] Align the action focus ring and the field focus line more closely
+- [ ] Current indicator in horizontal groups: keep or revisit the glowing line
+- [ ] Page character: the whole still lacks character
+- [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
+- [ ] Extraordinary arc in the light theme
 - [ ] `flat-button` `danger` text contrast is below WCAG AA in both themes (story tests fail on its `States` story) - decide once the visual style rules are written
 - [ ] Visibility of the flat-button focus indicator (only a 0.1 overlay, `outline: none`) - check against WCAG
 

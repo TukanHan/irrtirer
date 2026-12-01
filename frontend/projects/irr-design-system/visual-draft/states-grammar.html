@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta charset="utf-8" />
+        <title>Gramatyka stanów</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                padding: 24px;
+                font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+                background: #111214;
+                color: #d8dade;
+            }
+            h1 {
+                font-size: 18px;
+                font-weight: 600;
+                margin: 0 0 6px;
+            }
+            h2 {
+                font-size: 15px;
+                font-weight: 600;
+                margin: 32px 0 10px;
+            }
+            p.note {
+                margin: 0 0 4px;
+                font-size: 13px;
+                color: #9aa0a6;
+                max-width: 960px;
+                line-height: 1.5;
+            }
+            .pair {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .stack {
+                display: grid;
+                gap: 16px;
+            }
+
+            .dark {
+                --bg: #1e2023;
+                --surface: #25282c;
+                --field: #2b2e33;
+                --glass: rgba(43, 46, 51, 0.82);
+                --tx: #e8eaed;
+                --mu: #8f959d;
+                --border: rgba(255, 255, 255, 0.07);
+                --border-h: rgba(255, 255, 255, 0.18);
+                --ov: rgba(255, 255, 255, 0.06);
+                --ov2: rgba(255, 255, 255, 0.1);
+                --ac: #6aa6ff;
+                --ac-soft: rgba(106, 166, 255, 0.45);
+                --ac-tint: rgba(106, 166, 255, 0.06);
+                --danger: #ff7a7a;
+                --danger-soft: rgba(255, 122, 122, 0.5);
+                --line: 1px;
+                --bloom: 0 0 10px 1px rgba(106, 166, 255, 0.75);
+                --bloom-danger: 0 0 10px 1px rgba(255, 122, 122, 0.7);
+                --focus-text-color: var(--tx);
+                --focus-text-glow: 0 0 10px rgba(106, 166, 255, 0.95), 0 0 2px rgba(106, 166, 255, 0.6);
+                --primary-glow: inset 0 0 14px -4px rgba(106, 166, 255, 0.55);
+                --primary-glow-h: inset 0 0 18px -3px rgba(106, 166, 255, 0.75);
+                --primary-text: var(--tx);
+                --panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            }
+            .light {
+                --bg: #eef1f5;
+                --surface: #ffffff;
+                --field: #ffffff;
+                --glass: rgba(255, 255, 255, 0.85);
+                --tx: #16181d;
+                --mu: #5f6673;
+                --border: rgba(16, 24, 40, 0.12);
+                --border-h: rgba(16, 24, 40, 0.3);
+                --ov: rgba(16, 24, 40, 0.05);
+                --ov2: rgba(16, 24, 40, 0.09);
+                --ac: #1660e8;
+                --ac-soft: rgba(22, 96, 232, 0.55);
+                --ac-tint: rgba(22, 96, 232, 0.06);
+                --danger: #d92d20;
+                --danger-soft: rgba(217, 45, 32, 0.5);
+                --line: 2px;
+                --bloom: 0 3px 8px -1px rgba(22, 96, 232, 0.55);
+                --bloom-danger: 0 3px 8px -1px rgba(217, 45, 32, 0.5);
+                --focus-text-color: var(--ac);
+                --focus-text-glow: none;
+                --primary-glow: inset 0 0 0 1px rgba(22, 96, 232, 0.15);
+                --primary-glow-h: inset 0 0 0 1px rgba(22, 96, 232, 0.35);
+                --primary-text: var(--ac);
+                --panel-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px rgba(16, 24, 40, 0.08);
+            }
+            .theme {
+                background: var(--bg);
+                color: var(--tx);
+                border-radius: 12px;
+                padding: 16px;
+                font-size: 14px;
+            }
+            .theme-name {
+                font-size: 12px;
+                color: var(--mu);
+                margin-bottom: 10px;
+            }
+
+            /* layout of the app fragment */
+            .app {
+                display: grid;
+                grid-template-columns: 150px 1fr 240px;
+                grid-template-rows: auto 1fr;
+                gap: 12px;
+            }
+            .topbar {
+                grid-column: 1 / -1;
+            }
+            .canvas {
+                border-radius: 8px;
+                min-height: 230px;
+                border: 1px solid var(--border);
+                position: relative;
+                background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            .toolbar {
+                position: absolute;
+                top: 8px;
+                left: 8px;
+                display: flex;
+                gap: 2px;
+                padding: 3px;
+                border-radius: 999px;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                box-shadow: var(--panel-shadow);
+            }
+            .panel {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 14px;
+                box-shadow: var(--panel-shadow);
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            /* shared reset */
+            button {
+                appearance: none;
+                font: inherit;
+                color: inherit;
+                background: none;
+                border: none;
+                padding: 0;
+                cursor: pointer;
+                outline: none;
+            }
+            .press {
+                transition:
+                    transform 0.08s ease-out,
+                    background 0.12s,
+                    border-color 0.12s,
+                    color 0.12s,
+                    box-shadow 0.15s,
+                    text-shadow 0.15s;
+            }
+            .press:active,
+            .press.s-active {
+                transform: scale(0.96);
+            }
+
+            /* the directional light: a thin line along the bottom edge, brightest in the middle */
+            .lit {
+                position: relative;
+            }
+            .lit::after {
+                content: '';
+                position: absolute;
+                left: 14%;
+                right: 14%;
+                bottom: -1px;
+                height: var(--line);
+                background: linear-gradient(90deg, transparent, var(--ac), transparent);
+                box-shadow: var(--bloom);
+                border-radius: 2px;
+                opacity: 0;
+                transition: opacity 0.15s;
+                pointer-events: none;
+            }
+
+            /* group indicator (top nav, side nav) */
+            .tabs {
+                position: relative;
+                display: inline-flex;
+                gap: 2px;
+            }
+            .tab {
+                padding: 8px 14px;
+                color: var(--mu);
+                font-weight: 500;
+                border-radius: 999px;
+            }
+            .tab:hover,
+            .tab.s-hover {
+                color: var(--tx);
+            }
+            .tab[aria-current='page'] {
+                color: var(--tx);
+            }
+            .tab:focus-visible,
+            .tab.s-focus {
+                color: var(--focus-text-color);
+                text-shadow: var(--focus-text-glow);
+            }
+            .tabs .ind {
+                position: absolute;
+                bottom: 0;
+                height: var(--line);
+                border-radius: 2px;
+                background: linear-gradient(90deg, transparent, var(--ac), transparent);
+                box-shadow: var(--bloom);
+                transition:
+                    left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            }
+            .side {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                padding-left: 6px;
+            }
+            .side .item {
+                text-align: left;
+                padding: 9px 10px;
+                border-radius: 8px;
+                color: var(--mu);
+                font-weight: 500;
+            }
+            .side .item:hover,
+            .side .item.s-hover {
+                color: var(--tx);
+                background: var(--ov);
+            }
+            .side .item[aria-current='page'] {
+                color: var(--tx);
+            }
+            .side .item:focus-visible,
+            .side .item.s-focus {
+                color: var(--focus-text-color);
+                text-shadow: var(--focus-text-glow);
+            }
+            .side .ind {
+                position: absolute;
+                left: 0;
+                width: calc(var(--line) + 1px);
+                border-radius: 2px;
+                background: linear-gradient(180deg, transparent, var(--ac), transparent);
+                box-shadow: var(--bloom);
+                transition:
+                    top 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                    height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            }
+
+            /* framed button */
+            .btn {
+                height: 36px;
+                padding: 0 16px;
+                border-radius: 999px;
+                font-weight: 500;
+                background: var(--field);
+                border: 1px solid var(--border);
+            }
+            .btn:hover,
+            .btn.s-hover {
+                background: var(--ov);
+                border-color: var(--border-h);
+            }
+            .btn:active,
+            .btn.s-active {
+                background: var(--ov2);
+            }
+            .btn:focus-visible::after,
+            .btn.s-focus::after {
+                opacity: 1;
+            }
+
+            /* primary (accent) framed button: blue lives here at rest */
+            .btn.primary {
+                border-color: var(--ac-soft);
+                box-shadow: var(--primary-glow);
+                color: var(--primary-text);
+                background: var(--ac-tint);
+            }
+            .btn.primary:hover,
+            .btn.primary.s-hover {
+                box-shadow: var(--primary-glow-h);
+                border-color: var(--ac);
+                background: var(--ac-tint);
+            }
+
+            /* borderless button: light goes into the text */
+            .flat {
+                height: 32px;
+                padding: 0 12px;
+                border-radius: 999px;
+                font-weight: 500;
+                color: var(--mu);
+            }
+            .flat:hover,
+            .flat.s-hover {
+                color: var(--tx);
+                background: var(--ov);
+            }
+            .flat:active,
+            .flat.s-active {
+                background: var(--ov2);
+                color: var(--tx);
+            }
+            .flat:focus-visible,
+            .flat.s-focus {
+                color: var(--focus-text-color);
+                text-shadow: var(--focus-text-glow);
+            }
+
+            /* menu trigger: open = chevron rotates */
+            .trigger {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .chev {
+                width: 12px;
+                height: 12px;
+                transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            }
+            .trigger[aria-expanded='true'] {
+                color: var(--tx);
+            }
+            .trigger[aria-expanded='true'] .chev {
+                transform: rotate(180deg);
+            }
+            .menu-wrap {
+                position: relative;
+            }
+            .menu {
+                position: absolute;
+                top: 38px;
+                right: 0;
+                width: 160px;
+                padding: 5px;
+                border-radius: 8px;
+                z-index: 2;
+                background: var(--glass);
+                backdrop-filter: blur(10px);
+                border: 1px solid var(--border);
+                box-shadow: var(--panel-shadow);
+                display: none;
+            }
+            .trigger[aria-expanded='true'] + .menu {
+                display: block;
+            }
+            .mi {
+                display: block;
+                width: 100%;
+                text-align: left;
+                padding: 7px 10px;
+                border-radius: 8px;
+                color: var(--mu);
+            }
+            .mi:hover,
+            .mi:focus-visible {
+                color: var(--tx);
+                background: var(--ov);
+            }
+            .mi:focus-visible {
+                color: var(--focus-text-color);
+                text-shadow: var(--focus-text-glow);
+            }
+
+            /* field */
+            .label {
+                display: block;
+                font-size: 12px;
+                color: var(--mu);
+                margin-bottom: 6px;
+                transition: color 0.12s;
+            }
+            .fieldbox:focus-within .label,
+            .fieldbox.s-focus .label {
+                color: var(--tx);
+            }
+            .input {
+                appearance: none;
+                font: inherit;
+                color: var(--tx);
+                width: 100%;
+                height: 36px;
+                padding: 0 12px;
+                background: var(--field);
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                outline: none;
+                transition: border-color 0.12s;
+            }
+            .input::placeholder {
+                color: var(--mu);
+            }
+            .input:hover,
+            .input.s-hover {
+                border-color: var(--border-h);
+            }
+            .fieldbox .lit::after {
+                left: 10px;
+                right: 10px;
+            }
+            .fieldbox:focus-within .lit::after,
+            .fieldbox.s-focus .lit::after {
+                opacity: 1;
+            }
+            .msg {
+                font-size: 12px;
+                margin-top: 6px;
+                color: var(--danger);
+                display: none;
+            }
+
+            /* invalid: the light turns red, faint at rest, full on focus */
+            .fieldbox.invalid .lit::after {
+                background: linear-gradient(90deg, transparent, var(--danger), transparent);
+                box-shadow: var(--bloom-danger);
+                opacity: 0.55;
+            }
+            .fieldbox.invalid .input {
+                border-color: var(--danger-soft);
+            }
+            .fieldbox.invalid .input:hover,
+            .fieldbox.invalid .input.s-hover {
+                border-color: var(--danger);
+            }
+            .fieldbox.invalid:focus-within .lit::after,
+            .fieldbox.invalid.s-focus .lit::after {
+                opacity: 1;
+            }
+            .fieldbox.invalid .msg {
+                display: block;
+            }
+
+            /* extraordinary: animated gradient */
+            @property --ang {
+                syntax: '<angle>';
+                inherits: false;
+                initial-value: 0deg;
+            }
+            .special {
+                padding: 1px;
+                border-radius: 999px;
+                background: conic-gradient(from var(--ang), var(--ac), #a78bfa, #f0b35a, var(--ac));
+                animation: spin 3s linear infinite;
+            }
+            .special > span {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 14px;
+                border-radius: 999px;
+                background: var(--surface);
+                font-size: 13px;
+            }
+            @keyframes spin {
+                to {
+                    --ang: 360deg;
+                }
+            }
+
+            /* state table */
+            table {
+                border-collapse: separate;
+                border-spacing: 0 12px;
+                width: 100%;
+            }
+            th {
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--mu);
+                text-align: left;
+                padding: 0 10px 0 0;
+            }
+            td {
+                padding: 0 10px 0 0;
+                vertical-align: middle;
+            }
+            td.row-name {
+                font-size: 12px;
+                color: var(--mu);
+                white-space: nowrap;
+                width: 120px;
+            }
+            td .fieldbox {
+                width: 120px;
+            }
+            td .dash {
+                color: var(--mu);
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Gramatyka stanów</h1>
+        <p class="note">
+            Każdy kanał ma jedno znaczenie: <b>hover</b> neutralnie, <b>active</b> wgniecenie, <b>focus</b> niebieskie światło (linia albo poświata
+            tekstu), <b>current</b> przeskakujący wskaźnik grupy, <b>invalid</b> czerwone światło, <b>open</b> obrót chevronu,
+            <b>główna akcja</b> niebieska ramka z poświatą do środka, <b>wyjątkowe</b> animowany gradient.
+        </p>
+        <p class="note">Wartości robocze. Klikaj w nawigację u góry i z boku, otwórz „Więcej”, wejdź w pola, przejdź Tabem.</p>
+
+        <h2>1. Na żywo</h2>
+        <div class="stack" id="live"></div>
+
+        <h2>2. Wszystkie stany obok siebie</h2>
+        <div class="pair" id="table"></div>
+
+        <template id="app">
+            <div class="app">
+                <div class="topbar">
+                    <div class="tabs" data-group>
+                        <button class="tab press" aria-current="page">Irrtirer</button><button class="tab press">O projekcie</button
+                        ><button class="tab press">O autorze</button><span class="ind"></span>
+                    </div>
+                </div>
+                <div class="side" data-group>
+                    <button class="item press" aria-current="page">Obraz</button><button class="item press">Sektory</button
+                    ><button class="item press">Mozaika</button><button class="item press">Eksport</button><span class="ind"></span>
+                </div>
+                <div class="canvas">
+                    <div class="toolbar"><button class="flat press">Przytnij</button><button class="flat press">Wyśrodkuj</button></div>
+                </div>
+                <div class="panel">
+                    <div style="display: flex; gap: 6px; align-items: center">
+                        <button class="btn primary press lit" style="flex: 1">Dodaj sektor</button>
+                        <div class="menu-wrap">
+                            <button class="flat press trigger" aria-expanded="false">
+                                Więcej
+                                <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <path d="M2.5 4.5 6 8l3.5-3.5" />
+                                </svg>
+                            </button>
+                            <div class="menu">
+                                <button class="mi">Duplikuj</button><button class="mi">Zmień nazwę</button><button class="mi">Usuń</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fieldbox">
+                        <label class="label">Nazwa sektora</label>
+                        <div class="lit"><input class="input" placeholder="Tło" /></div>
+                    </div>
+                    <div class="fieldbox invalid">
+                        <label class="label">Rozmiar kafelka</label>
+                        <div class="lit"><input class="input" value="-4" /></div>
+                        <div class="msg">Rozmiar musi być dodatni</div>
+                    </div>
+                    <div style="display: flex; gap: 6px">
+                        <button class="btn press lit" style="flex: 1">Zapisz</button><button class="flat press">Anuluj</button>
+                    </div>
+                    <div class="special"><span>Generowanie mozaiki…</span></div>
+                </div>
+            </div>
+        </template>
+
+        <script>
+            const themes = [
+                ['dark', 'Ciemny'],
+                ['light', 'Jasny'],
+            ];
+            const app = document.getElementById('app').innerHTML;
+            document.getElementById('live').innerHTML = themes
+                .map(([t, n]) => `<div class="theme ${t}"><div class="theme-name">${n}</div>${app}</div>`)
+                .join('');
+
+            function placeIndicator(group) {
+                const cur = group.querySelector('[aria-current="page"]');
+                const ind = group.querySelector('.ind');
+                if (group.classList.contains('tabs')) {
+                    ind.style.left = cur.offsetLeft + 8 + 'px';
+                    ind.style.width = cur.offsetWidth - 16 + 'px';
+                } else {
+                    ind.style.top = cur.offsetTop + 6 + 'px';
+                    ind.style.height = cur.offsetHeight - 12 + 'px';
+                }
+            }
+            document.querySelectorAll('[data-group]').forEach((group) => {
+                placeIndicator(group);
+                group.addEventListener('click', (e) => {
+                    const b = e.target.closest('button');
+                    if (!b) return;
+                    group.querySelectorAll('button').forEach((x) => x.removeAttribute('aria-current'));
+                    b.setAttribute('aria-current', 'page');
+                    placeIndicator(group);
+                });
+            });
+            document
+                .querySelectorAll('.trigger')
+                .forEach((t) =>
+                    t.addEventListener('click', () => t.setAttribute('aria-expanded', t.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')),
+                );
+
+            const states = [
+                ['', 'Spoczynek'],
+                ['s-hover', 'Hover'],
+                ['s-focus', 'Focus'],
+                ['s-active', 'Active'],
+            ];
+            const rows = [
+                ['Główna akcja', (s) => `<button class="btn primary press lit ${s}" tabindex="-1">Dodaj</button>`],
+                ['Z ramką', (s) => `<button class="btn press lit ${s}" tabindex="-1">Zapisz</button>`],
+                ['Bez ramki', (s) => `<button class="flat press ${s}" tabindex="-1">Anuluj</button>`],
+                [
+                    'Pole',
+                    (s) =>
+                        s === 's-active'
+                            ? `<span class="dash">-</span>`
+                            : `<div class="fieldbox ${s === 's-focus' ? s : ''}"><div class="lit"><input class="input ${s === 's-hover' ? s : ''}" placeholder="Nazwa" tabindex="-1"></div></div>`,
+                ],
+                [
+                    'Pole invalid',
+                    (s) =>
+                        s === 's-active'
+                            ? `<span class="dash">-</span>`
+                            : `<div class="fieldbox invalid ${s === 's-focus' ? s : ''}"><div class="lit"><input class="input ${s === 's-hover' ? s : ''}" value="-4" tabindex="-1"></div></div>`,
+                ],
+                ['Zakładka', (s) => `<button class="tab press ${s}" tabindex="-1">O projekcie</button>`],
+            ];
+            document.getElementById('table').innerHTML = themes
+                .map(
+                    ([t, n]) => `
+  <div class="theme ${t}"><div class="theme-name">${n}</div>
+    <table><tr><th></th>${states.map(([, sn]) => `<th>${sn}</th>`).join('')}</tr>
+    ${rows.map(([rn, f]) => `<tr><td class="row-name">${rn}</td>${states.map(([s]) => `<td>${f(s)}</td>`).join('')}</tr>`).join('')}
+    </table>
+  </div>`,
+                )
+                .join('');
+        </script>
+    </body>
+</html>
