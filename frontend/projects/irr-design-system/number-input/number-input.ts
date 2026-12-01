@@ -30,13 +30,13 @@ import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-desig
             [attr.aria-invalid]="showError() ? 'true' : null"
             [attr.aria-describedby]="showError() ? errorsId : null"
             type="number"
-            class="ids-number-input-control"
+            class="ids-number-input-control ids-type-value"
             [id]="identifier"
         />
         <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
         <ng-content select="ids-error" ngProjectAs="ids-error" />
     </ids-form-field>`,
-    styleUrl: './number-input.css',
+    styleUrls: ['../styles/shared/typography/ids-type-value.css', './number-input.css'],
 })
 export class IdsNumberInput implements FormValueControl<number | null> {
     /** Emitted on blur. Marks the field as touched when bound with `[formField]`. */

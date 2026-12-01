@@ -1,0 +1,8 @@
+.ids-type-caption,
+:host(.ids-type-caption) {
+    font-family: var(--ids-font-family);
+    font-size: var(--ids-font-size-xs);
+    font-weight: var(--ids-font-weight-regular);
+    line-height: var(--ids-line-height-xs);
+    letter-spacing: var(--ids-letter-spacing-md);
+}

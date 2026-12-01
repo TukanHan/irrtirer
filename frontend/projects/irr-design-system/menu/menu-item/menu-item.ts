@@ -9,7 +9,7 @@ import { Clickable, NativeControlHost } from 'irr-design-system/internal';
             #control
             role="menuitem"
             tabindex="-1"
-            class="ids-menu-item ids-item ids-focus-ring ids-type-label-md"
+            class="ids-menu-item ids-item ids-focus-ring ids-type-body"
             type="button"
             [disabled]="disabled()"
             (click)="clicked.emit($event)"
@@ -18,7 +18,7 @@ import { Clickable, NativeControlHost } from 'irr-design-system/internal';
         </button>
     `,
     styleUrls: [
-        '../../styles/shared/typography/ids-type-label-md.css',
+        '../../styles/shared/typography/ids-type-body.css',
         '../../styles/shared/ids-item.css',
         '../../styles/shared/ids-focus-ring.css',
         './menu-item.css',

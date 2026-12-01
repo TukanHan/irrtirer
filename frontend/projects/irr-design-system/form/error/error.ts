@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 @Component({
     selector: 'ids-error',
     template: `<ng-content />`,
-    styleUrl: './error.css',
+    styleUrls: ['../../styles/shared/typography/ids-type-caption.css', './error.css'],
+    host: { class: 'ids-type-caption' },
 })
 export class IdsError {}

@@ -7,7 +7,7 @@ import { OverlaySide } from 'irr-design-system/internal';
     template: `
         <div
             #layer
-            class="ids-floating-layer ids-tooltip-panel ids-type-label-sm"
+            class="ids-floating-layer ids-tooltip-panel ids-type-caption"
             role="tooltip"
             animate.enter="ids-floating-layer-enter"
             [class]="panelClass()"
@@ -17,7 +17,7 @@ import { OverlaySide } from 'irr-design-system/internal';
             {{ text() }}
         </div>
     `,
-    styleUrls: ['../../styles/shared/ids-floating-layer.css', '../../styles/shared/typography/ids-type-label-sm.css', './tooltip-panel.css'],
+    styleUrls: ['../../styles/shared/ids-floating-layer.css', '../../styles/shared/typography/ids-type-caption.css', './tooltip-panel.css'],
 })
 export class IdsTooltipPanel {
     public readonly panelId = input.required<string>();

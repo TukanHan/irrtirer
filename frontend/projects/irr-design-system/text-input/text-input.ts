@@ -31,14 +31,14 @@ import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-desig
                 [attr.aria-invalid]="showError() ? 'true' : null"
                 [attr.aria-describedby]="showError() ? errorsId : null"
                 type="text"
-                class="ids-text-input-control"
+                class="ids-text-input-control ids-type-value"
                 [id]="identifier"
             />
             <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
             <ng-content select="ids-error" ngProjectAs="ids-error" />
         </ids-form-field>
     `,
-    styleUrl: './text-input.css',
+    styleUrls: ['../styles/shared/typography/ids-type-value.css', './text-input.css'],
 })
 export class IdsTextInput implements FormValueControl<string> {
     /** Emitted on blur. Marks the field as touched when bound with `[formField]`. */

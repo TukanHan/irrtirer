@@ -21,7 +21,7 @@ interface FileNameFormData {
         <h2 mat-dialog-title>{{ 'tool.config.menu.chooseFileName' | translate }}</h2>
 
         <div class="mx-6 my-1.5 flex w-[300px]">
-            <ids-text-input class="w-full" [formField]="form.name">
+            <ids-text-input class="w-full" [formField]="form.name" placeholder="{{ 'title' | translate }}">
                 <ids-error>{{ 'tool.config.menu.enterValidName' | translate }}</ids-error>
             </ids-text-input>
         </div>

@@ -11,7 +11,7 @@ import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-desig
     template: `
         <button
             #control
-            class="ids-action ids-focus-ring ids-type-label-lg"
+            class="ids-action ids-focus-ring ids-type-label"
             [disabled]="disabled()"
             [type]="type()"
             [attr.aria-label]="ariaLabel() || null"
@@ -23,7 +23,7 @@ import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-desig
     styleUrls: [
         '../../styles/shared/ids-action.css',
         '../../styles/shared/ids-focus-ring.css',
-        '../../styles/shared/typography/ids-type-label-lg.css',
+        '../../styles/shared/typography/ids-type-label.css',
         './flat-button.css',
     ],
 })

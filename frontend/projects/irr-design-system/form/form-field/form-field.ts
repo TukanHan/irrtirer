@@ -7,13 +7,13 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
     template: `
         @let labelValue = label();
         @if (labelValue) {
-            <label class="ids-form-field-label ids-type-label-md" [for]="id()" [attr.data-required]="required() ? '' : null">{{ labelValue }}</label>
+            <label class="ids-form-field-label ids-type-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{ labelValue }}</label>
         }
         <div class="ids-form-field-frame">
             <ng-content select="[idsPrefix]" />
             <div class="ids-form-field-control">
                 @if (isEmpty()) {
-                    <span class="ids-form-field-placeholder">{{ placeholder() }}</span>
+                    <span class="ids-form-field-placeholder ids-type-value">{{ placeholder() }}</span>
                 }
                 <span class="ids-form-field-input"><ng-content /></span>
             </div>
@@ -26,7 +26,7 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
             </div>
         }
     `,
-    styleUrls: ['../../styles/shared/typography/ids-type-label-md.css', './form-field.css'],
+    styleUrls: ['../../styles/shared/typography/ids-type-label.css', '../../styles/shared/typography/ids-type-value.css', './form-field.css'],
 })
 export class IdsFormField {
     /** Text above the frame; not rendered when empty. */

@@ -15,11 +15,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         </ng-template>
 
         @if (linkType() === 'external') {
-            <a class="ids-flat-link ids-item ids-focus-ring ids-type-label-lg" [href]="link()" target="_blank" rel="noopener noreferrer">
+            <a class="ids-flat-link ids-item ids-focus-ring ids-type-label" [href]="link()" target="_blank" rel="noopener noreferrer">
                 <ng-container [ngTemplateOutlet]="linkContent" />
             </a>
         } @else {
-            <a class="ids-flat-link ids-item ids-focus-ring ids-type-label-lg" [routerLink]="link()" routerLinkActive ariaCurrentWhenActive="page">
+            <a class="ids-flat-link ids-item ids-focus-ring ids-type-label" [routerLink]="link()" routerLinkActive ariaCurrentWhenActive="page">
                 <ng-container [ngTemplateOutlet]="linkContent" />
             </a>
         }
@@ -27,7 +27,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     styleUrls: [
         '../../styles/shared/ids-item.css',
         '../../styles/shared/ids-focus-ring.css',
-        '../../styles/shared/typography/ids-type-label-lg.css',
+        '../../styles/shared/typography/ids-type-label.css',
         './flat-link.css',
     ],
 })

@@ -1,7 +1,7 @@
 :host {
     --ids-action-padding-block: max(
         0px,
-        calc((var(--ids-flat-button-size, var(--ids-size-control)) - var(--ids-font-size-base) * var(--ids-line-height-base)) / 2)
+        calc((var(--ids-flat-button-size, var(--ids-size-control)) - var(--ids-font-size-sm) * var(--ids-line-height-sm)) / 2)
     );
     --ids-action-padding-inline: calc(var(--ids-action-padding-block) + var(--ids-space-xs));
     --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-muted));

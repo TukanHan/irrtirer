@@ -39,7 +39,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Overlay intensity per state (`--ids-overlay-hover`, `--ids-overlay-press` per theme)
 - [ ] Neutral drift strength
 - [ ] Rename gray and neutral palette steps to their OKLCH lightness (`styles/token-naming`) once the gray scale is set
-- [ ] Typography: font family (beyond Roboto), size and weight scale, text colors and contrast, how text reacts to states (e.g. field label on focus, label size)
+- [ ] Typography: font family (beyond Roboto), text colors and contrast, how text reacts to states (e.g. field label on focus)
 - [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
 - [ ] Page character: the whole still lacks character

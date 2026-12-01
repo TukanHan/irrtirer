@@ -1,6 +1,4 @@
 :host {
     display: block;
     color: var(--ids-color-danger);
-    font-size: var(--ids-font-size-xs);
-    font-weight: 500;
 }
