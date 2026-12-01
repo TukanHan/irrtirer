@@ -4,27 +4,31 @@ import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-desig
 export type IdsFramedButtonVariant = 'accent' | 'neutral' | 'danger';
 
 /**
- * Button with a visible frame that glows on hover and focus. It fills the width of its host.
+ * Pill button with a visible shape: a hairline frame in the neutral tone, a solid fill in the accent and danger tones. It fills the width of its host.
  * Renders a native `<button>`.
  */
 @Component({
     selector: 'ids-framed-button',
     providers: [{ provide: IDS_NATIVE_CONTROL_HOST, useExisting: IdsFramedButton }],
+    host: { '[attr.data-variant]': 'variant()' },
     template: `
         <button
             #control
-            class="ids-framed-button ids-framed-button--{{ variant() }}"
+            class="ids-action ids-focus-ring ids-type-label-lg"
             [disabled]="disabled()"
             [type]="type()"
             [attr.aria-label]="ariaLabel() || null"
             (click)="clicked.emit($event)"
         >
-            <span class="ids-framed-button-content ids-type-label-lg">
-                <ng-content />
-            </span>
+            <ng-content />
         </button>
     `,
-    styleUrls: ['../../styles/shared/ids-action.css', '../../styles/shared/typography/ids-type-label-lg.css', './framed-button.css'],
+    styleUrls: [
+        '../../styles/shared/ids-action.css',
+        '../../styles/shared/ids-focus-ring.css',
+        '../../styles/shared/typography/ids-type-label-lg.css',
+        './framed-button.css',
+    ],
 })
 export class IdsFramedButton implements Clickable, NativeControlHost {
     /** Emitted when the button is activated by click, `Enter` or `Space`; never while disabled. */
@@ -33,7 +37,7 @@ export class IdsFramedButton implements Clickable, NativeControlHost {
     /** Blocks the button and dims it. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
 
-    /** Color of the frame and its glow. */
+    /** Tone: `accent` for the primary action (one per view), `danger` for a destructive one. */
     public readonly variant = input<IdsFramedButtonVariant>('neutral');
 
     /** Native `type` of the inner button; `submit` and `reset` act on the enclosing form. */

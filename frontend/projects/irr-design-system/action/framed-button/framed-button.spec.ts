@@ -75,11 +75,11 @@ describe('IdsFramedButton', () => {
         expect(screen.getByRole<HTMLButtonElement>('button').type).toBe(type);
     });
 
-    // Variants are purely visual - the modifier class is the only observable effect in the DOM.
+    // Variants are purely visual - the host's data-variant attribute is the only observable effect in the DOM.
     it('defaults to the neutral variant', async () => {
         await render('<ids-framed-button>Lorem ipsum</ids-framed-button>', { imports: [IdsFramedButton] });
 
-        expect(screen.getByRole('button').classList).toContain('ids-framed-button--neutral');
+        expect(screen.getByRole('button').parentElement?.dataset['variant']).toBe('neutral');
     });
 
     it.each(['accent', 'danger'] as const)('applies the %s variant', async (variant) => {
@@ -88,6 +88,6 @@ describe('IdsFramedButton', () => {
             componentProperties: { variant },
         });
 
-        expect(screen.getByRole('button').classList).toContain(`ids-framed-button--${variant}`);
+        expect(screen.getByRole('button').parentElement?.dataset['variant']).toBe(variant);
     });
 });

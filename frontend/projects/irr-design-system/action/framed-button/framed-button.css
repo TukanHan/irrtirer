@@ -1,131 +1,24 @@
-@property --ids-button-bg-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-}
-
 :host {
-    --ids-glow-color: var(--ids-color-highlight);
-    --ids-button-content-color: var(--ids-color-text);
-
-    .ids-framed-button {
-        display: block;
-        width: 100%;
-        border-radius: var(--ids-action-radius);
-        border: var(--ids-border-width) solid var(--ids-button-border-color);
-        cursor: pointer;
-        padding: 0;
-        outline: none;
-        position: relative;
-        isolation: isolate;
-        transition: transform 0.1s;
-
-        --ids-button-text-shadow-layer-1: 0 0 4px
-            color-mix(in srgb, var(--ids-button-content-color) var(--ids-shadow-layer-1-transparent-mix), transparent);
-        --ids-button-text-shadow-layer-2: 0 0 8px color-mix(in srgb, var(--ids-glow-color) var(--ids-shadow-layer-2-transparent-mix), transparent);
-        --ids-button-text-shadow: var(--ids-button-text-shadow-layer-1);
-
-        &.ids-framed-button--neutral {
-            --ids-glow-color: var(--ids-color-highlight);
-            --ids-button-border-color: var(--ids-color-border);
-        }
-
-        &.ids-framed-button--accent {
-            --ids-glow-color: var(--ids-color-accent);
-            --ids-button-border-color: color-mix(in srgb, var(--ids-color-border) 30%, var(--ids-glow-color));
-        }
-
-        &.ids-framed-button--danger {
-            --ids-glow-color: var(--ids-color-danger);
-            --ids-button-border-color: color-mix(in srgb, var(--ids-color-border) 30%, var(--ids-glow-color));
-            --ids-button-content-color: var(--ids-color-text-danger);
-        }
-
-        &::before,
-        &::after {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: inherit;
-            z-index: -1;
-            filter: blur(4px);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        &::before {
-            background: conic-gradient(
-                from var(--ids-button-bg-angle, 0deg),
-                var(--ids-glow-color),
-                color-mix(in srgb, var(--ids-glow-color) 30%, transparent),
-                var(--ids-glow-color),
-                color-mix(in srgb, var(--ids-glow-color) 30%, transparent),
-                var(--ids-glow-color)
-            );
-            animation: AnimateBorder 3s linear infinite;
-            animation-play-state: paused;
-            transition: opacity 0.3s ease-in-out;
-        }
-
-        &::after {
-            background: var(--ids-glow-color);
-            transform: scale(0.75);
-            transform-origin: center;
-            transition:
-                opacity 0.3s ease-in-out,
-                transform 0.75s ease-out,
-                background-color 0.2s ease-in-out;
-        }
-
-        &:active:not(:disabled) {
-            .ids-framed-button-content {
-                background-color: color-mix(in srgb, var(--ids-color-surface-control) 95%, var(--ids-glow-color));
-            }
-        }
-
-        &:hover:not(:disabled),
-        &:focus-visible:not(:disabled) {
-            --ids-button-text-shadow: var(--ids-button-text-shadow-layer-1), var(--ids-button-text-shadow-layer-2);
-        }
-
-        &:hover:not(:disabled):not(:focus-visible) {
-            &::after {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        &:focus-visible {
-            &::before {
-                opacity: 1;
-                animation-play-state: running;
-            }
-        }
-
-        &:disabled {
-            opacity: 0.5;
-            cursor: default;
-            --ids-button-text-shadow: none;
-        }
-
-        .ids-framed-button-content {
-            display: block;
-            position: relative;
-            z-index: 1;
-            background-color: var(--ids-color-surface-control);
-            border-radius: inherit;
-            padding: var(--ids-space-sm) var(--ids-space-lg);
-            color: var(--ids-button-content-color);
-            text-shadow: var(--ids-button-text-shadow);
-            transition:
-                background-color 0.2s ease-out,
-                text-shadow 0.2s ease-out;
-        }
-    }
+    --ids-action-border-width: var(--ids-border-width);
+    --ids-action-border-color: var(--ids-color-border-control);
+    --ids-action-border-color-hover: var(--ids-color-border-control-hover);
+    --ids-action-fill: var(--ids-color-surface-field);
 }
 
-@keyframes AnimateBorder {
-    to {
-        --ids-button-bg-angle: 360deg;
-    }
+:host([data-variant='accent']),
+:host([data-variant='danger']) {
+    --ids-action-border-color: transparent;
+    --ids-action-border-color-hover: transparent;
+    --ids-action-color: var(--ids-color-on-accent);
+    --ids-action-color-hover: var(--ids-color-on-accent);
+}
+
+:host([data-variant='accent']) {
+    --ids-action-fill: var(--ids-color-accent-fill);
+}
+
+:host([data-variant='danger']) {
+    --ids-action-fill: var(--ids-color-danger-fill);
+    --ids-focus-ring-color: var(--ids-color-danger);
+    --ids-focus-ring-bloom: var(--ids-bloom-danger);
 }
