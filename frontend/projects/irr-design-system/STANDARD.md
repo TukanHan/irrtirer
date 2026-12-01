@@ -79,10 +79,11 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 
 **Check:** grep component styles for shadow and `backdrop-filter` outside surface and floating-layer recipes.
 
-### shape · MUST
+### shape · SHOULD
 
 - Actions and items in horizontal groups: pill.
 - Everything else (fields, surfaces, floating layers, items in vertical groups): one shared medium radius, also when nested.
+- A surface docked to a window edge (rail, bar) has no radius and its hairline only on the inner edge.
 
 **Check:** grep `border-radius` for tokens other than the pill and medium radius.
 

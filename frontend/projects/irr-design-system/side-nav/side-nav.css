@@ -1,7 +1,10 @@
 :host {
-    display: block;
+    /* Lifts the rail above the next flex sibling, which would otherwise paint over its shadow. */
     z-index: 1;
     height: 100%;
     padding: var(--ids-space-sm) 0;
-    background-color: var(--ids-color-surface-panel);
+
+    --ids-surface-background: var(--ids-color-surface-rail);
+    --ids-surface-border-width: 0 var(--ids-border-width) 0 0;
+    --ids-surface-radius: var(--ids-radius-none);
 }
