@@ -16,7 +16,6 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
-- [ ] `number-input`: own increment/decrement arrows (spinbutton pattern: arrow keys, optional `min`/`max`/`step`); native spin buttons are not hidden yet
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Extraordinary state (arc of light along the border, `--ids-gradient-extraordinary`): no recipe yet
 - [ ] Remove `visual-draft/`

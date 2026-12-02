@@ -32,6 +32,47 @@ describe('IdsNumberInput', () => {
         expect(value()).toBeNull();
     });
 
+    it('steps the value with the arrows by the step', async () => {
+        const user = userEvent.setup();
+        const value = signal<number | null>(10);
+        const { container } = await render('<ids-number-input label="Lorem" [step]="5" [(value)]="value" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { value },
+        });
+        const [up, down] = Array.from(container.querySelectorAll<HTMLButtonElement>('.ids-number-input-step'));
+
+        await user.click(up);
+        expect(value()).toBe(15);
+
+        await user.click(down);
+        await user.click(down);
+        expect(value()).toBe(5);
+    });
+
+    it.each([
+        { value: 10, min: 10, max: 20, disabledArrow: 'down' },
+        { value: 20, min: 10, max: 20, disabledArrow: 'up' },
+        { value: 15, min: 10, max: 20, disabledArrow: null },
+    ])('disables the arrow at the boundary: $disabledArrow (value: $value)', async ({ value, min, max, disabledArrow }) => {
+        const { container } = await render('<ids-number-input label="Lorem" [value]="value" [min]="min" [max]="max" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { value, min, max },
+        });
+        const [up, down] = Array.from(container.querySelectorAll<HTMLButtonElement>('.ids-number-input-step'));
+
+        expect([up.disabled, down.disabled]).toEqual([disabledArrow === 'up', disabledArrow === 'down']);
+    });
+
+    it('keeps the arrows out of the tab order and the accessibility tree', async () => {
+        const { container } = await render('<ids-number-input label="Lorem" />', { imports: [IdsNumberInput] });
+
+        const arrows = Array.from(container.querySelectorAll('.ids-number-input-step'));
+        expect(arrows.map((arrow) => [arrow.getAttribute('tabindex'), arrow.getAttribute('aria-hidden')])).toEqual([
+            ['-1', 'true'],
+            ['-1', 'true'],
+        ]);
+    });
+
     it.each([{ disabled: true }, { disabled: false }])('disables the field: $disabled', async ({ disabled }) => {
         await render('<ids-number-input label="Lorem" [disabled]="disabled" />', {
             imports: [IdsNumberInput],

@@ -1,5 +1,5 @@
 import { type Injector, signal } from '@angular/core';
-import { disabled, form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormField, max, min, required } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { IdsError, IdsPrefix, IdsSuffix } from 'irr-design-system/form';
@@ -29,6 +29,8 @@ const meta: Meta<NumberInputStoryArgs> = {
     argTypes: {
         showPrefix: { description: 'Projects a thermostat icon into the `idsPrefix` slot.', control: 'boolean', table: { category: 'playground' } },
         showSuffix: { description: 'Projects a unit into the `idsSuffix` slot.', control: 'boolean', table: { category: 'playground' } },
+        min: { control: 'number' },
+        max: { control: 'number' },
         invalid: { control: false },
         touched: { control: false },
         valueChange: { control: false },
@@ -46,6 +48,9 @@ export const Default: Story = {
         showSuffix: false,
         label: 'Label',
         placeholder: 'Lorem ipsum',
+        step: 1,
+        min: 0,
+        max: 30,
         disabled: false,
         required: false,
     },
@@ -55,6 +60,12 @@ export const Default: Story = {
             model,
             (path) => {
                 required(path.temperature, { message: 'Lorem ipsum dolor sit amet', when: () => !!args.required });
+                if (args.min !== undefined) {
+                    min(path.temperature, args.min);
+                }
+                if (args.max !== undefined) {
+                    max(path.temperature, args.max);
+                }
                 disabled(path.temperature, { when: () => !!args.disabled });
             },
             { injector: loaded['injector'] as Injector },
@@ -69,6 +80,7 @@ export const Default: Story = {
                 .withOutput('touch')
                 .withInput('label', args.label, '')
                 .withInput('placeholder', args.placeholder, '')
+                .withInput('step', args.step, 1)
                 .withContent(
                     args.showPrefix && elem('ids-icon').withAttribute('idsPrefix').withAttribute('name', 'thermostat'),
                     args.showSuffix && elem('span').withAttribute('idsSuffix').withContent('℃'),
