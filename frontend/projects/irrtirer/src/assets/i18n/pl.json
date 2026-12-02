@@ -11,8 +11,16 @@
         "yes": "Tak",
         "ok": "Ok",
         "cm": "cm",
+        "cm2": "cm²",
+        "degree": "°",
         "warning": "Uwaga",
         "fieldRequired": "Pole wymagane",
+        "validation": {
+            "min": "Wartość musi wynosić co najmniej {{min}}",
+            "max": "Wartość nie może przekraczać {{max}}",
+            "range": "Wartość musi być w przedziale od {{min}} do {{max}}",
+            "integer": "Wartość musi być liczbą całkowitą"
+        },
         "nextElements": "Następne",
         "previousElements": "Poprzednie",
         "expand": "Rozwiń",
@@ -93,10 +101,6 @@
                 "maxRadius": "Maksymalny promień",
                 "minRadius": "Minimalny promień",
                 "count": "Ilość",
-                "radiusTooSmall": "Promień zbyt mały",
-                "radiusTooLarge": "Promień zbyt duży",
-                "countTooSmall": "Ilość musi wynosić co najmniej {{count}}",
-                "countNotInteger": "Ilość musi być liczbą całkowitą",
                 "maxRadiusLargerThanMin": "Minimalny promień jest większy niż maksymalny",
                 "tilesSeriesGenerated": "Seria kafelków wygenerowana",
                 "cannotNowOverrideOtherTilesSet": "Nie można teraz nadpisać innego tego zestawu kafelków",
@@ -157,7 +161,6 @@
                 "tileColorMismatchHint": "Ocena za rozbieżność między kolorem kafelka, a obrazkiem. Służy do utrzymania prawidłowego koloru mozaiki. [Sugerowana ujemna]",
                 "errorOnSectorMeshRequesting": "Wystąpił problem z pobraniem siatki triangulacji",
                 "valueToSmall": "Wartość musi wynosić co najmniej 0.01",
-                "sectionMinAngleOutOfRange": "Wartość musi być się w przedziale od 10 do 90",
                 "valueCannotBeNegative": "Wartość nie może być ujemna"
             },
             "sectorContour": {

@@ -130,11 +130,11 @@ export class RandomTiles implements OnInit {
     );
 
     private readonly errorLabels: Record<string, () => string> = {
-        min: () => this.translate.instant('tool.tiles.random.radiusTooSmall'),
-        max: () => this.translate.instant('tool.tiles.random.radiusTooLarge'),
         required: () => this.translate.instant('common.fieldRequired'),
-        countTooSmall: () => this.translate.instant('tool.tiles.random.countTooSmall', { count: MIN_COUNT }),
-        countNotInteger: () => this.translate.instant('tool.tiles.random.countNotInteger'),
+        min: () => this.translate.instant('common.validation.min', { min: MIN_RADIUS }),
+        max: () => this.translate.instant('common.validation.max', { max: this.maxRadius() }),
+        countMin: () => this.translate.instant('common.validation.min', { min: MIN_COUNT }),
+        integer: () => this.translate.instant('common.validation.integer'),
         minGreaterThenMax: () => this.translate.instant('tool.tiles.random.maxRadiusLargerThanMin'),
         cannotNowOverrideOtherTilesSet: () => this.translate.instant('tool.tiles.random.cannotNowOverrideOtherTilesSet'),
         cannotOverrideTilesSet: () => this.translate.instant('tool.tiles.random.cannotOverrideTilesSet'),
@@ -187,10 +187,10 @@ export class RandomTiles implements OnInit {
         });
 
         required(schemaPath.count);
-        min(schemaPath.count, MIN_COUNT, { error: { kind: 'countTooSmall' } });
+        min(schemaPath.count, MIN_COUNT, { error: { kind: 'countMin' } });
         validate(schemaPath.count, ({ value }) => {
             const count = value();
-            return count !== null && !Number.isInteger(count) ? { kind: 'countNotInteger' } : null;
+            return count !== null && !Number.isInteger(count) ? { kind: 'integer' } : null;
         });
     });
 

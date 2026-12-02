@@ -26,6 +26,10 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 - [ ] `text-input`, `number-input`: no accessible name without a visible `label` (e.g. the project name field in a dialog, where the title acts as the label) - consider `aria-label` / `aria-labelledby` inputs
 
+## Open: Behavior
+
+- [ ] `tooltip` on a form field (`text-input`, `number-input`) centers on the whole host (label, frame, errors) instead of the frame - `ids-form-field` marks its frame as the anchor, `IdsTooltip` connects to it when present
+
 ## Open: Translations
 
 - [ ] Built-in texts: once a component renders its own text (e.g. a close button label), decide how the library gets translations without depending on ngx-translate (e.g. an injection token / provider the app fills)

@@ -11,8 +11,16 @@
         "yes": "Yes",
         "ok": "Ok",
         "cm": "cm",
+        "cm2": "cm²",
+        "degree": "°",
         "warning": "Warning",
         "fieldRequired": "Field required",
+        "validation": {
+            "min": "Value must be at least {{min}}",
+            "max": "Value must be at most {{max}}",
+            "range": "Value must be in the range from {{min}} to {{max}}",
+            "integer": "Value must be a whole number"
+        },
         "nextElements": "Next",
         "previousElements": "Previous",
         "expand": "Expand",
@@ -93,10 +101,6 @@
                 "maxRadius": "Maximum radius",
                 "minRadius": "Minimum radius",
                 "count": "Count",
-                "radiusTooSmall": "Radius too small",
-                "radiusTooLarge": "Radius too large",
-                "countTooSmall": "Count must be at least {{count}}",
-                "countNotInteger": "Count must be a whole number",
                 "maxRadiusLargerThanMin": "Minimum radius is larger than maximum radius",
                 "tilesSeriesGenerated": "Tile series generated",
                 "cannotNowOverrideOtherTilesSet": "Cannot now override another tiles set",
@@ -157,7 +161,6 @@
                 "tileColorMismatchHint": "Assessment for the discrepancy between the color of the tile and the picture. ",
                 "errorOnSectorMeshRequesting": "There was a problem with downloading the triangulation network",
                 "valueToSmall": "Value must be at least 0.01",
-                "sectionMinAngleOutOfRange": "Value must be in the range from 10 to 90",
                 "valueCannotBeNegative": "Value cannot be negative"
             },
             "sectorContour": {

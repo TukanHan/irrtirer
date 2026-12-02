@@ -8,6 +8,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsError, IdsSuffix } from 'irr-design-system/form';
+import { IdsNumberInput } from 'irr-design-system/number-input';
 import { IdsTooltip } from 'irr-design-system/tooltip';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { SectorTriangulationRequestModel } from '../../../core/models/api/api.models';
@@ -17,6 +19,11 @@ import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-
 import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { SectorsEventBus } from '../sectors-event-bus';
 import { ExtendedPanel } from './extended-panel/extended-panel';
+
+const MIN_SECTION_AREA: number = 0.1;
+const SECTION_AREA_STEP: number = 0.1;
+const MIN_SECTION_ANGLE: number = 10;
+const MAX_SECTION_ANGLE: number = 40;
 
 @Component({
     selector: 'app-sector-property-editor',
@@ -30,7 +37,20 @@ import { ExtendedPanel } from './extended-panel/extended-panel';
             deps: [[new Optional(), new SkipSelf(), MAT_FORM_FIELD_DEFAULT_OPTIONS]],
         },
     ],
-    imports: [IdsFramedButton, MatFormField, MatLabel, MatError, MatInput, IdsTooltip, ExtendedPanel, TranslatePipe, FormField],
+    imports: [
+        IdsFramedButton,
+        MatFormField,
+        MatLabel,
+        MatError,
+        MatInput,
+        IdsTooltip,
+        ExtendedPanel,
+        TranslatePipe,
+        FormField,
+        IdsNumberInput,
+        IdsError,
+        IdsSuffix,
+    ],
     template: `
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
@@ -40,24 +60,29 @@ import { ExtendedPanel } from './extended-panel/extended-panel';
         <div class="sector-property-form">
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.sectorsSize')">
                 <div class="form-group">
-                    <mat-form-field
-                        class="density-3"
+                    <ids-number-input
+                        [formField]="form.sectionMaxArea"
+                        [label]="'tool.sectors.sectorProperty.maxArea' | translate"
+                        [step]="sectionMaxAreaStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.maxAreaHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.maxArea' | translate }}</mat-label>
-                        <input matInput [formField]="form.sectionMaxArea" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.sectionMaxArea()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        <span idsSuffix>{{ 'common.cm2' | translate }}</span>
+                        @if (getFieldErrorLabel(form.sectionMaxArea()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.sectionMinAngle"
+                        [label]="'tool.sectors.sectorProperty.minAngle' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.minAngleHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.minAngle' | translate }}</mat-label>
-                        <input matInput [formField]="form.sectionMinAngle" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.sectionMinAngle()) }}</mat-error>
-                    </mat-form-field>
+                        <span idsSuffix>{{ 'common.degree' | translate }}</span>
+                        @if (getFieldErrorLabel(form.sectionMinAngle()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
                 </div>
             </app-extended-panel>
 
@@ -208,6 +233,8 @@ import { ExtendedPanel } from './extended-panel/extended-panel';
 export class SectorPropertyEditor implements OnInit {
     private sector!: SectorSchema;
 
+    protected readonly sectionMaxAreaStep = SECTION_AREA_STEP;
+
     private readonly store = inject(Store);
 
     private readonly triangulationApi = inject(TriangulationApi);
@@ -226,8 +253,9 @@ export class SectorPropertyEditor implements OnInit {
 
     private readonly errorLabels: Record<string, () => string> = {
         required: () => this.translate.instant('common.fieldRequired'),
+        sectionMaxAreaMin: () => this.translate.instant('common.validation.min', { min: MIN_SECTION_AREA }),
+        sectionMinAngleRange: () => this.translate.instant('common.validation.range', { min: MIN_SECTION_ANGLE, max: MAX_SECTION_ANGLE }),
         valueToSmall: () => this.translate.instant('tool.sectors.sectorProperty.valueToSmall'),
-        sectionMinAngleOutOfRange: () => this.translate.instant('tool.sectors.sectorProperty.sectionMinAngleOutOfRange'),
         valueCannotBeNegative: () => this.translate.instant('tool.sectors.sectorProperty.valueCannotBeNegative'),
     };
 
@@ -256,11 +284,11 @@ export class SectorPropertyEditor implements OnInit {
 
     protected readonly form = form(this.formData, (schemaPath) => {
         required(schemaPath.sectionMaxArea);
-        min(schemaPath.sectionMaxArea, 0.01, { error: { kind: 'valueToSmall' } });
+        min(schemaPath.sectionMaxArea, MIN_SECTION_AREA, { error: { kind: 'sectionMaxAreaMin' } });
 
         required(schemaPath.sectionMinAngle);
-        min(schemaPath.sectionMinAngle, 10, { error: { kind: 'sectionMinAngleOutOfRange' } });
-        max(schemaPath.sectionMinAngle, 90, { error: { kind: 'sectionMinAngleOutOfRange' } });
+        min(schemaPath.sectionMinAngle, MIN_SECTION_ANGLE, { error: { kind: 'sectionMinAngleRange' } });
+        max(schemaPath.sectionMinAngle, MAX_SECTION_ANGLE, { error: { kind: 'sectionMinAngleRange' } });
 
         min(schemaPath.minTileRadius, 0.0, { error: { kind: 'valueCannotBeNegative' } });
         min(schemaPath.maxTileRadius, 0.01, { error: { kind: 'valueToSmall' } });
@@ -286,6 +314,10 @@ export class SectorPropertyEditor implements OnInit {
     }
 
     protected readonly triangulationMeshEffect = effect(() => {
+        if (!this.form.sectionMaxArea().valid() || !this.form.sectionMinAngle().valid()) {
+            return;
+        }
+
         const sectorTriangulationRequestData: SectorTriangulationRequestModel = {
             polygonVertices: this.sector.vertices,
             sectionMaxArea: this.form.sectionMaxArea().value(),
