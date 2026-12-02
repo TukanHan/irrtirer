@@ -1,8 +1,6 @@
-import { Component, computed, DestroyRef, effect, inject, OnInit, Optional, signal, SkipSelf } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, required, min, max, submit, validate, FieldState, FormField, SchemaPath } from '@angular/forms/signals';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatError, MatFormField, MatFormFieldDefaultOptions, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -39,30 +37,7 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
 
 @Component({
     selector: 'app-sector-property-editor',
-    providers: [
-        {
-            provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
-            useFactory: (parentOptions: MatFormFieldDefaultOptions) => ({
-                ...parentOptions,
-                subscriptSizing: 'dynamic',
-            }),
-            deps: [[new Optional(), new SkipSelf(), MAT_FORM_FIELD_DEFAULT_OPTIONS]],
-        },
-    ],
-    imports: [
-        IdsFramedButton,
-        MatFormField,
-        MatLabel,
-        MatError,
-        MatInput,
-        IdsTooltip,
-        ExtendedPanel,
-        TranslatePipe,
-        FormField,
-        IdsNumberInput,
-        IdsError,
-        IdsSuffix,
-    ],
+    imports: [IdsFramedButton, IdsTooltip, ExtendedPanel, TranslatePipe, FormField, IdsNumberInput, IdsError, IdsSuffix],
     template: `
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
@@ -206,51 +181,61 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
 
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.evaluationParams')" [shouldBeOpen]="false">
                 <div class="form-group">
-                    <mat-form-field
-                        class="density-3"
+                    <ids-number-input
+                        [formField]="form.evaluationParams.singleSectionPopulation"
+                        [label]="'tool.sectors.sectorProperty.singleSectionPopulation' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.singleSectionPopulationHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.singleSectionPopulation' | translate }}</mat-label>
-                        <input matInput [formField]="form.evaluationParams.singleSectionPopulation" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.evaluationParams.singleSectionPopulation()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.evaluationParams.singleSectionPopulation()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.evaluationParams.overlappingAreaOutsideSector"
+                        [label]="'tool.sectors.sectorProperty.overlappingAreaOutsideSector' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.overlappingAreaOutsideSectorHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.overlappingAreaOutsideSector' | translate }}</mat-label>
-                        <input matInput [formField]="form.evaluationParams.overlappingAreaOutsideSector" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.evaluationParams.overlappingAreaOutsideSector()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
-                        [idsTooltip]="translate.instant('tool.sectors.sectorProperty.overlappingAreaOutsideSectorHint')"
+                        @if (getFieldErrorLabel(form.evaluationParams.overlappingAreaOutsideSector()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.evaluationParams.additionalPopulationOfNeighboringSectors"
+                        [label]="'tool.sectors.sectorProperty.additionalPopulationOfNeighboringSectors' | translate"
+                        [step]="decimalStep"
+                        [idsTooltip]="translate.instant('tool.sectors.sectorProperty.additionalPopulationOfNeighboringSectorsHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.additionalPopulationOfNeighboringSectors' | translate }}</mat-label>
-                        <input matInput [formField]="form.evaluationParams.additionalPopulationOfNeighboringSectors" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.evaluationParams.additionalPopulationOfNeighboringSectors()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.evaluationParams.additionalPopulationOfNeighboringSectors()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.evaluationParams.overlappingNotPopulatedSections"
+                        [label]="'tool.sectors.sectorProperty.overlappingNotPopulatedSections' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.overlappingNotPopulatedSectionsHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.overlappingNotPopulatedSections' | translate }}</mat-label>
-                        <input matInput [formField]="form.evaluationParams.overlappingNotPopulatedSections" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.evaluationParams.overlappingNotPopulatedSections()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.evaluationParams.overlappingNotPopulatedSections()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.evaluationParams.tileColorMismatch"
+                        [label]="'tool.sectors.sectorProperty.tileColorMismatch' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.tileColorMismatchHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.tileColorMismatch' | translate }}</mat-label>
-                        <input matInput [formField]="form.evaluationParams.tileColorMismatch" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.evaluationParams.tileColorMismatch()) }}</mat-error>
-                    </mat-form-field>
+                        @if (getFieldErrorLabel(form.evaluationParams.tileColorMismatch()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
                 </div>
             </app-extended-panel>
         </div>
