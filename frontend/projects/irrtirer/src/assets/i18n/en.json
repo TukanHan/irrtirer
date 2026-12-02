@@ -95,6 +95,8 @@
                 "count": "Count",
                 "radiusTooSmall": "Radius too small",
                 "radiusTooLarge": "Radius too large",
+                "countTooSmall": "Count must be at least {{count}}",
+                "countNotInteger": "Count must be a whole number",
                 "maxRadiusLargerThanMin": "Minimum radius is larger than maximum radius",
                 "tilesSeriesGenerated": "Tile series generated",
                 "cannotNowOverrideOtherTilesSet": "Cannot now override another tiles set",

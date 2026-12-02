@@ -95,6 +95,8 @@
                 "count": "Ilość",
                 "radiusTooSmall": "Promień zbyt mały",
                 "radiusTooLarge": "Promień zbyt duży",
+                "countTooSmall": "Ilość musi wynosić co najmniej {{count}}",
+                "countNotInteger": "Ilość musi być liczbą całkowitą",
                 "maxRadiusLargerThanMin": "Minimalny promień jest większy niż maksymalny",
                 "tilesSeriesGenerated": "Seria kafelków wygenerowana",
                 "cannotNowOverrideOtherTilesSet": "Nie można teraz nadpisać innego tego zestawu kafelków",
