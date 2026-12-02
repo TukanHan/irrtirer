@@ -8,6 +8,8 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 ## Open: Standard
 
+- [ ] `styles/read-only-public-tokens`: `menu-item` (`--ids-icon-size`, `--ids-icon-color`) and `side-nav-item` (`--ids-icon-size`) declare public tokens of the icon they contain - decide whether a component may set public tokens of its parts and word the rule accordingly
+- [ ] `visual/channel-meaning`: "text brightens" on hover does not fit items that rest at full text color (menu) - word the rule for them
 - [ ] On the standard refactor: make every `Check:` say whether ESLint/build covers it or it needs review, so `ids-audit` does not verify tooling-enforced rules by hand
 
 ## Open: Styles (continue later)
@@ -46,7 +48,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 - [ ] Buttons look too plain - too little happens in them
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
-- [ ] `ids-error` text (`--ids-color-danger`) is below WCAG AA in the dark theme (3.7:1 on the raised surface, 4.1:1 on the base) - no story shows an error, so story tests miss it; decide with text colors
+- [ ] `--ids-color-danger` text is below WCAG AA in the dark theme: `ids-error` (3.7:1 on the raised surface, 4.1:1 on the base) and danger `ids-menu-item` (4:1, fails the menu `States` story test) - decide with text colors
 
 ## Tooling idea: automated a11y checks (axe)
 

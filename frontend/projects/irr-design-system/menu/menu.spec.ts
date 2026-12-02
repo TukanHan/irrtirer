@@ -89,4 +89,15 @@ describe('IdsMenu', () => {
         expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open' }));
         await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
     });
+
+    it('marks the trigger collapsed by the time focus returns to it', async () => {
+        const user = await openMenu(threeItems);
+        const trigger = screen.getByRole('button', { name: 'Open' });
+        let expandedOnFocus: string | null = null;
+        trigger.addEventListener('focus', () => (expandedOnFocus = trigger.getAttribute('aria-expanded')));
+
+        await user.keyboard('{Escape}');
+
+        expect(expandedOnFocus).toBe('false');
+    });
 });

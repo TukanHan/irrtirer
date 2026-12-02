@@ -11,6 +11,6 @@
     gap: var(--ids-space-2xs);
 
     &:has(ids-icon) {
-        --ids-menu-icon-column: 1;
+        --ids-menu-has-icons: 1;
     }
 }

@@ -4,13 +4,15 @@
     --ids-item-color: var(--ids-color-text);
     --ids-icon-size: 1.25em;
     --ids-icon-color: var(--ids-color-text-muted);
+    /* `ids-menu` sets `--ids-menu-has-icons` to 1 when any of its items has an icon. */
+    --ids-menu-item-icon-column: calc(var(--ids-menu-has-icons, 0) * (var(--ids-icon-size) + var(--ids-space-sm)));
     /* An icon carries its own side bearing, so a menu with icons starts closer to the edge to look as inset as the end. */
-    --ids-menu-item-inset-start: calc(var(--ids-space-md) - var(--ids-menu-icon-column, 0) * (var(--ids-space-md) - var(--ids-space-sm)));
+    --ids-menu-item-inset-start: calc(var(--ids-space-md) - var(--ids-menu-has-icons, 0) * (var(--ids-space-md) - var(--ids-space-sm)));
 
     .ids-menu-item {
         gap: var(--ids-space-sm);
         width: 100%;
-        height: 1.75rem;
+        height: var(--ids-menu-item-size, 1.75rem);
         padding: 0 var(--ids-space-md) 0 var(--ids-menu-item-inset-start);
         white-space: nowrap;
     }
@@ -22,9 +24,9 @@
     }
 }
 
-/* Keeps labels aligned when other items of the menu have an icon. */
+/* Keeps labels aligned with the labels of items that have an icon. */
 :host(:not(:has(ids-icon))) .ids-menu-item {
-    padding-inline-start: calc(var(--ids-menu-item-inset-start) + var(--ids-menu-icon-column, 0) * (var(--ids-icon-size) + var(--ids-space-sm)));
+    padding-inline-start: calc(var(--ids-menu-item-inset-start) + var(--ids-menu-item-icon-column));
 }
 
 :host([data-variant='danger']) {

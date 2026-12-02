@@ -14,6 +14,7 @@ type IdsMenuStoryArgs = IdsMenu & {
     icons: boolean;
     shortcuts: boolean;
     '--ids-menu-padding': string;
+    '--ids-menu-item-size': string;
 };
 
 const meta: Meta<IdsMenuStoryArgs> = {
@@ -44,6 +45,12 @@ const meta: Meta<IdsMenuStoryArgs> = {
                 description: 'Padding of the panel. Set it on the `panelClass` class: the panel is rendered outside `ids-menu`.',
                 syntax: '<length>',
                 defaultValue: '0.25rem 0.25rem',
+                control: false,
+            },
+            '--ids-menu-item-size': {
+                description: 'Height of a menu item. Set it on the `panelClass` class: the items are rendered outside `ids-menu`.',
+                syntax: '<length>',
+                defaultValue: '1.75rem',
                 control: false,
             },
         }),

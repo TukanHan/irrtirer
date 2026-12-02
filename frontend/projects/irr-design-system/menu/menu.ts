@@ -124,6 +124,8 @@ export class IdsMenu {
 
     private closeAndReturnFocus(): void {
         this.close();
+        // The trigger reflects the closed state only after rendering; it must be closed already when focus lands on it.
+        this.triggerControl?.setAttribute('aria-expanded', 'false');
         this.triggerControl?.focus();
     }
 }
