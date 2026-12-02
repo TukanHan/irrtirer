@@ -160,8 +160,7 @@
                 "tileColorMismatch": "Kara za niepasujący kolor",
                 "tileColorMismatchHint": "Ocena za rozbieżność między kolorem kafelka, a obrazkiem. Służy do utrzymania prawidłowego koloru mozaiki. [Sugerowana ujemna]",
                 "errorOnSectorMeshRequesting": "Wystąpił problem z pobraniem siatki triangulacji",
-                "valueToSmall": "Wartość musi wynosić co najmniej 0.01",
-                "valueCannotBeNegative": "Wartość nie może być ujemna"
+                "minRadiusAboveMax": "Minimalny promień jest większy niż maksymalny"
             },
             "sectorContour": {
                 "sectorName": "Nazwa sektora",

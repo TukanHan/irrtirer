@@ -1,6 +1,6 @@
-import { Component, DestroyRef, effect, inject, OnInit, Optional, signal, SkipSelf } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnInit, Optional, signal, SkipSelf } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { form, required, min, max, submit, FieldState, FormField } from '@angular/forms/signals';
+import { form, required, min, max, submit, validate, FieldState, FormField } from '@angular/forms/signals';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatError, MatFormField, MatFormFieldDefaultOptions, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -16,14 +16,18 @@ import { SectorTriangulationRequestModel } from '../../../core/models/api/api.mo
 import { SectorSchema, SectorSchemaProperties } from '../../../core/models/mosaic-project.model';
 import { TriangulationApi } from '../../../core/services/triangulation-api/triangulation-api';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
-import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
+import { selectMosaicConfig, selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { SectorsEventBus } from '../sectors-event-bus';
 import { ExtendedPanel } from './extended-panel/extended-panel';
 
+const DECIMAL_STEP: number = 0.1;
 const MIN_SECTION_AREA: number = 0.1;
-const SECTION_AREA_STEP: number = 0.1;
 const MIN_SECTION_ANGLE: number = 10;
 const MAX_SECTION_ANGLE: number = 40;
+const MIN_TILE_RADIUS: number = 0;
+const MIN_MAX_TILE_RADIUS: number = 0.1;
+const MAX_TILE_RADIUS: number = 1000;
+const MIN_TILES_MARGIN: number = 0;
 
 @Component({
     selector: 'app-sector-property-editor',
@@ -63,7 +67,7 @@ const MAX_SECTION_ANGLE: number = 40;
                     <ids-number-input
                         [formField]="form.sectionMaxArea"
                         [label]="'tool.sectors.sectorProperty.maxArea' | translate"
-                        [step]="sectionMaxAreaStep"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.maxAreaHint')"
                         idsTooltipPosition="left"
                     >
@@ -88,33 +92,42 @@ const MAX_SECTION_ANGLE: number = 40;
 
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.tilesLimitations')">
                 <div class="form-group">
-                    <mat-form-field
-                        class="density-3"
+                    <ids-number-input
+                        [formField]="form.minTileRadius"
+                        [label]="'tool.sectors.sectorProperty.minRadius' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.minRadiusHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.minRadius' | translate }}</mat-label>
-                        <input matInput [formField]="form.minTileRadius" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.minTileRadius()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        <span idsSuffix>{{ 'common.cm' | translate }}</span>
+                        @if (getFieldErrorLabel(form.minTileRadius()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.maxTileRadius"
+                        [label]="'tool.sectors.sectorProperty.maxRadius' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.maxRadiusHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.maxRadius' | translate }}</mat-label>
-                        <input matInput [formField]="form.maxTileRadius" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.maxTileRadius()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        <span idsSuffix>{{ 'common.cm' | translate }}</span>
+                        @if (getFieldErrorLabel(form.maxTileRadius()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.tilesMargin"
+                        [label]="'tool.sectors.sectorProperty.minMargin' | translate"
+                        [step]="decimalStep"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.minMarginHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.minMargin' | translate }}</mat-label>
-                        <input matInput [formField]="form.tilesMargin" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.tilesMargin()) }}</mat-error>
-                    </mat-form-field>
+                        <span idsSuffix>{{ 'common.cm' | translate }}</span>
+                        @if (getFieldErrorLabel(form.tilesMargin()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
                 </div>
             </app-extended-panel>
 
@@ -233,7 +246,7 @@ const MAX_SECTION_ANGLE: number = 40;
 export class SectorPropertyEditor implements OnInit {
     private sector!: SectorSchema;
 
-    protected readonly sectionMaxAreaStep = SECTION_AREA_STEP;
+    protected readonly decimalStep = DECIMAL_STEP;
 
     private readonly store = inject(Store);
 
@@ -255,9 +268,19 @@ export class SectorPropertyEditor implements OnInit {
         required: () => this.translate.instant('common.fieldRequired'),
         sectionMaxAreaMin: () => this.translate.instant('common.validation.min', { min: MIN_SECTION_AREA }),
         sectionMinAngleRange: () => this.translate.instant('common.validation.range', { min: MIN_SECTION_ANGLE, max: MAX_SECTION_ANGLE }),
-        valueToSmall: () => this.translate.instant('tool.sectors.sectorProperty.valueToSmall'),
-        valueCannotBeNegative: () => this.translate.instant('tool.sectors.sectorProperty.valueCannotBeNegative'),
+        minTileRadiusMin: () => this.translate.instant('common.validation.min', { min: MIN_TILE_RADIUS }),
+        maxTileRadiusMin: () => this.translate.instant('common.validation.min', { min: MIN_MAX_TILE_RADIUS }),
+        tileRadiusMax: () => this.translate.instant('common.validation.max', { max: this.maxTileRadius() }),
+        minRadiusAboveMax: () => this.translate.instant('tool.sectors.sectorProperty.minRadiusAboveMax'),
+        tilesMarginMin: () => this.translate.instant('common.validation.min', { min: MIN_TILES_MARGIN }),
     };
+
+    private readonly mosaicConfig = this.store.selectSignal(selectMosaicConfig);
+
+    private readonly maxTileRadius = computed<number>(() => {
+        const mosaicWidth = this.mosaicConfig()?.mosaicWidth;
+        return mosaicWidth ? Math.min(MAX_TILE_RADIUS, mosaicWidth / 2) : MAX_TILE_RADIUS;
+    });
 
     private readonly formData = signal<SectorSchemaProperties>({
         sectionMaxArea: 0,
@@ -290,10 +313,19 @@ export class SectorPropertyEditor implements OnInit {
         min(schemaPath.sectionMinAngle, MIN_SECTION_ANGLE, { error: { kind: 'sectionMinAngleRange' } });
         max(schemaPath.sectionMinAngle, MAX_SECTION_ANGLE, { error: { kind: 'sectionMinAngleRange' } });
 
-        min(schemaPath.minTileRadius, 0.0, { error: { kind: 'valueCannotBeNegative' } });
-        min(schemaPath.maxTileRadius, 0.01, { error: { kind: 'valueToSmall' } });
-        min(schemaPath.tilesMargin, 0.01, { error: { kind: 'valueToSmall' } });
+        required(schemaPath.minTileRadius);
+        min(schemaPath.minTileRadius, MIN_TILE_RADIUS, { error: { kind: 'minTileRadiusMin' } });
+        max(schemaPath.minTileRadius, () => this.maxTileRadius(), { error: { kind: 'tileRadiusMax' } });
+
+        required(schemaPath.maxTileRadius);
+        min(schemaPath.maxTileRadius, MIN_MAX_TILE_RADIUS, { error: { kind: 'maxTileRadiusMin' } });
+        max(schemaPath.maxTileRadius, () => this.maxTileRadius(), { error: { kind: 'tileRadiusMax' } });
+        validate(schemaPath.maxTileRadius, ({ value, valueOf }) =>
+            value() < valueOf(schemaPath.minTileRadius) ? { kind: 'minRadiusAboveMax' } : null,
+        );
+
         required(schemaPath.tilesMargin);
+        min(schemaPath.tilesMargin, MIN_TILES_MARGIN, { error: { kind: 'tilesMarginMin' } });
 
         required(schemaPath.populationParams.initialPopulationSize);
         required(schemaPath.populationParams.countOfTriesToInsertTile);

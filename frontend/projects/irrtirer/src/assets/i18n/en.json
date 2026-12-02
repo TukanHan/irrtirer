@@ -160,8 +160,7 @@
                 "tileColorMismatch": "Penalty for color mismatch",
                 "tileColorMismatchHint": "Assessment for the discrepancy between the color of the tile and the picture. ",
                 "errorOnSectorMeshRequesting": "There was a problem with downloading the triangulation network",
-                "valueToSmall": "Value must be at least 0.01",
-                "valueCannotBeNegative": "Value cannot be negative"
+                "minRadiusAboveMax": "Minimum radius is larger than maximum radius"
             },
             "sectorContour": {
                 "sectorName": "Sector name",
