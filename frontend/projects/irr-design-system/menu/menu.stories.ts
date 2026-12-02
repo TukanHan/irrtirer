@@ -4,13 +4,15 @@ import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { cssPropertyArgTypes } from 'storybook-doc/css-properties';
 import { pseudoStates, StateMatrix } from 'storybook-doc/state-matrix';
-import { elem } from 'storybook-doc/template-builder';
+import { elem, type ElemBuilder } from 'storybook-doc/template-builder';
 import { IdsMenu } from './menu';
 import { IdsMenuItem } from './menu-item/menu-item';
 import { IdsMenuSeparator } from './menu-separator/menu-separator';
 import { IdsMenuTrigger } from './menu-trigger/menu-trigger';
 
 type IdsMenuStoryArgs = IdsMenu & {
+    icons: boolean;
+    shortcuts: boolean;
     '--ids-menu-padding': string;
 };
 
@@ -25,6 +27,16 @@ const meta: Meta<IdsMenuStoryArgs> = {
         }),
     ],
     argTypes: {
+        icons: {
+            control: 'boolean',
+            description: 'Shows the `ids-icon` of the items that have one.',
+            table: { category: 'playground' },
+        },
+        shortcuts: {
+            control: 'boolean',
+            description: 'Shows the `shortcut` of the items that have one.',
+            table: { category: 'playground' },
+        },
         isOpen: { control: false, table: { defaultValue: { summary: 'false' } } },
         close: { control: false },
         ...cssPropertyArgTypes({
@@ -41,7 +53,20 @@ const meta: Meta<IdsMenuStoryArgs> = {
 export default meta;
 type Story = StoryObj<IdsMenuStoryArgs>;
 
+function menuItem(args: Pick<IdsMenuStoryArgs, 'icons' | 'shortcuts'>, label: string, icon = '', shortcut = ''): ElemBuilder {
+    const content = args.icons && icon ? [elem('ids-icon').withInput('name', icon, ''), label] : [label];
+
+    return elem('ids-menu-item')
+        .withInput('shortcut', args.shortcuts ? shortcut : '', '')
+        .withOutput('clicked')
+        .withContent(...content);
+}
+
 export const Default: Story = {
+    args: {
+        icons: true,
+        shortcuts: true,
+    },
     render: (args) => ({
         props: { ...args, clicked: action('clicked') },
         template: [
@@ -50,16 +75,11 @@ export const Default: Story = {
                 .withAttribute('#menu')
                 .withInput('panelClass', args.panelClass, '')
                 .withContent(
-                    elem('ids-menu-item').withOutput('clicked').withContent('Velmora'),
-                    elem('ids-menu-item')
-                        .withOutput('clicked')
-                        .withContent(elem('ids-icon').withInput('name', 'castle', ''), 'Kharzun'),
-                    elem('ids-menu-item').withInput('disabled', true, false).withOutput('clicked').withContent('Ostravel'),
+                    menuItem(args, 'Velmora', '', 'Control+D'),
+                    menuItem(args, 'Kharzun', 'castle'),
+                    menuItem(args, 'Ostravel', 'forest', 'Control+O').withInput('disabled', true, false),
                     elem('ids-menu-separator'),
-                    elem('ids-menu-item')
-                        .withInput('variant', 'danger', 'neutral')
-                        .withOutput('clicked')
-                        .withContent(elem('ids-icon').withInput('name', 'delete', ''), 'Brennhal'),
+                    menuItem(args, 'Brennhal', 'delete', 'Delete').withInput('variant', 'danger', 'neutral'),
                 )
                 .build(),
         ].join('\n'),

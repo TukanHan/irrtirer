@@ -9,4 +9,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--ids-space-2xs);
+
+    &:has(ids-icon) {
+        --ids-menu-icon-column: 1;
+    }
 }

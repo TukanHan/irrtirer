@@ -41,6 +41,14 @@ describe('IdsMenuItem', () => {
         expect(screen.getByRole('menuitem').parentElement?.dataset['variant']).toBe('danger');
     });
 
+    it('shows the shortcut and announces it through aria-keyshortcuts, outside the name', async () => {
+        await render('<ids-menu-item shortcut="Control+D">Lorem ipsum</ids-menu-item>', { imports: [IdsMenuItem] });
+        const item = screen.getByRole('menuitem', { name: 'Lorem ipsum' });
+
+        expect(item.textContent).toContain('Control+D');
+        expect(item.getAttribute('aria-keyshortcuts')).toBe('Control+D');
+    });
+
     it('is disabled and does not emit clicked when disabled', async () => {
         const user = userEvent.setup();
         const onClick = vi.fn();

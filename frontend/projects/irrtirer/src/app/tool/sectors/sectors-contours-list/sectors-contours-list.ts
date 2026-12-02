@@ -7,7 +7,7 @@ import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton, IdsFramedButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
-import { IdsMenu, IdsMenuItem, IdsMenuTrigger } from 'irr-design-system/menu';
+import { IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger } from 'irr-design-system/menu';
 import { SectorSchema } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
@@ -17,7 +17,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
 
 @Component({
     selector: 'app-sectors-contours-list',
-    imports: [IdsFramedButton, IdsMenuTrigger, IdsMenu, IdsMenuItem, CdkDropList, CdkDrag, TranslatePipe, IdsFlatButton, IdsIcon],
+    imports: [IdsFramedButton, IdsMenuTrigger, IdsMenu, IdsMenuItem, IdsMenuSeparator, CdkDropList, CdkDrag, TranslatePipe, IdsFlatButton, IdsIcon],
     template: `
         <div class="actions">
             <ids-framed-button variant="accent" (clicked)="navigateToNewSectorPanel()">
@@ -50,6 +50,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
                                     <ids-icon name="settings_input_composite" />
                                     {{ 'tool.sectors.contourList.editProperties' | translate }}
                                 </ids-menu-item>
+                                <ids-menu-separator />
                                 <ids-menu-item variant="danger" (clicked)="openRemoveSectorDialog(sector)">
                                     <ids-icon name="delete" />
                                     {{ 'tool.sectors.contourList.removeSector' | translate }}
