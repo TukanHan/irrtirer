@@ -38,6 +38,7 @@ type StepDirection = 1 | -1;
             [attr.aria-invalid]="showError() ? 'true' : null"
             [attr.aria-describedby]="showError() ? errorsId : null"
             type="number"
+            title=""
             class="ids-number-input-control ids-type-value"
             [id]="identifier"
         />

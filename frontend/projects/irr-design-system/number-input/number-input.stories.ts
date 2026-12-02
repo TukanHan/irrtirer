@@ -59,12 +59,12 @@ export const Default: Story = {
         const temperatureForm = form(
             model,
             (path) => {
-                required(path.temperature, { message: 'Lorem ipsum dolor sit amet', when: () => !!args.required });
+                required(path.temperature, { message: 'Value is required', when: () => !!args.required });
                 if (args.min !== undefined) {
-                    min(path.temperature, args.min);
+                    min(path.temperature, args.min, { message: `Value must be at least ${args.min}` });
                 }
                 if (args.max !== undefined) {
-                    max(path.temperature, args.max);
+                    max(path.temperature, args.max, { message: `Value must be at most ${args.max}` });
                 }
                 disabled(path.temperature, { when: () => !!args.disabled });
             },
