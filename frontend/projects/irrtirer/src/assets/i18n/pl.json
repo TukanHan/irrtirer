@@ -164,6 +164,7 @@
             },
             "sectorContour": {
                 "sectorName": "Nazwa sektora",
+                "sectorNamePlaceholder": "np. Ramka",
                 "addSectorVertices": "Dodaj wierzchołki sektora",
                 "sectorColor": "Kolor sektora",
                 "nameRequired": "Sektor musi mieć nazwę.",

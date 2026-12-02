@@ -1,7 +1,6 @@
 import { Component, computed, input, linkedSignal, OnDestroy, output } from '@angular/core';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import Color, { ColorInstance } from 'color';
+import { IdsTextInput } from 'irr-design-system/text-input';
 import { ColorCanvas } from './color-canvas/color-canvas';
 import { ColorSlider } from './color-slider/color-slider';
 
@@ -9,7 +8,7 @@ const HexColorRegex: RegExp = /^#([0-9a-f]{3}){1,2}$/i;
 
 @Component({
     selector: 'app-color-selection-panel',
-    imports: [MatFormField, MatLabel, MatInput, ColorSlider, ColorCanvas],
+    imports: [IdsTextInput, ColorSlider, ColorCanvas],
     template: `
         <div class="sv-preview">
             <app-color-canvas [hValue]="hValue()" [sValue]="sValue()" [vValue]="vValue()" (colorChange)="onColorCanvasChanged($event)" />
@@ -22,10 +21,7 @@ const HexColorRegex: RegExp = /^#([0-9a-f]{3}){1,2}$/i;
         <div class="result-wrapper">
             <div role="presentation" class="color-preview" [style.background]="hexColor()"></div>
 
-            <mat-form-field class="density-3 code-input" appearance="outline">
-                <mat-label>Hex</mat-label>
-                <input matInput [value]="hexColor()" (change)="onHexCodeChange($event)" />
-            </mat-form-field>
+            <ids-text-input class="code-input" placeholder="Hex code" [value]="hexColor()" (change)="onHexCodeChange($event)" />
         </div>
     `,
     styleUrl: './color-selection-panel.scss',
@@ -60,7 +56,7 @@ export class ColorSelectionPanel implements OnDestroy {
     }
 
     protected onHexCodeChange(evt: Event): void {
-        const input = evt.currentTarget as HTMLInputElement;
+        const input = evt.target as HTMLInputElement;
         if (HexColorRegex.test(input.value)) {
             const color: ColorInstance = Color(input.value);
             this.hValue.set(color.hue() / 360);

@@ -164,6 +164,7 @@
             },
             "sectorContour": {
                 "sectorName": "Sector name",
+                "sectorNamePlaceholder": "e.g. Frame",
                 "addSectorVertices": "Add sector vertices",
                 "sectorColor": "Sector color",
                 "nameRequired": "Sector must have a name.",
