@@ -1,6 +1,6 @@
 import { Component, computed, DestroyRef, effect, inject, OnInit, Optional, signal, SkipSelf } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { form, required, min, max, submit, validate, FieldState, FormField } from '@angular/forms/signals';
+import { form, required, min, max, submit, validate, FieldState, FormField, SchemaPath } from '@angular/forms/signals';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatError, MatFormField, MatFormFieldDefaultOptions, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -28,6 +28,14 @@ const MIN_TILE_RADIUS: number = 0;
 const MIN_MAX_TILE_RADIUS: number = 0.1;
 const MAX_TILE_RADIUS: number = 1000;
 const MIN_TILES_MARGIN: number = 0;
+const MIN_COUNT: number = 1;
+const MIN_ITERATIONS: number = 0;
+
+function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: string): void {
+    required(path);
+    min(path, minValue, { error: { kind: minErrorKind } });
+    validate(path, ({ value }) => (Number.isInteger(value()) ? null : { kind: 'integer' }));
+}
 
 @Component({
     selector: 'app-sector-property-editor',
@@ -133,60 +141,66 @@ const MIN_TILES_MARGIN: number = 0;
 
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.populationParams')" [shouldBeOpen]="false">
                 <div class="form-group">
-                    <mat-form-field
-                        class="density-3"
+                    <ids-number-input
+                        [formField]="form.populationParams.initialPopulationSize"
+                        [label]="'tool.sectors.sectorProperty.initialPopulationSize' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.initialPopulationSizeHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.initialPopulationSize' | translate }}</mat-label>
-                        <input matInput [formField]="form.populationParams.initialPopulationSize" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.populationParams.initialPopulationSize()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.populationParams.initialPopulationSize()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.populationParams.populationSize"
+                        [label]="'tool.sectors.sectorProperty.populationSize' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.populationSizeHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.populationSize' | translate }}</mat-label>
-                        <input matInput [formField]="form.populationParams.populationSize" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.populationParams.populationSize()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.populationParams.populationSize()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.populationParams.iterationsCount"
+                        [label]="'tool.sectors.sectorProperty.iterationsCount' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.iterationsCountHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.iterationsCount' | translate }}</mat-label>
-                        <input matInput [formField]="form.populationParams.iterationsCount" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.populationParams.iterationsCount()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.populationParams.iterationsCount()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.populationParams.countOfTrianglePositionDraws"
+                        [label]="'tool.sectors.sectorProperty.countOfTrianglePositionDraws' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.countOfTrianglePositionDrawsHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.countOfTrianglePositionDraws' | translate }}</mat-label>
-                        <input matInput [formField]="form.populationParams.countOfTrianglePositionDraws" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.populationParams.countOfTrianglePositionDraws()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.populationParams.countOfTrianglePositionDraws()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.populationParams.countOfTriesToInsertTile"
+                        [label]="'tool.sectors.sectorProperty.countOfTriesToInsertTile' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.countOfTriesToInsertTileHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.countOfTriesToInsertTile' | translate }}</mat-label>
-                        <input matInput [formField]="form.populationParams.countOfTriesToInsertTile" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.populationParams.countOfTriesToInsertTile()) }}</mat-error>
-                    </mat-form-field>
-                    <mat-form-field
-                        class="density-3"
+                        @if (getFieldErrorLabel(form.populationParams.countOfTriesToInsertTile()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
+                    <ids-number-input
+                        [formField]="form.populationParams.countOfColorMatchingAttempts"
+                        [label]="'tool.sectors.sectorProperty.countOfColorMatchingAttempts' | translate"
                         [idsTooltip]="translate.instant('tool.sectors.sectorProperty.countOfColorMatchingAttemptsHint')"
                         idsTooltipPosition="left"
                     >
-                        <mat-label>{{ 'tool.sectors.sectorProperty.countOfColorMatchingAttempts' | translate }}</mat-label>
-                        <input matInput [formField]="form.populationParams.countOfColorMatchingAttempts" type="number" />
-                        <mat-error>{{ getFieldErrorLabel(form.populationParams.countOfColorMatchingAttempts()) }}</mat-error>
-                    </mat-form-field>
+                        @if (getFieldErrorLabel(form.populationParams.countOfColorMatchingAttempts()); as error) {
+                            <ids-error>{{ error }}</ids-error>
+                        }
+                    </ids-number-input>
                 </div>
             </app-extended-panel>
 
@@ -273,6 +287,9 @@ export class SectorPropertyEditor implements OnInit {
         tileRadiusMax: () => this.translate.instant('common.validation.max', { max: this.maxTileRadius() }),
         minRadiusAboveMax: () => this.translate.instant('tool.sectors.sectorProperty.minRadiusAboveMax'),
         tilesMarginMin: () => this.translate.instant('common.validation.min', { min: MIN_TILES_MARGIN }),
+        countMin: () => this.translate.instant('common.validation.min', { min: MIN_COUNT }),
+        iterationsMin: () => this.translate.instant('common.validation.min', { min: MIN_ITERATIONS }),
+        integer: () => this.translate.instant('common.validation.integer'),
     };
 
     private readonly mosaicConfig = this.store.selectSignal(selectMosaicConfig);
@@ -327,12 +344,12 @@ export class SectorPropertyEditor implements OnInit {
         required(schemaPath.tilesMargin);
         min(schemaPath.tilesMargin, MIN_TILES_MARGIN, { error: { kind: 'tilesMarginMin' } });
 
-        required(schemaPath.populationParams.initialPopulationSize);
-        required(schemaPath.populationParams.countOfTriesToInsertTile);
-        required(schemaPath.populationParams.countOfTrianglePositionDraws);
-        required(schemaPath.populationParams.countOfColorMatchingAttempts);
-        required(schemaPath.populationParams.iterationsCount);
-        required(schemaPath.populationParams.populationSize);
+        applyCount(schemaPath.populationParams.initialPopulationSize, MIN_COUNT, 'countMin');
+        applyCount(schemaPath.populationParams.populationSize, MIN_COUNT, 'countMin');
+        applyCount(schemaPath.populationParams.iterationsCount, MIN_ITERATIONS, 'iterationsMin');
+        applyCount(schemaPath.populationParams.countOfTrianglePositionDraws, MIN_COUNT, 'countMin');
+        applyCount(schemaPath.populationParams.countOfTriesToInsertTile, MIN_COUNT, 'countMin');
+        applyCount(schemaPath.populationParams.countOfColorMatchingAttempts, MIN_COUNT, 'countMin');
 
         required(schemaPath.evaluationParams.singleSectionPopulation);
         required(schemaPath.evaluationParams.overlappingAreaOutsideSector);
