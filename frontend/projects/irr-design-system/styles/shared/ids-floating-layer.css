@@ -12,7 +12,7 @@
     max-inline-size: min(var(--ids-floating-layer-max-inline-size, 100vw), calc(100vw - 2 * var(--ids-space-sm)));
     border: var(--ids-border-width) solid var(--ids-color-border);
     border-radius: var(--ids-radius-md);
-    background-color: color-mix(in srgb, var(--ids-color-surface-floating) 65%, transparent);
+    background-color: color-mix(in srgb, var(--ids-color-surface-floating) 70%, transparent);
     backdrop-filter: blur(var(--ids-blur-floating)) saturate(1.35);
     box-shadow: var(--ids-shadow-floating);
     clip-path: var(--ids-floating-layer-reveal);

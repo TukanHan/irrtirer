@@ -7,6 +7,7 @@ import { pseudoStates, StateMatrix } from 'storybook-doc/state-matrix';
 import { elem } from 'storybook-doc/template-builder';
 import { IdsMenu } from './menu';
 import { IdsMenuItem } from './menu-item/menu-item';
+import { IdsMenuSeparator } from './menu-separator/menu-separator';
 import { IdsMenuTrigger } from './menu-trigger/menu-trigger';
 
 type IdsMenuStoryArgs = IdsMenu & {
@@ -16,11 +17,11 @@ type IdsMenuStoryArgs = IdsMenu & {
 const meta: Meta<IdsMenuStoryArgs> = {
     title: 'Design System/Menu',
     component: IdsMenu,
-    subcomponents: { IdsMenuTrigger, IdsMenuItem },
+    subcomponents: { IdsMenuTrigger, IdsMenuItem, IdsMenuSeparator },
     tags: ['autodocs'],
     decorators: [
         moduleMetadata({
-            imports: [IdsFramedButton, IdsMenuTrigger, IdsMenuItem, IdsIcon],
+            imports: [IdsFramedButton, IdsMenuTrigger, IdsMenuItem, IdsMenuSeparator, IdsIcon],
         }),
     ],
     argTypes: {
@@ -54,6 +55,11 @@ export const Default: Story = {
                         .withOutput('clicked')
                         .withContent(elem('ids-icon').withInput('name', 'castle', ''), 'Kharzun'),
                     elem('ids-menu-item').withInput('disabled', true, false).withOutput('clicked').withContent('Ostravel'),
+                    elem('ids-menu-separator'),
+                    elem('ids-menu-item')
+                        .withInput('variant', 'danger', 'neutral')
+                        .withOutput('clicked')
+                        .withContent(elem('ids-icon').withInput('name', 'delete', ''), 'Brennhal'),
                 )
                 .build(),
         ].join('\n'),
@@ -68,7 +74,7 @@ export const States: Story = {
     },
     render: () => ({
         props: {
-            sections: [{ name: 'default' }],
+            sections: [{ name: 'neutral' }, { name: 'danger' }],
             states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
         },
         // `role="menu"` gives each `menuitem` its required parent; the real panel lives in an overlay the matrix cannot hold.
@@ -76,7 +82,7 @@ export const States: Story = {
             <sb-state-matrix [sections]="sections" [states]="states" layout="flow">
                 <ng-template let-section let-state="state">
                     <div role="menu" [attr.aria-label]="state">
-                        <ids-menu-item [disabled]="state === 'disabled'">{{ state }}</ids-menu-item>
+                        <ids-menu-item [variant]="section.name" [disabled]="state === 'disabled'">{{ state }}</ids-menu-item>
                     </div>
                 </ng-template>
             </sb-state-matrix>

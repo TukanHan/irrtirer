@@ -29,6 +29,18 @@ describe('IdsMenuItem', () => {
         expect(onClick).toHaveBeenCalledExactlyOnceWith(expect.any(MouseEvent));
     });
 
+    it('defaults to the neutral variant', async () => {
+        await render('<ids-menu-item>Lorem ipsum</ids-menu-item>', { imports: [IdsMenuItem] });
+
+        expect(screen.getByRole('menuitem').parentElement?.dataset['variant']).toBe('neutral');
+    });
+
+    it('applies the danger variant', async () => {
+        await render('<ids-menu-item variant="danger">Lorem ipsum</ids-menu-item>', { imports: [IdsMenuItem] });
+
+        expect(screen.getByRole('menuitem').parentElement?.dataset['variant']).toBe('danger');
+    });
+
     it('is disabled and does not emit clicked when disabled', async () => {
         const user = userEvent.setup();
         const onClick = vi.fn();

@@ -50,7 +50,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
                                     <ids-icon name="settings_input_composite" />
                                     {{ 'tool.sectors.contourList.editProperties' | translate }}
                                 </ids-menu-item>
-                                <ids-menu-item (clicked)="openRemoveSectorDialog(sector)">
+                                <ids-menu-item variant="danger" (clicked)="openRemoveSectorDialog(sector)">
                                     <ids-icon name="delete" />
                                     {{ 'tool.sectors.contourList.removeSector' | translate }}
                                 </ids-menu-item>

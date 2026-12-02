@@ -1,10 +1,21 @@
 :host {
     display: block;
 
+    --ids-item-color: var(--ids-color-text);
+    --ids-icon-size: 1.25em;
+
     .ids-menu-item {
         gap: var(--ids-space-sm);
         width: 100%;
-        padding: var(--ids-space-xs) var(--ids-space-md);
+        height: 1.75rem;
+        padding: 0 var(--ids-space-md);
         white-space: nowrap;
     }
+}
+
+:host([data-variant='danger']) {
+    --ids-item-color: var(--ids-color-danger);
+    --ids-item-color-hover: var(--ids-color-danger);
+    --ids-focus-ring-color: var(--ids-color-danger);
+    --ids-focus-ring-bloom: var(--ids-bloom-danger);
 }

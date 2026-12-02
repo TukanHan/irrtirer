@@ -1,9 +1,12 @@
 import { booleanAttribute, Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { Clickable, NativeControlHost } from 'irr-design-system/internal';
 
+export type IdsMenuItemVariant = 'neutral' | 'danger';
+
 /** Action in an `ids-menu`. Activating it closes the menu and returns focus to the trigger. */
 @Component({
     selector: 'ids-menu-item',
+    host: { '[attr.data-variant]': 'variant()' },
     template: `
         <button
             #control
@@ -30,6 +33,9 @@ export class IdsMenuItem implements Clickable, NativeControlHost {
 
     /** Blocks the item and dims it; arrow keys skip it. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
+
+    /** Tone: `danger` for a destructive action. */
+    public readonly variant = input<IdsMenuItemVariant>('neutral');
 
     /** @internal */
     public readonly nativeControl = viewChild.required<ElementRef<HTMLButtonElement>>('control');

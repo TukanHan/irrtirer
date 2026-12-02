@@ -84,8 +84,8 @@
         0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
         0 6px 16px color-mix(in srgb, var(--ids-color-shadow) calc(25% * var(--ids-shadow-strength)), transparent);
     --ids-shadow-floating:
-        0 2px 6px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
-        0 14px 36px color-mix(in srgb, var(--ids-color-shadow) calc(45% * var(--ids-shadow-strength)), transparent);
+        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent),
+        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent);
     --ids-blur-floating: 8px;
 
     --ids-radius-none: 0;

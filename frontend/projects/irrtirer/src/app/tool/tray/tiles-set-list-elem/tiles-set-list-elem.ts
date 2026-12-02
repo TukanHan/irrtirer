@@ -46,7 +46,7 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
                             {{ 'tool.tiles.menu.generateAgain' | translate }}
                         </ids-menu-item>
                     }
-                    <ids-menu-item (clicked)="removeTilesSet()">
+                    <ids-menu-item variant="danger" (clicked)="removeTilesSet()">
                         <ids-icon name="delete" />
                         {{ 'tool.tiles.menu.removeTilesSet' | translate }}
                     </ids-menu-item>
