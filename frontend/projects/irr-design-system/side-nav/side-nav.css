@@ -5,6 +5,7 @@
     padding: var(--ids-space-sm) var(--ids-space-xs);
 
     --ids-surface-background: var(--ids-color-surface-rail);
+    --ids-surface-border-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix) * 0.5), transparent);
     --ids-surface-border-width: 0 var(--ids-border-width) 0 0;
     --ids-surface-radius: var(--ids-radius-none);
 

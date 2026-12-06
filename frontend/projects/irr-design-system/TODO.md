@@ -21,8 +21,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Visual tweaks
 
-- [ ] `side-nav`: soften the hairline
-- [ ] `side-nav`: make the item icons more distinct (whatever it takes)
 - [ ] `tooltip`: the panel keeps padding only on the side it opens from
 
 ## Open: Behavior

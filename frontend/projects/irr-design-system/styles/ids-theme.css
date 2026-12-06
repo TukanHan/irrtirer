@@ -15,6 +15,7 @@
     --ids-palette-gray-90: #16181d;
     --ids-palette-gray-92: #141518;
     --ids-palette-neutral-80: #313131;
+    --ids-palette-neutral-81: #2f2f2f;
     --ids-palette-neutral-84: #292929;
     --ids-palette-blue-62: oklch(0.62 0.205 260);
     --ids-palette-blue-55: oklch(0.55 0.18 260);
@@ -31,7 +32,7 @@
     --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-gray-77));
     --ids-color-surface-content: light-dark(var(--ids-palette-gray-3), var(--ids-palette-gray-92));
     --ids-color-surface-bar: light-dark(var(--ids-palette-gray-3), var(--ids-palette-neutral-84));
-    --ids-color-surface-rail: light-dark(var(--ids-palette-white), var(--ids-palette-neutral-80));
+    --ids-color-surface-rail: light-dark(var(--ids-palette-white), var(--ids-palette-neutral-81));
 
     --ids-color-text-strong: light-dark(var(--ids-palette-black), var(--ids-palette-white));
     --ids-color-text: light-dark(var(--ids-palette-gray-90), var(--ids-palette-gray-9));
