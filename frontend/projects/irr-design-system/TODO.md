@@ -1,6 +1,6 @@
 # irr-design-system - standard violations
 
-Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
+Known deviations from the standard (`standard/`), grouped by rule. Remove an item once fixed.
 
 ## structure/dependencies
 
@@ -13,7 +13,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 ## Open: Styles (continue later)
 
 - [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` and `tokens/*` rules (most of them do not comply yet, so violations are not listed one by one)
-- [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
+- [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `standard/styles.md` to a pointer to the config
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Extraordinary state (arc of light along the border, `--ids-gradient-extraordinary`): no recipe yet
 

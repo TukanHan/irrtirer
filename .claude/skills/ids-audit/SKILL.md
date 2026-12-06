@@ -1,16 +1,16 @@
 ---
 name: ids-audit
-description: Audit selected irr-design-system components against `STANDARD.md` and report findings without changing anything. Use only when the user explicitly asks for an audit or review of ids components (by command or in words); never start it on your own.
+description: Audit selected irr-design-system components against its standard (`standard/`) and report findings without changing anything. Use only when the user explicitly asks for an audit or review of ids components (by command or in words); never start it on your own.
 ---
 
 # ids audit
 
-Checks named components of `irr-design-system` against its `STANDARD.md` and reports how they stand. The rules live only in `STANDARD.md`; this skill is the procedure.
+Checks named components of `irr-design-system` against its standard (`frontend/projects/irr-design-system/standard/`) and reports how they stand. The rules live only there; this skill is the procedure.
 
 ## Ground rules
 
 - Read-only: change, fix or write nothing. The user decides what to do with the report.
-- `STANDARD.md` is the only source of rules. Ignore `TODO.md`.
+- The standard (`standard/`) is the only source of rules. Ignore `TODO.md`.
 
 ## Scope
 
@@ -23,7 +23,7 @@ Audit only the components, entry points or groups the user named. If none were n
 
 ## Static audit
 
-1. Read `STANDARD.md`.
+1. Read `standard/README.md` and every category file - an audit needs all of them.
 2. Run all of these from `frontend/` (they are fast, don't filter):
    - lint: `npx ng lint irr-design-system`
    - build: `npx ng build irr-design-system`
@@ -67,7 +67,7 @@ Compare with the Material counterpart only when one of these looks suspicious.
 
 Per component, starting with a one-sentence verdict (e.g. "1 violation, 1 significant a11y problem, the rest minor"), then:
 
-1. **Compliance** - per `STANDARD.md` category: compliant, or each violation as `<category>/<rule>` with file, what is wrong and why it matters.
+1. **Compliance** - per standard category (file in `standard/`): compliant, or each violation as `<category>/<rule>` with file, what is wrong and why it matters.
 2. **Observations** - problems outside the standard, including heuristic findings, each marked significant or minor.
 3. **Improvements** - opportunities worth considering, even when nothing is wrong.
 4. **Not verified** - what this mode could not check and why.
