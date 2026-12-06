@@ -3,5 +3,5 @@
     font-size: var(--ids-font-size-base);
     font-weight: var(--ids-font-weight-regular);
     line-height: var(--ids-line-height-base);
-    letter-spacing: 0;
+    letter-spacing: var(--ids-letter-spacing-none);
 }

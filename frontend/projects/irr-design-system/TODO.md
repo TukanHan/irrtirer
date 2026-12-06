@@ -40,7 +40,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Overlay intensity per state (`--ids-overlay-hover`, `--ids-overlay-press` per theme)
 - [ ] Neutral drift strength
 - [ ] Rename gray and neutral palette steps to their OKLCH lightness (`tokens/token-naming`) once the gray scale is set
-- [ ] Typography: font family (beyond Roboto)
 - [ ] Text colors and contrast
 - [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
