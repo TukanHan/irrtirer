@@ -31,7 +31,7 @@ Audit only the components, entry points or groups the user named. If none were n
    - story tests (axe in a real browser, both themes): `npx vitest run --config projects/storybook-doc/vitest.config.mts`
 
    Then:
-   - rules whose `Check:` these cover pass or fail by their result - don't verify those by hand,
+   - each rule's `Check (<how>)` names how it is verified: `lint`, `build`, `test` (unit tests) and `story-test` pass or fail by the result above - don't verify them by hand; check by reading only the `review` part,
    - report only story test failures of the audited components,
    - if something cannot run (e.g. Chromium is missing), list it under "Not verified" and install nothing.
 3. Go through the categories one at a time. For each, read only the files its checks need (component class, template, stylesheets, spec, story, `public-api.ts`).

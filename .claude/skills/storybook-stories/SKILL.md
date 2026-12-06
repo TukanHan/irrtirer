@@ -21,7 +21,7 @@ The project is small, so docs stay lightweight:
 
 - No MDX pages. Documentation comes from autodocs (`tags: ['autodocs']`).
 - One story per component: `Default`, a playground with all controls.
-- Add another story only for a state the controls cannot reach, or a `States` story (below) where the library's rules ask for one.
+- Add another story only for a state the controls cannot reach, or a `States` story (below) where the library's rules ask for one (ids: `docs/state-matrix`).
 - The code snippet under the story should show real usage for the chosen args. Build the `render` template with `elem()` from `storybook-doc/template-builder`: hard-code values with `withInput` (pass the component default to omit it), bind only what must stay live (`withBinding`), keep `Playground` args out of the bindings.
 - Bind every output of the component in `Default` with `withOutput`, so its events show in the Actions panel.
 - Markup that only sets up the story (layout wrappers, router outlets) goes to `componentWrapperDecorator`, with `parameters.docs.source.excludeDecorators: true`, so the snippet shows the component alone.
@@ -54,7 +54,7 @@ Use only these categories:
 | `inputs`         | `input()` and `model()`                                                     |
 | `outputs`        | `output()`, as `action`                                                     |
 | `class`          | host modifier classes, one arg per group of exclusive classes (e.g. `size`) |
-| `css properties` | public custom properties of the component (`styles/public-tokens`)          |
+| `css properties` | public custom properties of the component (`tokens/public-tokens`)          |
 
 Compodoc fills `inputs` and `outputs` from the component: type, default, control and the JSDoc description. Don't repeat that in `argTypes`.
 
