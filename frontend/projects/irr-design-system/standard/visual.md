@@ -6,14 +6,14 @@ How components look. Direction: quiet, crafted controls; light is a rare channel
 
 Every component belongs to one archetype and takes its recipe; it gets no look of its own. A composite (e.g. combobox: field + floating layer + items) combines archetypes without a new recipe. Content primitives (icon) have no archetype and inherit their color.
 
-| Archetype      | Members                                              | Recipe                                                                                                                                                                                   |
-| -------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action         | framed button, borderless button (text or icon only) | Form (framed, borderless) and variant (neutral, accent, danger) are separate axes. Borderless is neutral only. Framed accent and danger are filled, without a border.                    |
-| Field          | text input, select, textarea                         | Field surface, label above.                                                                                                                                                              |
-| Value control  | checkbox, radio, switch, slider                      | Small indicator next to its label; the checked or filled part takes the accent fill.                                                                                                     |
-| Item in group  | nav items, menu items, options, tabs, list rows      | No border. In a group with a current or selected state, the others rest muted and the group indicator marks the current one; without such a state (menu), items rest at full text color. |
-| Floating layer | menu, tooltip, hover card, dialog, toast             | Glass and a clear shadow; emerges from its trigger (toast: from its screen edge).                                                                                                        |
-| Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                                       |
+| Archetype      | Members                                              | Recipe                                                                                                                                                                                                                                                      |
+| -------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Action         | framed button, borderless button (text or icon only) | Form (framed, borderless) and variant (neutral, accent, danger) are separate axes. Borderless is neutral only. Framed accent and danger are filled, without a border. Framed actions rest in a faint glow of their tone; the neutral one is barely visible. |
+| Field          | text input, select, textarea                         | Field surface, label above.                                                                                                                                                                                                                                 |
+| Value control  | checkbox, radio, switch, slider                      | Small indicator next to its label; the checked or filled part takes the accent fill.                                                                                                                                                                        |
+| Item in group  | nav items, menu items, options, tabs, list rows      | No border. In a group with a current or selected state, the others rest muted and the group indicator marks the current one; without such a state (menu), items rest at full text color.                                                                    |
+| Floating layer | menu, tooltip, hover card, dialog, toast             | Glass and a clear shadow; emerges from its trigger (toast: from its screen edge).                                                                                                                                                                           |
+| Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                                                                                                          |
 
 **Check (review):** each component takes its archetype's recipe, included or through a composed component (`styles/shared-recipes`); no component-specific colors, borders or effects beyond the recipe's knobs.
 
@@ -72,7 +72,7 @@ Within a theme, all accent primitives share OKLCH lightness and chroma and diffe
 
 Surface levels differ by lightness (in the dark theme, higher is lighter) and a hairline border. A shadow means "floats over content": subtle for surfaces over the workspace, clear for floating layers; nested elements get none. Glass is reserved for floating layers.
 
-**Check (review):** grep component styles for shadow and `backdrop-filter` outside surface and floating-layer recipes.
+**Check (review):** grep component styles for shadow tokens (`--ids-shadow-*`) and `backdrop-filter` outside surface and floating-layer recipes.
 
 ## shape · SHOULD
 
@@ -84,9 +84,9 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 
 ## glow · MUST
 
-Glow sits on a line or on the text or icon itself, never as a halo around a box.
+A glow is light, not a shadow: it takes its element's tone, spreads evenly without an offset and does not lift the element. It sits on a line, on the text or icon itself, or as a faint resting glow around a framed action; never as a halo around any other box.
 
-**Check (review):** grep `box-shadow` with a colored spread around boxes.
+**Check (review):** grep component styles for glow tokens (`--ids-glow-*`) and `box-shadow` with a colored spread outside lines, text, icons and the framed-action recipe.
 
 ## motion · MUST
 

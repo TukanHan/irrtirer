@@ -41,14 +41,14 @@
     --ids-color-overlay: light-dark(var(--ids-palette-gray-90), var(--ids-palette-white));
     --ids-color-border: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix), transparent);
     --ids-color-border-hover: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix-hover), transparent);
-    --ids-color-border-control: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
-    --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 22%), transparent);
+    --ids-color-border-control: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) - 3%), transparent);
+    --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
 
     --ids-color-accent: light-dark(var(--ids-palette-blue-55), var(--ids-palette-blue-62));
     --ids-color-accent-fill: light-dark(var(--ids-color-accent), color-mix(in srgb, var(--ids-color-accent) 75%, var(--ids-color-surface-field)));
     --ids-color-on-accent: var(--ids-palette-white);
     --ids-color-danger: light-dark(var(--ids-palette-red-55), var(--ids-palette-red-62));
-    --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 50%, var(--ids-color-surface-field)));
+    --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 70%, var(--ids-color-surface-field)));
 
     --ids-color-indicator: var(--ids-color-accent);
     --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-accent) 14%, transparent);
@@ -76,6 +76,9 @@
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-indicator: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-indicator) 55%, transparent));
     --ids-glow-indicator-icon: 0 0 10px color-mix(in srgb, var(--ids-color-indicator) 80%, transparent);
+    --ids-glow-control: 0 0 6px 1px color-mix(in srgb, var(--ids-color-overlay) 2%, transparent);
+    --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
+    --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
 
     --ids-border-mix: 5%;
     --ids-border-mix-hover: 14%;

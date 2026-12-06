@@ -19,6 +19,12 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 - [ ] `text-input`, `number-input`: no accessible name without a visible `label` (e.g. the project name field in a dialog, where the title acts as the label) - consider `aria-label` / `aria-labelledby` inputs
 
+## Open: Visual tweaks
+
+- [ ] `side-nav`: soften the hairline
+- [ ] `side-nav`: make the item icons more distinct (whatever it takes)
+- [ ] `tooltip`: the panel keeps padding only on the side it opens from
+
 ## Open: Behavior
 
 - [ ] Check whether signal-forms components (`text-input`, `number-input`) work with reactive forms (`formControl`, `formControlName`) and template-driven forms (`ngModel`) - if not, decide whether to support them or document the limitation
@@ -41,7 +47,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
 - [ ] Page character: the whole still lacks character
-- [ ] Buttons look too plain - too little happens in them
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
 - [ ] `--ids-color-danger` text is below WCAG AA in the dark theme: `ids-error` (3.7:1 on the raised surface, 4.1:1 on the base) and danger `ids-menu-item` (4:1, fails the menu `States` story test) - decide with text colors

@@ -3,8 +3,13 @@
     --ids-action-border-color: var(--ids-color-border-control);
     --ids-action-border-color-hover: var(--ids-color-border-control-hover);
     --ids-action-fill: var(--ids-color-surface-field);
+    --ids-action-glow: var(--ids-glow-control);
     /* The visible edge gets the ring outside it; the absolutely positioned ring does not include the border. */
     --ids-action-focus-ring-inset: calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)));
+}
+
+.ids-action {
+    box-shadow: var(--ids-action-glow);
 }
 
 :host([data-variant='accent']),
@@ -17,10 +22,12 @@
 
 :host([data-variant='accent']) {
     --ids-action-fill: var(--ids-color-accent-fill);
+    --ids-action-glow: var(--ids-glow-accent-fill);
 }
 
 :host([data-variant='danger']) {
     --ids-action-fill: var(--ids-color-danger-fill);
+    --ids-action-glow: var(--ids-glow-danger-fill);
     --ids-focus-ring-color: var(--ids-color-danger);
     --ids-focus-ring-bloom: var(--ids-bloom-danger);
 }
