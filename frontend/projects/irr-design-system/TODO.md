@@ -2,10 +2,6 @@
 
 Known deviations from the standard (`standard/`), grouped by rule. Remove an item once fixed.
 
-## structure/dependencies
-
-- [ ] `package.json` `peerDependencies` lack packages the library imports (e.g. `@angular/forms`) - complete them
-
 ## accessibility/semantics-source, accessibility/keyboard
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover
