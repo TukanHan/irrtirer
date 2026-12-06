@@ -11,7 +11,7 @@ export interface CssPropertyDoc {
 }
 
 /**
- * `argTypes` documenting a component's public custom properties (`styles/public-tokens`).
+ * `argTypes` documenting a component's public custom properties (`tokens/public-tokens`).
  * Arg names are the property names; apply them in `render` with `withStyle(name, args[name])`.
  */
 export function cssPropertyArgTypes(properties: Record<string, CssPropertyDoc>): ArgTypes {

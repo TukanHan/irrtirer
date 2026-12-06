@@ -2,23 +2,20 @@
 
 Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
-## accessibility/apg-pattern, accessibility/keyboard
+## structure/dependencies
+
+- [ ] `package.json` `peerDependencies` lack packages the library imports (e.g. `@angular/forms`) - complete them
+
+## accessibility/semantics-source, accessibility/keyboard
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover
 
-## Open: Standard
-
-- [ ] `styles/read-only-public-tokens`: `menu-item` (`--ids-icon-size`, `--ids-icon-color`) and `side-nav-item` (`--ids-icon-size`) declare public tokens of the icon they contain - decide whether a component may set public tokens of its parts and word the rule accordingly
-- [ ] `visual/channel-meaning`: "text brightens" on hover does not fit items that rest at full text color (menu) - word the rule for them
-- [ ] On the standard refactor: make every `Check:` say whether ESLint/build covers it or it needs review, so `ids-audit` does not verify tooling-enforced rules by hand
-
 ## Open: Styles (continue later)
 
-- [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` rules (most of them do not comply yet, so violations are not listed one by one)
+- [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` and `tokens/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `STANDARD.md` to a pointer to the config
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Extraordinary state (arc of light along the border, `--ids-gradient-extraordinary`): no recipe yet
-- [ ] Remove `visual-draft/`
 
 ## Open: Accessibility
 
@@ -42,7 +39,7 @@ Known deviations from `STANDARD.md`, grouped by rule. Remove an item once fixed.
 
 - [ ] Overlay intensity per state (`--ids-overlay-hover`, `--ids-overlay-press` per theme)
 - [ ] Neutral drift strength
-- [ ] Rename gray and neutral palette steps to their OKLCH lightness (`styles/token-naming`) once the gray scale is set
+- [ ] Rename gray and neutral palette steps to their OKLCH lightness (`tokens/token-naming`) once the gray scale is set
 - [ ] Typography: font family (beyond Roboto)
 - [ ] Text colors and contrast
 - [ ] Align the action focus ring and the field focus line more closely
