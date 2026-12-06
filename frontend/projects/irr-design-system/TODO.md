@@ -21,7 +21,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Behavior
 
-- [ ] `tooltip` on a form field (`text-input`, `number-input`) centers on the whole host (label, frame, errors) instead of the frame - `ids-form-field` marks its frame as the anchor, `IdsTooltip` connects to it when present
+- [ ] Check whether signal-forms components (`text-input`, `number-input`) work with reactive forms (`formControl`, `formControlName`) and template-driven forms (`ngModel`) - if not, decide whether to support them or document the limitation
 
 ## Open: Translations
 

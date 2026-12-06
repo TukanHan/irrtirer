@@ -1,11 +1,35 @@
-import { signal } from '@angular/core';
+import { afterNextRender, Directive, inject, signal } from '@angular/core';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { IdsError } from 'irr-design-system/form';
+import { IDS_OVERLAY_ANCHOR_HOST } from 'irr-design-system/internal';
 import { IdsTextInput } from './text-input';
 
+let overlayAnchor: HTMLElement | undefined;
+
+@Directive({ selector: '[idsReadOverlayAnchor]' })
+class ReadOverlayAnchor {
+    constructor() {
+        const host = inject(IDS_OVERLAY_ANCHOR_HOST, { self: true });
+        afterNextRender(() => (overlayAnchor = host.overlayAnchor().nativeElement));
+    }
+}
+
 describe('IdsTextInput', () => {
+    it('gives library overlays the frame around the control, without the label and errors', async () => {
+        await render(
+            `<ids-text-input label="Lorem" invalid touched idsReadOverlayAnchor>
+                <ids-error>Dolor sit</ids-error>
+            </ids-text-input>`,
+            { imports: [IdsTextInput, IdsError, ReadOverlayAnchor] },
+        );
+
+        expect(overlayAnchor?.contains(screen.getByRole('textbox', { name: 'Lorem' }))).toBe(true);
+        expect(overlayAnchor?.contains(screen.getByText('Lorem'))).toBe(false);
+        expect(overlayAnchor?.contains(screen.getByText('Dolor sit'))).toBe(false);
+    });
+
     it('writes the typed text into the value', async () => {
         const user = userEvent.setup();
         const value = signal('');

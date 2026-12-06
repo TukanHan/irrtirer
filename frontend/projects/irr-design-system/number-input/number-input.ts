@@ -2,7 +2,7 @@ import { booleanAttribute, Component, computed, ElementRef, input, model, number
 import { FormValueControl } from '@angular/forms/signals';
 import { IdsFormField } from 'irr-design-system/form';
 import { IdsIcon } from 'irr-design-system/icon';
-import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-design-system/internal';
+import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectControlId, OverlayAnchorHost } from 'irr-design-system/internal';
 
 type StepDirection = 1 | -1;
 
@@ -16,6 +16,7 @@ type StepDirection = 1 | -1;
     selector: 'ids-number-input',
     imports: [IdsFormField, IdsIcon],
     hostDirectives: [IdentityGenerator],
+    providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsNumberInput }],
     template: ` <ids-form-field
         [label]="label()"
         [required]="required()"
@@ -71,7 +72,7 @@ type StepDirection = 1 | -1;
     </ids-form-field>`,
     styleUrls: ['../styles/shared/typography/ids-type-value.css', './number-input.css'],
 })
-export class IdsNumberInput implements FormValueControl<number | null> {
+export class IdsNumberInput implements FormValueControl<number | null>, OverlayAnchorHost {
     /** Emitted on blur. Marks the field as touched when bound with `[formField]`. */
     public readonly touch = output();
 
@@ -116,6 +117,11 @@ export class IdsNumberInput implements FormValueControl<number | null> {
     protected readonly atMax = computed(() => this.isBeyond(this.max(), 1));
 
     private readonly control = viewChild.required<ElementRef<HTMLInputElement>>('control');
+
+    private readonly formField = viewChild.required(IdsFormField);
+
+    /** @internal */
+    public readonly overlayAnchor = computed(() => this.formField().frame());
 
     protected onInput(event: Event): void {
         this.value.set(readNumber(event.target as HTMLInputElement));

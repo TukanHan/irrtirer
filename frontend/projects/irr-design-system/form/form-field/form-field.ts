@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, ElementRef, input, viewChild } from '@angular/core';
 import { formFieldErrorsId } from 'irr-design-system/internal';
 
 /** Layout shared by form inputs: label, frame with affixes and placeholder around the projected control, and errors. */
@@ -11,7 +11,7 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
                 labelValue
             }}</label>
         }
-        <div class="ids-form-field-frame">
+        <div #frame class="ids-form-field-frame">
             <ng-content select="[idsPrefix]" />
             <div class="ids-form-field-control">
                 @if (isEmpty()) {
@@ -48,6 +48,9 @@ export class IdsFormField {
 
     /** Renders the projected `ids-error` elements below the frame. */
     public readonly showError = input.required<boolean>();
+
+    /** @internal The frame around the control, without the label and errors; overlays of the field attach to it. */
+    public readonly frame = viewChild.required<ElementRef<HTMLElement>>('frame');
 
     protected readonly errorsId = computed(() => formFieldErrorsId(this.id()));
 }
