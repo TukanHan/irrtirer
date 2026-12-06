@@ -2,7 +2,7 @@ import { Meta, StoryObj } from '@storybook/angular';
 
 interface TypographyStoryProps {
     phrase: string;
-    typography: 'heading-hero' | 'heading-hero-accent' | 'block-label' | 'block-label-sm';
+    typography: 'heading-hero' | 'block-label' | 'block-label-sm';
 }
 
 const meta: Meta<TypographyStoryProps> = {
@@ -17,7 +17,7 @@ const meta: Meta<TypographyStoryProps> = {
         },
         typography: {
             control: 'radio',
-            options: ['heading-hero', 'heading-hero-accent', 'block-label', 'block-label-sm'],
+            options: ['heading-hero', 'block-label', 'block-label-sm'],
             description: 'Styl typografii do wyświetlenia',
             table: {
                 category: 'Class',
@@ -46,13 +46,6 @@ export const Example: Story = {
 export const HeadingHero: StoryObj = {
     render: () => ({
         template: `<span class="heading-hero">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
-    }),
-    parameters: { controls: { disable: true } },
-};
-
-export const HeadingHeroAccent: StoryObj = {
-    render: () => ({
-        template: `<span class="heading-hero-accent">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
     }),
     parameters: { controls: { disable: true } },
 };

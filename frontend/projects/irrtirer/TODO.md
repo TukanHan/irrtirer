@@ -2,4 +2,4 @@
 
 Remove an item once done.
 
-- [ ] Remove the "About the author" section and everything tied to it
+- [ ] Give the theme toggle a third state that follows the browser's preference

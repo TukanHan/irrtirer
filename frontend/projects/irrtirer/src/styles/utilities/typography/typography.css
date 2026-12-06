@@ -2,10 +2,6 @@
     @apply text-2xl font-serif text-contrast-medium tracking-wider;
 }
 
-@utility heading-hero-accent {
-    @apply text-5xl font-serif text-accent tracking-wider;
-}
-
 @utility block-label {
     @apply text-sm font-sans text-contrast-high truncate;
 }

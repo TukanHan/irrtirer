@@ -47,11 +47,6 @@
         "header": "O projekcie",
         "content": "Wkrótce"
     },
-    "aboutAuthor": {
-        "header": "O autorze",
-        "itWas": "To byłem",
-        "me": "Ja"
-    },
     "tool": {
         "nav": {
             "projectSettings": "Ustawienia projektu",

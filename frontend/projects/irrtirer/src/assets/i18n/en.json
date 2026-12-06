@@ -47,11 +47,6 @@
         "header": "About project",
         "content": "Coming soon"
     },
-    "aboutAuthor": {
-        "header": "About author",
-        "itWas": "It was",
-        "me": "Me"
-    },
     "tool": {
         "nav": {
             "projectSettings": "Project settings",

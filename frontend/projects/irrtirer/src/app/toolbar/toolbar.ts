@@ -21,7 +21,6 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
         <ids-top-nav [ariaLabel]="'toolbar.navigation' | translate">
             <ids-flat-link link="/tool"> {{ 'toolbar.editor' | translate }} </ids-flat-link>
             <ids-flat-link link="/project"> {{ 'aboutProject.header' | translate }} </ids-flat-link>
-            <ids-flat-link link="/author"> {{ 'aboutAuthor.header' | translate }} </ids-flat-link>
         </ids-top-nav>
 
         <span class="flex-1"></span>
