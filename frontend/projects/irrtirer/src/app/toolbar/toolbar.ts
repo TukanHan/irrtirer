@@ -1,3 +1,4 @@
+import { UpperCasePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatRadioButton, MatRadioChange, MatRadioGroup } from '@angular/material/radio';
@@ -13,7 +14,7 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
 
 @Component({
     selector: 'app-toolbar',
-    imports: [IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsTopNav, IdsMenu, IdsMenuTrigger],
+    imports: [UpperCasePipe, IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsTopNav, IdsMenu, IdsMenuTrigger],
     template: `
         <span class="mr-8 text-xl font-medium tracking-wide text-(--ids-color-text-strong)">{{ 'title' | translate }}</span>
 
@@ -27,18 +28,24 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
 
         <ids-flat-link link="https://github.com/TukanHan/irrtirer" linkType="external">
             <ids-icon class="brand-icon" svg="github" />
-            {{ 'toolbar.github' | translate }}
+            {{ 'toolbar.sourceCode' | translate }}
         </ids-flat-link>
 
-        <ids-flat-link link="https://www.linkedin.com/" linkType="external">
+        <ids-flat-link link="https://tukanhan.github.io/irrtirer/storybook/" linkType="external">
+            <ids-icon class="brand-icon" svg="storybook" />
+            {{ 'toolbar.designSystem' | translate }}
+        </ids-flat-link>
+
+        <ids-flat-link link="https://www.linkedin.com/in/patrykzbiciak/" linkType="external">
             <ids-icon class="brand-icon" svg="linkedin" />
-            {{ 'toolbar.linkedin' | translate }}
+            {{ 'toolbar.author' | translate }}
         </ids-flat-link>
 
-        <span class="mx-1 h-5 w-px bg-(--ids-color-border-control)" aria-hidden="true"></span>
+        <span class="mx-1 h-5 w-px shrink-0 bg-(--ids-color-border-control-hover)" aria-hidden="true"></span>
 
         <ids-flat-button class="toolbar-item" [ariaLabel]="'toolbar.language' | translate" [idsMenuTriggerFor]="menu">
             <ids-icon class="icon-weight-300" name="translate" />
+            <span class="min-w-5">{{ selectedLanguage() | uppercase }}</span>
         </ids-flat-button>
 
         <ids-flat-button

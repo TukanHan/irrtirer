@@ -4,6 +4,7 @@ import { IdsIconRegistry } from 'irr-design-system/icon';
 const iconDictionary: Record<string, string> = {
     github: 'github-mark.svg',
     linkedin: 'linkedin-mark.svg',
+    storybook: 'storybook-mark.svg',
     pl: 'pl.svg',
     gb: 'gb.svg',
 };

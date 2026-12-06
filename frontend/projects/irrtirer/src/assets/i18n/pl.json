@@ -34,8 +34,9 @@
         },
         "editor": "Edytor",
         "navigation": "Nawigacja główna",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
+        "sourceCode": "Kod źródłowy",
+        "designSystem": "Design system",
+        "author": "Autor",
         "language": "Zmień język",
         "theme": {
             "toLight": "Włącz jasny motyw",

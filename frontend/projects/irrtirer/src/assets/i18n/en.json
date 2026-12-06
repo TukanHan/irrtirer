@@ -34,8 +34,9 @@
         },
         "editor": "Editor",
         "navigation": "Main navigation",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
+        "sourceCode": "Source code",
+        "designSystem": "Design system",
+        "author": "Author",
         "language": "Change language",
         "theme": {
             "toLight": "Switch to light mode",
