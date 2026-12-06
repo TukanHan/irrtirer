@@ -41,6 +41,7 @@
 
     --ids-color-overlay: light-dark(var(--ids-palette-gray-90), var(--ids-palette-white));
     --ids-color-border: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix), transparent);
+    --ids-color-border-subtle: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix) * 0.5), transparent);
     --ids-color-border-hover: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix-hover), transparent);
     --ids-color-border-control: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) - 3%), transparent);
     --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
