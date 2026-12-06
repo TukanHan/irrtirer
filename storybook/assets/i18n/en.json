@@ -34,22 +34,19 @@
         },
         "editor": "Editor",
         "navigation": "Main navigation",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
+        "sourceCode": "Source code",
+        "designSystem": "Design system",
+        "author": "Author",
         "language": "Change language",
         "theme": {
             "toLight": "Switch to light mode",
-            "toDark": "Switch to dark mode"
+            "toDark": "Switch to dark mode",
+            "toSystem": "Follow the system theme"
         }
     },
     "aboutProject": {
         "header": "About project",
         "content": "Coming soon"
-    },
-    "aboutAuthor": {
-        "header": "About author",
-        "itWas": "It was",
-        "me": "Me"
     },
     "tool": {
         "nav": {

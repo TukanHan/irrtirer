@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-vtgMY1y5.js";var t;function init_ids_type_label(){return(init_ids_type_label=e((()=>{t=`.ids-type-label{font-family:var(--ids-font-family);font-size:var(--ids-font-size-sm);font-weight:var(--ids-font-weight-medium);line-height:var(--ids-line-height-sm);letter-spacing:var(--ids-letter-spacing-sm)}`})))()}export{init_ids_type_label as n,t};

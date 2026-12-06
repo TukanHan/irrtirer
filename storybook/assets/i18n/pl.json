@@ -34,22 +34,19 @@
         },
         "editor": "Edytor",
         "navigation": "Nawigacja główna",
-        "github": "GitHub",
-        "linkedin": "LinkedIn",
+        "sourceCode": "Kod źródłowy",
+        "designSystem": "Design system",
+        "author": "Autor",
         "language": "Zmień język",
         "theme": {
             "toLight": "Włącz jasny motyw",
-            "toDark": "Włącz ciemny motyw"
+            "toDark": "Włącz ciemny motyw",
+            "toSystem": "Dopasuj motyw do systemu"
         }
     },
     "aboutProject": {
         "header": "O projekcie",
         "content": "Wkrótce"
-    },
-    "aboutAuthor": {
-        "header": "O autorze",
-        "itWas": "To byłem",
-        "me": "Ja"
     },
     "tool": {
         "nav": {
