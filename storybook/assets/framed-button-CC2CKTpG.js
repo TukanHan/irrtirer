@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-vtgMY1y5.js";import{C as t,F as n,H as r,J as i,S as a,_ as o,c as s,fr as c,g as l,u,vr as d}from"./core-Bscrxche.js";import{i as f,n as p,r as m,t as h}from"./native-control-host-DOX5MC9f.js";import{n as g,t as _}from"./ids-focus-ring-DpoLJ_21.js";import{n as v,t as y}from"./ids-type-label-CDHssqY_.js";var b;function init_framed_button(){return(init_framed_button=e((()=>{b=`:host{--ids-action-border-width:var(--ids-border-width);--ids-action-border-color:var(--ids-color-border-control);--ids-action-border-color-hover:var(--ids-color-border-control-hover);--ids-action-fill:var(--ids-color-surface-field);--ids-action-focus-ring-inset:calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)))}:host([data-variant=accent]),:host([data-variant=danger]){--ids-action-border-color:transparent;--ids-action-border-color-hover:transparent;--ids-action-color:var(--ids-color-on-accent);--ids-action-color-hover:var(--ids-color-on-accent)}:host([data-variant=accent]){--ids-action-fill:var(--ids-color-accent-fill)}:host([data-variant=danger]){--ids-action-fill:var(--ids-color-danger-fill);--ids-focus-ring-color:var(--ids-color-danger);--ids-focus-ring-bloom:var(--ids-bloom-danger)}`})))()}var x;function init_framed_button$1(){return(init_framed_button$1=e((()=>{d(),f(),g(),v(),init_framed_button(),l(),p(),x=class IdsFramedButton{clicked=a();disabled=o(!1,{transform:u});variant=o(`neutral`);type=o(`button`);ariaLabel=o(``);nativeControl=t.required(`control`);static propDecorators={clicked:[{type:i,args:[`clicked`]}],disabled:[{type:r,args:[{isSignal:!0,alias:`disabled`,required:!1,transform:void 0}]}],variant:[{type:r,args:[{isSignal:!0,alias:`variant`,required:!1,transform:void 0}]}],type:[{type:r,args:[{isSignal:!0,alias:`type`,required:!1,transform:void 0}]}],ariaLabel:[{type:r,args:[{isSignal:!0,alias:`ariaLabel`,required:!1,transform:void 0}]}],nativeControl:[{type:s,args:[`control`,{isSignal:!0}]}]}},x=c([n({selector:`ids-framed-button`,providers:[{provide:h,useExisting:x}],host:{"[attr.data-variant]":`variant()`},template:`
+        <button
+            #control
+            class="ids-action ids-focus-ring ids-type-label"
+            [disabled]="disabled()"
+            [type]="type()"
+            [attr.aria-label]="ariaLabel() || null"
+            (click)="clicked.emit($event)"
+        >
+            <ng-content />
+        </button>
+    `,styles:[m,_,y,b]})],x)})))()}export{init_framed_button$1 as n,x as t};

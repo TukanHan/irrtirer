@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-vtgMY1y5.js";import{In as t,Ln as n,Rn as r,zn as i}from"./core-Bscrxche.js";function filter(e,n){return i(function(r,i){var a=0;r.subscribe(t(i,function(t){return e.call(n,t,a++)&&i.next(t)}))})}function init_filter(){return(init_filter=e((()=>{r(),n()})))()}export{init_filter as n,filter as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-vtgMY1y5.js";import{fr as t,g as n,nt as r,vr as i}from"./core-Bscrxche.js";var a;function init_identity_counter(){return(init_identity_counter=e((()=>{i(),n(),a=class IdentityCounter{counter=0;getNextIdNumber(){return this.counter+=1,this.counter}},a=t([r()],a)})))()}export{init_identity_counter as n,a as t};

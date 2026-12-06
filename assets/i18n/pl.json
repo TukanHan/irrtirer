@@ -11,8 +11,16 @@
         "yes": "Tak",
         "ok": "Ok",
         "cm": "cm",
+        "cm2": "cm²",
+        "degree": "°",
         "warning": "Uwaga",
         "fieldRequired": "Pole wymagane",
+        "validation": {
+            "min": "Wartość musi wynosić co najmniej {{min}}",
+            "max": "Wartość nie może przekraczać {{max}}",
+            "range": "Wartość musi być w przedziale od {{min}} do {{max}}",
+            "integer": "Wartość musi być liczbą całkowitą"
+        },
         "nextElements": "Następne",
         "previousElements": "Poprzednie",
         "expand": "Rozwiń",
@@ -24,7 +32,11 @@
             "polish": "Polski",
             "english": "Angielski"
         },
+        "editor": "Edytor",
+        "navigation": "Nawigacja główna",
         "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "language": "Zmień język",
         "theme": {
             "toLight": "Włącz jasny motyw",
             "toDark": "Włącz ciemny motyw"
@@ -89,8 +101,6 @@
                 "maxRadius": "Maksymalny promień",
                 "minRadius": "Minimalny promień",
                 "count": "Ilość",
-                "radiusTooSmall": "Promień zbyt mały",
-                "radiusTooLarge": "Promień zbyt duży",
                 "maxRadiusLargerThanMin": "Minimalny promień jest większy niż maksymalny",
                 "tilesSeriesGenerated": "Seria kafelków wygenerowana",
                 "cannotNowOverrideOtherTilesSet": "Nie można teraz nadpisać innego tego zestawu kafelków",
@@ -150,12 +160,11 @@
                 "tileColorMismatch": "Kara za niepasujący kolor",
                 "tileColorMismatchHint": "Ocena za rozbieżność między kolorem kafelka, a obrazkiem. Służy do utrzymania prawidłowego koloru mozaiki. [Sugerowana ujemna]",
                 "errorOnSectorMeshRequesting": "Wystąpił problem z pobraniem siatki triangulacji",
-                "valueToSmall": "Wartość musi wynosić co najmniej 0.01",
-                "sectionMinAngleOutOfRange": "Wartość musi być się w przedziale od 10 do 90",
-                "valueCannotBeNegative": "Wartość nie może być ujemna"
+                "minRadiusAboveMax": "Minimalny promień jest większy niż maksymalny"
             },
             "sectorContour": {
                 "sectorName": "Nazwa sektora",
+                "sectorNamePlaceholder": "np. Ramka",
                 "addSectorVertices": "Dodaj wierzchołki sektora",
                 "sectorColor": "Kolor sektora",
                 "nameRequired": "Sektor musi mieć nazwę.",

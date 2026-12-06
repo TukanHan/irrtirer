@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-vtgMY1y5.js";import{an as t,g as n}from"./core-Bscrxche.js";var r;function init_overlay_anchor_host(){return(init_overlay_anchor_host=e((()=>{n(),r=new t(`IdsOverlayAnchorHost`)})))()}export{init_overlay_anchor_host as n,r as t};
