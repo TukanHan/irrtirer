@@ -19,7 +19,7 @@ Every state of a component must be reachable from the Storybook UI, without runn
 
 The project is small, so docs stay lightweight:
 
-- No MDX pages. Documentation comes from autodocs (`tags: ['autodocs']`).
+- Components get no MDX pages; their documentation comes from autodocs (`tags: ['autodocs']`).
 - One story per component: `Default`, a playground with all controls.
 - Add another story only for a state the controls cannot reach, or a `States` story (below) where the library's rules ask for one (ids: `docs/state-matrix`).
 - The code snippet under the story should show real usage for the chosen args. Build the `render` template with `elem()` from `storybook-doc/template-builder`: hard-code values with `withInput` (pass the component default to omit it), bind only what must stay live (`withBinding`), keep `Playground` args out of the bindings.
