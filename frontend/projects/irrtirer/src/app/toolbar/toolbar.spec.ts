@@ -12,7 +12,7 @@ describe('Toolbar', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [Toolbar],
-            providers: [provideRouter([]), provideTranslateService({}), provideMockStore()],
+            providers: [provideRouter([]), provideTranslateService({}), provideMockStore({ initialState: { userPreferences: {} } })],
         }).compileComponents();
 
         fixture = TestBed.createComponent(Toolbar);

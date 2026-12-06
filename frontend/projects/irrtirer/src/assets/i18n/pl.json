@@ -40,7 +40,8 @@
         "language": "Zmień język",
         "theme": {
             "toLight": "Włącz jasny motyw",
-            "toDark": "Włącz ciemny motyw"
+            "toDark": "Włącz ciemny motyw",
+            "toSystem": "Dopasuj motyw do systemu"
         }
     },
     "aboutProject": {

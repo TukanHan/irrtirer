@@ -17,6 +17,7 @@ describe('Tool', () => {
             tilesSets: [],
             sectors: [],
         },
+        userPreferences: {},
     };
 
     beforeEach(async () => {

@@ -1,6 +1,6 @@
 import { UpperCasePipe } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatRadioButton, MatRadioChange, MatRadioGroup } from '@angular/material/radio';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -8,9 +8,15 @@ import { IdsFlatButton, IdsFlatLink } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuTrigger } from 'irr-design-system/menu';
 import { IdsTopNav } from 'irr-design-system/top-nav';
-import { ThemeMode } from '../core/models/user-preferences.interface';
+import { ThemePreference } from '../core/models/user-preferences.interface';
 import { ThemeSwitcher } from '../core/services/theme-switcher/theme-switcher';
 import { UserPreferencesActions } from '../core/state/user-preferences/user-preferences.actions';
+
+const themeOptions: { preference: ThemePreference; icon: string; switchLabel: string }[] = [
+    { preference: 'dark', icon: 'dark_mode', switchLabel: 'toolbar.theme.toDark' },
+    { preference: 'light', icon: 'light_mode', switchLabel: 'toolbar.theme.toLight' },
+    { preference: 'system', icon: 'contrast', switchLabel: 'toolbar.theme.toSystem' },
+];
 
 @Component({
     selector: 'app-toolbar',
@@ -47,12 +53,8 @@ import { UserPreferencesActions } from '../core/state/user-preferences/user-pref
             <span class="min-w-5">{{ selectedLanguage() | uppercase }}</span>
         </ids-flat-button>
 
-        <ids-flat-button
-            class="toolbar-item"
-            [ariaLabel]="(themeMode() === 'dark' ? 'toolbar.theme.toLight' : 'toolbar.theme.toDark') | translate"
-            (clicked)="toggleTheme()"
-        >
-            <ids-icon class="icon-weight-300" [name]="themeMode() === 'dark' ? 'dark_mode' : 'light_mode'" />
+        <ids-flat-button class="toolbar-item" [ariaLabel]="nextTheme().switchLabel | translate" (clicked)="toggleTheme()">
+            <ids-icon class="icon-weight-300" [name]="currentTheme().icon" />
         </ids-flat-button>
 
         <ids-menu #menu panelClass="[--ids-menu-padding:0.5rem_1rem]">
@@ -81,7 +83,11 @@ export class Toolbar implements OnInit {
 
     protected readonly selectedLanguage = signal<string>(this.translate.getCurrentLang() ?? 'pl');
 
-    protected readonly themeMode = toSignal<ThemeMode>(this.themeSwitcher.theme$);
+    private readonly themeIndex = computed(() => themeOptions.findIndex((option) => option.preference === this.themeSwitcher.preference()));
+
+    protected readonly currentTheme = computed(() => themeOptions[this.themeIndex()]);
+
+    protected readonly nextTheme = computed(() => themeOptions[(this.themeIndex() + 1) % themeOptions.length]);
 
     public ngOnInit(): void {
         this.translate.onLangChange
@@ -95,7 +101,6 @@ export class Toolbar implements OnInit {
     }
 
     protected toggleTheme(): void {
-        const nextState = this.themeMode() === 'dark' ? 'light' : 'dark';
-        this.themeSwitcher.changeTheme(nextState);
+        this.themeSwitcher.changePreference(this.nextTheme().preference);
     }
 }

@@ -1,5 +1,4 @@
 import { computed, inject, Service } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { IActiveCanvas, Viewport } from 'active-canvas';
 import { saveAs } from '../core/helpers/download-helper';
@@ -7,7 +6,6 @@ import { ImageHelper } from '../core/helpers/image-helper';
 import { Size } from '../core/models/math/size.interface';
 import { Vector } from '../core/models/math/vector.model';
 import { MosaicConfig } from '../core/models/mosaic-project.model';
-import { ThemeMode } from '../core/models/user-preferences.interface';
 import { ThemeSwitcher } from '../core/services/theme-switcher/theme-switcher';
 import { ImageObject } from '../shared/canvas-objects/image-object';
 import { SnapshotOptionsDialog } from './snapshot-options-dialog/snapshot-options-dialog';
@@ -17,7 +15,7 @@ import { SnapshotOptions } from './snapshot-options-dialog/snapshot-options.inte
 export class CanvasToolkit {
     private readonly matDialog = inject(MatDialog);
 
-    private readonly themeMode = toSignal<ThemeMode>(inject(ThemeSwitcher).theme$);
+    private readonly themeMode = inject(ThemeSwitcher).theme;
 
     public readonly canvasGridColor = computed<string>(() => (this.themeMode() === 'dark' ? '#3f3f3f' : '#d0d0d0'));
 

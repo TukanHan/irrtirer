@@ -7,4 +7,4 @@ export const selectUserPreferences = createFeatureSelector<UserPreferences>('use
 
 export const selectUserLang = createSelector(selectUserPreferences, (state: UserPreferences) => state.lang);
 
-export const selectThemeMode = createSelector(selectUserPreferences, (state: UserPreferences) => state.theme);
+export const selectThemePreference = createSelector(selectUserPreferences, (state: UserPreferences) => state.theme);
