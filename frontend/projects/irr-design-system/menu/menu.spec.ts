@@ -74,6 +74,13 @@ describe('IdsMenu', () => {
         await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
     });
 
+    it('marks the panel with the side of the trigger it opens on', async () => {
+        await openMenu(threeItems);
+
+        // Purely visual: the side only steers the direction the panel unrolls in.
+        expect(screen.getByRole('menu').dataset['side']).toBe('bottom');
+    });
+
     it('closes when an item is clicked and returns focus to the trigger', async () => {
         const user = await openMenu(threeItems);
 
@@ -81,5 +88,16 @@ describe('IdsMenu', () => {
 
         expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open' }));
         await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    });
+
+    it('marks the trigger collapsed by the time focus returns to it', async () => {
+        const user = await openMenu(threeItems);
+        const trigger = screen.getByRole('button', { name: 'Open' });
+        let expandedOnFocus: string | null = null;
+        trigger.addEventListener('focus', () => (expandedOnFocus = trigger.getAttribute('aria-expanded')));
+
+        await user.keyboard('{Escape}');
+
+        expect(expandedOnFocus).toBe('false');
     });
 });

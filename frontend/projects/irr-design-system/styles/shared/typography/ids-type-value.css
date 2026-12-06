@@ -1,0 +1,7 @@
+.ids-type-value {
+    font-family: var(--ids-font-family);
+    font-size: var(--ids-font-size-base);
+    font-weight: var(--ids-font-weight-regular);
+    line-height: var(--ids-line-height-base);
+    letter-spacing: 0;
+}

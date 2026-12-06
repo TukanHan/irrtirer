@@ -106,11 +106,7 @@ export const States: Story = {
     },
     render: () => ({
         props: {
-            // The story runs at `/`, so a link to `/` is the current page.
-            sections: [
-                { name: 'default', link: '/lorem' },
-                { name: 'current', link: '/' },
-            ],
+            sections: [{ name: 'default', link: '/lorem' }],
             states: ['rest', 'hover', 'focus-visible', 'active'],
         },
         template: `

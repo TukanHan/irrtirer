@@ -3,55 +3,108 @@
 
     --ids-palette-white: #ffffff;
     --ids-palette-black: #000000;
-    --ids-palette-gray-5: #f2f2f2;
-    --ids-palette-gray-10: #e6e6e6;
-    --ids-palette-gray-15: #d9d9d9;
-    --ids-palette-gray-20: #cccccc;
-    --ids-palette-gray-30: #b3b3b3;
-    --ids-palette-gray-65: #595959;
-    --ids-palette-gray-75: #404040;
-    --ids-palette-gray-80: #333333;
-    --ids-palette-gray-85: #262626;
-    --ids-palette-gray-90: #1a1a1a;
-    --ids-palette-blue-40: #2592ff;
-    --ids-palette-blue-60: #026ad1;
-    --ids-palette-orange-40: #ffa825;
-    --ids-palette-orange-60: #d58100;
-    --ids-palette-red-40: #ff302b;
+    --ids-palette-gray-3: #f7f8fa;
+    --ids-palette-gray-6: #eef1f5;
+    --ids-palette-gray-9: #e8eaed;
+    --ids-palette-gray-41: #8f959d;
+    --ids-palette-gray-59: #5f6673;
+    --ids-palette-gray-77: #38393b;
+    --ids-palette-gray-81: #2b2e33;
+    --ids-palette-gray-84: #25282c;
+    --ids-palette-gray-87: #1e2023;
+    --ids-palette-gray-90: #16181d;
+    --ids-palette-gray-92: #141518;
+    --ids-palette-neutral-80: #313131;
+    --ids-palette-neutral-84: #292929;
+    --ids-palette-blue-62: oklch(0.62 0.205 260);
+    --ids-palette-blue-55: oklch(0.55 0.18 260);
+    --ids-palette-red-62: oklch(0.62 0.205 27);
+    --ids-palette-red-55: oklch(0.55 0.18 27);
+}
 
-    --ids-color-surface-control: light-dark(var(--ids-palette-gray-5), var(--ids-palette-gray-90));
-    --ids-color-surface-field: light-dark(var(--ids-palette-gray-10), var(--ids-palette-gray-80));
-    --ids-color-surface-panel: light-dark(var(--ids-palette-gray-5), var(--ids-palette-gray-85));
-    --ids-color-surface-floating: light-dark(var(--ids-palette-gray-20), var(--ids-palette-gray-75));
-
-    --ids-color-border: light-dark(var(--ids-palette-gray-20), var(--ids-palette-gray-80));
-    --ids-color-border-field: light-dark(var(--ids-palette-gray-20), var(--ids-palette-gray-75));
-    --ids-color-border-panel: light-dark(var(--ids-palette-gray-15), var(--ids-palette-gray-80));
+/* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
+:root,
+[data-theme] {
+    --ids-color-surface-base: light-dark(var(--ids-palette-gray-6), var(--ids-palette-gray-87));
+    --ids-color-surface-raised: light-dark(var(--ids-palette-white), var(--ids-palette-gray-84));
+    --ids-color-surface-field: light-dark(var(--ids-palette-gray-3), var(--ids-palette-gray-81));
+    --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-gray-77));
+    --ids-color-surface-content: light-dark(var(--ids-palette-gray-3), var(--ids-palette-gray-92));
+    --ids-color-surface-bar: light-dark(var(--ids-palette-gray-3), var(--ids-palette-neutral-84));
+    --ids-color-surface-rail: light-dark(var(--ids-palette-white), var(--ids-palette-neutral-80));
 
     --ids-color-text-strong: light-dark(var(--ids-palette-black), var(--ids-palette-white));
-    --ids-color-text: light-dark(var(--ids-palette-gray-85), var(--ids-palette-gray-10));
-    --ids-color-text-secondary: light-dark(var(--ids-palette-gray-80), var(--ids-palette-gray-20));
-    --ids-color-text-muted: light-dark(var(--ids-palette-gray-65), var(--ids-palette-gray-30));
-    --ids-color-text-highlight: light-dark(var(--ids-palette-gray-85), var(--ids-palette-blue-40));
-    --ids-color-text-danger: var(--ids-palette-red-40);
+    --ids-color-text: light-dark(var(--ids-palette-gray-90), var(--ids-palette-gray-9));
+    --ids-color-text-muted: light-dark(var(--ids-palette-gray-59), var(--ids-palette-gray-41));
+    --ids-color-text-secondary: color-mix(in oklab, var(--ids-color-text) 40%, var(--ids-color-text-muted));
 
-    --ids-color-accent: light-dark(var(--ids-palette-orange-40), var(--ids-palette-orange-60));
-    --ids-color-highlight: light-dark(var(--ids-palette-blue-40), var(--ids-palette-blue-60));
-    --ids-color-danger: var(--ids-palette-red-40);
+    --ids-color-overlay: light-dark(var(--ids-palette-gray-90), var(--ids-palette-white));
+    --ids-color-border: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix), transparent);
+    --ids-color-border-hover: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix-hover), transparent);
+    --ids-color-border-control: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
+    --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 22%), transparent);
 
-    --ids-color-overlay: light-dark(var(--ids-palette-black), var(--ids-palette-white));
-    --ids-color-shadow: var(--ids-palette-black);
+    --ids-color-accent: light-dark(var(--ids-palette-blue-55), var(--ids-palette-blue-62));
+    --ids-color-accent-fill: light-dark(var(--ids-color-accent), color-mix(in srgb, var(--ids-color-accent) 75%, var(--ids-color-surface-field)));
+    --ids-color-on-accent: var(--ids-palette-white);
+    --ids-color-danger: light-dark(var(--ids-palette-red-55), var(--ids-palette-red-62));
+    --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 50%, var(--ids-color-surface-field)));
 
+    --ids-color-indicator: var(--ids-color-accent);
+    --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-accent) 14%, transparent);
+    --ids-color-selected: var(--ids-color-accent);
+    --ids-color-on-selected: var(--ids-color-on-accent);
+
+    --ids-color-shadow: light-dark(var(--ids-palette-gray-90), var(--ids-palette-black));
+    --ids-color-scrim: color-mix(in srgb, light-dark(var(--ids-palette-gray-90), var(--ids-palette-black)) 45%, transparent);
+
+    --ids-color-accent-bright: color-mix(in srgb, var(--ids-color-accent), var(--ids-palette-white) 45%);
+    --ids-gradient-extraordinary: var(--ids-color-accent), var(--ids-color-accent-bright), var(--ids-color-accent);
+
+    --ids-overlay-hover: 0.06;
+    --ids-overlay-press: 0.1;
+    --ids-press-scale: 0.97;
+    --ids-press-transform: scale(var(--ids-press-scale));
+    --ids-opacity-disabled: 0.45;
+
+    --ids-color-focus: var(--ids-color-accent);
+    --ids-focus-ring-width: 2px;
+    --ids-focus-ring-offset: 2px;
+
+    --ids-light-line-width: 1px;
+    --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
+    --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
+    --ids-bloom-indicator: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-indicator) 55%, transparent));
+    --ids-glow-indicator-icon: 0 0 10px color-mix(in srgb, var(--ids-color-indicator) 80%, transparent);
+
+    --ids-border-mix: 5%;
+    --ids-border-mix-hover: 14%;
+    --ids-shadow-strength: 0.7;
+    --ids-shadow-raised:
+        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
+        0 6px 16px color-mix(in srgb, var(--ids-color-shadow) calc(25% * var(--ids-shadow-strength)), transparent);
+    --ids-shadow-floating:
+        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent),
+        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent);
+    --ids-blur-floating: 8px;
+
+    --ids-radius-none: 0;
+    --ids-radius-sm: 4px;
+    --ids-radius-md: 8px;
+    --ids-radius-full: 9999px;
+    --ids-border-width: 1px;
+
+    --ids-font-family: 'Roboto', system-ui, sans-serif;
     --ids-font-size-xs: 0.75rem;
     --ids-font-size-sm: 0.875rem;
     --ids-font-size-base: 1rem;
-    --ids-font-size-lg: 1.125rem;
-    --ids-font-size-xl: 1.25rem;
+    --ids-font-weight-regular: 400;
+    --ids-font-weight-medium: 500;
     --ids-line-height-xs: calc(1 / 0.75);
     --ids-line-height-sm: calc(1.25 / 0.875);
     --ids-line-height-base: 1.5;
-    --ids-line-height-lg: calc(1.75 / 1.125);
-    --ids-line-height-xl: calc(1.75 / 1.25);
+    --ids-letter-spacing-sm: 0.01em;
+    --ids-letter-spacing-md: 0.02em;
 
     --ids-space-2xs: 0.125rem;
     --ids-space-xs: 0.25rem;
@@ -60,16 +113,16 @@
     --ids-space-lg: 1rem;
     --ids-space-xl: 1.5rem;
     --ids-space-2xl: 2rem;
+    --ids-size-control: 2.25rem;
 
-    --ids-radius-none: 0;
-    --ids-radius-md: 6px;
-    --ids-radius-full: 9999px;
-
-    --ids-border-width: 1px;
-
-    --ids-shadow-strength-faint: 20%;
-    --ids-shadow-strength-subtle: 40%;
-    --ids-shadow-strength-strong: 60%;
+    --ids-duration-base: 200ms;
+    --ids-duration-exit: 140ms;
+    --ids-duration-press: 100ms;
+    --ids-duration-layer: 220ms;
+    --ids-duration-layer-exit: 120ms;
+    --ids-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ids-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ids-easing-fade: linear;
 }
 
 [data-theme='dark'] {
@@ -79,7 +132,18 @@
 [data-theme='light'] {
     color-scheme: light;
 
-    --ids-shadow-strength-faint: 10%;
-    --ids-shadow-strength-subtle: 20%;
-    --ids-shadow-strength-strong: 30%;
+    --ids-overlay-hover: 0.05;
+    --ids-overlay-press: 0.09;
+    --ids-border-mix: 12%;
+    --ids-border-mix-hover: 28%;
+    --ids-shadow-strength: 1;
+    --ids-shadow-raised:
+        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
+        0 4px 12px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
+    --ids-shadow-floating:
+        0 2px 4px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
+        0 12px 28px color-mix(in srgb, var(--ids-color-shadow) calc(12% * var(--ids-shadow-strength)), transparent);
+
+    --ids-light-line-width: 2px;
+    --ids-glow-indicator-icon: none;
 }

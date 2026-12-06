@@ -1,6 +1,22 @@
 :host {
-    display: block;
-    color: var(--ids-color-text-danger);
-    font-size: var(--ids-font-size-xs);
-    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--ids-space-xs);
+    color: var(--ids-color-danger);
+
+    .ids-error-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .ids-error-more {
+        display: inline-flex;
+        flex-shrink: 0;
+        border-radius: 50%;
+        --ids-focus-ring-color: var(--ids-color-danger);
+        --ids-focus-ring-bloom: var(--ids-bloom-danger);
+    }
 }

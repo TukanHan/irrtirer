@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, ElementRef, input, viewChild } from '@angular/core';
 import { formFieldErrorsId } from 'irr-design-system/internal';
 
 /** Layout shared by form inputs: label, frame with affixes and placeholder around the projected control, and errors. */
@@ -7,13 +7,15 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
     template: `
         @let labelValue = label();
         @if (labelValue) {
-            <label class="ids-form-field-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{ labelValue }}</label>
+            <label class="ids-form-field-label ids-type-field-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{
+                labelValue
+            }}</label>
         }
-        <div class="ids-form-field-frame">
+        <div #frame class="ids-form-field-frame">
             <ng-content select="[idsPrefix]" />
             <div class="ids-form-field-control">
                 @if (isEmpty()) {
-                    <span class="ids-form-field-placeholder">{{ placeholder() }}</span>
+                    <span class="ids-form-field-placeholder ids-type-value">{{ placeholder() }}</span>
                 }
                 <span class="ids-form-field-input"><ng-content /></span>
             </div>
@@ -26,7 +28,7 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
             </div>
         }
     `,
-    styleUrl: './form-field.css',
+    styleUrls: ['../../styles/shared/typography/ids-type-field-label.css', '../../styles/shared/typography/ids-type-value.css', './form-field.css'],
 })
 export class IdsFormField {
     /** Text above the frame; not rendered when empty. */
@@ -46,6 +48,9 @@ export class IdsFormField {
 
     /** Renders the projected `ids-error` elements below the frame. */
     public readonly showError = input.required<boolean>();
+
+    /** @internal The frame around the control, without the label and errors; overlays of the field attach to it. */
+    public readonly frame = viewChild.required<ElementRef<HTMLElement>>('frame');
 
     protected readonly errorsId = computed(() => formFieldErrorsId(this.id()));
 }

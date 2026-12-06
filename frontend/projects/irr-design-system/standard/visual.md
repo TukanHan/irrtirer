@@ -1,0 +1,112 @@
+# Visual
+
+How components look. Direction: quiet, crafted controls; light is a rare channel that carries meaning. Dark is the native theme.
+
+## archetype-recipe · MUST
+
+Every component belongs to one archetype and takes its recipe; it gets no look of its own. A composite (e.g. combobox: field + floating layer + items) combines archetypes without a new recipe. Content primitives (icon) have no archetype and inherit their color.
+
+| Archetype      | Members                                              | Recipe                                                                                                                                                                                   |
+| -------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Action         | framed button, borderless button (text or icon only) | Form (framed, borderless) and variant (neutral, accent, danger) are separate axes. Borderless is neutral only. Framed accent and danger are filled, without a border.                    |
+| Field          | text input, select, textarea                         | Field surface, label above.                                                                                                                                                              |
+| Value control  | checkbox, radio, switch, slider                      | Small indicator next to its label; the checked or filled part takes the accent fill.                                                                                                     |
+| Item in group  | nav items, menu items, options, tabs, list rows      | No border. In a group with a current or selected state, the others rest muted and the group indicator marks the current one; without such a state (menu), items rest at full text color. |
+| Floating layer | menu, tooltip, hover card, dialog, toast             | Glass and a clear shadow; emerges from its trigger (toast: from its screen edge).                                                                                                        |
+| Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                                       |
+
+**Check (review):** each component takes its archetype's recipe, included or through a composed component (`styles/shared-recipes`); no component-specific colors, borders or effects beyond the recipe's knobs.
+
+## channel-meaning · MUST
+
+Each visual channel has one meaning across the library. This is how the states of `states/state-model` look:
+
+| State                                       | Channel                                                                                              |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `:hover`                                    | Neutral: overlay, brighter border or fill; muted text may brighten.                                  |
+| `:active`                                   | Slight shrink of the whole control; an overlay, where there is one, strengthens.                     |
+| `:focus-visible`                            | Accent light (`visual/focus-light`).                                                                 |
+| `current`, selected                         | Group indicator: a sliding accent line in horizontal groups, an accent-tinted fill in vertical ones. |
+| `invalid`                                   | The light turns red: a faint red line at rest, full on focus.                                        |
+| `open`                                      | Motion: the chevron rotates.                                                                         |
+| `disabled`                                  | Fade (opacity).                                                                                      |
+| Extraordinary (e.g. a long process running) | An arc of light travelling along the border; never an interaction state.                             |
+
+**Check (review):** state selectors change only their own channel; the `States` story (`docs/state-matrix`).
+
+## focus-light · MUST
+
+Focus is signalled by color: an accent light (red in the danger variant) on the element's outline. Its shape follows the archetype:
+
+- **Framed or filled form, value control:** a ring around the shape (slider: around the thumb), offset from it.
+- **Borderless form (borderless action, item):** the same ring on the edge of the hover surface, drawn inside.
+- **Field:** a line along the bottom; the field border stays unchanged.
+
+**Check (review):** focus styles of each archetype's recipe; keyboard walk-through in Storybook.
+
+## cursor · MUST
+
+Interactive elements use `cursor: pointer`; disabled ones use `cursor: default`.
+
+**Check (review):** grep `cursor:`.
+
+## accent-budget · MUST
+
+At rest, the accent appears only in:
+
+- the primary action (one per view),
+- the current or selected indicator,
+- checked or filled values.
+
+Hover only strengthens it. Text is not accent-colored at rest. The danger color marks only errors and destructive actions. Content colors (e.g. canvas sectors) stay outside the UI palette.
+
+**Check (review):** grep component styles for accent tokens outside these states.
+
+## accent-oklch · MUST
+
+Within a theme, all accent primitives share OKLCH lightness and chroma and differ only in hue. A new accent takes the theme's lightness and chroma and its own hue.
+
+**Check (review):** accent primitives in the theme file are written in `oklch()` with the same L and C per theme.
+
+## depth · MUST
+
+Surface levels differ by lightness (in the dark theme, higher is lighter) and a hairline border. A shadow means "floats over content": subtle for surfaces over the workspace, clear for floating layers; nested elements get none. Glass is reserved for floating layers.
+
+**Check (review):** grep component styles for shadow and `backdrop-filter` outside surface and floating-layer recipes.
+
+## shape · SHOULD
+
+- Actions and items in horizontal groups: pill.
+- Everything else (fields, surfaces, floating layers, items in vertical groups): one shared medium radius, also when nested.
+- A surface docked to a window edge (rail, bar) has no radius and its hairline only on the inner edge.
+
+**Check (review):** grep `border-radius` for tokens other than the pill and medium radius.
+
+## glow · MUST
+
+Glow sits on a line or on the text or icon itself, never as a halo around a box.
+
+**Check (review):** grep `box-shadow` with a colored spread around boxes.
+
+## motion · MUST
+
+- Fades (color, overlay, light) are linear; movement (press, indicator, chevron, layers) decelerates. An element that leaves accelerates instead. No springiness or overshoot.
+- Light fades in and out, never jumps.
+- What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
+- The group indicator moves only when the user switches items, not on first render or layout change.
+- Floating layers unroll from their trigger side and leave the same way, without scaling.
+- Looping motion (pulse, rotation, shimmer) is reserved for extraordinary and loading states.
+
+**Check (review):** grep `transition` and `animation` for easings and durations outside motion tokens and for `infinite`; review transitions in Storybook.
+
+## reduced-motion · MUST
+
+Under `prefers-reduced-motion: reduce`, only opacity and lightness changes remain.
+
+**Check (review):** every component with movement or looping animation has a `prefers-reduced-motion` block.
+
+## theme-translation · SHOULD
+
+The light theme translates the dark one rather than inverting it: light becomes solid color (thicker lines, bloom turns into a soft colored shadow) and each theme's values are chosen independently in the semantic layer. The workspace stays dark in both themes.
+
+**Check (review):** compare both themes in the `States` stories.

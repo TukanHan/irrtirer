@@ -1,8 +1,74 @@
 :host {
     display: block;
 
-    .input {
+    .ids-number-input-control {
         width: 100%;
         outline: none;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            appearance: none;
+            margin: 0;
+        }
+    }
+
+    /* Quiet at rest: the arrows brighten with the field, then with the arrow under the pointer. */
+    .ids-number-input-stepper {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        align-self: stretch;
+        /* Flush with the frame edge: cancels the frame's inline padding. */
+        margin-inline-end: calc(-1 * var(--ids-space-md));
+    }
+
+    .ids-number-input-step {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 1.75rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+        color: var(--ids-color-text-muted);
+        font-size: 1rem;
+        line-height: 1;
+        --ids-icon-weight: 300;
+        cursor: pointer;
+        transition-property: color, background-color;
+        transition-duration: var(--ids-duration-base);
+        transition-timing-function: var(--ids-easing-fade);
+
+        /* The plates follow the frame's rounded corners. */
+        &:first-child {
+            border-start-end-radius: calc(var(--ids-radius-md) - var(--ids-border-width));
+        }
+
+        &:last-child {
+            border-end-end-radius: calc(var(--ids-radius-md) - var(--ids-border-width));
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: var(--ids-opacity-disabled);
+        }
+
+        &:hover:not(:disabled) {
+            background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
+            color: var(--ids-color-text-strong);
+        }
+
+        &:active:not(:disabled) {
+            background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-press) * 100%), transparent);
+        }
+    }
+
+    &:hover .ids-number-input-step:not(:hover, :disabled),
+    &:focus-within .ids-number-input-step:not(:hover, :disabled) {
+        color: var(--ids-color-text-secondary);
     }
 }

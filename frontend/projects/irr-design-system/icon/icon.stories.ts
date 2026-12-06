@@ -12,6 +12,7 @@ type IdsIconStoryArgs = Omit<IdsIcon, 'svg'> & {
     '--ids-icon-size': string;
     '--ids-icon-weight': string;
     '--ids-icon-margin-inline': string;
+    '--ids-icon-color': string;
 };
 
 const svgIcons: Record<string, string> = {
@@ -71,6 +72,11 @@ const meta: Meta<IdsIconStoryArgs> = {
                 syntax: '<length>',
                 defaultValue: '0',
             },
+            '--ids-icon-color': {
+                description: 'Color of the icon. By default, the color of the surrounding text.',
+                syntax: '<color>',
+                defaultValue: 'currentColor',
+            },
         }),
     },
 };
@@ -86,6 +92,7 @@ export const Default: Story = {
         '--ids-icon-size': '',
         '--ids-icon-weight': '',
         '--ids-icon-margin-inline': '',
+        '--ids-icon-color': '',
     },
     render: (args) => ({
         props: args,
@@ -93,6 +100,7 @@ export const Default: Story = {
             .withStyle('--ids-icon-size', args['--ids-icon-size'])
             .withStyle('--ids-icon-weight', args['--ids-icon-weight'])
             .withStyle('--ids-icon-margin-inline', args['--ids-icon-margin-inline'])
+            .withStyle('--ids-icon-color', args['--ids-icon-color'])
             .withStyle('color', args.color)
             .withInput('name', args.svg ? undefined : args.name)
             .withInput('svg', args.svg)

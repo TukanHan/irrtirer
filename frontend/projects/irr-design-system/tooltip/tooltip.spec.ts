@@ -1,14 +1,24 @@
-import { Overlay } from '@angular/cdk/overlay';
+import { Overlay, OverlayPositionBuilder } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { Component } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { fireEvent, render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { IDS_OVERLAY_ANCHOR_HOST } from 'irr-design-system/internal';
 import { IdsTooltip } from './tooltip';
 
 @Component({ template: '' })
 class Underlying {}
+
+@Component({
+    selector: 'ids-test-anchored',
+    template: '<span #anchor>Dolor</span><span>Sit amet</span>',
+    providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: Anchored }],
+})
+class Anchored {
+    public readonly overlayAnchor = viewChild.required<ElementRef<HTMLElement>>('anchor');
+}
 
 describe('IdsTooltip', () => {
     it('shows the text and describes the host when the host is focused', async () => {
@@ -152,6 +162,25 @@ describe('IdsTooltip', () => {
         expect(underlyingKeys).toEqual(['Escape']);
     });
 
+    it.each([
+        { scroll: 'moves the host', hostTop: 40, closes: true },
+        // Focusing an element out of view: the browser scrolls it in before the panel opens, the scroll event comes after.
+        { scroll: 'has already been applied', hostTop: 0, closes: false },
+    ])('closes on a scroll that $scroll: $closes', async ({ hostTop, closes }) => {
+        const user = userEvent.setup();
+        await render('<section aria-label="Dolor"><input aria-label="Name" idsTooltip="Lorem ipsum" /></section>', { imports: [IdsTooltip] });
+        const input = screen.getByRole('textbox');
+        await user.hover(input);
+        const tooltip = await screen.findByRole('tooltip');
+
+        // jsdom has no layout: the scroll is simulated by where the host is afterwards.
+        vi.spyOn(input, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ y: hostTop }));
+        // fireEvent: user-event cannot scroll
+        fireEvent.scroll(screen.getByRole('region', { name: 'Dolor' }));
+
+        expect(screen.queryByRole('tooltip')).toBe(closes ? null : tooltip);
+    });
+
     it('closes on Escape while hovered', async () => {
         const user = userEvent.setup();
         await render('<input aria-label="Name" idsTooltip="Lorem ipsum" />', { imports: [IdsTooltip] });
@@ -174,6 +203,29 @@ describe('IdsTooltip', () => {
 
         // Purely visual input: the classes are its only observable effect.
         expect([...tooltip.classList]).toEqual(expect.arrayContaining(['dolor', 'amet', 'ids-tooltip-panel']));
+    });
+
+    it('marks the panel with the side of the host it opens on', async () => {
+        const user = userEvent.setup();
+        await render('<input aria-label="Name" idsTooltip="Lorem ipsum" idsTooltipPosition="top" />', { imports: [IdsTooltip] });
+
+        await user.tab();
+        const tooltip = await screen.findByRole('tooltip');
+
+        // Purely visual: the side only steers the direction the panel unrolls in.
+        expect(tooltip.dataset['side']).toBe('top');
+    });
+
+    it('attaches to the anchor the host provides instead of the whole host', async () => {
+        const user = userEvent.setup();
+        await render('<ids-test-anchored idsTooltip="Lorem ipsum" />', { imports: [Anchored, IdsTooltip] });
+        // jsdom has no layout, so the panel position cannot be measured: the origin handed to CDK is the observable effect.
+        const connectTo = vi.spyOn(TestBed.inject(OverlayPositionBuilder), 'flexibleConnectedTo');
+
+        await user.hover(screen.getByText('Sit amet'));
+        await screen.findByRole('tooltip');
+
+        expect(connectTo).toHaveBeenCalledExactlyOnceWith(new ElementRef(screen.getByText('Dolor')));
     });
 
     it('updates the text and classes while open', async () => {

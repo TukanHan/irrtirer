@@ -1,11 +1,35 @@
-import { signal } from '@angular/core';
+import { afterNextRender, Directive, inject, signal } from '@angular/core';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { IdsError } from 'irr-design-system/form';
+import { IDS_OVERLAY_ANCHOR_HOST } from 'irr-design-system/internal';
 import { IdsNumberInput } from './number-input';
 
+let overlayAnchor: HTMLElement | undefined;
+
+@Directive({ selector: '[idsReadOverlayAnchor]' })
+class ReadOverlayAnchor {
+    constructor() {
+        const host = inject(IDS_OVERLAY_ANCHOR_HOST, { self: true });
+        afterNextRender(() => (overlayAnchor = host.overlayAnchor().nativeElement));
+    }
+}
+
 describe('IdsNumberInput', () => {
+    it('gives library overlays the frame around the control, without the label and errors', async () => {
+        await render(
+            `<ids-number-input label="Lorem" invalid touched idsReadOverlayAnchor>
+                <ids-error>Dolor sit</ids-error>
+            </ids-number-input>`,
+            { imports: [IdsNumberInput, IdsError, ReadOverlayAnchor] },
+        );
+
+        expect(overlayAnchor?.contains(screen.getByRole('spinbutton', { name: 'Lorem' }))).toBe(true);
+        expect(overlayAnchor?.contains(screen.getByText('Lorem'))).toBe(false);
+        expect(overlayAnchor?.contains(screen.getByText('Dolor sit'))).toBe(false);
+    });
+
     it('writes the typed number into the value as a number', async () => {
         const user = userEvent.setup();
         const value = signal<number | null>(null);
@@ -30,6 +54,56 @@ describe('IdsNumberInput', () => {
         await user.clear(screen.getByRole('spinbutton', { name: 'Lorem' }));
 
         expect(value()).toBeNull();
+    });
+
+    it('steps the value with the arrows by the step', async () => {
+        const user = userEvent.setup();
+        const value = signal<number | null>(10);
+        const { container } = await render('<ids-number-input label="Lorem" [step]="5" [(value)]="value" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { value },
+        });
+        const [up, down] = Array.from(container.querySelectorAll<HTMLButtonElement>('.ids-number-input-step'));
+
+        await user.click(up);
+        expect(value()).toBe(15);
+
+        await user.click(down);
+        await user.click(down);
+        expect(value()).toBe(5);
+    });
+
+    it.each([
+        { value: 10, min: 10, max: 20, disabledArrow: 'down' },
+        { value: 20, min: 10, max: 20, disabledArrow: 'up' },
+        { value: 15, min: 10, max: 20, disabledArrow: null },
+    ])('disables the arrow at the boundary: $disabledArrow (value: $value)', async ({ value, min, max, disabledArrow }) => {
+        const { container } = await render('<ids-number-input label="Lorem" [value]="value" [min]="min" [max]="max" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { value, min, max },
+        });
+        const [up, down] = Array.from(container.querySelectorAll<HTMLButtonElement>('.ids-number-input-step'));
+
+        expect([up.disabled, down.disabled]).toEqual([disabledArrow === 'up', disabledArrow === 'down']);
+    });
+
+    it('keeps the arrows out of the tab order and the accessibility tree', async () => {
+        const { container } = await render('<ids-number-input label="Lorem" />', { imports: [IdsNumberInput] });
+
+        const arrows = Array.from(container.querySelectorAll('.ids-number-input-step'));
+        expect(arrows.map((arrow) => [arrow.getAttribute('tabindex'), arrow.getAttribute('aria-hidden')])).toEqual([
+            ['-1', 'true'],
+            ['-1', 'true'],
+        ]);
+    });
+
+    it.each([{ disabled: true }, { disabled: false }])('disables the field: $disabled', async ({ disabled }) => {
+        await render('<ids-number-input label="Lorem" [disabled]="disabled" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { disabled },
+        });
+
+        expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {

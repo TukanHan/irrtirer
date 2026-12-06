@@ -7,7 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
-import { IdsMenu, IdsMenuItem, IdsMenuTrigger } from 'irr-design-system/menu';
+import { IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger } from 'irr-design-system/menu';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { Dialog } from '../../../shared/dialog/dialog';
@@ -18,7 +18,18 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
 
 @Component({
     selector: 'app-tiles-set-list-elem',
-    imports: [ExpandablePanel, IdsFlatButton, IdsMenu, IdsMenuTrigger, IdsMenuItem, TileListElem, TranslatePipe, ScrollableList, IdsIcon],
+    imports: [
+        ExpandablePanel,
+        IdsFlatButton,
+        IdsMenu,
+        IdsMenuTrigger,
+        IdsMenuItem,
+        IdsMenuSeparator,
+        TileListElem,
+        TranslatePipe,
+        ScrollableList,
+        IdsIcon,
+    ],
     template: `
         @let tilesSetValue = tilesSet();
         <div class="list-elem list-item-box">
@@ -45,8 +56,9 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
                             <ids-icon name="shuffle" />
                             {{ 'tool.tiles.menu.generateAgain' | translate }}
                         </ids-menu-item>
+                        <ids-menu-separator />
                     }
-                    <ids-menu-item (clicked)="removeTilesSet()">
+                    <ids-menu-item variant="danger" (clicked)="removeTilesSet()">
                         <ids-icon name="delete" />
                         {{ 'tool.tiles.menu.removeTilesSet' | translate }}
                     </ids-menu-item>

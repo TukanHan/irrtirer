@@ -45,14 +45,14 @@ const meta: Meta<IdsFlatButtonStoryArgs> = {
         clicked: { control: false },
         ...cssPropertyArgTypes({
             '--ids-flat-button-content-color': {
-                description: 'Color of the content (text, icon) and its glow; overrides the variant color.',
+                description: 'Color of the content (text, icon) at rest.',
                 syntax: '<color>',
-                defaultValue: 'variant color',
+                defaultValue: 'var(--ids-color-text-muted)',
             },
             '--ids-flat-button-size': {
-                description: 'Width and height of an icon-only button.',
+                description: 'Height of the button; an icon-only button is as wide as it is tall.',
                 syntax: '<length>',
-                defaultValue: '36px',
+                defaultValue: 'var(--ids-size-control)',
             },
         }),
     },
@@ -68,7 +68,6 @@ export const Default: Story = {
         text: 'Lorem',
         ariaLabel: 'Lorem ipsum',
         disabled: false,
-        variant: 'neutral',
         type: 'button',
         '--ids-flat-button-content-color': '',
         '--ids-flat-button-size': '',
@@ -79,7 +78,6 @@ export const Default: Story = {
             .withStyle('--ids-flat-button-content-color', args['--ids-flat-button-content-color'])
             .withStyle('--ids-flat-button-size', args['--ids-flat-button-size'])
             .withInput('ariaLabel', args.ariaLabel, '')
-            .withInput('variant', args.variant, 'neutral')
             .withInput('type', args.type, 'button')
             .withInput('disabled', args.disabled)
             .withOutput('clicked')
@@ -96,15 +94,19 @@ export const States: Story = {
     },
     render: () => ({
         props: {
-            sections: [{ name: 'neutral' }, { name: 'danger' }, { name: 'accent' }],
+            sections: [{ name: 'icon' }, { name: 'text' }, { name: 'icon & text' }],
             states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
         },
         template: `
             <sb-state-matrix [sections]="sections" [states]="states" layout="flow">
                 <ng-template let-section let-state="state">
-                    <ids-flat-button [variant]="section.name" [disabled]="state === 'disabled'">
-                        <ids-icon name="edit" />
-                        {{ state }}
+                    <ids-flat-button [ariaLabel]="section.name === 'icon' ? state : ''" [disabled]="state === 'disabled'">
+                        @if (section.name !== 'text') {
+                            <ids-icon name="edit" />
+                        }
+                        @if (section.name !== 'icon') {
+                            {{ state }}
+                        }
                     </ids-flat-button>
                 </ng-template>
             </sb-state-matrix>

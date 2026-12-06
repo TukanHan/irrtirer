@@ -1,31 +1,7 @@
 :host {
-    --ids-glow-color: var(--ids-color-highlight);
-
-    .ids-flat-action {
-        &.ids-flat-button--accent,
-        &.ids-flat-button--danger {
-            --ids-button-text-shadow-idle: var(--ids-button-text-shadow-layer-1);
-            --ids-button-text-shadow-hover: var(--ids-button-text-shadow-layer-1), var(--ids-button-text-shadow-layer-2);
-        }
-
-        &.ids-flat-button--neutral {
-            --ids-glow-color: var(--ids-color-text);
-            --ids-flat-action-content-color: var(--ids-flat-button-content-color, var(--ids-color-text));
-        }
-
-        &.ids-flat-button--accent {
-            --ids-glow-color: var(--ids-color-highlight);
-            --ids-flat-action-content-color: var(--ids-flat-button-content-color, var(--ids-color-text-highlight));
-        }
-
-        &.ids-flat-button--danger {
-            --ids-glow-color: var(--ids-color-danger);
-            --ids-flat-action-content-color: var(--ids-flat-button-content-color, var(--ids-color-text-danger));
-        }
-
-        &:disabled {
-            opacity: 0.5;
-            cursor: default;
-        }
-    }
+    --ids-action-size: var(--ids-flat-button-size, var(--ids-size-control));
+    /* Sized so that an icon-only button, with the icon pulled into the padding below, is as wide as it is tall. */
+    --ids-action-padding-inline: max(0px, calc((var(--ids-action-size) - var(--ids-icon-size, 1lh)) / 2 + var(--ids-space-xs)));
+    --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-muted));
+    --ids-icon-container-margin-inline: calc(-1 * var(--ids-space-xs));
 }

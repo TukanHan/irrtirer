@@ -2,7 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { form, max, min, required, validate, FieldState, submit, FormField } from '@angular/forms/signals';
 import { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
 import { MatDialog } from '@angular/material/dialog';
-import { MatFormField, MatLabel, MatError, MatSuffix } from '@angular/material/form-field';
+import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,14 +10,21 @@ import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsError, IdsSuffix } from 'irr-design-system/form';
+import { IdsNumberInput } from 'irr-design-system/number-input';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { ImageHelper } from '../../../core/helpers/image-helper';
 import { GeneratedTilesSet, TilesSet } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
-import { selectMosaicImage, selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
+import { selectMosaicConfig, selectMosaicImage, selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
 import { TileGenerator } from './tile-generator';
+
+const MIN_RADIUS: number = 0.1;
+const MAX_RADIUS: number = 1000;
+const RADIUS_STEP: number = 0.1;
+const MIN_COUNT: number = 1;
 
 interface RandomTileSetModel {
     name: string;
@@ -32,7 +39,6 @@ interface RandomTileSetModel {
         MatFormField,
         MatLabel,
         MatError,
-        MatSuffix,
         MatInput,
         TranslatePipe,
         IdsFramedButton,
@@ -40,6 +46,9 @@ interface RandomTileSetModel {
         MatAutocompleteTrigger,
         MatOption,
         FormField,
+        IdsNumberInput,
+        IdsError,
+        IdsSuffix,
     ],
     template: `
         <div class="actions">
@@ -61,25 +70,25 @@ interface RandomTileSetModel {
                 <mat-error>{{ getFieldErrorLabel(form.name()) }}</mat-error>
             </mat-form-field>
 
-            <mat-form-field subscriptSizing="dynamic" class="density-3">
-                <mat-label>{{ 'tool.tiles.random.minRadius' | translate }}</mat-label>
-                <input matInput type="number" [formField]="form.minRadius" />
-                <span matTextSuffix>{{ 'common.cm' | translate }}</span>
-                <mat-error>{{ getFieldErrorLabel(form.minRadius()) }}</mat-error>
-            </mat-form-field>
+            <ids-number-input [formField]="form.minRadius" [label]="'tool.tiles.random.minRadius' | translate" [step]="radiusStep">
+                <span idsSuffix>{{ 'common.cm' | translate }}</span>
+                @if (getFieldErrorLabel(form.minRadius()); as error) {
+                    <ids-error>{{ error }}</ids-error>
+                }
+            </ids-number-input>
 
-            <mat-form-field subscriptSizing="dynamic" class="density-3">
-                <mat-label>{{ 'tool.tiles.random.maxRadius' | translate }}</mat-label>
-                <input matInput type="number" [formField]="form.maxRadius" />
-                <span matTextSuffix>{{ 'common.cm' | translate }}</span>
-                <mat-error>{{ getFieldErrorLabel(form.maxRadius()) }}</mat-error>
-            </mat-form-field>
+            <ids-number-input [formField]="form.maxRadius" [label]="'tool.tiles.random.maxRadius' | translate" [step]="radiusStep">
+                <span idsSuffix>{{ 'common.cm' | translate }}</span>
+                @if (getFieldErrorLabel(form.maxRadius()); as error) {
+                    <ids-error>{{ error }}</ids-error>
+                }
+            </ids-number-input>
 
-            <mat-form-field subscriptSizing="dynamic" class="density-3">
-                <mat-label>{{ 'tool.tiles.random.count' | translate }}</mat-label>
-                <input matInput type="number" [formField]="form.count" />
-                <mat-error>{{ getFieldErrorLabel(form.count()) }}</mat-error>
-            </mat-form-field>
+            <ids-number-input [formField]="form.count" [label]="'tool.tiles.random.count' | translate">
+                @if (getFieldErrorLabel(form.count()); as error) {
+                    <ids-error>{{ error }}</ids-error>
+                }
+            </ids-number-input>
         </form>
     `,
     styleUrl: './random-tiles.scss',
@@ -97,7 +106,16 @@ export class RandomTiles implements OnInit {
 
     private readonly dialog = inject(MatDialog);
 
+    protected readonly radiusStep = RADIUS_STEP;
+
     private readonly tilesSetsSignal = this.store.selectSignal(selectTilesSets);
+
+    private readonly mosaicConfig = this.store.selectSignal(selectMosaicConfig);
+
+    private readonly maxRadius = computed<number>(() => {
+        const mosaicWidth = this.mosaicConfig()?.mosaicWidth;
+        return mosaicWidth ? Math.min(MAX_RADIUS, mosaicWidth / 2) : MAX_RADIUS;
+    });
 
     protected readonly existingSeriesNames = computed<string[]>(() =>
         this.tilesSetsSignal()
@@ -112,9 +130,11 @@ export class RandomTiles implements OnInit {
     );
 
     private readonly errorLabels: Record<string, () => string> = {
-        min: () => this.translate.instant('tool.tiles.random.radiusTooSmall'),
-        max: () => this.translate.instant('tool.tiles.random.radiusTooLarge'),
         required: () => this.translate.instant('common.fieldRequired'),
+        min: () => this.translate.instant('common.validation.min', { min: MIN_RADIUS }),
+        max: () => this.translate.instant('common.validation.max', { max: this.maxRadius() }),
+        countMin: () => this.translate.instant('common.validation.min', { min: MIN_COUNT }),
+        integer: () => this.translate.instant('common.validation.integer'),
         minGreaterThenMax: () => this.translate.instant('tool.tiles.random.maxRadiusLargerThanMin'),
         cannotNowOverrideOtherTilesSet: () => this.translate.instant('tool.tiles.random.cannotNowOverrideOtherTilesSet'),
         cannotOverrideTilesSet: () => this.translate.instant('tool.tiles.random.cannotOverrideTilesSet'),
@@ -131,6 +151,7 @@ export class RandomTiles implements OnInit {
 
     protected readonly form = form(this.formData, (schemaPath) => {
         required(schemaPath.name);
+        validate(schemaPath.name, ({ value }) => (value().length > 0 && value().trim() === '' ? { kind: 'required' } : null));
         validate(schemaPath.name, ({ value }) => {
             if (this.immutableSeriesNames().includes(value())) {
                 return { kind: 'cannotOverrideTilesSet' };
@@ -151,12 +172,12 @@ export class RandomTiles implements OnInit {
         });
 
         required(schemaPath.minRadius);
-        min(schemaPath.minRadius, 0.01);
-        max(schemaPath.minRadius, 1000);
+        min(schemaPath.minRadius, MIN_RADIUS);
+        max(schemaPath.minRadius, () => this.maxRadius());
 
         required(schemaPath.maxRadius);
-        min(schemaPath.maxRadius, 0.01);
-        max(schemaPath.maxRadius, 1000);
+        min(schemaPath.maxRadius, MIN_RADIUS);
+        max(schemaPath.maxRadius, () => this.maxRadius());
         validate(schemaPath.maxRadius, ({ value, valueOf }) => {
             if (Number(value()) < Number(valueOf(schemaPath.minRadius))) {
                 return { kind: 'minGreaterThenMax' };
@@ -166,6 +187,11 @@ export class RandomTiles implements OnInit {
         });
 
         required(schemaPath.count);
+        min(schemaPath.count, MIN_COUNT, { error: { kind: 'countMin' } });
+        validate(schemaPath.count, ({ value }) => {
+            const count = value();
+            return count !== null && !Number.isInteger(count) ? { kind: 'integer' } : null;
+        });
     });
 
     public ngOnInit(): void {

@@ -1,7 +1,7 @@
-import { booleanAttribute, Component, computed, input, model, output } from '@angular/core';
+import { booleanAttribute, Component, computed, input, model, output, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { IdsFormField } from 'irr-design-system/form';
-import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-design-system/internal';
+import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectControlId, OverlayAnchorHost } from 'irr-design-system/internal';
 
 /**
  * Single-line text field with a label, optional prefix/suffix and error messages.
@@ -12,6 +12,7 @@ import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-desig
     selector: 'ids-text-input',
     imports: [IdsFormField],
     hostDirectives: [IdentityGenerator],
+    providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsTextInput }],
     template: `
         <ids-form-field
             [label]="label()"
@@ -31,16 +32,16 @@ import { formFieldErrorsId, IdentityGenerator, injectControlId } from 'irr-desig
                 [attr.aria-invalid]="showError() ? 'true' : null"
                 [attr.aria-describedby]="showError() ? errorsId : null"
                 type="text"
-                class="input"
+                class="ids-text-input-control ids-type-value"
                 [id]="identifier"
             />
             <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
             <ng-content select="ids-error" ngProjectAs="ids-error" />
         </ids-form-field>
     `,
-    styleUrl: './text-input.css',
+    styleUrls: ['../styles/shared/typography/ids-type-value.css', './text-input.css'],
 })
-export class IdsTextInput implements FormValueControl<string> {
+export class IdsTextInput implements FormValueControl<string>, OverlayAnchorHost {
     /** Emitted on blur. Marks the field as touched when bound with `[formField]`. */
     public readonly touch = output();
 
@@ -70,4 +71,9 @@ export class IdsTextInput implements FormValueControl<string> {
     protected readonly identifier = injectControlId((id) => `ids-text-input-${id}`);
 
     protected readonly errorsId = formFieldErrorsId(this.identifier);
+
+    private readonly formField = viewChild.required(IdsFormField);
+
+    /** @internal */
+    public readonly overlayAnchor = computed(() => this.formField().frame());
 }

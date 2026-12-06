@@ -1,7 +1,7 @@
 import { ListKeyManager } from '@angular/cdk/a11y';
-import { CdkConnectedOverlay, ConnectedPosition } from '@angular/cdk/overlay';
+import { CdkConnectedOverlay, ConnectedOverlayPositionChange, ConnectedPosition } from '@angular/cdk/overlay';
 import { Component, contentChildren, ElementRef, inject, input, OutputRefSubscription, Signal, signal } from '@angular/core';
-import { IdentityCounter, OVERLAY_SPACING } from 'irr-design-system/internal';
+import { getOverlaySide, IdentityCounter, OVERLAY_SPACING, OverlaySide } from 'irr-design-system/internal';
 import { IdsMenuItem } from './menu-item/menu-item';
 
 /**
@@ -22,21 +22,25 @@ import { IdsMenuItem } from './menu-item/menu-item';
             (overlayOutsideClick)="close()"
             (attach)="onOpened()"
             (detach)="onClosed()"
+            (positionChange)="onPositionChange($event)"
         >
             <div
                 role="menu"
                 tabindex="-1"
-                class="ids-panel ids-menu-panel"
+                class="ids-floating-layer ids-menu-panel"
+                animate.enter="ids-floating-layer-enter"
+                animate.leave="ids-floating-layer-leave"
                 [class]="panelClass()"
                 [id]="panelId"
                 [attr.aria-labelledby]="labelledBy()"
+                [attr.data-side]="side()"
                 (keydown)="onKeydown($event)"
             >
                 <ng-content />
             </div>
         </ng-template>
     `,
-    styleUrls: ['../styles/shared/ids-panel.css', './menu.css'],
+    styleUrls: ['../styles/shared/ids-floating-layer.css', './menu.css'],
 })
 export class IdsMenu {
     /** Classes for the floating panel, which is rendered outside the `ids-menu` element. */
@@ -59,6 +63,8 @@ export class IdsMenu {
     protected readonly origin = signal<HTMLElement>(this.host.nativeElement);
 
     protected readonly labelledBy = signal<string | null>(null);
+
+    protected readonly side = signal<OverlaySide>('bottom');
 
     protected readonly positions: ConnectedPosition[] = [
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
@@ -102,6 +108,10 @@ export class IdsMenu {
         this.itemClicks = [];
     }
 
+    protected onPositionChange(change: ConnectedOverlayPositionChange): void {
+        this.side.set(getOverlaySide(change.connectionPair));
+    }
+
     protected onKeydown(event: KeyboardEvent): void {
         if (event.key === 'Escape' || event.key === 'Tab') {
             this.closeAndReturnFocus();
@@ -114,6 +124,8 @@ export class IdsMenu {
 
     private closeAndReturnFocus(): void {
         this.close();
+        // The trigger reflects the closed state only after rendering; it must be closed already when focus lands on it.
+        this.triggerControl?.setAttribute('aria-expanded', 'false');
         this.triggerControl?.focus();
     }
 }

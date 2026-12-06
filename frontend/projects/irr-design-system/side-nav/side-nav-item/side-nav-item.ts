@@ -12,7 +12,7 @@ import { IdsTooltip } from 'irr-design-system/tooltip';
     imports: [RouterLink, RouterLinkActive, IdsTooltip, IdsIcon],
     template: `
         <a
-            class="ids-side-nav-item"
+            class="ids-side-nav-item ids-item ids-focus-ring"
             [routerLink]="disabled() ? null : link()"
             routerLinkActive
             ariaCurrentWhenActive="page"
@@ -26,7 +26,7 @@ import { IdsTooltip } from 'irr-design-system/tooltip';
             <ids-icon [name]="icon()" />
         </a>
     `,
-    styleUrl: './side-nav-item.css',
+    styleUrls: ['../../styles/shared/ids-item.css', '../../styles/shared/ids-focus-ring.css', './side-nav-item.css'],
 })
 export class IdsSideNavItem {
     /** Router path the item navigates to. */

@@ -3,3 +3,47 @@
 
     --ids-action-radius: var(--ids-radius-full);
 }
+
+/* Knobs default to the borderless neutral form; the framed form and the tones set them on the host. */
+.ids-action {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ids-space-sm);
+    box-sizing: border-box;
+    min-height: var(--ids-action-size, var(--ids-size-control));
+    padding-block: 0;
+    padding-inline: var(--ids-action-padding-inline, var(--ids-space-lg));
+    border: var(--ids-action-border-width, 0) solid var(--ids-action-border-color, transparent);
+    border-radius: var(--ids-action-radius);
+    background-color: var(--ids-action-fill, transparent);
+    color: var(--ids-action-color, var(--ids-color-text));
+    cursor: pointer;
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ids-duration-base);
+    transition-timing-function: var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-standard);
+    --ids-focus-ring-inset: var(--ids-action-focus-ring-inset, 0);
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+        border-color: var(--ids-action-border-color-hover, var(--ids-action-border-color, transparent));
+        background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), var(--ids-action-fill, transparent));
+        color: var(--ids-action-color-hover, var(--ids-color-text-strong));
+    }
+
+    &:active:not(:disabled, [aria-disabled='true']) {
+        transform: var(--ids-press-transform);
+        transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
+    }
+
+    &:is(:disabled, [aria-disabled='true']) {
+        cursor: default;
+        opacity: var(--ids-opacity-disabled);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ids-action:active {
+        transform: none;
+    }
+}

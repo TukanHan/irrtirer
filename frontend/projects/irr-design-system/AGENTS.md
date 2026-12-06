@@ -6,7 +6,7 @@ Extends `../../AGENTS.md`.
 
 ## Standard
 
-Every component follows `STANDARD.md`. Before creating or changing a component, read the sections relevant to the change. Refer to rules as `<category>/<rule>`.
+Every component follows the standard in `standard/`. Before creating or changing a component, read `standard/README.md`, then the categories it maps to the change. Refer to rules as `<category>/<rule>`.
 
 ## Facts
 

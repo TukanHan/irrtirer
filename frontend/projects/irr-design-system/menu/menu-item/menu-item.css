@@ -1,55 +1,38 @@
 :host {
     display: block;
 
+    --ids-item-color: var(--ids-color-text);
+    --ids-icon-size: 1.25em;
+    --ids-icon-color: var(--ids-color-text-muted);
+    /* `ids-menu` sets `--ids-menu-has-icons` to 1 when any of its items has an icon. */
+    --ids-menu-item-icon-column: calc(var(--ids-menu-has-icons, 0) * (var(--ids-icon-size) + var(--ids-space-sm)));
+    /* An icon carries its own side bearing, so a menu with icons starts closer to the edge to look as inset as the end. */
+    --ids-menu-item-inset-start: calc(var(--ids-space-md) - var(--ids-menu-has-icons, 0) * (var(--ids-space-md) - var(--ids-space-sm)));
+
     .ids-menu-item {
-        --ids-menu-action-overlay-opacity: 0;
-        display: flex;
-        align-items: center;
         gap: var(--ids-space-sm);
         width: 100%;
-        border-radius: var(--ids-radius-md);
-        outline: 0;
-        position: relative;
-        isolation: isolate;
-        padding: var(--ids-space-xs) var(--ids-space-md);
-        cursor: pointer;
-        color: var(--ids-color-text-muted);
+        height: var(--ids-menu-item-size, 1.75rem);
+        padding: 0 var(--ids-space-md) 0 var(--ids-menu-item-inset-start);
         white-space: nowrap;
-        text-shadow: 0px 0px 6px color-mix(in srgb, var(--ids-color-text-muted) var(--ids-shadow-strength-faint), transparent);
-        transition: color 0.2s ease;
-
-        &::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            border-radius: inherit;
-            background-color: var(--ids-color-overlay);
-            opacity: var(--ids-menu-action-overlay-opacity);
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-        }
-
-        &:hover:not(:disabled),
-        &:focus-visible:not(:disabled) {
-            color: var(--ids-color-text-strong);
-        }
-
-        &:hover:not(:disabled) {
-            --ids-menu-action-overlay-opacity: 0.05;
-        }
-
-        &:focus-visible:not(:disabled) {
-            --ids-menu-action-overlay-opacity: 0.1;
-        }
-
-        &:active:not(:disabled) {
-            --ids-menu-action-overlay-opacity: 0.15;
-        }
-
-        &:disabled {
-            cursor: default;
-            opacity: 0.5;
-        }
     }
+
+    .ids-menu-item-shortcut {
+        margin-inline-start: auto;
+        padding-inline-start: var(--ids-space-lg);
+        color: var(--ids-color-text-muted);
+    }
+}
+
+/* Keeps labels aligned with the labels of items that have an icon. */
+:host(:not(:has(ids-icon))) .ids-menu-item {
+    padding-inline-start: calc(var(--ids-menu-item-inset-start) + var(--ids-menu-item-icon-column));
+}
+
+:host([data-variant='danger']) {
+    --ids-item-color: var(--ids-color-danger);
+    --ids-item-color-hover: var(--ids-color-danger);
+    --ids-icon-color: currentColor;
+    --ids-focus-ring-color: var(--ids-color-danger);
+    --ids-focus-ring-bloom: var(--ids-bloom-danger);
 }

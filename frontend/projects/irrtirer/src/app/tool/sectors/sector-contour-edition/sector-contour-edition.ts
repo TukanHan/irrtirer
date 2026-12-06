@@ -2,14 +2,14 @@ import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk
 import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FieldState, form, FormField, required } from '@angular/forms/signals';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton, IdsFramedButton } from 'irr-design-system/action';
+import { IdsError } from 'irr-design-system/form';
 import { IdsIcon } from 'irr-design-system/icon';
+import { IdsTextInput } from 'irr-design-system/text-input';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { Vector } from '../../../core/models/math/vector.model';
 import { SectorSchema } from '../../../core/models/mosaic-project.model';
@@ -22,20 +22,7 @@ import { polygonValidator } from './polygon.validator';
 
 @Component({
     selector: 'app-sector-contour-edition',
-    imports: [
-        IdsFramedButton,
-        IdsFlatButton,
-        CdkDropList,
-        CdkDrag,
-        MatFormField,
-        MatLabel,
-        MatError,
-        MatInput,
-        IdsIcon,
-        ColorPicker,
-        TranslatePipe,
-        FormField,
-    ],
+    imports: [IdsFramedButton, IdsFlatButton, CdkDropList, CdkDrag, IdsTextInput, IdsError, IdsIcon, ColorPicker, TranslatePipe, FormField],
     template: `
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
@@ -43,11 +30,15 @@ import { polygonValidator } from './polygon.validator';
         </div>
 
         <div class="info">
-            <mat-form-field class="density-3" subscriptSizing="dynamic">
-                <mat-label>{{ 'tool.sectors.sectorContour.sectorName' | translate }}</mat-label>
-                <input matInput [formField]="form.name" />
-                <mat-error>{{ getFieldErrorLabel(form.name()) }}</mat-error>
-            </mat-form-field>
+            <ids-text-input
+                [formField]="form.name"
+                [label]="'tool.sectors.sectorContour.sectorName' | translate"
+                [placeholder]="'tool.sectors.sectorContour.sectorNamePlaceholder' | translate"
+            >
+                @if (getFieldErrorLabel(form.name()); as error) {
+                    <ids-error>{{ error }}</ids-error>
+                }
+            </ids-text-input>
 
             <app-color-picker [label]="translate.instant('tool.sectors.sectorContour.sectorColor')" [formField]="form.color" />
 
