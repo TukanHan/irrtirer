@@ -46,6 +46,7 @@ export const Default: Story = {
         showPrefix: false,
         showSuffix: false,
         label: 'Label',
+        hideLabel: false,
         placeholder: 'Dolor sit amet',
         disabled: false,
         required: false,
@@ -68,7 +69,8 @@ export const Default: Story = {
                 .withBinding('formField', 'searchForm.query')
                 .withOutput('valueChange')
                 .withOutput('touch')
-                .withInput('label', args.label, '')
+                .withInput('label', args.label)
+                .withInput('hideLabel', args.hideLabel, false)
                 .withInput('placeholder', args.placeholder, '')
                 .withContent(
                     args.showPrefix && elem('ids-icon').withAttribute('idsPrefix').withAttribute('name', 'search'),

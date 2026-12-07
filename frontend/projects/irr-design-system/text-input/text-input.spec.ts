@@ -75,6 +75,12 @@ describe('IdsTextInput', () => {
         expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Lorem' }).required).toBe(required);
     });
 
+    it('keeps the label as the accessible name when it is hidden', async () => {
+        await render('<ids-text-input label="Lorem" hideLabel />', { imports: [IdsTextInput] });
+
+        expect(screen.getByRole('textbox', { name: 'Lorem' })).toBeTruthy();
+    });
+
     it.each([
         { invalid: false, touched: true, disabled: false, showsError: false },
         { invalid: true, touched: false, disabled: false, showsError: false },

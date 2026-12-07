@@ -47,6 +47,7 @@ export const Default: Story = {
         showPrefix: false,
         showSuffix: false,
         label: 'Label',
+        hideLabel: false,
         placeholder: 'Lorem ipsum',
         step: 1,
         min: 0,
@@ -78,7 +79,8 @@ export const Default: Story = {
                 .withBinding('formField', 'temperatureForm.temperature')
                 .withOutput('valueChange')
                 .withOutput('touch')
-                .withInput('label', args.label, '')
+                .withInput('label', args.label)
+                .withInput('hideLabel', args.hideLabel, false)
                 .withInput('placeholder', args.placeholder, '')
                 .withInput('step', args.step, 1)
                 .withContent(

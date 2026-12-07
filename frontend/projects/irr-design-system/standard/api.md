@@ -8,6 +8,7 @@ The same concept uses the same name and type in every component:
 
 - `disabled: boolean`
 - `label: string` - text the component renders itself (on the control or in its tooltip), also used as its accessible name
+- `hideLabel: boolean` - hides the rendered `label` visually; it stays the accessible name (form controls, where the label is a native `<label>`)
 - `ariaLabel: string` - accessible name only, when the visible content is projected and is not text (e.g. icon only)
 - `variant: 'accent' | 'neutral' | 'danger'`, default `'neutral'`
 - `clicked: MouseEvent` - click output
@@ -46,6 +47,6 @@ An id the library needs (for `<label for>` or ARIA relations such as `aria-contr
 
 ## form-control-contract · MUST
 
-A form control implements `FormValueControl`, exposes `value` (model), `touch` (output) and the inputs `label`, `disabled`, `required`, `placeholder`, `invalid`, `touched`, and takes its id as `api/element-ids` says.
+A form control implements `FormValueControl`, exposes `value` (model), `touch` (output) and the inputs `label` (required), `hideLabel`, `disabled`, `required`, `placeholder`, `invalid`, `touched`, and takes its id as `api/element-ids` says.
 
 **Check (review):** form controls against `text-input`.

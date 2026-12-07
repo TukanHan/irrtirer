@@ -21,7 +21,14 @@ const HexColorRegex: RegExp = /^#([0-9a-f]{3}){1,2}$/i;
         <div class="result-wrapper">
             <div role="presentation" class="color-preview" [style.background]="hexColor()"></div>
 
-            <ids-text-input class="code-input" placeholder="Hex code" [value]="hexColor()" (change)="onHexCodeChange($event)" />
+            <ids-text-input
+                class="code-input"
+                placeholder="Hex code"
+                label="Hex code"
+                hideLabel
+                [value]="hexColor()"
+                (change)="onHexCodeChange($event)"
+            />
         </div>
     `,
     styleUrl: './color-selection-panel.scss',

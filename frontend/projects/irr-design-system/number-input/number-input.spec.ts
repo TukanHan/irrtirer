@@ -115,6 +115,12 @@ describe('IdsNumberInput', () => {
         expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' }).required).toBe(required);
     });
 
+    it('keeps the label as the accessible name when it is hidden', async () => {
+        await render('<ids-number-input label="Lorem" hideLabel />', { imports: [IdsNumberInput] });
+
+        expect(screen.getByRole('spinbutton', { name: 'Lorem' })).toBeTruthy();
+    });
+
     it.each([
         { invalid: false, touched: true, disabled: false, showsError: false },
         { invalid: true, touched: false, disabled: false, showsError: false },

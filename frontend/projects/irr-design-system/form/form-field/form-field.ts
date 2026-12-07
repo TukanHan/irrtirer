@@ -4,13 +4,9 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
 /** Layout shared by form inputs: label, frame with affixes and placeholder around the projected control, and errors. */
 @Component({
     selector: 'ids-form-field',
+    host: { '[attr.data-hide-label]': "hideLabel() || !label() ? '' : null" },
     template: `
-        @let labelValue = label();
-        @if (labelValue) {
-            <label class="ids-form-field-label ids-type-field-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{
-                labelValue
-            }}</label>
-        }
+        <label class="ids-form-field-label ids-type-field-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{ label() }}</label>
         <div #frame class="ids-form-field-frame">
             <ng-content select="[idsPrefix]" />
             <div class="ids-form-field-control">
@@ -31,8 +27,11 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
     styleUrls: ['../../styles/shared/typography/ids-type-field-label.css', '../../styles/shared/typography/ids-type-value.css', './form-field.css'],
 })
 export class IdsFormField {
-    /** Text above the frame; not rendered when empty. */
+    /** Text above the frame, also the control's accessible name. */
     public readonly label = input.required<string>();
+
+    /** Hides the label visually; it still names the control for assistive technology. */
+    public readonly hideLabel = input.required<boolean>();
 
     /** Marks the label with an asterisk. */
     public readonly required = input.required<boolean>();

@@ -19,6 +19,7 @@ type StepDirection = 1 | -1;
     providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsNumberInput }],
     template: ` <ids-form-field
         [label]="label()"
+        [hideLabel]="hideLabel()"
         [required]="required()"
         [placeholder]="placeholder()"
         [isEmpty]="value() === null"
@@ -79,8 +80,11 @@ export class IdsNumberInput implements FormValueControl<number | null>, OverlayA
     /** The entered number, or `null` when the field is empty, for two-way binding with `[(value)]`. Managed by the form when bound with `[formField]`. */
     public readonly value = model<number | null>(null);
 
-    /** Text above the field; not rendered when empty. */
-    public readonly label = input<string>('');
+    /** Text above the field, also its accessible name. */
+    public readonly label = input.required<string>();
+
+    /** Hides the label visually; it still names the field for assistive technology. */
+    public readonly hideLabel = input<boolean>(false, { transform: booleanAttribute });
 
     /** Blocks editing and dims the field. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
