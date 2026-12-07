@@ -17,15 +17,7 @@ type StepDirection = 1 | -1;
     imports: [IdsFormField, IdsIcon],
     hostDirectives: [IdentityGenerator],
     providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsNumberInput }],
-    template: ` <ids-form-field
-        [label]="label()"
-        [hideLabel]="hideLabel()"
-        [required]="required()"
-        [placeholder]="placeholder()"
-        [isEmpty]="value() === null"
-        [showError]="showError()"
-        [id]="identifier"
-    >
+    template: ` <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier">
         <ng-content select="[idsPrefix]" ngProjectAs="[idsPrefix]" />
         <input
             #control
@@ -34,6 +26,7 @@ type StepDirection = 1 | -1;
             (blur)="touch.emit()"
             [disabled]="disabled()"
             [required]="required()"
+            [placeholder]="placeholder()"
             [attr.min]="min()"
             [attr.max]="max()"
             [attr.step]="step()"
@@ -41,7 +34,7 @@ type StepDirection = 1 | -1;
             [attr.aria-describedby]="showError() ? errorsId : null"
             type="number"
             title=""
-            class="ids-number-input-control ids-type-value"
+            class="ids-field-control ids-number-input-control ids-type-value"
             [id]="identifier"
         />
         <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
@@ -71,7 +64,7 @@ type StepDirection = 1 | -1;
         </span>
         <ng-content select="ids-error" ngProjectAs="ids-error" />
     </ids-form-field>`,
-    styleUrls: ['../styles/shared/typography/ids-type-value.css', './number-input.css'],
+    styleUrls: ['../styles/shared/ids-field-control.css', '../styles/shared/typography/ids-type-value.css', './number-input.css'],
 })
 export class IdsNumberInput implements FormValueControl<number | null>, OverlayAnchorHost {
     /** Emitted on blur. Marks the field as touched when bound with `[formField]`. */

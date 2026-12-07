@@ -1,0 +1,9 @@
+.ids-field-control {
+    width: 100%;
+    outline: none;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+        color: var(--ids-color-text-muted);
+    }
+}

@@ -13,7 +13,7 @@ Library styles are plain CSS files (`.css`), no preprocessor. Components referen
 A look used by several components is written once and reused in one of two ways:
 
 - **Composition:** components that share a structure use one component that carries the look (`ids-form-field` inside text and number inputs).
-- **Recipe:** otherwise, a recipe in `styles/shared/` (one per file), included through `styleUrls` with a relative path (`ids-action`, `ids-item`, `ids-surface`, `ids-floating-layer`, `ids-focus-ring`, typography roles).
+- **Recipe:** otherwise, a recipe in `styles/shared/` (one per file), included through `styleUrls` with a relative path (`ids-action`, `ids-item`, `ids-field-control`, `ids-surface`, `ids-floating-layer`, `ids-focus-ring`, typography roles).
 
 **Check (review):** no rule block is copied between component stylesheets; each file in `styles/shared/` covers one recipe.
 

@@ -14,15 +14,7 @@ import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectCo
     hostDirectives: [IdentityGenerator],
     providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsTextInput }],
     template: `
-        <ids-form-field
-            [label]="label()"
-            [hideLabel]="hideLabel()"
-            [required]="required()"
-            [placeholder]="placeholder()"
-            [isEmpty]="!value()"
-            [showError]="showError()"
-            [id]="identifier"
-        >
+        <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier">
             <ng-content select="[idsPrefix]" ngProjectAs="[idsPrefix]" />
             <input
                 [value]="value()"
@@ -30,17 +22,18 @@ import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectCo
                 (blur)="touch.emit()"
                 [disabled]="disabled()"
                 [required]="required()"
+                [placeholder]="placeholder()"
                 [attr.aria-invalid]="showError() ? 'true' : null"
                 [attr.aria-describedby]="showError() ? errorsId : null"
                 type="text"
-                class="ids-text-input-control ids-type-value"
+                class="ids-field-control ids-type-value"
                 [id]="identifier"
             />
             <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
             <ng-content select="ids-error" ngProjectAs="ids-error" />
         </ids-form-field>
     `,
-    styleUrls: ['../styles/shared/typography/ids-type-value.css', './text-input.css'],
+    styleUrls: ['../styles/shared/ids-field-control.css', '../styles/shared/typography/ids-type-value.css', './text-input.css'],
 })
 export class IdsTextInput implements FormValueControl<string>, OverlayAnchorHost {
     /** Emitted on blur. Marks the field as touched when bound with `[formField]`. */

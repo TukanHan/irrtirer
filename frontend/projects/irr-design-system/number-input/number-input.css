@@ -2,8 +2,6 @@
     display: block;
 
     .ids-number-input-control {
-        width: 100%;
-        outline: none;
         appearance: textfield;
 
         &::-webkit-inner-spin-button,

@@ -42,5 +42,4 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 Story tests (`projects/storybook-doc/vitest.config.mts`) fail on a11y violations in both themes; the `ids-audit` skill runs them.
 
-- [ ] Consider a native `placeholder` on the field `input` instead of the overlaid text, so axe can measure its contrast
 - [ ] Run them in CI and block the deploy on failure - only once they pass

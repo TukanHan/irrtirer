@@ -77,21 +77,8 @@
     }
 
     .ids-form-field-control {
-        display: grid;
         flex: 1 1 auto;
         min-width: 0;
-
-        > * {
-            grid-area: 1 / 1;
-        }
-    }
-
-    .ids-form-field-placeholder {
-        color: var(--ids-color-text-muted);
-        pointer-events: none;
-        text-wrap: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     .ids-form-field-errors {
