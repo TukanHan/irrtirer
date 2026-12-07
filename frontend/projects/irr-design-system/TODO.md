@@ -10,13 +10,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] `ids-action`: `:active` does not strengthen the overlay (no `--ids-overlay-press`)
 
-## tokens/token-naming
-
-- [ ] Gray scale: steps are not named after their OKLCH lightness (`gray-3` is near white), and the cool tint is uneven (chroma from 0.003 to 0.022) while `neutral` has none
-    1. Define one cool scale with a fixed hue and chroma, only lightness varies (reference `#1e2023`: hue ~260, chroma ~0.006)
-    2. Merge `neutral` into it, unless the side-nav rail should stay untinted
-    3. Rename the steps to their OKLCH lightness
-
 ## Open: Styles (continue later)
 
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `standard/styles.md` to a pointer to the config
@@ -25,6 +18,10 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
     - `text`: content and values
     - `secondary`: supporting text (labels, tooltips, shortcuts, icons beside text)
     - `muted`: text that yields at rest (other items in a group, borderless actions, placeholder)
+
+## Open: Tokens
+
+- [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 
 ## Open: Accessibility
 
