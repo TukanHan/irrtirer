@@ -1,5 +1,6 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { action } from 'storybook/actions';
+import { userEvent } from 'storybook/test';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { cssPropertyArgTypes } from 'storybook-doc/css-properties';
@@ -91,6 +92,10 @@ export const Default: Story = {
                 .build(),
         ].join('\n'),
     }),
+    beforeEach: () => () => userEvent.keyboard('{Escape}'),
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Aldoria' }));
+    },
 };
 
 export const States: Story = {

@@ -60,7 +60,7 @@ export const Default: Story = {
         template: elem('ids-top-nav')
             .withInput('ariaLabel', args.ariaLabel, '')
             .withContent(
-                elem('ids-flat-link').withInput('link', '/aldoria').withContent('Aldoria'),
+                elem('ids-flat-link').withInput('link', '/').withContent('Aldoria'),
                 elem('ids-flat-link').withInput('link', '/velmora').withContent('Velmora'),
                 elem('ids-flat-link').withInput('link', '/kharzun').withContent('Kharzun'),
             )

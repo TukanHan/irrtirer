@@ -80,4 +80,7 @@ export const Default: Story = {
             `,
         ],
     }),
+    play: async ({ userEvent }) => {
+        await userEvent.tab();
+    },
 };

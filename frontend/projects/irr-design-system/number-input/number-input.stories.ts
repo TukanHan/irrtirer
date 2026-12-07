@@ -105,6 +105,7 @@ export const States: Story = {
         props: {
             sections: [
                 { name: 'valid', invalid: false, disabled: false },
+                { name: 'empty', invalid: false, disabled: false, empty: true },
                 { name: 'invalid', invalid: true, disabled: false },
                 { name: 'disabled', invalid: false, disabled: true },
             ],
@@ -115,11 +116,14 @@ export const States: Story = {
                 <ng-template let-section let-state="state">
                     <ids-number-input
                         [label]="state"
-                        [value]="23"
+                        [value]="section.empty ? null : 23"
+                        placeholder="Lorem ipsum"
                         [invalid]="section.invalid"
                         [touched]="section.invalid"
                         [disabled]="section.disabled"
-                    />
+                    >
+                        <ids-error>Lorem ipsum dolor sit amet</ids-error>
+                    </ids-number-input>
                 </ng-template>
             </sb-state-matrix>
         `,
