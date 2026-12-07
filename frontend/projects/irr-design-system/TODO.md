@@ -37,9 +37,3 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Page character: the whole still lacks character
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
-
-## Tooling idea: automated a11y checks (axe)
-
-Story tests (`projects/storybook-doc/vitest.config.mts`) fail on a11y violations in both themes; the `ids-audit` skill runs them.
-
-- [ ] Run them in CI and block the deploy on failure - only once they pass

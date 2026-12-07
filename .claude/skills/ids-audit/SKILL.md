@@ -28,7 +28,7 @@ Audit only the components, entry points or groups the user named. If none were n
    - lint: `npx ng lint irr-design-system`
    - build: `npx ng build irr-design-system`
    - unit tests: `npx ng test irr-design-system --watch=false`
-   - story tests (axe in a real browser, both themes): `npx vitest run --config projects/storybook-doc/vitest.config.mts`
+   - story tests (axe in a real browser, both themes): `npm run test:stories`
 
    Then:
    - each rule's `Check (<how>)` names how it is verified: `lint`, `build`, `test` (unit tests) and `story-test` pass or fail by the result above - don't verify them by hand; check by reading only the `review` part,

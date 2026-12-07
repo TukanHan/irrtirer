@@ -8,6 +8,7 @@
         "build:active-canvas": "ng build active-canvas",
         "build:irrtirer": "ng build irrtirer",
         "test": "ng test",
+        "test:stories": "vitest run --config projects/storybook-doc/vitest.config.mts",
         "lint": "ng lint",
         "api": "cd ../backend/Irrtirer/Irrtirer && dotnet run --urls=https://localhost:7113",
         "sb": "ng run storybook-doc:storybook",
