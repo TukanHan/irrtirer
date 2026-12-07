@@ -43,6 +43,5 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 Story tests (`projects/storybook-doc/vitest.config.mts`) fail on a11y violations in both themes; the `ids-audit` skill runs them.
 
 - [ ] `side-nav` `States` story test is flaky in the dark theme: the current item's icon sometimes measures 2.81:1 (below 3:1)
-- [ ] `menu` shortcuts (`.ids-menu-item-shortcut`, `text-muted`) on the open panel measure 4.25:1 in the dark theme (below 4.5:1); the `menu` `Default` story test fails on it
 - [ ] Consider a native `placeholder` on the field `input` instead of the overlaid text, so axe can measure its contrast
 - [ ] Run them in CI and block the deploy on failure - only once they pass
