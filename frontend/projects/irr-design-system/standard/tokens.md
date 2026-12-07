@@ -37,9 +37,11 @@ Each accent color (`accent`, `danger`) comes as a pair of semantic tokens:
 | `--ids-color-<name>`      | lines, rings, indicators, fills (`-fill`) |
 | `--ids-color-<name>-text` | text and icons in that color              |
 
-The text token derives from the base one with `oklch(from <base> L C h)`: hue from the base, lightness and chroma fixed per theme so it reaches 4.5:1 on every surface.
+The text token derives from the base one with `oklch(from <base> L C h)`: hue from the base, lightness and chroma fixed per theme and shared by all accent colors, so it reaches 4.5:1 on the surfaces it is used on.
 
-**Check (review):** text and icon colors in component styles use `-text` tokens; lines, rings and fills use base tokens.
+A surface whose background would break that contrast redefines the `-text` tokens in its own scope, for all accent colors at once, in `ids-theme.css`. Components never pick a variant.
+
+**Check (review):** text and icon colors in component styles use `-text` tokens; lines, rings and fills use base tokens; `-text` values are set only in `ids-theme.css`, per theme or per surface scope.
 
 ## ids-prefix-only · MUST
 
