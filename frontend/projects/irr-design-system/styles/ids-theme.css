@@ -47,9 +47,11 @@
     --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
 
     --ids-color-accent: light-dark(var(--ids-palette-blue-55), var(--ids-palette-blue-62));
+    --ids-color-accent-text: light-dark(oklch(from var(--ids-color-accent) 0.5 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.15 h));
     --ids-color-accent-fill: light-dark(var(--ids-color-accent), color-mix(in srgb, var(--ids-color-accent) 75%, var(--ids-color-surface-field)));
     --ids-color-on-accent: var(--ids-palette-white);
     --ids-color-danger: light-dark(var(--ids-palette-red-55), var(--ids-palette-red-62));
+    --ids-color-danger-text: light-dark(oklch(from var(--ids-color-danger) 0.5 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.15 h));
     --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 70%, var(--ids-color-surface-field)));
 
     --ids-color-indicator: var(--ids-color-accent);

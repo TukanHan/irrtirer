@@ -30,8 +30,8 @@
 }
 
 :host([data-variant='danger']) {
-    --ids-item-color: var(--ids-color-danger);
-    --ids-item-color-hover: var(--ids-color-danger);
+    --ids-item-color: var(--ids-color-danger-text);
+    --ids-item-color-hover: var(--ids-color-danger-text);
     --ids-icon-color: currentColor;
     --ids-focus-ring-color: var(--ids-color-danger);
     --ids-focus-ring-bloom: var(--ids-bloom-danger);

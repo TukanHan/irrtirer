@@ -7,7 +7,7 @@
 
         --ids-icon-size: 2rem;
         --ids-icon-weight: 250;
-        --ids-item-current-color: var(--ids-color-indicator);
+        --ids-item-current-color: var(--ids-color-accent-text);
         --ids-item-current-text-shadow: var(--ids-glow-indicator-icon);
     }
 }

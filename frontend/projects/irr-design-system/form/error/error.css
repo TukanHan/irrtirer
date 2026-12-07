@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     gap: var(--ids-space-xs);
-    color: var(--ids-color-danger);
+    color: var(--ids-color-danger-text);
 
     .ids-error-text {
         flex: 1 1 auto;

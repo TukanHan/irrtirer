@@ -28,6 +28,19 @@ A primitive's `<step>` is its OKLCH lightness × 100 (`oklch(0.62 …)` → `-62
 
 **Check (review):** token names in the theme file and component styles against the patterns.
 
+## color-roles · MUST
+
+Each accent color (`accent`, `danger`) comes as a pair of semantic tokens:
+
+| Token                     | Used for                                  |
+| ------------------------- | ----------------------------------------- |
+| `--ids-color-<name>`      | lines, rings, indicators, fills (`-fill`) |
+| `--ids-color-<name>-text` | text and icons in that color              |
+
+The text token derives from the base one with `oklch(from <base> L C h)`: hue from the base, lightness and chroma fixed per theme so it reaches 4.5:1 on every surface.
+
+**Check (review):** text and icon colors in component styles use `-text` tokens; lines, rings and fills use base tokens.
+
 ## ids-prefix-only · MUST
 
 The library defines and reads only `--ids-*` custom properties.

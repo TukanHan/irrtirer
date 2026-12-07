@@ -18,10 +18,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Toggle state on buttons: `flat-button` cannot expose `aria-expanded` (disclosure) or `aria-pressed` (toggle), so app toggles (chevrons, tile visibility, theme) swap their `label` instead - consider state inputs with a stable label
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 
-## Open: Behavior
-
-- [ ] Check whether signal-forms components (`text-input`, `number-input`) work with reactive forms (`formControl`, `formControlName`) and template-driven forms (`ngModel`) - if not, decide whether to support them or document the limitation
-
 ## Open: Translations
 
 - [ ] Built-in texts: once a component renders its own text (e.g. a close button label), decide how the library gets translations without depending on ngx-translate (e.g. an injection token / provider the app fills)
@@ -41,10 +37,10 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Page character: the whole still lacks character
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 - [ ] Extraordinary arc in the light theme
-- [ ] `--ids-color-danger` text is below WCAG AA in the dark theme: `ids-error` (3.7:1 on the raised surface, 4.1:1 on the base) and danger `ids-menu-item` (4:1, fails the menu `States` story test) - decide with text colors
 
 ## Tooling idea: automated a11y checks (axe)
 
 Story tests (`projects/storybook-doc/vitest.config.mts`) fail on a11y violations in both themes; the `ids-audit` skill runs them.
 
+- [ ] `side-nav` `States` story test is flaky in the dark theme: the current item's icon sometimes measures 2.81:1 (below 3:1)
 - [ ] Run them in CI and block the deploy on failure - only once they pass
