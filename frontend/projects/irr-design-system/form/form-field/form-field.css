@@ -44,7 +44,9 @@
             will-change: transform;
             opacity: 0;
             pointer-events: none;
-            transition: opacity var(--ids-duration-exit) var(--ids-easing-fade);
+            transition:
+                opacity var(--ids-duration-exit) var(--ids-easing-fade),
+                filter var(--ids-duration-exit) var(--ids-easing-fade);
         }
 
         &:has(:is(input, textarea, select):hover:not(:disabled)) {
@@ -53,12 +55,12 @@
 
         &:has(:is(input, textarea, select)[aria-invalid='true']:not(:disabled)) {
             --ids-form-field-line-color: var(--ids-color-danger);
-            --ids-form-field-line-bloom: none;
+            --ids-form-field-line-bloom: var(--ids-bloom-danger-rest);
         }
 
         /* Kept at one nesting level: Angular adds its scoping attribute on every level, which would outrank the focus rule below. */
         &:has(:is(input, textarea, select)[aria-invalid='true']:not(:disabled))::after {
-            opacity: 0.4;
+            opacity: var(--ids-opacity-light-line-rest);
         }
 
         &:has(:is(input, textarea, select)[aria-invalid='true']:focus:not(:disabled)) {

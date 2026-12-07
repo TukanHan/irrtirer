@@ -107,6 +107,6 @@ Under `prefers-reduced-motion: reduce`, only opacity and lightness changes remai
 
 ## theme-translation · SHOULD
 
-The light theme translates the dark one rather than inverting it: light becomes solid color (thicker lines, bloom turns into a soft colored shadow) and each theme's values are chosen independently in the semantic layer. The workspace stays dark in both themes.
+The light theme translates the dark one rather than inverting it: light becomes solid color (bloom turns into a soft layered colored shadow) and each theme's values are chosen independently in the semantic layer. The workspace stays dark in both themes.
 
 **Check (review):** compare both themes in the `States` stories.

@@ -6,12 +6,25 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] `toolbar` (app): `mat-radio-group` inside `ids-menu` breaks `role="menu"` (only menu items allowed, arrow keys find nothing) - deferred until the library has its own radio; then `menuitemradio` items in `ids-menu` (preferred) or a separate popover
 
+## visual/channel-meaning
+
+- [ ] `ids-action`: `:active` does not strengthen the overlay (no `--ids-overlay-press`)
+
+## tokens/token-naming
+
+- [ ] Gray scale: steps are not named after their OKLCH lightness (`gray-3` is near white), and the cool tint is uneven (chroma from 0.003 to 0.022) while `neutral` has none
+    1. Define one cool scale with a fixed hue and chroma, only lightness varies (reference `#1e2023`: hue ~260, chroma ~0.006)
+    2. Merge `neutral` into it, unless the side-nav rail should stay untinted
+    3. Rename the steps to their OKLCH lightness
+
 ## Open: Styles (continue later)
 
-- [ ] Once the styles decisions are settled: rewrite all component styles against the `styles/*` and `tokens/*` rules (most of them do not comply yet, so violations are not listed one by one)
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `standard/styles.md` to a pointer to the config
-- [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
-- [ ] Extraordinary state (arc of light along the border, `--ids-gradient-extraordinary`): no recipe yet
+- [ ] Text levels: the standard does not say when to use `strong`, `text`, `secondary` or `muted` - add a `visual/text-levels` rule mapping each level to its role (contrast stays with axe):
+    - `strong`: emphasis by state (hover, current or selected)
+    - `text`: content and values
+    - `secondary`: supporting text (labels, tooltips, shortcuts, icons beside text)
+    - `muted`: text that yields at rest (other items in a group, borderless actions, placeholder)
 
 ## Open: Accessibility
 
@@ -26,14 +39,11 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.scss`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
 
+## Open: Components and features
+
+- [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
+- [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
+
 ## Design decisions to make (UX sessions)
 
-- [ ] Overlay intensity per state (`--ids-overlay-hover`, `--ids-overlay-press` per theme)
-- [ ] Neutral drift strength
-- [ ] Rename gray and neutral palette steps to their OKLCH lightness (`tokens/token-naming`) once the gray scale is set
-- [ ] Text colors and contrast
-- [ ] Align the action focus ring and the field focus line more closely
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
-- [ ] Page character: the whole still lacks character
-- [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
-- [ ] Extraordinary arc in the light theme
