@@ -42,6 +42,5 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 Story tests (`projects/storybook-doc/vitest.config.mts`) fail on a11y violations in both themes; the `ids-audit` skill runs them.
 
-- [ ] `side-nav` `States` story test is flaky in the dark theme: the current item's icon sometimes measures 2.81:1 (below 3:1)
 - [ ] Consider a native `placeholder` on the field `input` instead of the overlaid text, so axe can measure its contrast
 - [ ] Run them in CI and block the deploy on failure - only once they pass

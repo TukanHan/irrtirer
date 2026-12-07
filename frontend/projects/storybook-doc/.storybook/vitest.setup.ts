@@ -9,6 +9,7 @@ beforeAll(project.beforeAll);
 
 // The theme background applies to the canvas class, which only the Storybook preview page sets.
 document.body.classList.add('sb-show-main');
+document.documentElement.dataset['theme'] = inject('theme');
 
 declare module 'vitest' {
     interface ProvidedContext {
