@@ -3,7 +3,7 @@ import { ConnectedPosition, FlexibleConnectedPositionStrategy, Overlay, OverlayR
 import { ComponentPortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
 import { afterRenderEffect, ComponentRef, DestroyRef, Directive, ElementRef, inject, input, untracked, ViewContainerRef } from '@angular/core';
-import { getOverlaySide, IdentityCounter, IDS_OVERLAY_ANCHOR_HOST } from 'irr-design-system/internal';
+import { getOverlaySide, IdentityCounter, IDS_OVERLAY_ANCHOR_HOST, OVERLAY_SPACING } from 'irr-design-system/internal';
 import { IdsTooltipPanel } from './tooltip-panel/tooltip-panel';
 
 export type IdsTooltipPosition = 'auto' | 'top' | 'right' | 'bottom' | 'left';
@@ -110,7 +110,12 @@ export class IdsTooltip {
         this.leavingOverlayRef?.dispose();
         this.leavingOverlayRef = undefined;
 
-        this.positionStrategy = this.overlay.position().flexibleConnectedTo(this.getAnchor()).withPositions(this.getPositions()).withPush(true);
+        this.positionStrategy = this.overlay
+            .position()
+            .flexibleConnectedTo(this.getAnchor())
+            .withPositions(this.getPositions())
+            .withPush(true)
+            .withViewportMargin(OVERLAY_SPACING);
         this.positionStrategy.positionChanges.subscribe((change) => {
             this.panel?.setInput('side', getOverlaySide(change.connectionPair));
             this.panel?.changeDetectorRef.detectChanges();

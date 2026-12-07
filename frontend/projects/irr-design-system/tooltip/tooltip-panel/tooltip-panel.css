@@ -1,7 +1,21 @@
 :host {
     display: block;
-    /* Transparent gap: the panel touches its host, so the pointer can move onto it (WCAG 1.4.13). */
-    padding: var(--ids-space-sm);
+    /* Transparent gap on the host's side only: the panel touches its host, so the pointer can move onto it (WCAG 1.4.13). */
+    &[data-side='top'] {
+        padding-block-end: var(--ids-space-sm);
+    }
+
+    &[data-side='bottom'] {
+        padding-block-start: var(--ids-space-sm);
+    }
+
+    &[data-side='left'] {
+        padding-inline-end: var(--ids-space-sm);
+    }
+
+    &[data-side='right'] {
+        padding-inline-start: var(--ids-space-sm);
+    }
 
     .ids-tooltip-panel {
         --ids-floating-layer-padding: var(--ids-space-xs) var(--ids-space-sm);

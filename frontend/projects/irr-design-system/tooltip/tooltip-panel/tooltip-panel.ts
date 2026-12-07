@@ -3,7 +3,10 @@ import { OverlaySide } from 'irr-design-system/internal';
 
 @Component({
     selector: 'ids-tooltip-panel',
-    host: { '(animate.leave)': 'leave($event)' },
+    host: { 
+        '[attr.data-side]': 'side()',
+        '(animate.leave)': 'leave($event)'
+    },
     template: `
         <div
             #layer
