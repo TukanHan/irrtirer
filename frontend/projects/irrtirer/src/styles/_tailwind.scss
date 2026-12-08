@@ -9,37 +9,15 @@
     --gray-75: #3f3f3f;
     --gray-80: #333333;
     --gray-84: #292929;
-    --gray-87: #212121;
     --gray-92: #141414;
 
-    --color-accent: light-dark(#ffab40, #ffd740);
-    --color-primary: light-dark(#0288d1, #00dddd);
-    --color-primary-label: light-dark(var(--gray-87), #00dddd);
-
-    --color-contrast-max: light-dark(var(--color-white), var(--gray-92));
     --color-contrast-lightest: light-dark(var(--gray-20), var(--gray-80));
     --color-contrast-light: light-dark(var(--gray-30), var(--gray-75));
     --color-contrast-medium: light-dark(var(--gray-60), var(--gray-46));
     --color-contrast-high: light-dark(var(--gray-84), var(--gray-20));
     --color-contrast-highest: light-dark(var(--gray-92), var(--gray-10));
 
-    --color-surface: light-dark(var(--color-white), #1e2023);
-    --color-surface-side: light-dark(var(--gray-10), var(--gray-75));
-    --color-surface-panel: light-dark(var(--color-white), var(--gray-80));
-    --color-surface-panel-contrast: light-dark(var(--gray-80), #e5e5e5);
-
-    --color-surface-toolbar: light-dark(#f3f3f3, var(--gray-84));
-    --color-toolbar-border: light-dark(var(--gray-10), var(--gray-87));
+    --color-surface: var(--ids-color-surface-base);
 
     --font-sans: 'Geist', system-ui, sans-serif;
-}
-
-.force {
-    @apply text-primary;
-    @apply text-primary-label;
-
-    @apply text-contrast-max;
-
-    @apply bg-surface-toolbar;
-    @apply bg-toolbar-border;
 }
