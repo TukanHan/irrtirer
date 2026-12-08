@@ -8,14 +8,15 @@
     --gray-60: #666666;
     --gray-75: #3f3f3f;
     --gray-80: #333333;
-    --gray-84: #292929;
     --gray-92: #141414;
 
     --color-contrast-lightest: light-dark(var(--gray-20), var(--gray-80));
     --color-contrast-light: light-dark(var(--gray-30), var(--gray-75));
     --color-contrast-medium: light-dark(var(--gray-60), var(--gray-46));
-    --color-contrast-high: light-dark(var(--gray-84), var(--gray-20));
     --color-contrast-highest: light-dark(var(--gray-92), var(--gray-10));
+
+    --color-fg: var(--ids-color-text);
+    --color-fg-muted: var(--ids-color-text-muted);
 
     --color-surface: var(--ids-color-surface-base);
 

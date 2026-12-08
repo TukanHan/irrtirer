@@ -10,17 +10,17 @@
     gap: 6px;
 
     .size-display {
-        color: var(--color-contrast-medium);
+        color: var(--color-fg-muted);
         text-align: right;
         margin-left: auto;
     }
 
     .action {
         --ids-flat-button-size: 32px;
-        --ids-flat-button-content-color: var(--color-contrast-medium);
+        --ids-flat-button-content-color: var(--color-fg-muted);
 
         &.active {
-            --ids-flat-button-content-color: var(--color-contrast-highest);
+            --ids-flat-button-content-color: var(--color-fg);
         }
     }
 }

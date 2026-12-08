@@ -18,14 +18,14 @@ import { ColorPicker } from '../../../shared/color-picker/color-picker';
 
         <div class="flex flex-1 flex-col gap-2">
             @if (tile(); as tile) {
-                <div class="p-0.5 text-contrast-medium">
+                <div class="p-0.5 text-fg-muted">
                     <div class="font-medium">{{ 'tool.tiles.details.tileId' | translate }}:</div>
                     <div class="text-xs truncate">{{ tile.id }}</div>
                 </div>
 
                 <app-color-picker [disabled]="true" [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
             } @else {
-                <div class="m-auto text-contrast-medium">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
+                <div class="m-auto text-fg-muted">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
             }
         </div>
     `,

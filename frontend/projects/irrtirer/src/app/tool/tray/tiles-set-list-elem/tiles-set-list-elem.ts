@@ -36,14 +36,14 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
             <span class="block-label">{{ tilesSetValue.name }}</span>
             <div class="flex -m-1.5">
                 <ids-flat-button
-                    class="button-size-8 button-content-contrast-medium"
+                    class="button-size-8 button-content-fg-muted"
                     [ariaLabel]="'common.moreActions' | translate"
                     [idsMenuTriggerFor]="menu"
                 >
                     <ids-icon class="icon-weight-400" name="more_vert" />
                 </ids-flat-button>
                 <ids-flat-button
-                    class="button-size-8 button-content-contrast-medium"
+                    class="button-size-8 button-content-fg-muted"
                     [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
                     (clicked)="toggleTilesList()"
                 >

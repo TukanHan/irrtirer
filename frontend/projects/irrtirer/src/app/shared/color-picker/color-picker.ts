@@ -17,8 +17,8 @@ import { ColorSelectionPanel } from './color-selection-panel/color-selection-pan
     ],
     template: `
         <div class="flex flex-col">
-            <span class="text-base text-contrast-highest">{{ label() }}</span>
-            <span class="text-sm text-contrast-medium">{{ value() }}</span>
+            <span class="text-base text-fg">{{ label() }}</span>
+            <span class="text-sm text-fg-muted">{{ value() }}</span>
         </div>
 
         <div

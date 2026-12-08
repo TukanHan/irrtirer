@@ -1,14 +1,14 @@
 @utility heading-hero {
-    @apply text-[clamp(3rem,10vw,8rem)] font-extrabold uppercase text-contrast-highest;
+    @apply text-[clamp(3rem,10vw,8rem)] font-extrabold uppercase text-fg;
     text-shadow:
         0 0 1.5rem color-mix(in srgb, currentColor 25%, transparent),
         0 0 1rem color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
 }
 
 @utility block-label {
-    @apply text-sm font-sans text-contrast-high truncate;
+    @apply text-sm font-sans text-fg truncate;
 }
 
 @utility block-label-sm {
-    @apply text-xs font-sans text-contrast-high truncate;
+    @apply text-xs font-sans text-fg truncate;
 }

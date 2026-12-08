@@ -16,14 +16,14 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             <span class="block-label">{{ sector().schema.name }}</span>
             <div class="sector-actions">
                 <ids-flat-button
-                    class="sector-action visibility-icon button-size-8 button-content-contrast-medium"
+                    class="sector-action visibility-icon button-size-8 button-content-fg-muted"
                     [ariaLabel]="(areTilesVisible() ? 'tool.generation.sectorList.hideTiles' : 'tool.generation.sectorList.showTiles') | translate"
                     (clicked)="toggleTilesVisibility()"
                 >
                     <ids-icon [name]="areTilesVisible() ? 'visibility' : 'visibility_off'" />
                 </ids-flat-button>
                 <ids-flat-button
-                    class="sector-action button-size-8 button-content-contrast-medium"
+                    class="sector-action button-size-8 button-content-fg-muted"
                     [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
                     (clicked)="toggleTilesList()"
                 >

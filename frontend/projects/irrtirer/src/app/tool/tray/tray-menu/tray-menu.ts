@@ -23,7 +23,7 @@ import { TilesSetListElem } from './../tiles-set-list-elem/tiles-set-list-elem';
             @for (tilesSet of tilesSets(); track $index) {
                 <app-tiles-set-list-elem [tilesSet]="tilesSet" />
             } @empty {
-                <span class="m-auto text-contrast-light"> {{ 'tool.tiles.menu.noTiles' | translate }} </span>
+                <span class="m-auto text-fg-muted"> {{ 'tool.tiles.menu.noTiles' | translate }} </span>
             }
         </div>
     `,
