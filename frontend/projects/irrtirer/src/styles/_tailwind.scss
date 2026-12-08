@@ -18,6 +18,9 @@
     --color-fg: var(--ids-color-text);
     --color-fg-muted: var(--ids-color-text-muted);
 
+    --color-line: light-dark(var(--ids-palette-gray-84), var(--ids-palette-gray-34));
+    --color-line-bar: light-dark(var(--ids-palette-gray-92), var(--ids-palette-gray-24));
+
     --color-surface: var(--ids-color-surface-base);
 
     --font-sans: 'Geist', system-ui, sans-serif;

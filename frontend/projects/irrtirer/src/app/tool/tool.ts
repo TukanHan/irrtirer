@@ -44,7 +44,7 @@ import { ToolView } from './tool-view.interface';
             <app-ribbon [actions]="ribbonActions()" [viewportSize]="viewportSize()" />
             <div class="flex flex-row w-full flex-1 overflow-hidden">
                 <ac-active-canvas #activeCanvas [options]="canvasOptions()" class="flex flex-1" />
-                <div class="w-[250px] border-l border-contrast-light">
+                <div class="w-[250px] border-l border-line">
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
                 </div>
             </div>
