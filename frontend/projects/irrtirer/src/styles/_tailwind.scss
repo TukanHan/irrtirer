@@ -22,6 +22,8 @@
     --color-line-bar: light-dark(var(--ids-palette-gray-92), var(--ids-palette-gray-24));
 
     --color-surface: var(--ids-color-surface-base);
+    --color-surface-item: light-dark(var(--ids-palette-gray-84), var(--ids-palette-gray-32));
+    --color-surface-item-selected: light-dark(var(--ids-palette-gray-76), var(--ids-palette-gray-36));
 
     --font-sans: 'Geist', system-ui, sans-serif;
 }
