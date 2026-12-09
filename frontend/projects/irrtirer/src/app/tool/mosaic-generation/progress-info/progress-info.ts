@@ -3,6 +3,7 @@ import { InfoState, InitInfoState, ProgressInfoState } from './progress-info.int
 
 @Component({
     selector: 'app-progress-info',
+    host: { class: 'bg-surface-inverse text-fg-inverse' },
     template: `
         @let info = infoState();
         @if (isProgressInfo(info)) {

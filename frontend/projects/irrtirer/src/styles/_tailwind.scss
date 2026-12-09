@@ -1,16 +1,9 @@
 @use 'tailwindcss';
 
 @theme {
-    --gray-10: #e6e6e6;
-    --gray-20: #cccccc;
-    --gray-80: #333333;
-    --gray-92: #141414;
-
-    --color-contrast-lightest: light-dark(var(--gray-20), var(--gray-80));
-    --color-contrast-highest: light-dark(var(--gray-92), var(--gray-10));
-
     --color-fg: var(--ids-color-text);
     --color-fg-muted: var(--ids-color-text-muted);
+    --color-fg-inverse: light-dark(var(--ids-palette-gray-84), var(--ids-palette-gray-32));
 
     --color-line: light-dark(var(--ids-palette-gray-84), var(--ids-palette-gray-34));
     --color-line-bar: light-dark(var(--ids-palette-gray-92), var(--ids-palette-gray-24));
@@ -18,6 +11,7 @@
     --color-surface: var(--ids-color-surface-base);
     --color-surface-item: light-dark(var(--ids-palette-gray-84), var(--ids-palette-gray-32));
     --color-surface-item-selected: light-dark(var(--ids-palette-gray-76), var(--ids-palette-gray-36));
+    --color-surface-inverse: light-dark(var(--ids-palette-gray-20), var(--ids-palette-gray-92));
 
     --color-scrollbar-track: light-dark(var(--ids-palette-gray-76), var(--ids-palette-gray-36));
     --color-scrollbar-thumb: light-dark(var(--ids-palette-gray-51), var(--ids-palette-gray-63));
