@@ -3,16 +3,10 @@
 @theme {
     --gray-10: #e6e6e6;
     --gray-20: #cccccc;
-    --gray-30: #b3b3b3;
-    --gray-46: #898989;
-    --gray-60: #666666;
-    --gray-75: #3f3f3f;
     --gray-80: #333333;
     --gray-92: #141414;
 
     --color-contrast-lightest: light-dark(var(--gray-20), var(--gray-80));
-    --color-contrast-light: light-dark(var(--gray-30), var(--gray-75));
-    --color-contrast-medium: light-dark(var(--gray-60), var(--gray-46));
     --color-contrast-highest: light-dark(var(--gray-92), var(--gray-10));
 
     --color-fg: var(--ids-color-text);
@@ -24,6 +18,9 @@
     --color-surface: var(--ids-color-surface-base);
     --color-surface-item: light-dark(var(--ids-palette-gray-84), var(--ids-palette-gray-32));
     --color-surface-item-selected: light-dark(var(--ids-palette-gray-76), var(--ids-palette-gray-36));
+
+    --color-scrollbar-track: light-dark(var(--ids-palette-gray-76), var(--ids-palette-gray-36));
+    --color-scrollbar-thumb: light-dark(var(--ids-palette-gray-51), var(--ids-palette-gray-63));
 
     --font-sans: 'Geist', system-ui, sans-serif;
 }
