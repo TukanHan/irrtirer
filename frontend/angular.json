@@ -30,7 +30,7 @@
                         "polyfills": [],
                         "tsConfig": "projects/irrtirer/tsconfig.app.json",
                         "inlineStyleLanguage": "scss",
-                        "assets": ["projects/irrtirer/src/favicon.ico", "projects/irrtirer/src/assets"],
+                        "assets": ["projects/irrtirer/src/assets"],
                         "styles": ["projects/irrtirer/src/styles.scss"],
                         "scripts": []
                     },
