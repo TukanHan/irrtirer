@@ -13,11 +13,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Styles (continue later)
 
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `standard/styles.md` to a pointer to the config
-- [ ] Text levels: the standard does not say when to use `strong`, `text`, `secondary` or `muted` - add a `visual/text-levels` rule mapping each level to its role (contrast stays with axe):
-    - `strong`: emphasis by state (hover, current or selected)
-    - `text`: content and values
-    - `secondary`: supporting text (labels, tooltips, shortcuts, icons beside text)
-    - `muted`: text that yields at rest (other items in a group, borderless actions, placeholder)
 
 ## Open: Tokens
 
@@ -40,6 +35,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
+- [ ] `number-input`: stepper highlighting behaves differently in the app than in Storybook - investigate; hover zone is the whole `:host` (label included), not the field frame
 
 ## Design decisions to make (UX sessions)
 

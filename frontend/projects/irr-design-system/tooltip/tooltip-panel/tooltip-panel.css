@@ -21,7 +21,7 @@
         --ids-floating-layer-padding: var(--ids-space-xs) var(--ids-space-sm);
         --ids-floating-layer-max-inline-size: 15rem;
 
-        color: var(--ids-color-text-secondary);
+        color: var(--ids-color-text-muted);
         text-align: center;
     }
 }

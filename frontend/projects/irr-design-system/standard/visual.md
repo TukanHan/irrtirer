@@ -34,6 +34,20 @@ Each visual channel has one meaning across the library. This is how the states o
 
 **Check (review):** state selectors change only their own channel; the `States` story (`docs/state-matrix`).
 
+## text-levels · MUST
+
+Neutral text and icons use one of three levels:
+
+| Token                     | Used for                                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `--ids-color-text-strong` | emphasis by state: hover, current, selected                                                                            |
+| `--ids-color-text`        | content, values, field labels                                                                                          |
+| `--ids-color-text-muted`  | supporting and resting text: tooltips, shortcuts, icons beside text, placeholder, items and borderless actions at rest |
+
+Size and weight show structure; the level shows importance at the same size.
+
+**Check (review):** neutral text and icon colors in component styles use one of these tokens.
+
 ## focus-light · MUST
 
 Focus is signalled by color: an accent light (red in the danger variant) on the element's outline. Its shape follows the archetype:

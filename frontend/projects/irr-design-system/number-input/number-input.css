@@ -67,6 +67,6 @@
 
     &:hover .ids-number-input-step:not(:hover, :disabled),
     &:focus-within .ids-number-input-step:not(:hover, :disabled) {
-        color: var(--ids-color-text-secondary);
+        color: var(--ids-color-text);
     }
 }

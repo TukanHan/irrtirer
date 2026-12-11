@@ -1,5 +1,5 @@
 @utility heading-hero {
-    @apply text-[clamp(3rem,10vw,8rem)] font-extrabold uppercase text-fg;
+    @apply text-[clamp(3rem,10vw,8rem)] font-extrabold uppercase text-fg-strong;
     text-shadow:
         0 0 1.5rem color-mix(in srgb, currentColor 25%, transparent),
         0 0 1rem color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
