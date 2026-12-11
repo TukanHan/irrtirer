@@ -3,23 +3,30 @@
 
     --ids-palette-white: #ffffff;
     --ids-palette-black: #000000;
-    --ids-palette-gray-98: oklch(0.98 0.004 260);
-    --ids-palette-gray-96: oklch(0.96 0.004 260);
-    --ids-palette-gray-92: oklch(0.92 0.004 260);
-    --ids-palette-gray-90: oklch(0.9 0.004 260);
-    --ids-palette-gray-84: oklch(0.84 0.004 260);
-    --ids-palette-gray-76: oklch(0.76 0.004 260);
-    --ids-palette-gray-70: oklch(0.7 0.004 260);
-    --ids-palette-gray-63: oklch(0.63 0.004 260);
-    --ids-palette-gray-51: oklch(0.51 0.004 260);
-    --ids-palette-gray-36: oklch(0.36 0.004 260);
-    --ids-palette-gray-34: oklch(0.34 0.004 260);
-    --ids-palette-gray-32: oklch(0.32 0.004 260);
-    --ids-palette-gray-30: oklch(0.3 0.004 260);
-    --ids-palette-gray-28: oklch(0.28 0.004 260);
-    --ids-palette-gray-24: oklch(0.24 0.004 260);
-    --ids-palette-gray-21: oklch(0.21 0.004 260);
-    --ids-palette-gray-20: oklch(0.2 0.004 260);
+    --ids-palette-gray-99: oklch(0.99 0.006 260);
+    --ids-palette-gray-98: oklch(0.98 0.006 260);
+    --ids-palette-gray-96: oklch(0.96 0.006 260);
+    --ids-palette-gray-95: oklch(0.95 0.006 260);
+    --ids-palette-gray-92: oklch(0.92 0.006 260);
+    --ids-palette-gray-90: oklch(0.9 0.006 260);
+    --ids-palette-gray-84: oklch(0.84 0.006 260);
+    --ids-palette-gray-76: oklch(0.76 0.006 260);
+    --ids-palette-gray-70: oklch(0.7 0.006 260);
+    --ids-palette-gray-63: oklch(0.63 0.006 260);
+    --ids-palette-gray-51: oklch(0.51 0.006 260);
+    --ids-palette-gray-36: oklch(0.36 0.006 260);
+    --ids-palette-gray-34: oklch(0.34 0.006 260);
+    --ids-palette-gray-32: oklch(0.32 0.006 260);
+    --ids-palette-gray-30: oklch(0.3 0.006 260);
+    --ids-palette-gray-28: oklch(0.28 0.006 260);
+    --ids-palette-gray-24: oklch(0.24 0.006 260);
+    --ids-palette-gray-21: oklch(0.21 0.006 260);
+    --ids-palette-gray-20: oklch(0.2 0.006 260);
+    --ids-palette-slate-36: oklch(0.36 0.01 260);
+    --ids-palette-slate-34: oklch(0.34 0.01 260);
+    --ids-palette-slate-30: oklch(0.3 0.01 260);
+    --ids-palette-slate-25: oklch(0.25 0.01 260);
+    --ids-palette-slate-24: oklch(0.24 0.01 260);
     --ids-palette-blue-62: oklch(0.62 0.205 260);
     --ids-palette-blue-57: oklch(0.57 0.18 260);
     --ids-palette-red-62: oklch(0.62 0.205 27);
@@ -29,9 +36,9 @@
 /* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
 :root,
 [data-theme] {
-    --ids-color-surface-field: light-dark(var(--ids-palette-gray-98), var(--ids-palette-gray-30));
-    --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-gray-34));
-    --ids-color-surface-rail: light-dark(var(--ids-palette-white), var(--ids-palette-gray-30));
+    --ids-color-surface-field: light-dark(var(--ids-palette-gray-95), var(--ids-palette-slate-30));
+    --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-slate-34));
+    --ids-color-surface-rail: light-dark(var(--ids-palette-gray-98), var(--ids-palette-gray-30));
 
     --ids-color-text-strong: light-dark(var(--ids-palette-black), var(--ids-palette-white));
     --ids-color-text: light-dark(var(--ids-palette-gray-21), var(--ids-palette-gray-90));
