@@ -1,4 +1,4 @@
-import { computed, inject, Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IActiveCanvas, Viewport } from 'active-canvas';
 import { saveAs } from '../core/helpers/download-helper';
@@ -6,7 +6,6 @@ import { ImageHelper } from '../core/helpers/image-helper';
 import { Size } from '../core/models/math/size.interface';
 import { Vector } from '../core/models/math/vector.model';
 import { MosaicConfig } from '../core/models/mosaic-project.model';
-import { ThemeSwitcher } from '../core/services/theme-switcher/theme-switcher';
 import { ImageObject } from '../shared/canvas-objects/image-object';
 import { SnapshotOptionsDialog } from './snapshot-options-dialog/snapshot-options-dialog';
 import { SnapshotOptions } from './snapshot-options-dialog/snapshot-options.interface';
@@ -14,12 +13,6 @@ import { SnapshotOptions } from './snapshot-options-dialog/snapshot-options.inte
 @Service({ autoProvided: false })
 export class CanvasToolkit {
     private readonly matDialog = inject(MatDialog);
-
-    private readonly themeMode = inject(ThemeSwitcher).theme;
-
-    public readonly canvasGridColor = computed<string>(() => (this.themeMode() === 'dark' ? '#3f3f3f' : '#d0d0d0'));
-
-    public readonly backgroundColor = computed<string>(() => (this.themeMode() === 'dark' ? '#1e2023' : '#ffffff'));
 
     public static async createImageObject(mosaicConfig: MosaicConfig): Promise<ImageObject> {
         const image = await ImageHelper.getImageObjectBySrc(mosaicConfig.base64Image);
@@ -53,7 +46,7 @@ export class CanvasToolkit {
                 activeCanvas
                     .saveAsImage({
                         scaleFactor: result.scaleFactor,
-                        backgroundColor: result.transparentBackground ? undefined : this.backgroundColor(),
+                        transparentBackground: result.transparentBackground,
                     })
                     .then((blob) => saveAs(blob, fileName));
             });

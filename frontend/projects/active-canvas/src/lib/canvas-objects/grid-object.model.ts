@@ -1,4 +1,3 @@
-import Color, { ColorInstance } from 'color';
 import { Viewport } from '../models/canvas/viewport.model';
 import { IVector } from '../models/math/vector.interface';
 import { Vector } from '../models/math/vector.model';
@@ -12,7 +11,7 @@ interface GridLine {
 }
 
 export class GridObject extends BaseCanvasObject implements CanvasObject {
-    public gridBaseColor: string = '#424242';
+    public gridBaseColor: string = '';
 
     public getOrder(): number {
         return -1;
@@ -23,7 +22,7 @@ export class GridObject extends BaseCanvasObject implements CanvasObject {
         const end = viewport.endWorldPos;
 
         const gridLength: number = Math.pow(10, Math.ceil(Math.log(viewport.zoom) / Math.log(10))) / 10;
-        const currentZoomGridColors: string[] = this.calculateGridColorsForZoom(gridLength, viewport.zoom);
+        const currentZoomGridAlphas: number[] = GridObject.calculateGridAlphasForZoom(gridLength, viewport.zoom);
         const lines: GridLine[] = [];
 
         for (let i = Math.floor(start.y / gridLength) * gridLength; end.y > i; i += gridLength) {
@@ -41,18 +40,21 @@ export class GridObject extends BaseCanvasObject implements CanvasObject {
         }
 
         ctx.lineWidth = viewport.scaleFactor;
+        ctx.strokeStyle = this.gridBaseColor;
 
         lines
             .sort((a, b) => b.depthLevel - a.depthLevel)
             .forEach((line) => {
-                this.drawLine(ctx, line.start, line.end, GridObject.getLineColorForDepth(line.depthLevel, currentZoomGridColors));
+                ctx.globalAlpha = GridObject.getLineAlphaForDepth(line.depthLevel, currentZoomGridAlphas);
+                this.drawLine(ctx, line.start, line.end);
             });
 
+        ctx.globalAlpha = 1;
         ctx.lineWidth = 1;
     }
 
-    private static getLineColorForDepth(depthLevel: number, colors: string[]): string {
-        return colors[Math.min(depthLevel, colors.length - 1)];
+    private static getLineAlphaForDepth(depthLevel: number, alphas: number[]): number {
+        return alphas[Math.min(depthLevel, alphas.length - 1)];
     }
 
     private static getLineDepthLevel(coordinate: number, gridLength: number): number {
@@ -70,23 +72,21 @@ export class GridObject extends BaseCanvasObject implements CanvasObject {
         }
     }
 
-    private drawLine(ctx: CanvasRenderingContext2D, start: IVector, end: IVector, color: string): void {
-        ctx.strokeStyle = color;
+    private drawLine(ctx: CanvasRenderingContext2D, start: IVector, end: IVector): void {
         ctx.beginPath();
         ctx.moveTo(start.x, start.y);
         ctx.lineTo(end.x, end.y);
         ctx.stroke();
     }
 
-    private calculateGridColorsForZoom(gridLength: number, zoom: number): string[] {
+    public static calculateGridAlphasForZoom(gridLength: number, zoom: number): number[] {
         const interpolationValue = (zoom - gridLength) / (gridLength * 10 - gridLength);
-        const baseColor: ColorInstance = Color(this.gridBaseColor);
 
         return [
-            this.gridBaseColor,
-            baseColor.alpha(GridObject.linearInterpolation(0.66, 0.8, 1 - interpolationValue)).string(),
-            baseColor.alpha(GridObject.linearInterpolation(0.33, 0.66, 1 - interpolationValue)).string(),
-            baseColor.alpha(GridObject.linearInterpolation(0, 0.33, 1 - interpolationValue)).string(),
+            1,
+            GridObject.linearInterpolation(0.66, 0.8, 1 - interpolationValue),
+            GridObject.linearInterpolation(0.33, 0.66, 1 - interpolationValue),
+            GridObject.linearInterpolation(0, 0.33, 1 - interpolationValue),
         ];
     }
 

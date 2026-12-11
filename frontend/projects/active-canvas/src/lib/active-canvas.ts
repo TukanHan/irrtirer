@@ -69,6 +69,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private readonly cd = inject(ChangeDetectorRef);
 
+    private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
     protected readonly configChangeEffect = afterRenderEffect(() => {
         this.configureCanvas();
         this.redraw();
@@ -92,10 +94,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
         if (options.showGrid) {
             this.gridObject = new GridObject();
-            if (options.canvasGridColor) {
-                this.gridObject.gridBaseColor = options.canvasGridColor;
-            }
-
             this.addCanvasObject(this.gridObject);
         }
     }
@@ -212,7 +210,11 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     public redraw(): void {
         const canvasContext = this.ctx();
         const viewport = this._viewport();
-        ActiveCanvas.drawBackground(canvasContext, viewport.pxSize, this.currentOptions().backgroundColor);
+        if (this.gridObject) {
+            this.gridObject.gridBaseColor = this.readHostColor('--ac-grid-color');
+        }
+
+        ActiveCanvas.drawBackground(canvasContext, viewport.pxSize, this.readHostColor('--ac-background'));
         ActiveCanvas.drawObjects(canvasContext, this.canvasObjects, viewport);
 
         this.cd.markForCheck();
@@ -231,11 +233,15 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         const offscreenCanvas = new OffscreenCanvas(pxSize.width, pxSize.height);
         const canvasContext = offscreenCanvas.getContext('2d')!;
 
-        const backgroundColor = options?.backgroundColor ?? this.currentOptions().backgroundColor;
+        const backgroundColor = options?.transparentBackground ? 'transparent' : this.readHostColor('--ac-background');
         ActiveCanvas.drawBackground(canvasContext, pxSize, backgroundColor);
         ActiveCanvas.drawObjects(canvasContext, this.canvasObjects, snapshotViewport);
 
         return offscreenCanvas.convertToBlob({ type: 'image/png' });
+    }
+
+    private readHostColor(propertyName: string): string {
+        return getComputedStyle(this.host.nativeElement).getPropertyValue(propertyName);
     }
 
     private static drawBackground(canvasContext: CanvasRenderingContext, pxSize: Size, backgroundColor: string): void {

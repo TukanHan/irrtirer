@@ -1,3 +1,15 @@
+@property --ac-grid-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #3f3f3f;
+}
+
+@property --ac-background {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
 :host {
     display: block;
     position: relative;
