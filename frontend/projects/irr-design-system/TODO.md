@@ -17,6 +17,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Tokens
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
+- [ ] Text colors: add a secondary text color and lower muted
 - [ ] Shadows: one geometry per level (`raised`, `floating`) shared by both themes, fixed layer opacity ratios per level, themes differ only by `--ids-shadow-strength`
 
 ## Open: Accessibility
@@ -35,6 +36,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Components and features
 
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
+- [ ] Numeric input: tabular numerals (`font-variant-numeric: tabular-nums`) so digits keep aligned
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 
 ## Design decisions to make (UX sessions)
