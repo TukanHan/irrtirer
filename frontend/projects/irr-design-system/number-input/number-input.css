@@ -64,9 +64,9 @@
             background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-press) * 100%), transparent);
         }
     }
+}
 
-    &:hover .ids-number-input-step:not(:hover, :disabled),
-    &:focus-within .ids-number-input-step:not(:hover, :disabled) {
-        color: var(--ids-color-text);
-    }
+:host:has(.ids-number-input-control:hover, .ids-number-input-stepper:hover) .ids-number-input-step:not(:hover, :disabled),
+:host(:focus-within) .ids-number-input-step:not(:hover, :disabled) {
+    color: var(--ids-color-text);
 }

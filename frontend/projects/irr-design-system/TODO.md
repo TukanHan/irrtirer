@@ -35,7 +35,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
-- [ ] `number-input`: stepper highlighting behaves differently in the app than in Storybook - investigate; hover zone is the whole `:host` (label included), not the field frame
 
 ## Design decisions to make (UX sessions)
 

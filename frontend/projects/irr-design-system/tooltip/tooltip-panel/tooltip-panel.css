@@ -1,21 +1,5 @@
 :host {
     display: block;
-    /* Transparent gap on the host's side only: the panel touches its host, so the pointer can move onto it (WCAG 1.4.13). */
-    &[data-side='top'] {
-        padding-block-end: var(--ids-space-sm);
-    }
-
-    &[data-side='bottom'] {
-        padding-block-start: var(--ids-space-sm);
-    }
-
-    &[data-side='left'] {
-        padding-inline-end: var(--ids-space-sm);
-    }
-
-    &[data-side='right'] {
-        padding-inline-start: var(--ids-space-sm);
-    }
 
     .ids-tooltip-panel {
         --ids-floating-layer-padding: var(--ids-space-xs) var(--ids-space-sm);
@@ -24,4 +8,21 @@
         color: var(--ids-color-text-muted);
         text-align: center;
     }
+}
+
+/* Transparent gap on the host's side only: the panel touches its host, so the pointer can move onto it (WCAG 1.4.13). */
+:host([data-side='top']) {
+    padding-block-end: var(--ids-space-sm);
+}
+
+:host([data-side='bottom']) {
+    padding-block-start: var(--ids-space-sm);
+}
+
+:host([data-side='left']) {
+    padding-inline-end: var(--ids-space-sm);
+}
+
+:host([data-side='right']) {
+    padding-inline-start: var(--ids-space-sm);
 }
