@@ -52,7 +52,7 @@ import { ViewportSize } from './viewport-size/viewport-size';
                     @if (canvasActions().length) {
                         <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" />
                     }
-                    <app-viewport-size class="absolute top-5 right-5" [size]="viewportSize()" />
+                    <app-viewport-size class="absolute bottom-5 left-5" [size]="viewportSize()" />
                 </div>
                 <div class="w-[250px] border-l border-line bg-panel">
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />

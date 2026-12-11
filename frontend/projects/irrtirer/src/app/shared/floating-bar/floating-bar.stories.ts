@@ -55,7 +55,7 @@ export const Default: Story = {
                     ? ICON_NAMES.map((iconName) =>
                           elem('ids-flat-button').withInput('ariaLabel', 'Lorem ipsum').withContent(elem('ids-icon').withAttribute('name', iconName)),
                       )
-                    : [elem('span').withClass('px-3').withContent(args.text)]),
+                    : [elem('span').withClass('px-2 py-0.75 text-sm text-fg-muted tabular-nums').withContent(args.text)]),
             )
             .build(),
     }),

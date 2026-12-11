@@ -9,7 +9,7 @@ import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild }
 export class FloatingBar {
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
     private readonly destroyRef = inject(DestroyRef);
-    private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
+    private readonly contentWrapper = viewChild.required<ElementRef<HTMLElement>>('content');
     private lastWidth = 0;
 
     constructor() {
@@ -18,12 +18,12 @@ export class FloatingBar {
 
     private animateWidthChanges(): void {
         const observer = new ResizeObserver(([entry]) => this.onContentResize(entry.borderBoxSize[0].inlineSize));
-        observer.observe(this.content().nativeElement);
+        observer.observe(this.contentWrapper().nativeElement);
         this.destroyRef.onDestroy(() => observer.disconnect());
     }
 
     private onContentResize(width: number): void {
-        if (this.lastWidth && width) {
+        if (this.lastWidth && width && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const styles = getComputedStyle(this.host.nativeElement);
             this.host.nativeElement.animate(
                 { width: [`${this.lastWidth}px`, `${width}px`] },

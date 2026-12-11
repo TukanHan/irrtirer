@@ -25,3 +25,7 @@
 
     --font-sans: 'Geist', system-ui, sans-serif;
 }
+
+.force {
+    @apply bg-floating-bar border-floating-bar-line;
+}
