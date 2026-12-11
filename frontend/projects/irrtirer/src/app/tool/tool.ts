@@ -10,14 +10,15 @@ import { IdsSideNav, IdsSideNavItem } from 'irr-design-system/side-nav';
 import { ProjectArchive } from '../core/services/project-archive/project-archive';
 import { ThemeSwitcher } from '../core/services/theme-switcher/theme-switcher';
 import { selectMosaicProject, selectSectors } from '../core/state/mosaic-project/mosaic-project.selectors';
+import { CanvasAction } from './canvas-actions/canvas-action.interface';
+import { CanvasActions } from './canvas-actions/canvas-actions';
 import { CanvasToolkit } from './canvas-toolkit';
-import { Ribbon } from './ribbon/ribbon';
-import { RibbonAction } from './ribbon/ribbon-action.interface';
 import { ToolView } from './tool-view.interface';
+import { ViewportSize } from './viewport-size/viewport-size';
 
 @Component({
     selector: 'app-tool',
-    imports: [AsyncPipe, IdsSideNav, IdsSideNavItem, RouterOutlet, Ribbon, ActiveCanvas],
+    imports: [AsyncPipe, IdsSideNav, IdsSideNavItem, RouterOutlet, CanvasActions, ViewportSize, ActiveCanvas],
     providers: [CanvasToolkit, ProjectArchive],
     template: `
         <ids-side-nav>
@@ -42,12 +43,17 @@ import { ToolView } from './tool-view.interface';
             />
         </ids-side-nav>
         <div class="flex flex-col w-full">
-            <app-ribbon class="bg-ribbon" [actions]="ribbonActions()" [viewportSize]="viewportSize()" />
             <div class="flex flex-row w-full flex-1 overflow-hidden">
-                <ac-active-canvas
-                    #activeCanvas
-                    class="flex flex-1 [--ac-background:var(--color-canvas)] [--ac-grid-color:var(--color-canvas-grid)]"
-                />
+                <div class="relative flex flex-1">
+                    <ac-active-canvas
+                        #activeCanvas
+                        class="flex flex-1 [--ac-background:var(--color-canvas)] [--ac-grid-color:var(--color-canvas-grid)]"
+                    />
+                    @if (canvasActions().length) {
+                        <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" />
+                    }
+                    <app-viewport-size class="absolute top-5 right-5" [size]="viewportSize()" />
+                </div>
                 <div class="w-[250px] border-l border-line bg-panel">
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
                 </div>
@@ -82,7 +88,7 @@ export class Tool {
 
     protected readonly viewportSize = computed(() => this.activeCanvas().viewport().cmSize);
 
-    protected readonly ribbonActions = signal<RibbonAction[]>([]);
+    protected readonly canvasActions = signal<CanvasAction[]>([]);
 
     private readonly theme = inject(ThemeSwitcher).theme;
 
@@ -95,12 +101,12 @@ export class Tool {
 
     protected onActivate(view: ToolView): void {
         const viewSetting = view.sectionEntered(this.activeCanvas(), !this.wasInitialized);
-        this.ribbonActions.set(viewSetting.ribbon);
+        this.canvasActions.set(viewSetting.canvasActions);
         this.wasInitialized = true;
     }
 
     protected onDeactivate(): void {
-        this.ribbonActions.set([]);
+        this.canvasActions.set([]);
         this.activeCanvas().removeObjects();
     }
 }

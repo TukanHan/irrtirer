@@ -14,10 +14,11 @@
     --color-canvas: light-dark(var(--ids-palette-gray-95), var(--ids-palette-slate-24));
     --color-canvas-grid: light-dark(var(--ids-palette-gray-84), var(--ids-palette-slate-36));
     --color-panel: light-dark(var(--ids-palette-gray-98), var(--ids-palette-slate-25));
-    --color-ribbon: light-dark(var(--ids-palette-gray-96), var(--ids-palette-slate-24));
     --color-surface-item: var(--ids-color-surface-field);
     --color-surface-item-selected: light-dark(var(--ids-palette-gray-90), var(--ids-palette-slate-36));
     --color-surface-inverse: light-dark(var(--ids-palette-gray-20), var(--ids-palette-gray-92));
+    --color-floating-bar: light-dark(var(--ids-palette-white), var(--ids-palette-slate-30));
+    --color-floating-bar-line: light-dark(var(--ids-palette-gray-95), var(--ids-palette-slate-35));
 
     --color-scrollbar-track: light-dark(var(--ids-palette-gray-76), var(--ids-palette-slate-36));
     --color-scrollbar-thumb: light-dark(var(--ids-palette-gray-51), var(--ids-palette-gray-63));

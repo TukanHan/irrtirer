@@ -12,11 +12,7 @@ import { TileModel } from '../../../../core/models/mosaic-project.model';
     template: `
         <span class="block-label-sm"> {{ tile().id }} </span>
         <div class="flex -m-1.5">
-            <ids-flat-button
-                class="button-size-8 button-content-fg-muted"
-                [ariaLabel]="'common.moreActions' | translate"
-                [idsMenuTriggerFor]="menu"
-            >
+            <ids-flat-button class="button-size-8 button-content-fg-muted" [ariaLabel]="'common.moreActions' | translate" [idsMenuTriggerFor]="menu">
                 <ids-icon class="icon-weight-400" name="more_vert" />
             </ids-flat-button>
 

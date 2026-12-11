@@ -1,0 +1,8 @@
+.action {
+    --ids-flat-button-size: 32px;
+    --ids-flat-button-content-color: var(--color-fg-muted);
+
+    &.active {
+        --ids-flat-button-content-color: var(--color-fg);
+    }
+}

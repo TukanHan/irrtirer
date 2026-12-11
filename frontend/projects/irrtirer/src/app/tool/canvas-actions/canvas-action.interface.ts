@@ -2,7 +2,7 @@ import { Signal } from '@angular/core';
 
 export type ActionVisibility = 'on' | 'off' | 'disabled' | 'hidden';
 
-export interface RibbonAction {
+export interface CanvasAction {
     visibility: Signal<ActionVisibility>;
     onClick: () => void;
     iconName: string;

@@ -1,8 +1,8 @@
 import { IActiveCanvas } from 'active-canvas';
-import { RibbonAction } from './ribbon/ribbon-action.interface';
+import { CanvasAction } from './canvas-actions/canvas-action.interface';
 
 export interface ToolViewInitSetting {
-    ribbon: RibbonAction[];
+    canvasActions: CanvasAction[];
 }
 
 export interface ToolView {

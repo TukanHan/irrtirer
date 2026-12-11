@@ -8,8 +8,8 @@ import { Vector } from '../../core/models/math/vector.model';
 import { MosaicConfig } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
-import { RibbonAction } from '../ribbon/ribbon-action.interface';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { ConfigurationEventBus } from './configuration-event-bus';
 
@@ -35,7 +35,7 @@ export class Configuration implements ToolView {
 
     private readonly imageChanged$ = toObservable(this.configEventBus.imageChange);
 
-    protected readonly ribbonActions: RibbonAction[] = [
+    protected readonly canvasActions: CanvasAction[] = [
         {
             iconName: 'crop',
             tooltipKey: 'tool.ribbon.takeSnapshot',
@@ -63,7 +63,7 @@ export class Configuration implements ToolView {
             this.drawImage(imageChange.mosaicConfig, shouldFocus);
         });
 
-        return { ribbon: this.ribbonActions };
+        return { canvasActions: this.canvasActions };
     }
 
     private async drawImage(mosaicConfig: MosaicConfig | null, focusOn: boolean): Promise<void> {

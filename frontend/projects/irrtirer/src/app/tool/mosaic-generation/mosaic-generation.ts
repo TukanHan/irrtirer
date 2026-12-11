@@ -15,8 +15,8 @@ import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-
 import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { TriangulatedContourObject } from '../../shared/canvas-objects/triangulated-contour-object';
+import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
-import { RibbonAction } from '../ribbon/ribbon-action.interface';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { MosaicGenerationHub } from './mosaic-generation-hub';
 import { MosaicGenerationState } from './mosaic-generation-state';
@@ -54,7 +54,7 @@ export class MosaicGeneration implements OnInit, ToolView {
 
     private availableTiles!: TileModel[];
 
-    protected readonly ribbonActions: RibbonAction[] = [
+    protected readonly canvasActions: CanvasAction[] = [
         {
             iconName: 'crop',
             visibility: signal('on'),
@@ -278,7 +278,7 @@ export class MosaicGeneration implements OnInit, ToolView {
 
         this.onCanvasReady(shouldFocusOnObject);
 
-        return { ribbon: this.ribbonActions };
+        return { canvasActions: this.canvasActions };
     }
 
     private focusOnImage(): void {

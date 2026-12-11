@@ -40,7 +40,7 @@ export class Tray implements ToolView, AfterViewInit {
     public sectionEntered(activeCanvas: IActiveCanvas): ToolViewInitSetting {
         this.activeCanvas = activeCanvas;
         return {
-            ribbon: [
+            canvasActions: [
                 {
                     iconName: 'crop',
                     visibility: signal('on'),
