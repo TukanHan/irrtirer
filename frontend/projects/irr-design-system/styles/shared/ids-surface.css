@@ -4,6 +4,6 @@
     border-color: var(--ids-surface-border-color, var(--ids-color-border));
     border-width: var(--ids-surface-border-width, var(--ids-border-width));
     border-radius: var(--ids-surface-radius, var(--ids-radius-md));
-    background-color: var(--ids-surface-background, var(--ids-color-surface-raised));
+    background-color: var(--ids-surface-background);
     box-shadow: var(--ids-shadow-raised);
 }

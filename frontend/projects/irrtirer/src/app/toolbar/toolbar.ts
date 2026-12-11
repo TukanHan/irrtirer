@@ -20,7 +20,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
 
 @Component({
     selector: 'app-toolbar',
-    host: { class: 'border-b border-line-bar' },
+    host: { class: 'border-b border-line-bar bg-bar' },
     imports: [UpperCasePipe, IdsIcon, MatRadioGroup, MatRadioButton, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsTopNav, IdsMenu, IdsMenuTrigger],
     template: `
         <span class="mr-8 text-xl font-medium tracking-wide text-fg-strong">{{ 'title' | translate }}</span>

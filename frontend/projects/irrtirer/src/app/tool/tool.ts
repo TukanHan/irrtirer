@@ -40,11 +40,11 @@ import { ToolView } from './tool-view.interface';
                 [disabled]="mosaicGeneratingLinkDisabled$ | async"
             />
         </ids-side-nav>
-        <div class="flex flex-col w-full bg-surface">
-            <app-ribbon [actions]="ribbonActions()" [viewportSize]="viewportSize()" />
+        <div class="flex flex-col w-full">
+            <app-ribbon class="bg-ribbon" [actions]="ribbonActions()" [viewportSize]="viewportSize()" />
             <div class="flex flex-row w-full flex-1 overflow-hidden">
-                <ac-active-canvas #activeCanvas [options]="canvasOptions()" class="flex flex-1" />
-                <div class="w-[250px] border-l border-line">
+                <ac-active-canvas #activeCanvas [options]="canvasOptions()" class="flex flex-1 bg-canvas" />
+                <div class="w-[250px] border-l border-line bg-panel">
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
                 </div>
             </div>

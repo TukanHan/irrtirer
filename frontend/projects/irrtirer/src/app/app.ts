@@ -11,7 +11,7 @@ import { Toolbar } from './toolbar/toolbar';
     imports: [RouterOutlet, Toolbar],
     template: `
         <app-toolbar />
-        <div class="flex-1 overflow-hidden mat-app-background">
+        <div class="flex-1 overflow-hidden">
             <router-outlet />
         </div>
     `,

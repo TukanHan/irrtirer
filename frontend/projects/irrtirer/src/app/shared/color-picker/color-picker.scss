@@ -5,7 +5,6 @@
     border-radius: 4px;
     padding: 10px 16px;
     background-color: var(--color-surface-item);
-    box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.1);
 
     .color-preview {
         display: block;
@@ -13,7 +12,7 @@
         height: 40px;
         margin-left: auto;
         border-radius: 50%;
-        box-shadow: 0px 0px 4px 1px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--ids-shadow-raised);
 
         &:not(.disabled) {
             cursor: pointer;
