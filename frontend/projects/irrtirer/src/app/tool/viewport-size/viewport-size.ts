@@ -8,7 +8,7 @@ import { FloatingBar } from '../../shared/floating-bar/floating-bar';
     imports: [SizeDisplayPipe, FloatingBar],
     template: `
         <app-floating-bar>
-            <span class="px-3 text-fg-muted">{{ size() | sizeDisplay }}</span>
+            <span class="px-2 py-0.75 text-sm text-fg-muted tabular-nums">{{ size() | sizeDisplay }}</span>
         </app-floating-bar>
     `,
 })

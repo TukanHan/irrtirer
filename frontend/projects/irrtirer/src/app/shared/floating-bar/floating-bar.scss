@@ -1,0 +1,21 @@
+:host {
+    display: inline-flex;
+    justify-content: center;
+    box-sizing: content-box;
+    overflow: hidden;
+    padding: var(--ids-space-xs);
+    border: var(--ids-border-width) solid var(--color-floating-bar-line);
+    border-radius: var(--ids-radius-full);
+    background: color-mix(in srgb, var(--color-floating-bar) 90%, transparent);
+    backdrop-filter: blur(var(--ids-blur-floating)) saturate(1.35);
+    color: var(--color-fg);
+    box-shadow: var(--ids-shadow-floating);
+}
+
+.content {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ids-space-xs);
+    flex: none;
+    width: max-content;
+}

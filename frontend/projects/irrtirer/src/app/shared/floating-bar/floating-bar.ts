@@ -1,11 +1,38 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
 
-/** Pill-shaped surface floating above content (e.g. the canvas); the place of use positions it. */
+/** Pill-shaped surface floating above content (e.g. the canvas); the place of use positions it. Animates its width when the content changes. */
 @Component({
     selector: 'app-floating-bar',
-    template: `<ng-content />`,
-    host: {
-        class: 'inline-flex min-h-10 items-center gap-1 rounded-full border border-floating-bar-line bg-floating-bar p-1 text-fg shadow-(--ids-shadow-floating)',
-    },
+    template: `<div #content class="content"><ng-content /></div>`,
+    styleUrl: './floating-bar.scss',
 })
-export class FloatingBar {}
+export class FloatingBar {
+    private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+    private readonly destroyRef = inject(DestroyRef);
+    private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
+    private lastWidth = 0;
+
+    constructor() {
+        afterNextRender(() => this.animateWidthChanges());
+    }
+
+    private animateWidthChanges(): void {
+        const observer = new ResizeObserver(([entry]) => this.onContentResize(entry.borderBoxSize[0].inlineSize));
+        observer.observe(this.content().nativeElement);
+        this.destroyRef.onDestroy(() => observer.disconnect());
+    }
+
+    private onContentResize(width: number): void {
+        if (this.lastWidth && width) {
+            const styles = getComputedStyle(this.host.nativeElement);
+            this.host.nativeElement.animate(
+                { width: [`${this.lastWidth}px`, `${width}px`] },
+                {
+                    duration: parseFloat(styles.getPropertyValue('--ids-duration-base')),
+                    easing: styles.getPropertyValue('--ids-easing-standard'),
+                },
+            );
+        }
+        this.lastWidth = width;
+    }
+}
