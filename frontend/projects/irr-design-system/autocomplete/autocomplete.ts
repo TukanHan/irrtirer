@@ -1,4 +1,4 @@
-import { CdkConnectedOverlay, ConnectedOverlayPositionChange, ConnectedPosition } from '@angular/cdk/overlay';
+import { CdkConnectedOverlay, ConnectedOverlayPositionChange, ConnectedPosition, ViewportMargin } from '@angular/cdk/overlay';
 import { booleanAttribute, Component, computed, contentChildren, inject, input, model, output, signal, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { IdsFormField } from 'irr-design-system/form';
@@ -125,7 +125,7 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
 
     protected readonly panelId = `ids-autocomplete-panel-${inject(IdentityCounter).getNextIdNumber()}`;
 
-    protected readonly viewportMargin = OVERLAY_SPACING;
+    protected readonly viewportMargin: ViewportMargin = { top: OVERLAY_SPACING, bottom: OVERLAY_SPACING };
 
     protected readonly positions: ConnectedPosition[] = [
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },

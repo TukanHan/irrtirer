@@ -1,7 +1,3 @@
-@use './components/input-theme' as input;
 @use './components/dialog-theme' as dialog;
-@use './components/autocomplete-theme' as autocomplete;
 
-@include input.theme();
 @include dialog.theme();
-@include autocomplete.theme();

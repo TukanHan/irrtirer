@@ -1,15 +1,13 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { form, max, min, required, validate, FieldState, submit, FormField } from '@angular/forms/signals';
-import { MatAutocomplete, MatAutocompleteTrigger, MatOption } from '@angular/material/autocomplete';
 import { MatDialog } from '@angular/material/dialog';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsAutocomplete, IdsOption } from 'irr-design-system/autocomplete';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
@@ -35,21 +33,7 @@ interface RandomTileSetModel {
 
 @Component({
     selector: 'app-random-tiles',
-    imports: [
-        MatFormField,
-        MatLabel,
-        MatError,
-        MatInput,
-        TranslatePipe,
-        IdsFramedButton,
-        MatAutocomplete,
-        MatAutocompleteTrigger,
-        MatOption,
-        FormField,
-        IdsNumberInput,
-        IdsError,
-        IdsSuffix,
-    ],
+    imports: [TranslatePipe, IdsFramedButton, IdsAutocomplete, IdsOption, FormField, IdsNumberInput, IdsError, IdsSuffix],
     template: `
         <div class="actions">
             <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
@@ -59,16 +43,14 @@ interface RandomTileSetModel {
         </div>
 
         <form class="form">
-            <mat-form-field subscriptSizing="dynamic" class="density-3">
-                <mat-label>{{ 'tool.tiles.random.seriesName' | translate }}</mat-label>
-                <input matInput type="text" [formField]="form.name" [matAutocomplete]="auto" />
-                <mat-autocomplete #auto="matAutocomplete">
-                    @for (option of existingSeriesNames(); track option) {
-                        <mat-option [value]="option" [disabled]="immutableSeriesNames().includes(option)"> {{ option }} </mat-option>
-                    }
-                </mat-autocomplete>
-                <mat-error>{{ getFieldErrorLabel(form.name()) }}</mat-error>
-            </mat-form-field>
+            <ids-autocomplete [formField]="form.name" [label]="'tool.tiles.random.seriesName' | translate">
+                @for (option of existingSeriesNames(); track option) {
+                    <ids-option [value]="option" [disabled]="immutableSeriesNames().includes(option)">{{ option }}</ids-option>
+                }
+                @if (getFieldErrorLabel(form.name()); as error) {
+                    <ids-error>{{ error }}</ids-error>
+                }
+            </ids-autocomplete>
 
             <ids-number-input [formField]="form.minRadius" [label]="'tool.tiles.random.minRadius' | translate" [step]="radiusStep">
                 <span idsSuffix>{{ 'common.cm' | translate }}</span>
