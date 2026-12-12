@@ -24,13 +24,13 @@ import { IDS_OPTION_PARENT, OptionParent } from './option/option-parent';
 @Component({
     selector: 'ids-autocomplete',
     imports: [IdsFormField, CdkConnectedOverlay],
-    hostDirectives: [IdentityGenerator],
+    hostDirectives: [{ directive: IdentityGenerator, inputs: ['id'] }],
     providers: [
         { provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsAutocomplete },
         { provide: IDS_OPTION_PARENT, useExisting: IdsAutocomplete },
     ],
     template: `
-        <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier">
+        <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier()">
             <ng-content select="[idsPrefix]" ngProjectAs="[idsPrefix]" />
             <input
                 [value]="value()"
@@ -47,11 +47,11 @@ import { IDS_OPTION_PARENT, OptionParent } from './option/option-parent';
                 [attr.aria-controls]="isOpen() ? panelId : null"
                 [attr.aria-activedescendant]="activeOption()?.optionId ?? null"
                 [attr.aria-invalid]="showError() ? 'true' : null"
-                [attr.aria-describedby]="showError() ? errorsId : null"
+                [attr.aria-describedby]="showError() ? errorsId() : null"
                 type="text"
                 autocomplete="off"
                 class="ids-field-control ids-type-value"
-                [id]="identifier"
+                [id]="identifier()"
             />
             <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
             <ng-content select="ids-error" ngProjectAs="ids-error" />
@@ -70,6 +70,7 @@ import { IDS_OPTION_PARENT, OptionParent } from './option/option-parent';
                 role="listbox"
                 [style.--ids-floating-layer-min-inline-size]="panelMinWidth() + 'px'"
                 tabindex="-1"
+                (mousedown)="$event.preventDefault()"
                 class="ids-floating-layer ids-autocomplete-panel"
                 animate.enter="ids-floating-layer-enter"
                 animate.leave="ids-floating-layer-leave"
@@ -120,7 +121,7 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
 
     protected readonly identifier = injectControlId((id) => `ids-autocomplete-${id}`);
 
-    protected readonly errorsId = formFieldErrorsId(this.identifier);
+    protected readonly errorsId = computed(() => formFieldErrorsId(this.identifier()));
 
     protected readonly panelId = `ids-autocomplete-panel-${inject(IdentityCounter).getNextIdNumber()}`;
 
@@ -163,6 +164,9 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
     }
 
     protected open(): void {
+        if (this.isOpen()) {
+            return;
+        }
         this.panelMinWidth.set(this.overlayAnchor().nativeElement.getBoundingClientRect().width);
         this.openState.set(true);
     }

@@ -5,7 +5,7 @@ import { IDS_OPTION_PARENT } from './option-parent';
 /** Suggestion in an `ids-autocomplete`. Choosing it writes its `value` into the field. */
 @Component({
     selector: 'ids-option',
-    host: { '(mousedown)': '$event.preventDefault()', '(click)': 'select()' },
+    host: { '(click)': 'select()' },
     template: `
         <div
             role="option"

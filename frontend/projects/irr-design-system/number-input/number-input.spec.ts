@@ -115,6 +115,17 @@ describe('IdsNumberInput', () => {
         expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' }).required).toBe(required);
     });
 
+    it('uses the bound id for the field and its label', async () => {
+        const { rerender } = await render('<ids-number-input label="Lorem" [id]="id" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { id: 'ipsum' },
+        });
+
+        await rerender({ componentProperties: { id: 'dolor' }, partialUpdate: true });
+
+        expect(screen.getByRole('spinbutton', { name: 'Lorem' }).id).toBe('dolor');
+    });
+
     it('keeps the label as the accessible name when it is hidden', async () => {
         await render('<ids-number-input label="Lorem" hideLabel />', { imports: [IdsNumberInput] });
 

@@ -75,6 +75,17 @@ describe('IdsTextInput', () => {
         expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Lorem' }).required).toBe(required);
     });
 
+    it('uses the bound id for the field and its label', async () => {
+        const { rerender } = await render('<ids-text-input label="Lorem" [id]="id" />', {
+            imports: [IdsTextInput],
+            componentProperties: { id: 'ipsum' },
+        });
+
+        await rerender({ componentProperties: { id: 'dolor' }, partialUpdate: true });
+
+        expect(screen.getByRole('textbox', { name: 'Lorem' }).id).toBe('dolor');
+    });
+
     it('keeps the label as the accessible name when it is hidden', async () => {
         await render('<ids-text-input label="Lorem" hideLabel />', { imports: [IdsTextInput] });
 

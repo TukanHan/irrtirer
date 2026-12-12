@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { render, screen } from '@testing-library/angular';
+import { render, screen, waitForElementToBeRemoved } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { IdsError } from 'irr-design-system/form';
@@ -120,6 +120,18 @@ describe('IdsAutocomplete', () => {
         expect(document.activeElement).toBe(combobox);
     });
 
+    it('keeps the list open and focus in the field when the list is clicked outside an option', async () => {
+        const user = userEvent.setup();
+        await renderAutocomplete();
+        const combobox = screen.getByRole('combobox', { name: 'Lorem' });
+
+        await user.click(combobox);
+        await user.click(await screen.findByRole('listbox'));
+
+        expect(combobox.getAttribute('aria-expanded')).toBe('true');
+        expect(document.activeElement).toBe(combobox);
+    });
+
     it('marks a disabled option and ignores clicks on it', async () => {
         const user = userEvent.setup();
         const value = signal('');
@@ -174,6 +186,20 @@ describe('IdsAutocomplete', () => {
         });
 
         expect(screen.getByRole<HTMLInputElement>('combobox', { name: 'Lorem' }).required).toBe(required);
+    });
+
+    it('uses the bound id for the field and its label', async () => {
+        const { rerender } = await render('<ids-autocomplete label="Lorem" [id]="id" />', { imports: imports, componentProperties: { id: 'ipsum' } });
+
+        await rerender({ componentProperties: { id: 'dolor' }, partialUpdate: true });
+
+        expect(screen.getByRole('combobox', { name: 'Lorem' }).id).toBe('dolor');
+    });
+
+    it('keeps the label as the accessible name when it is hidden', async () => {
+        await render('<ids-autocomplete label="Lorem" hideLabel />', { imports });
+
+        expect(screen.getByRole('combobox', { name: 'Lorem' })).toBeTruthy();
     });
 
     it('links the shown error to the field', async () => {
@@ -236,6 +262,28 @@ describe('IdsAutocomplete', () => {
             await user.keyboard('{ArrowUp}');
 
             expect((scrollIntoView.mock.contexts.at(-1) as HTMLElement).textContent.trim()).toBe('Amet');
+        });
+
+        it('clears the active option when the app removes it', async () => {
+            const user = userEvent.setup();
+            const showDolor = signal(true);
+            await render(
+                `<ids-autocomplete label="Lorem">
+                    @if (showDolor()) {
+                        <ids-option value="Dolor">Dolor</ids-option>
+                    }
+                    <ids-option value="Amet">Amet</ids-option>
+                </ids-autocomplete>`,
+                { imports, componentProperties: { showDolor } },
+            );
+            const combobox = await focusCombobox(user);
+            await user.keyboard('{ArrowDown}');
+
+            showDolor.set(false);
+            await waitForElementToBeRemoved(() => screen.queryByRole('option', { name: 'Dolor' }));
+
+            expect(combobox.getAttribute('aria-expanded')).toBe('true');
+            expect(combobox.hasAttribute('aria-activedescendant')).toBe(false);
         });
 
         it('opens the list on Alt+ArrowDown without activating an option', async () => {

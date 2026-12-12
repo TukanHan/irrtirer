@@ -11,10 +11,10 @@ import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectCo
 @Component({
     selector: 'ids-text-input',
     imports: [IdsFormField],
-    hostDirectives: [IdentityGenerator],
+    hostDirectives: [{ directive: IdentityGenerator, inputs: ['id'] }],
     providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsTextInput }],
     template: `
-        <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier">
+        <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier()">
             <ng-content select="[idsPrefix]" ngProjectAs="[idsPrefix]" />
             <input
                 [value]="value()"
@@ -24,10 +24,10 @@ import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectCo
                 [required]="required()"
                 [placeholder]="placeholder()"
                 [attr.aria-invalid]="showError() ? 'true' : null"
-                [attr.aria-describedby]="showError() ? errorsId : null"
+                [attr.aria-describedby]="showError() ? errorsId() : null"
                 type="text"
                 class="ids-field-control ids-type-value"
-                [id]="identifier"
+                [id]="identifier()"
             />
             <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
             <ng-content select="ids-error" ngProjectAs="ids-error" />
@@ -67,7 +67,7 @@ export class IdsTextInput implements FormValueControl<string>, OverlayAnchorHost
 
     protected readonly identifier = injectControlId((id) => `ids-text-input-${id}`);
 
-    protected readonly errorsId = formFieldErrorsId(this.identifier);
+    protected readonly errorsId = computed(() => formFieldErrorsId(this.identifier()));
 
     private readonly formField = viewChild.required(IdsFormField);
 

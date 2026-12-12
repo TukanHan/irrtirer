@@ -15,9 +15,9 @@ type StepDirection = 1 | -1;
 @Component({
     selector: 'ids-number-input',
     imports: [IdsFormField, IdsIcon],
-    hostDirectives: [IdentityGenerator],
+    hostDirectives: [{ directive: IdentityGenerator, inputs: ['id'] }],
     providers: [{ provide: IDS_OVERLAY_ANCHOR_HOST, useExisting: IdsNumberInput }],
-    template: ` <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier">
+    template: ` <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier()">
         <ng-content select="[idsPrefix]" ngProjectAs="[idsPrefix]" />
         <input
             #control
@@ -31,11 +31,11 @@ type StepDirection = 1 | -1;
             [attr.max]="max()"
             [attr.step]="step()"
             [attr.aria-invalid]="showError() ? 'true' : null"
-            [attr.aria-describedby]="showError() ? errorsId : null"
+            [attr.aria-describedby]="showError() ? errorsId() : null"
             type="number"
             title=""
             class="ids-field-control ids-number-input-control ids-type-value"
-            [id]="identifier"
+            [id]="identifier()"
         />
         <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
         <span idsSuffix class="ids-number-input-stepper">
@@ -107,7 +107,7 @@ export class IdsNumberInput implements FormValueControl<number | null>, OverlayA
 
     protected readonly identifier = injectControlId((id) => `ids-number-input-${id}`);
 
-    protected readonly errorsId = formFieldErrorsId(this.identifier);
+    protected readonly errorsId = computed(() => formFieldErrorsId(this.identifier()));
 
     protected readonly atMin = computed(() => this.isBeyond(this.min(), -1));
 
