@@ -3,6 +3,7 @@
 
     .ids-number-input-control {
         appearance: textfield;
+        font-variant-numeric: tabular-nums;
 
         &::-webkit-inner-spin-button,
         &::-webkit-outer-spin-button {

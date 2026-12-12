@@ -35,7 +35,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Components and features
 
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
-- [ ] Numeric input: tabular numerals (`font-variant-numeric: tabular-nums`) so digits keep aligned
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 
 ## Design decisions to make (UX sessions)
