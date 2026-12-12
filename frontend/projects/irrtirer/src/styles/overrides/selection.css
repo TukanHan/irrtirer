@@ -1,0 +1,4 @@
+::selection {
+    background: var(--ids-color-indicator-fill);
+    color: var(--ids-color-accent-text);
+}

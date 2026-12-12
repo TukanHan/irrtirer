@@ -1,7 +1,0 @@
-@use './overrides/inputs-overrides';
-@use './overrides/scrollbar';
-
-@layer base {
-    @include inputs-overrides.render();
-    @include scrollbar.render();
-}
