@@ -54,7 +54,7 @@ import { ViewportSize } from './viewport-size/viewport-size';
                     }
                     <app-viewport-size class="absolute bottom-5 left-5" [size]="viewportSize()" />
                 </div>
-                <div class="w-[250px] border-l border-line bg-panel">
+                <div class="w-[250px] border-l border-panel-line bg-panel">
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
                 </div>
             </div>
