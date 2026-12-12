@@ -57,6 +57,8 @@ Focus is signalled by color: an accent light (red in the danger variant) on the 
 - **Borderless form (borderless action, item):** the same ring on the edge of the hover surface, drawn inside.
 - **Field:** a line along the bottom; the field border stays unchanged.
 
+Virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`; the focus-ring recipe carries it, components set no focus styles of their own.
+
 **Check (review):** focus styles of each archetype's recipe; keyboard walk-through in Storybook.
 
 ## cursor · MUST
