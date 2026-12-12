@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, computed, input, model, numberAttribute, output } from '@angular/core';
+import { booleanAttribute, Component, computed, input, model, output } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { IdentityGenerator, injectControlId } from 'irr-design-system/internal';
 
@@ -26,9 +26,9 @@ const NATIVE_MAX = 100;
                 type="range"
                 class="ids-slider-control"
                 [id]="identifier()"
-                [attr.min]="min()"
-                [attr.max]="max()"
-                [attr.step]="step()"
+                [min]="range().min"
+                [max]="range().max"
+                [step]="step() ?? 'any'"
                 [value]="value()"
                 [disabled]="disabled()"
                 [style.--ids-slider-progress]="progress()"
@@ -72,8 +72,8 @@ export class IdsSlider implements FormValueControl<number> {
     /** Value at the end of the track; `100` when not set. Set by the form when bound with `[formField]`. */
     public readonly max = input<number | undefined>();
 
-    /** Distance between the values the slider stops at. */
-    public readonly step = input<number, unknown>(1, { transform: numberAttribute });
+    /** Distance between the values the slider stops at; when not set, it stops anywhere in the range. */
+    public readonly step = input<number | undefined>();
 
     /** Shows the current value next to the label. */
     public readonly showValue = input<boolean>(false, { transform: booleanAttribute });
@@ -83,7 +83,7 @@ export class IdsSlider implements FormValueControl<number> {
 
     protected readonly identifier = injectControlId((id) => `ids-slider-${id}`);
 
-    private readonly range = computed(() => ({ min: this.min() ?? NATIVE_MIN, max: this.max() ?? NATIVE_MAX }));
+    protected readonly range = computed(() => ({ min: this.min() ?? NATIVE_MIN, max: this.max() ?? NATIVE_MAX }));
 
     protected readonly progress = computed(() => {
         const { min, max } = this.range();
@@ -93,12 +93,12 @@ export class IdsSlider implements FormValueControl<number> {
 
     protected readonly ticks = computed(() => {
         const { min, max } = this.range();
-        const step = this.step();
+        const step = this.step() ?? 0;
         const count = step > 0 && max > min ? Math.floor((max - min) / step) + 1 : 0;
         return Array.from({ length: count });
     });
 
-    protected readonly currentTick = computed(() => Math.round((this.value() - this.range().min) / this.step()));
+    protected readonly currentTick = computed(() => Math.round((this.value() - this.range().min) / (this.step() ?? 0)));
 
     protected onInput(event: Event): void {
         this.value.set((event.target as HTMLInputElement).valueAsNumber);

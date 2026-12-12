@@ -25,7 +25,10 @@
         "previousElements": "Previous",
         "expand": "Expand",
         "collapse": "Collapse",
-        "moreActions": "More actions"
+        "moreActions": "More actions",
+        "colorPicker": {
+            "hue": "Hue"
+        }
     },
     "toolbar": {
         "languages": {

@@ -25,7 +25,10 @@
         "previousElements": "Poprzednie",
         "expand": "Rozwiń",
         "collapse": "Zwiń",
-        "moreActions": "Więcej akcji"
+        "moreActions": "Więcej akcji",
+        "colorPicker": {
+            "hue": "Odcień"
+        }
     },
     "toolbar": {
         "languages": {

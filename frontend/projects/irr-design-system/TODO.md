@@ -36,6 +36,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
+- [ ] `slider`: map `--ids-slider-track-background` to the thumb travel, then drop the hard-coded `0.5rem` gradient inset in the color picker's hue slider (`color-selection-panel.scss`)
 
 ## Design decisions to make (UX sessions)
 

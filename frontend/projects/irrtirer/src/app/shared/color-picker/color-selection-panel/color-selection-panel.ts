@@ -1,21 +1,29 @@
 import { Component, computed, input, linkedSignal, OnDestroy, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import Color, { ColorInstance } from 'color';
+import { IdsSlider } from 'irr-design-system/slider';
 import { IdsTextInput } from 'irr-design-system/text-input';
 import { ColorCanvas } from './color-canvas/color-canvas';
-import { ColorSlider } from './color-slider/color-slider';
 
 const HexColorRegex: RegExp = /^#([0-9a-f]{3}){1,2}$/i;
 
 @Component({
     selector: 'app-color-selection-panel',
-    imports: [IdsTextInput, ColorSlider, ColorCanvas],
+    imports: [IdsTextInput, IdsSlider, ColorCanvas, TranslatePipe],
     template: `
         <div class="sv-preview">
             <app-color-canvas [hValue]="hValue()" [sValue]="sValue()" [vValue]="vValue()" (colorChange)="onColorCanvasChanged($event)" />
         </div>
 
         <div class="slider-container">
-            <app-color-slider [(value)]="hValue" />
+            <ids-slider
+                class="hue-slider"
+                [label]="'common.colorPicker.hue' | translate"
+                hideLabel
+                [max]="1"
+                [(value)]="hValue"
+                [style.--ids-slider-thumb-color]="hueColor()"
+            />
         </div>
 
         <div class="result-wrapper">
@@ -54,6 +62,8 @@ export class ColorSelectionPanel implements OnDestroy {
         source: this.color,
         computation: (color: ColorInstance) => color.value() / 100,
     });
+
+    protected readonly hueColor = computed<string>(() => Color({ h: this.hValue() * 360, s: 100, v: 100 }).hex());
 
     protected readonly hexColor = computed<string>(() => Color({ h: this.hValue() * 360, s: this.sValue() * 100, v: this.vValue() * 100 }).hex());
 

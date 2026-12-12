@@ -24,6 +24,24 @@ describe('IdsSlider', () => {
         expect([slider.min, slider.max, slider.step, slider.value]).toEqual(['1', '4', '1', '3']);
     });
 
+    it('shows a value above the native default maximum', async () => {
+        await render('<ids-slider label="Lorem" [min]="0" [max]="360" [value]="200" />', { imports: [IdsSlider] });
+
+        expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Lorem' }).value).toBe('200');
+    });
+
+    it('stops anywhere in the range without a step', async () => {
+        const value = signal(0);
+        await render('<ids-slider label="Lorem" [max]="1" [(value)]="value" />', {
+            imports: [IdsSlider],
+            componentProperties: { value },
+        });
+
+        fireEvent.input(screen.getByRole('slider', { name: 'Lorem' }), { target: { value: '0.123' } });
+
+        expect(value()).toBe(0.123);
+    });
+
     it('emits touch on blur', async () => {
         const user = userEvent.setup();
         const onTouch = vi.fn();

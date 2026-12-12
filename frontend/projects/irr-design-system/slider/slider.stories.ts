@@ -11,6 +11,9 @@ type SliderStoryArgs = IdsSlider & {
     '--ids-slider-track-background': string;
     '--ids-slider-fill-color': string;
     '--ids-slider-thumb-color': string;
+    '--ids-slider-track-height': string;
+    '--ids-slider-thumb-border-color': string;
+    '--ids-slider-thumb-border-width': string;
 };
 
 const formsApp = createApplication();
@@ -24,6 +27,7 @@ const meta: Meta<SliderStoryArgs> = {
     argTypes: {
         min: { control: 'number' },
         max: { control: 'number' },
+        step: { control: 'number' },
         valueChange: { action: 'valueChange', control: false },
         touch: { action: 'touch', control: false },
         ...cssPropertyArgTypes({
@@ -42,6 +46,21 @@ const meta: Meta<SliderStoryArgs> = {
                 syntax: '<color>',
                 defaultValue: 'var(--ids-color-on-accent)',
             },
+            '--ids-slider-track-height': {
+                description: 'Thickness of the track.',
+                syntax: '<length>',
+                defaultValue: '0.25rem',
+            },
+            '--ids-slider-thumb-border-color': {
+                description: 'Color of the thumb border.',
+                syntax: '<color>',
+                defaultValue: 'var(--ids-color-border-control-hover)',
+            },
+            '--ids-slider-thumb-border-width': {
+                description: 'Width of the thumb border.',
+                syntax: '<length>',
+                defaultValue: 'var(--ids-border-width)',
+            },
         }),
     },
 };
@@ -58,11 +77,14 @@ export const Default: Story = {
         showTicks: false,
         min: 0,
         max: 100,
-        step: 1,
+        step: undefined,
         disabled: false,
         '--ids-slider-track-background': '',
         '--ids-slider-fill-color': '',
         '--ids-slider-thumb-color': '',
+        '--ids-slider-track-height': '',
+        '--ids-slider-thumb-border-color': '',
+        '--ids-slider-thumb-border-width': '',
     },
     render: (args, { loaded }) => {
         const model = signal({ density: Number(args.value) });
@@ -89,9 +111,12 @@ export const Default: Story = {
                 .withStyle('--ids-slider-track-background', args['--ids-slider-track-background'])
                 .withStyle('--ids-slider-fill-color', args['--ids-slider-fill-color'])
                 .withStyle('--ids-slider-thumb-color', args['--ids-slider-thumb-color'])
+                .withStyle('--ids-slider-track-height', args['--ids-slider-track-height'])
+                .withStyle('--ids-slider-thumb-border-color', args['--ids-slider-thumb-border-color'])
+                .withStyle('--ids-slider-thumb-border-width', args['--ids-slider-thumb-border-width'])
                 .withInput('label', args.label)
                 .withInput('hideLabel', args.hideLabel, false)
-                .withInput('step', args.step, 1)
+                .withInput('step', args.step, undefined)
                 .withInput('showValue', args.showValue, false)
                 .withInput('showTicks', args.showTicks, false)
                 .build(),
