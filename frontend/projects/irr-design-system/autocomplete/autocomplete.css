@@ -1,0 +1,14 @@
+:host {
+    display: block;
+}
+
+.ids-autocomplete-panel {
+    --ids-floating-layer-padding: var(--ids-space-xs);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ids-space-2xs);
+    max-block-size: 16rem;
+    overflow-y: auto;
+    scroll-padding-block: var(--ids-space-xs);
+}

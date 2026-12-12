@@ -1,0 +1,15 @@
+:host {
+    display: block;
+    --ids-item-color: var(--ids-color-text);
+}
+
+.ids-option {
+    height: 1.75rem;
+    padding: 0 var(--ids-space-md);
+    white-space: nowrap;
+
+    &[aria-selected='true']::after {
+        opacity: 1;
+        transition-duration: var(--ids-duration-base);
+    }
+}
