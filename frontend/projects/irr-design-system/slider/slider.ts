@@ -1,0 +1,106 @@
+import { booleanAttribute, Component, computed, input, model, numberAttribute, output } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
+import { IdentityGenerator, injectControlId } from 'irr-design-system/internal';
+
+const NATIVE_MIN = 0;
+const NATIVE_MAX = 100;
+
+/**
+ * Slider for picking a number from a range, with a label above.
+ * Bind it to Signal Forms with `[formField]`.
+ * Renders a native `<input type="range">`.
+ */
+@Component({
+    selector: 'ids-slider',
+    hostDirectives: [{ directive: IdentityGenerator, inputs: ['id'] }],
+    host: { '[attr.data-hide-label]': "hideLabel() ? '' : null" },
+    template: `
+        <div class="ids-slider-head ids-type-field-label">
+            <label class="ids-slider-label ids-hideable-label" [for]="identifier()">{{ label() }}</label>
+            @if (showValue()) {
+                <span class="ids-slider-value" aria-hidden="true">{{ value() }}</span>
+            }
+        </div>
+        <div class="ids-slider-body">
+            <input
+                type="range"
+                class="ids-slider-control"
+                [id]="identifier()"
+                [attr.min]="min()"
+                [attr.max]="max()"
+                [attr.step]="step()"
+                [value]="value()"
+                [disabled]="disabled()"
+                [style.--ids-slider-progress]="progress()"
+                (input)="onInput($event)"
+                (blur)="touch.emit()"
+            />
+            @if (showTicks()) {
+                <div class="ids-slider-ticks" aria-hidden="true">
+                    @for (tick of ticks(); track $index) {
+                        <span
+                            class="ids-slider-tick"
+                            [attr.data-filled]="$index < currentTick() ? '' : null"
+                            [style.visibility]="$index === currentTick() ? 'hidden' : null"
+                        ></span>
+                    }
+                </div>
+            }
+        </div>
+    `,
+    styleUrls: ['../styles/shared/typography/ids-type-field-label.css', '../styles/shared/ids-hideable-label.css', './slider.css'],
+})
+export class IdsSlider implements FormValueControl<number> {
+    /** Emitted on blur. Marks the slider as touched when bound with `[formField]`. */
+    public readonly touch = output();
+
+    /** The selected number, for two-way binding with `[(value)]`. Managed by the form when bound with `[formField]`. */
+    public readonly value = model<number>(0);
+
+    /** Text above the slider, also its accessible name. */
+    public readonly label = input.required<string>();
+
+    /** Hides the label visually; it still names the slider for assistive technology. */
+    public readonly hideLabel = input<boolean>(false, { transform: booleanAttribute });
+
+    /** Blocks interaction and dims the slider. Set by the form when bound with `[formField]`. */
+    public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
+
+    /** Value at the start of the track; `0` when not set. Set by the form when bound with `[formField]`. */
+    public readonly min = input<number | undefined>();
+
+    /** Value at the end of the track; `100` when not set. Set by the form when bound with `[formField]`. */
+    public readonly max = input<number | undefined>();
+
+    /** Distance between the values the slider stops at. */
+    public readonly step = input<number, unknown>(1, { transform: numberAttribute });
+
+    /** Shows the current value next to the label. */
+    public readonly showValue = input<boolean>(false, { transform: booleanAttribute });
+
+    /** Shows a mark on the track at every step. */
+    public readonly showTicks = input<boolean>(false, { transform: booleanAttribute });
+
+    protected readonly identifier = injectControlId((id) => `ids-slider-${id}`);
+
+    private readonly range = computed(() => ({ min: this.min() ?? NATIVE_MIN, max: this.max() ?? NATIVE_MAX }));
+
+    protected readonly progress = computed(() => {
+        const { min, max } = this.range();
+        const ratio = max > min ? (this.value() - min) / (max - min) : 0;
+        return `${Math.min(Math.max(ratio, 0), 1) * 100}%`;
+    });
+
+    protected readonly ticks = computed(() => {
+        const { min, max } = this.range();
+        const step = this.step();
+        const count = step > 0 && max > min ? Math.floor((max - min) / step) + 1 : 0;
+        return Array.from({ length: count });
+    });
+
+    protected readonly currentTick = computed(() => Math.round((this.value() - this.range().min) / this.step()));
+
+    protected onInput(event: Event): void {
+        this.value.set((event.target as HTMLInputElement).valueAsNumber);
+    }
+}

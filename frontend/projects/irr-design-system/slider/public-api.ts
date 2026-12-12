@@ -1,0 +1,1 @@
+export { IdsSlider } from './slider';

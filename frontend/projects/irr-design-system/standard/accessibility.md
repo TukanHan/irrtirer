@@ -26,6 +26,6 @@ Everything operable with a pointer is operable with a keyboard. Overlays close o
 
 ## form-control-a11y · MUST
 
-A form control is labelled through `<label for>`, passes `required` to the native input, and links its errors to the input with `aria-describedby`.
+A form control is labelled through `<label for>`. One with `required` passes it to the native input; one that shows errors links them to the input with `aria-describedby`.
 
 **Check (story-test, review):** axe in story tests; form control templates.

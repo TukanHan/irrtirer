@@ -6,7 +6,9 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
     selector: 'ids-form-field',
     host: { '[attr.data-hide-label]': "hideLabel() || !label() ? '' : null" },
     template: `
-        <label class="ids-form-field-label ids-type-field-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{ label() }}</label>
+        <label class="ids-form-field-label ids-type-field-label ids-hideable-label" [for]="id()" [attr.data-required]="required() ? '' : null">{{
+            label()
+        }}</label>
         <div #frame class="ids-form-field-frame">
             <ng-content select="[idsPrefix]" />
             <div class="ids-form-field-control"><ng-content /></div>
@@ -19,7 +21,7 @@ import { formFieldErrorsId } from 'irr-design-system/internal';
             </div>
         }
     `,
-    styleUrls: ['../../styles/shared/typography/ids-type-field-label.css', './form-field.css'],
+    styleUrls: ['../../styles/shared/typography/ids-type-field-label.css', '../../styles/shared/ids-hideable-label.css', './form-field.css'],
 })
 export class IdsFormField {
     /** Text above the frame, also the control's accessible name. */

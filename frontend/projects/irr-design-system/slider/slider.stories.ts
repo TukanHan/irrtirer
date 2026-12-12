@@ -1,0 +1,121 @@
+import { type Injector, signal } from '@angular/core';
+import { disabled, form, FormField, max, min } from '@angular/forms/signals';
+import { createApplication } from '@angular/platform-browser';
+import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
+import { cssPropertyArgTypes } from 'storybook-doc/css-properties';
+import { pseudoStates, StateMatrix } from 'storybook-doc/state-matrix';
+import { elem } from 'storybook-doc/template-builder';
+import { IdsSlider } from './slider';
+
+type SliderStoryArgs = IdsSlider & {
+    '--ids-slider-track-background': string;
+    '--ids-slider-fill-color': string;
+    '--ids-slider-thumb-color': string;
+};
+
+const formsApp = createApplication();
+
+const meta: Meta<SliderStoryArgs> = {
+    title: 'Design System/Slider',
+    component: IdsSlider,
+    tags: ['autodocs'],
+    loaders: [async () => ({ injector: (await formsApp).injector })],
+    decorators: [moduleMetadata({ imports: [FormField] })],
+    argTypes: {
+        min: { control: 'number' },
+        max: { control: 'number' },
+        valueChange: { action: 'valueChange', control: false },
+        touch: { action: 'touch', control: false },
+        ...cssPropertyArgTypes({
+            '--ids-slider-track-background': {
+                description: 'Background of the whole track under the fill: a color or a gradient.',
+                syntax: '<image>',
+                defaultValue: 'neutral track color',
+            },
+            '--ids-slider-fill-color': {
+                description: 'Color of the track part before the thumb.',
+                syntax: '<color>',
+                defaultValue: 'var(--ids-color-accent-fill)',
+            },
+            '--ids-slider-thumb-color': {
+                description: 'Color of the thumb.',
+                syntax: '<color>',
+                defaultValue: 'var(--ids-color-on-accent)',
+            },
+        }),
+    },
+};
+
+export default meta;
+type Story = StoryObj<SliderStoryArgs>;
+
+export const Default: Story = {
+    args: {
+        value: 60,
+        label: 'Label',
+        hideLabel: false,
+        showValue: true,
+        showTicks: false,
+        min: 0,
+        max: 100,
+        step: 1,
+        disabled: false,
+        '--ids-slider-track-background': '',
+        '--ids-slider-fill-color': '',
+        '--ids-slider-thumb-color': '',
+    },
+    render: (args, { loaded }) => {
+        const model = signal({ density: Number(args.value) });
+        const densityForm = form(
+            model,
+            (path) => {
+                if (args.min !== undefined) {
+                    min(path.density, args.min);
+                }
+                if (args.max !== undefined) {
+                    max(path.density, args.max);
+                }
+                disabled(path.density, { when: () => !!args.disabled });
+            },
+            { injector: loaded['injector'] as Injector },
+        );
+
+        return {
+            props: { ...args, densityForm },
+            template: elem('ids-slider')
+                .withBinding('formField', 'densityForm.density')
+                .withOutput('valueChange')
+                .withOutput('touch')
+                .withStyle('--ids-slider-track-background', args['--ids-slider-track-background'])
+                .withStyle('--ids-slider-fill-color', args['--ids-slider-fill-color'])
+                .withStyle('--ids-slider-thumb-color', args['--ids-slider-thumb-color'])
+                .withInput('label', args.label)
+                .withInput('hideLabel', args.hideLabel, false)
+                .withInput('step', args.step, 1)
+                .withInput('showValue', args.showValue, false)
+                .withInput('showTicks', args.showTicks, false)
+                .build(),
+        };
+    },
+};
+
+export const States: Story = {
+    decorators: [moduleMetadata({ imports: [StateMatrix] })],
+    parameters: {
+        controls: { disable: true },
+        pseudo: pseudoStates('.ids-slider-control'),
+    },
+    render: () => ({
+        props: {
+            sections: [{ name: 'default' }],
+            states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
+        },
+        template: `
+            <sb-state-matrix [sections]="sections" [states]="states">
+                <ng-template let-state="state">
+                    <ids-slider [label]="state" [value]="60" showValue [disabled]="state === 'disabled'" />
+                </ng-template>
+            </sb-state-matrix>
+        `,
+    }),
+};
