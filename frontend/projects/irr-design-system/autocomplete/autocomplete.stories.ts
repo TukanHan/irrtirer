@@ -2,7 +2,6 @@ import { computed, type Injector, signal } from '@angular/core';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
-import { action } from 'storybook/actions';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
 import { IdsError } from 'irr-design-system/form';
 import { pseudoStates, StateMatrix } from 'storybook-doc/state-matrix';
@@ -25,8 +24,8 @@ const meta: Meta<IdsAutocomplete> = {
     argTypes: {
         invalid: { control: false },
         touched: { control: false },
-        valueChange: { control: false },
-        touch: { control: false },
+        valueChange: { action: 'valueChange', control: false },
+        touch: { action: 'touch', control: false },
     },
 };
 
@@ -58,7 +57,7 @@ export const Default: Story = {
         });
 
         return {
-            props: { ...args, nameForm, filteredNames, valueChange: action('valueChange'), touch: action('touch') },
+            props: { ...args, nameForm, filteredNames },
             // `disabled` and `required` come from the form, so they are not bound on the element.
             template: elem('ids-autocomplete')
                 .withBinding('formField', 'nameForm.name')

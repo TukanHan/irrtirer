@@ -33,8 +33,8 @@ const meta: Meta<NumberInputStoryArgs> = {
         max: { control: 'number' },
         invalid: { control: false },
         touched: { control: false },
-        valueChange: { control: false },
-        touch: { control: false },
+        valueChange: { action: 'valueChange', control: false },
+        touch: { action: 'touch', control: false },
     },
 };
 

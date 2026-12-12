@@ -30,7 +30,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Storybook
 
-- [ ] `text-input`, `number-input` stories: `valueChange` and `touch` are bound without actions in `props` (blur throws `ctx.touch is not a function`)
 - [ ] `menu` story: the cleanup closes the menu with `Escape` without waiting for the leave animation, so the panel can leak into the next story test
 - [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.scss`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
 

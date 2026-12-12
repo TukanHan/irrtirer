@@ -32,8 +32,8 @@ const meta: Meta<TextInputStoryArgs> = {
         showSuffix: { description: 'Projects a clear button into the `idsSuffix` slot.', control: 'boolean', table: { category: 'playground' } },
         invalid: { control: false },
         touched: { control: false },
-        valueChange: { control: false },
-        touch: { control: false },
+        valueChange: { action: 'valueChange', control: false },
+        touch: { action: 'touch', control: false },
     },
 };
 
