@@ -1,15 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField } from '@angular/forms/signals';
+import { form, FormField, max, min } from '@angular/forms/signals';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
-import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
+import { IdsSlider } from 'irr-design-system/slider';
 import { SnapshotOptions } from './snapshot-options.interface';
 
 @Component({
     selector: 'app-snapshot-options-dialog',
-    imports: [MatDialogTitle, MatDialogContent, MatDialogActions, IdsFlatButton, MatSlider, MatSliderThumb, MatCheckbox, FormField, TranslatePipe],
+    imports: [MatDialogTitle, MatDialogContent, MatDialogActions, IdsFlatButton, IdsSlider, MatCheckbox, FormField, TranslatePipe],
     template: `
         <div class="dialog-content">
             <h1 mat-dialog-title>{{ 'tool.snapshotDialog.title' | translate }}</h1>
@@ -17,9 +17,13 @@ import { SnapshotOptions } from './snapshot-options.interface';
                 <span>{{ 'tool.snapshotDialog.transparentBackgroundLabel' | translate }}</span>
                 <mat-checkbox color="accent" [formField]="form.transparentBackground" />
                 <span>{{ 'tool.snapshotDialog.scaleFactorLabel' | translate }}</span>
-                <mat-slider color="accent" class="example-margin" [max]="4" [min]="1" [step]="1" [discrete]="true" [showTickMarks]="true">
-                    <input matSliderThumb [formField]="form.scaleFactor" />
-                </mat-slider>
+                <ids-slider
+                    [label]="'tool.snapshotDialog.scaleFactorLabel' | translate"
+                    hideLabel
+                    [step]="1"
+                    showTicks
+                    [formField]="form.scaleFactor"
+                />
             </div>
             <div mat-dialog-actions align="end">
                 <ids-flat-button (clicked)="cancel()">{{ 'common.cancel' | translate }}</ids-flat-button>
@@ -39,7 +43,10 @@ export class SnapshotOptionsDialog {
         transparentBackground: true,
     });
 
-    protected readonly form = form<SnapshotOptions>(this.data);
+    protected readonly form = form<SnapshotOptions>(this.data, (path) => {
+        min(path.scaleFactor, 1);
+        max(path.scaleFactor, 4);
+    });
 
     protected cancel(): void {
         this.dialogRef.close();
