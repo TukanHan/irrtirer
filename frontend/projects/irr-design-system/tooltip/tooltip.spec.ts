@@ -1,4 +1,4 @@
-import { Overlay, OverlayPositionBuilder } from '@angular/cdk/overlay';
+import { FlexibleConnectedPositionStrategy, Overlay, OverlayPositionBuilder } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Component, ElementRef, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -226,6 +226,18 @@ describe('IdsTooltip', () => {
         await screen.findByRole('tooltip');
 
         expect(connectTo).toHaveBeenCalledExactlyOnceWith(new ElementRef(screen.getByText('Dolor')));
+    });
+
+    it('keeps a panel below the host aligned to its edges or flipped above, never beside it', async () => {
+        const user = userEvent.setup();
+        await render('<input aria-label="Name" idsTooltip="Lorem ipsum" idsTooltipPosition="bottom" />', { imports: [IdsTooltip] });
+        const withPositions = vi.spyOn(FlexibleConnectedPositionStrategy.prototype, 'withPositions');
+
+        await user.tab();
+        await screen.findByRole('tooltip');
+
+        const tried = withPositions.mock.calls[0][0].map((position) => `${position.originY} ${position.overlayX}`);
+        expect(tried).toEqual(['bottom center', 'bottom end', 'bottom start', 'top center', 'top end', 'top start']);
     });
 
     it('updates the text and classes while open', async () => {

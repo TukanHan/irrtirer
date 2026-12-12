@@ -13,11 +13,19 @@ type Side = Exclude<IdsTooltipPosition, 'auto'>;
 /** In the order they are tried when the preferred side does not fit. */
 const sides: Side[] = ['bottom', 'top', 'right', 'left'];
 
-const connectedPositions: Record<Side, ConnectedPosition> = {
-    top: { originX: 'center', originY: 'top', overlayX: 'center', overlayY: 'bottom' },
-    right: { originX: 'end', originY: 'center', overlayX: 'start', overlayY: 'center' },
-    bottom: { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top' },
-    left: { originX: 'start', originY: 'center', overlayX: 'end', overlayY: 'center' },
+const connectedPositions: Record<Side, ConnectedPosition[]> = {
+    top: [
+        { originX: 'center', originY: 'top', overlayX: 'center', overlayY: 'bottom' },
+        { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom' },
+        { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
+    ],
+    right: [{ originX: 'end', originY: 'center', overlayX: 'start', overlayY: 'center' }],
+    bottom: [
+        { originX: 'center', originY: 'bottom', overlayX: 'center', overlayY: 'top' },
+        { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top' },
+        { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+    ],
+    left: [{ originX: 'start', originY: 'center', overlayX: 'end', overlayY: 'center' }],
 };
 
 /**
@@ -37,7 +45,7 @@ export class IdsTooltip {
     /** Text of the hint. The tooltip does not open while it is blank. */
     public readonly idsTooltip = input.required<string>();
 
-    /** Preferred side of the host (of the frame for a form field). `auto` means below, or the inner side for a host at the left or right viewport edge but not at the top. Moves to another side when the panel does not fit. */
+    /** Preferred side of the host (of the frame for a form field). `auto` means below, or the inner side for a host at the left or right viewport edge but not at the top. Above or below, the panel aligns to an edge of the host or flips to the opposite side when it does not fit, but never moves beside the host; beside it, the panel may move to any side. */
     public readonly idsTooltipPosition = input<IdsTooltipPosition>('auto');
 
     /** Classes for the floating panel, which is rendered outside the host element. */
@@ -247,7 +255,8 @@ export class IdsTooltip {
     }
 
     private getPositionsFor(preferred: Side): ConnectedPosition[] {
-        const fallbacks = sides.filter((side) => side !== preferred);
-        return [preferred, ...fallbacks].map((side) => connectedPositions[side]);
+        const staysAboveOrBelow = preferred === 'top' || preferred === 'bottom';
+        const fallbacks = sides.filter((side) => side !== preferred && (!staysAboveOrBelow || side === 'top' || side === 'bottom'));
+        return [preferred, ...fallbacks].flatMap((side) => connectedPositions[side]);
     }
 }
