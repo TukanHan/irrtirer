@@ -47,7 +47,7 @@ const meta: Meta<IdsFlatButtonStoryArgs> = {
             '--ids-flat-button-content-color': {
                 description: 'Color of the content (text, icon) at rest.',
                 syntax: '<color>',
-                defaultValue: 'var(--ids-color-text-muted)',
+                defaultValue: 'var(--ids-color-text-secondary)',
             },
             '--ids-flat-button-size': {
                 description: 'Height of the button; an icon-only button is as wide as it is tall.',

@@ -6,7 +6,7 @@
     border: 0;
     border-radius: var(--ids-item-radius, var(--ids-radius-md));
     background-color: transparent;
-    color: var(--ids-item-color, var(--ids-color-text-muted));
+    color: var(--ids-item-color, var(--ids-color-text-secondary));
     cursor: pointer;
     transition-property: color, background-color, text-shadow, transform;
     transition-duration: var(--ids-duration-base);

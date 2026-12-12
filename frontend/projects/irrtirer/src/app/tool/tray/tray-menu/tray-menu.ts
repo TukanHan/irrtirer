@@ -27,7 +27,7 @@ import { TilesSetListElem } from './../tiles-set-list-elem/tiles-set-list-elem';
             }
         </div>
     `,
-    host: { class: 'flex flex-col gap-5' },
+    host: { class: 'flex flex-col gap-5 h-full' },
 })
 export class TrayMenu {
     private readonly router = inject(Router);

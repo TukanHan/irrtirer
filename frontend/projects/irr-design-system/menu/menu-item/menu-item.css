@@ -3,7 +3,7 @@
 
     --ids-item-color: var(--ids-color-text);
     --ids-icon-size: 1.25em;
-    --ids-icon-color: var(--ids-color-text-muted);
+    --ids-icon-color: var(--ids-color-text-secondary);
     /* `ids-menu` sets `--ids-menu-has-icons` to 1 when any of its items has an icon. */
     --ids-menu-item-icon-column: calc(var(--ids-menu-has-icons, 0) * (var(--ids-icon-size) + var(--ids-space-sm)));
     /* An icon carries its own side bearing, so a menu with icons starts closer to the edge to look as inset as the end. */
@@ -20,7 +20,7 @@
     .ids-menu-item-shortcut {
         margin-inline-start: auto;
         padding-inline-start: var(--ids-space-lg);
-        color: var(--ids-color-text-muted);
+        color: var(--ids-color-text-secondary);
     }
 }
 

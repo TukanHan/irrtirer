@@ -32,7 +32,7 @@
         border: 0;
         border-radius: 0;
         background-color: transparent;
-        color: var(--ids-color-text-muted);
+        color: var(--ids-color-text-secondary);
         font-size: 1rem;
         line-height: 1;
         --ids-icon-weight: 300;

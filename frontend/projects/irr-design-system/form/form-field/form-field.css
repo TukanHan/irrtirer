@@ -4,7 +4,7 @@
     .ids-form-field-label {
         display: block;
         margin-bottom: var(--ids-space-sm);
-        color: var(--ids-color-text);
+        color: var(--ids-color-text-secondary);
         pointer-events: none;
 
         &[data-required]::after {

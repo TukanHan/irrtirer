@@ -36,13 +36,14 @@ Each visual channel has one meaning across the library. This is how the states o
 
 ## text-levels · MUST
 
-Neutral text and icons use one of three levels:
+Neutral text and icons use one of four levels:
 
-| Token                     | Used for                                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `--ids-color-text-strong` | emphasis by state: hover, current, selected                                                                            |
-| `--ids-color-text`        | content, values, field labels                                                                                          |
-| `--ids-color-text-muted`  | supporting and resting text: tooltips, shortcuts, icons beside text, placeholder, items and borderless actions at rest |
+| Token                        | Used for                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
+| `--ids-color-text-strong`    | emphasis by state: hover, current, selected                                                |
+| `--ids-color-text`           | content, values                                                                            |
+| `--ids-color-text-secondary` | field labels, tooltips, shortcuts, icons beside text, items and borderless actions at rest |
+| `--ids-color-text-muted`     | placeholder                                                                                |
 
 Size and weight show structure; the level shows importance at the same size.
 

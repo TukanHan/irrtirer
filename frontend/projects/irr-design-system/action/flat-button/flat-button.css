@@ -2,6 +2,6 @@
     --ids-action-size: var(--ids-flat-button-size, var(--ids-size-control));
     /* Sized so that an icon-only button, with the icon pulled into the padding below, is as wide as it is tall. */
     --ids-action-padding-inline: max(0px, calc((var(--ids-action-size) - var(--ids-icon-size, 1lh)) / 2 + var(--ids-space-xs)));
-    --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-muted));
+    --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-secondary));
     --ids-icon-container-margin-inline: calc(-1 * var(--ids-space-xs));
 }
