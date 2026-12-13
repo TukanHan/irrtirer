@@ -32,7 +32,8 @@ const meta: Meta<SliderStoryArgs> = {
         touch: { action: 'touch', control: false },
         ...cssPropertyArgTypes({
             '--ids-slider-track-background': {
-                description: 'Background of the whole track under the fill: a color or a gradient.',
+                description:
+                    'Background of the whole track under the fill: a color or a gradient. A gradient spans the thumb travel: its ends sit under the thumb center at min and max.',
                 syntax: '<image>',
                 defaultValue: 'neutral track color',
             },

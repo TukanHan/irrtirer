@@ -88,7 +88,7 @@ export class IdsSlider implements FormValueControl<number> {
     protected readonly progress = computed(() => {
         const { min, max } = this.range();
         const ratio = max > min ? (this.value() - min) / (max - min) : 0;
-        return `${Math.min(Math.max(ratio, 0), 1) * 100}%`;
+        return Math.min(Math.max(ratio, 0), 1);
     });
 
     protected readonly ticks = computed(() => {
