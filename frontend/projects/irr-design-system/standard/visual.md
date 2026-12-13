@@ -21,16 +21,16 @@ Every component belongs to one archetype and takes its recipe; it gets no look o
 
 Each visual channel has one meaning across the library. This is how the states of `states/state-model` look:
 
-| State                                       | Channel                                                                                              |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `:hover`                                    | Neutral: overlay, brighter border or fill; muted text may brighten.                                  |
-| `:active`                                   | Slight shrink of the whole control; an overlay, where there is one, strengthens.                     |
-| `:focus-visible`                            | Accent light (`visual/focus-light`).                                                                 |
-| `current`, selected                         | Group indicator: a sliding accent line in horizontal groups, an accent-tinted fill in vertical ones. |
-| `invalid`                                   | The light turns red: a faint red line at rest, full on focus.                                        |
-| `open`                                      | Motion: the chevron rotates.                                                                         |
-| `disabled`                                  | Fade (opacity).                                                                                      |
-| Extraordinary (e.g. a long process running) | An arc of light travelling along the border; never an interaction state.                             |
+| State                                       | Channel                                                                                                          |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `:hover`                                    | Neutral: overlay, brighter border or fill, or a round overlay around a small indicator; muted text may brighten. |
+| `:active`                                   | Slight shrink of the pressed shape or its content; an overlay inside it strengthens. The hover look stays.       |
+| `:focus-visible`                            | Accent light (`visual/focus-light`).                                                                             |
+| `current`, selected                         | Group indicator: a sliding accent line in horizontal groups, an accent-tinted fill in vertical ones.             |
+| `invalid`                                   | The light turns red: a faint red line at rest, full on focus.                                                    |
+| `open`                                      | Motion: the chevron rotates.                                                                                     |
+| `disabled`                                  | Fade (opacity).                                                                                                  |
+| Extraordinary (e.g. a long process running) | An arc of light travelling along the border; never an interaction state.                                         |
 
 **Check (review):** state selectors change only their own channel; the `States` story (`docs/state-matrix`).
 
@@ -38,12 +38,12 @@ Each visual channel has one meaning across the library. This is how the states o
 
 Neutral text and icons use one of four levels:
 
-| Token                        | Used for                                                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------------------ |
-| `--ids-color-text-strong`    | emphasis by state: hover, current, selected                                                |
-| `--ids-color-text`           | content, values                                                                            |
-| `--ids-color-text-secondary` | field labels, tooltips, shortcuts, icons beside text, items and borderless actions at rest |
-| `--ids-color-text-muted`     | placeholder                                                                                |
+| Token                        | Used for                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| `--ids-color-text-strong`    | emphasis by state: hover, current, selected                                                  |
+| `--ids-color-text`           | content, values                                                                              |
+| `--ids-color-text-secondary` | control labels, tooltips, shortcuts, icons beside text, items and borderless actions at rest |
+| `--ids-color-text-muted`     | placeholder                                                                                  |
 
 Size and weight show structure; the level shows importance at the same size.
 
@@ -53,11 +53,11 @@ Size and weight show structure; the level shows importance at the same size.
 
 Focus is signalled by color: an accent light (red in the danger variant) on the element's outline. Its shape follows the archetype:
 
-- **Framed or filled form, value control:** a ring around the shape (slider: around the thumb), offset from it.
+- **Framed or filled form, value control:** a ring around the shape (value control: its indicator), offset from it.
 - **Borderless form (borderless action, item):** the same ring on the edge of the hover surface, drawn inside.
 - **Field:** a line along the bottom; the field border stays unchanged.
 
-The ring's look comes only from the focus-ring tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The focus-ring recipe draws it on any element that takes a class; a native part styled through a pseudo-element takes none, so its component applies the same tokens to it.
+The ring's look comes only from the focus-ring tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The ring keeps its bloom and fades in by opacity alone. The focus-ring recipe draws it on any element that takes a class; where the focused part cannot take one, the component draws a ring element of its own from the same tokens.
 
 **Check (review):** focus styles of each archetype's recipe; keyboard walk-through in Storybook.
 
@@ -94,10 +94,11 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 ## shape · SHOULD
 
 - Actions and items in horizontal groups: pill.
+- Small indicators of value controls: pill or the small radius.
 - Everything else (fields, surfaces, floating layers, items in vertical groups): one shared medium radius, also when nested.
 - A surface docked to a window edge (rail, bar) has no radius and its hairline only on the inner edge.
 
-**Check (review):** grep `border-radius` for tokens other than the pill and medium radius.
+**Check (review):** grep `border-radius` for tokens other than the pill, medium and small radius.
 
 ## glow · MUST
 

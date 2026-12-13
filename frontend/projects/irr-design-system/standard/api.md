@@ -47,8 +47,8 @@ An id the library needs (for `<label for>` or ARIA relations such as `aria-contr
 
 ## form-control-contract · MUST
 
-A form control implements `FormValueControl`, exposes `value` (model), `touch` (output) and the inputs `label` (required), `hideLabel`, `disabled`, and takes its id as `api/element-ids` says.
+A form control implements the Signal Forms control interface that fits its value, exposes the value model it requires, `touch` (output) and the inputs `label` (required), `hideLabel`, `disabled`, and takes its id as `api/element-ids` says.
 
 A text-entry field (text, number, autocomplete) also exposes `required`, `placeholder`, `invalid` and `touched`.
 
-**Check (review):** text-entry fields against `text-input`, other form controls against `slider`.
+**Check (review):** text-entry fields against `text-input`, other form controls against `slider` or `checkbox`.

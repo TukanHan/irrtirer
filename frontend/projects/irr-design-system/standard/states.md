@@ -7,7 +7,7 @@ Which states exist and how they are wired to the DOM. How they look: `visual/cha
 States form three layers, applied in this order.
 
 1. **Availability** - a gate for everything below.
-    - `disabled` blocks interaction and hides persistent states.
+    - `disabled` blocks interaction and mutes the control, persistent states included.
     - `readonly` blocks editing but keeps interaction.
 2. **Persistent** - from component state, not the pointer. They last through every interaction state. The highest one decides the base look; others may add non-conflicting accents.
     1. `invalid`
