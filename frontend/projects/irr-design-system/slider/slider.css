@@ -1,3 +1,9 @@
+@property --ids-slider-track-overlay {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
 :host {
     display: block;
     --ids-slider-track-size: var(--ids-slider-track-height, 0.25rem);
@@ -42,6 +48,7 @@
                     calc(var(--ids-slider-thumb-size) / 2 + (100% - var(--ids-slider-thumb-size)) * var(--ids-slider-progress)),
                 transparent 0
             ),
+            linear-gradient(var(--ids-slider-track-overlay), var(--ids-slider-track-overlay)),
             var(--ids-slider-track-background, var(--ids-color-border-hover)) center / calc(100% - var(--ids-slider-thumb-size)) 100% no-repeat;
 
         &::-webkit-slider-runnable-track {
@@ -120,6 +127,12 @@
     .ids-slider-body {
         position: relative;
         isolation: isolate;
+        transition: --ids-slider-track-overlay var(--ids-duration-exit) var(--ids-easing-fade);
+
+        &:has(.ids-slider-control:hover:not(:disabled)) {
+            --ids-slider-track-overlay: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 200%), transparent);
+            transition-duration: var(--ids-duration-base);
+        }
 
         &::before,
         &::after {
