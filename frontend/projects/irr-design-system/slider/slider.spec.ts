@@ -74,6 +74,35 @@ describe('IdsSlider', () => {
         expect(screen.queryByText('42') !== null).toBe(showValue);
     });
 
+    it.each([
+        { max: 4, step: 1, positions: ['0', '0.25', '0.5', '0.75', '1'] },
+        { max: 10, step: 3, positions: ['0', '0.3', '0.6', '0.9'] },
+    ])('places a tick at every step of 0-$max by $step', async ({ max, step, positions }) => {
+        const { container } = await render('<ids-slider label="Lorem" [max]="max" [step]="step" showTicks />', {
+            imports: [IdsSlider],
+            componentProperties: { max, step },
+        });
+
+        const ticks = [...container.querySelectorAll<HTMLElement>('.ids-slider-tick')];
+        expect(ticks.map((tick) => tick.style.getPropertyValue('--ids-slider-tick-position'))).toEqual(positions);
+    });
+
+    it('fills the ticks before the value and hides the tick under the thumb', async () => {
+        const { container } = await render('<ids-slider label="Lorem" [max]="4" [step]="1" [value]="2" showTicks />', {
+            imports: [IdsSlider],
+        });
+
+        const ticks = [...container.querySelectorAll<HTMLElement>('.ids-slider-tick')];
+        expect(ticks.map((tick) => tick.hasAttribute('data-filled'))).toEqual([true, true, false, false, false]);
+        expect(ticks.map((tick) => tick.style.visibility)).toEqual(['', '', 'hidden', '', '']);
+    });
+
+    it('renders no ticks without showTicks', async () => {
+        const { container } = await render('<ids-slider label="Lorem" [max]="4" [step]="1" />', { imports: [IdsSlider] });
+
+        expect(container.querySelectorAll('.ids-slider-tick')).toHaveLength(0);
+    });
+
     it('uses the bound id for the slider and its label', async () => {
         await render('<ids-slider label="Lorem" id="ipsum" />', { imports: [IdsSlider] });
 

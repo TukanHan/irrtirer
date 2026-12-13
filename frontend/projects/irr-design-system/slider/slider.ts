@@ -37,9 +37,10 @@ const NATIVE_MAX = 100;
             />
             @if (showTicks()) {
                 <div class="ids-slider-ticks" aria-hidden="true">
-                    @for (tick of ticks(); track $index) {
+                    @for (position of ticks(); track $index) {
                         <span
                             class="ids-slider-tick"
+                            [style.--ids-slider-tick-position]="position"
                             [attr.data-filled]="$index < currentTick() ? '' : null"
                             [style.visibility]="$index === currentTick() ? 'hidden' : null"
                         ></span>
@@ -95,7 +96,7 @@ export class IdsSlider implements FormValueControl<number> {
         const { min, max } = this.range();
         const step = this.step() ?? 0;
         const count = step > 0 && max > min ? Math.floor((max - min) / step) + 1 : 0;
-        return Array.from({ length: count });
+        return Array.from({ length: count }, (_, index) => (index * step) / (max - min));
     });
 
     protected readonly currentTick = computed(() => Math.round((this.value() - this.range().min) / (this.step() ?? 0)));

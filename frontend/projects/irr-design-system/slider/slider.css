@@ -163,14 +163,16 @@
     .ids-slider-ticks {
         position: absolute;
         inset-block: 0;
-        inset-inline: calc(var(--ids-slider-thumb-size) / 2 - var(--ids-slider-tick-size) / 2);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        inset-inline: calc(var(--ids-slider-thumb-size) / 2);
         pointer-events: none;
     }
 
     .ids-slider-tick {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(var(--ids-slider-tick-position) * 100%);
+        margin-block: auto;
+        margin-inline-start: calc(var(--ids-slider-tick-size) / -2);
         width: var(--ids-slider-tick-size);
         height: var(--ids-slider-tick-size);
         border-radius: var(--ids-radius-full);
