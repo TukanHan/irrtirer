@@ -21,7 +21,7 @@ const NATIVE_MAX = 100;
                 <span class="ids-slider-value" aria-hidden="true">{{ value() }}</span>
             }
         </div>
-        <div class="ids-slider-body">
+        <div class="ids-slider-body" [style.--ids-slider-progress]="progress()">
             <input
                 type="range"
                 class="ids-slider-control"
@@ -31,7 +31,6 @@ const NATIVE_MAX = 100;
                 [step]="step() ?? 'any'"
                 [value]="value()"
                 [disabled]="disabled()"
-                [style.--ids-slider-progress]="progress()"
                 (input)="onInput($event)"
                 (blur)="touch.emit()"
             />
@@ -47,6 +46,7 @@ const NATIVE_MAX = 100;
                     }
                 </div>
             }
+            <span class="ids-slider-focus-ring" aria-hidden="true"></span>
         </div>
     `,
     styleUrls: ['../styles/shared/typography/ids-type-field-label.css', '../styles/shared/ids-hideable-label.css', './slider.css'],

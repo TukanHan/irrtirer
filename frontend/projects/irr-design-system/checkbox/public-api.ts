@@ -1,0 +1,1 @@
+export { IdsCheckbox } from './checkbox';
