@@ -11,7 +11,6 @@
     --ids-slider-thumb-border: var(--ids-slider-thumb-border-width, var(--ids-border-width)) solid
         var(--ids-slider-thumb-border-color, var(--ids-color-border-control));
     --ids-slider-tick-size: 0.125rem;
-    --ids-slider-halo-size: 6px;
     --ids-slider-halo-color: transparent;
 
     .ids-slider-head {
@@ -72,7 +71,7 @@
             border: var(--ids-slider-thumb-border);
             border-radius: var(--ids-radius-full);
             background: var(--ids-slider-thumb-color, var(--ids-color-on-accent));
-            box-shadow: 0 0 0 var(--ids-slider-halo-size) var(--ids-slider-halo-color);
+            box-shadow: 0 0 0 var(--ids-size-halo) var(--ids-slider-halo-color);
             transition:
                 box-shadow var(--ids-duration-base) var(--ids-easing-fade),
                 transform var(--ids-duration-press) var(--ids-easing-standard);
@@ -85,14 +84,14 @@
             border: var(--ids-slider-thumb-border);
             border-radius: var(--ids-radius-full);
             background: var(--ids-slider-thumb-color, var(--ids-color-on-accent));
-            box-shadow: 0 0 0 var(--ids-slider-halo-size) var(--ids-slider-halo-color);
+            box-shadow: 0 0 0 var(--ids-size-halo) var(--ids-slider-halo-color);
             transition:
                 box-shadow var(--ids-duration-base) var(--ids-easing-fade),
                 transform var(--ids-duration-press) var(--ids-easing-standard);
         }
 
         &:hover:not(:disabled) {
-            --ids-slider-halo-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
+            --ids-slider-halo-color: var(--ids-color-overlay-hover);
         }
 
         &:active:not(:disabled) {
@@ -190,16 +189,16 @@
     margin-bottom: 0;
 }
 
-:host:has(.ids-slider-control:disabled) .ids-slider-body {
+:host:has(.ids-slider-control:disabled) :is(.ids-slider-head, .ids-slider-body) {
     opacity: var(--ids-opacity-disabled);
 }
 
 @media (prefers-reduced-motion: no-preference) {
     :host .ids-slider-control:active:not(:disabled)::-webkit-slider-thumb {
-        transform: scale(0.9);
+        transform: scale(var(--ids-press-scale-indicator));
     }
 
     :host .ids-slider-control:active:not(:disabled)::-moz-range-thumb {
-        transform: scale(0.9);
+        transform: scale(var(--ids-press-scale-indicator));
     }
 }

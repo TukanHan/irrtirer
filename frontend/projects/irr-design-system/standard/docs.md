@@ -10,7 +10,7 @@ Every public component and directive has a JSDoc saying in one or two sentences 
 
 ## member-doc · SHOULD
 
-A public input, model or output has a JSDoc when it tells more than its name and type: what changes on screen, when it is emitted. Members set by Signal Forms are documented like any other and add `Set by the form when bound with [formField].` The JSDoc of a model also reads well as the description of its `<name>Change` event.
+A public input, model or output has a JSDoc when it tells more than its name and type: what changes on screen, when it is emitted. Members set by Signal Forms are documented like any other and add `Set by the form when bound with [formField].`, models `Managed by the form when bound with [formField].` The JSDoc of a model also reads well as the description of its `<name>Change` event.
 
 **Check (review):** the args table in the component's docs page.
 

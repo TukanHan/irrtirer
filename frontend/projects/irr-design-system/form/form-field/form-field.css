@@ -88,3 +88,7 @@
         padding-inline: var(--ids-space-md);
     }
 }
+
+:host:has(:is(input, textarea, select):disabled) .ids-form-field-label {
+    opacity: var(--ids-opacity-disabled);
+}

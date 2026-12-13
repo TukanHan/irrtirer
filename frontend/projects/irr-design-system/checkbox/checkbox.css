@@ -7,7 +7,6 @@
 :host {
     display: block;
     --ids-checkbox-box-size: 1rem;
-    --ids-checkbox-halo-size: 6px;
     --ids-checkbox-halo-color: transparent;
     --ids-focus-ring-radius: calc(var(--ids-radius-sm) + var(--ids-focus-ring-offset) + var(--ids-focus-ring-width));
 
@@ -18,12 +17,6 @@
         color: var(--ids-color-text-secondary);
         cursor: pointer;
         user-select: none;
-        transition: color var(--ids-duration-exit) var(--ids-easing-fade);
-
-        &:has(.ids-checkbox-control:hover:not(:disabled)) {
-            color: var(--ids-color-text-strong);
-            transition-duration: var(--ids-duration-base);
-        }
 
         &:has(.ids-checkbox-control:disabled) {
             opacity: var(--ids-opacity-disabled);
@@ -44,7 +37,7 @@
         &::before {
             content: '';
             position: absolute;
-            inset: calc(-1 * var(--ids-checkbox-halo-size));
+            inset: calc(-1 * var(--ids-size-halo));
             z-index: -1;
             border-radius: var(--ids-radius-full);
             background: var(--ids-checkbox-halo-color);
@@ -52,7 +45,7 @@
         }
 
         &:has(.ids-checkbox-control:hover:not(:disabled)) {
-            --ids-checkbox-halo-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
+            --ids-checkbox-halo-color: var(--ids-color-overlay-hover);
         }
     }
 
@@ -113,6 +106,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
     :host .ids-checkbox-control:active:not(:disabled) + .ids-checkbox-mark {
-        transform: scale(0.85);
+        transform: scale(var(--ids-press-scale-indicator));
     }
 }

@@ -15,12 +15,12 @@ const NATIVE_MAX = 100;
     hostDirectives: [{ directive: IdentityGenerator, inputs: ['id'] }],
     host: { '[attr.data-hide-label]': "hideLabel() ? '' : null" },
     template: `
-        <div class="ids-slider-head ids-type-field-label">
-            <label class="ids-slider-label ids-hideable-label" [for]="identifier()">{{ label() }}</label>
+        <label class="ids-slider-head ids-type-field-label" [for]="identifier()">
+            <span class="ids-slider-label ids-hideable-label">{{ label() }}</span>
             @if (showValue()) {
                 <span class="ids-slider-value" aria-hidden="true">{{ value() }}</span>
             }
-        </div>
+        </label>
         <div class="ids-slider-body" [style.--ids-slider-progress]="progress()">
             <input
                 type="range"
