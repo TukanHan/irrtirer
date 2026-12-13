@@ -55,7 +55,7 @@ const meta: Meta<SliderStoryArgs> = {
             '--ids-slider-thumb-border-color': {
                 description: 'Color of the thumb border.',
                 syntax: '<color>',
-                defaultValue: 'var(--ids-color-border-control-hover)',
+                defaultValue: 'var(--ids-color-border-control)',
             },
             '--ids-slider-thumb-border-width': {
                 description: 'Width of the thumb border.',

@@ -34,7 +34,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Components and features
 
-- [ ] Value control archetype (checkbox, radio, switch, slider): no component yet
+- [ ] Value control archetype (checkbox, radio, switch): no component yet
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 
 ## Design decisions to make (UX sessions)

@@ -9,7 +9,7 @@
     --ids-slider-track-size: var(--ids-slider-track-height, 0.25rem);
     --ids-slider-thumb-size: 1rem;
     --ids-slider-thumb-border: var(--ids-slider-thumb-border-width, var(--ids-border-width)) solid
-        var(--ids-slider-thumb-border-color, var(--ids-color-border-control-hover));
+        var(--ids-slider-thumb-border-color, var(--ids-color-border-control));
     --ids-slider-tick-size: 0.125rem;
     --ids-slider-halo-size: 6px;
     --ids-slider-halo-color: transparent;
@@ -41,7 +41,7 @@
         background: transparent;
         outline: none;
         cursor: pointer;
-        --ids-slider-track:
+        --ids-slider-track-layers:
             linear-gradient(
                 to right,
                 var(--ids-slider-fill-color, var(--ids-color-accent-fill))
@@ -49,18 +49,18 @@
                 transparent 0
             ),
             linear-gradient(var(--ids-slider-track-overlay), var(--ids-slider-track-overlay)),
-            var(--ids-slider-track-background, var(--ids-color-border-hover)) center / calc(100% - var(--ids-slider-thumb-size)) 100% no-repeat;
+            var(--ids-slider-track-background, var(--ids-color-border-control)) center / calc(100% - var(--ids-slider-thumb-size)) 100% no-repeat;
 
         &::-webkit-slider-runnable-track {
             height: var(--ids-slider-track-size);
             border-radius: var(--ids-radius-full);
-            background: var(--ids-slider-track);
+            background: var(--ids-slider-track-layers);
         }
 
         &::-moz-range-track {
             height: var(--ids-slider-track-size);
             border-radius: var(--ids-radius-full);
-            background: var(--ids-slider-track);
+            background: var(--ids-slider-track-layers);
         }
 
         &::-webkit-slider-thumb {
