@@ -43,10 +43,10 @@
             background: var(--ids-checkbox-halo-color);
             transition: background-color var(--ids-duration-base) var(--ids-easing-fade);
         }
+    }
 
-        &:has(.ids-checkbox-control:hover:not(:disabled)) {
-            --ids-checkbox-halo-color: var(--ids-color-overlay-hover);
-        }
+    .ids-checkbox-row:hover .ids-checkbox-box:has(.ids-checkbox-control:not(:disabled)) {
+        --ids-checkbox-halo-color: var(--ids-color-overlay-hover);
     }
 
     .ids-checkbox-control {
@@ -76,7 +76,7 @@
         }
     }
 
-    .ids-checkbox-control:hover:not(:disabled, :checked) {
+    .ids-checkbox-row:hover .ids-checkbox-control:not(:disabled, :checked) {
         border-color: var(--ids-color-border-control-hover);
         transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-exit);
     }

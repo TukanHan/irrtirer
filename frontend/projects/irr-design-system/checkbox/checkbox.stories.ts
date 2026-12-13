@@ -53,7 +53,7 @@ export const States: Story = {
     decorators: [moduleMetadata({ imports: [StateMatrix] })],
     parameters: {
         controls: { disable: true },
-        pseudo: pseudoStates('.ids-checkbox-control'),
+        pseudo: pseudoStates(':is(.ids-checkbox-row, .ids-checkbox-control)'),
     },
     render: () => ({
         props: {
