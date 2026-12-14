@@ -25,19 +25,19 @@
         "previousElements": "Poprzednie",
         "expand": "Rozwiń",
         "collapse": "Zwiń",
-        "moreActions": "Więcej akcji"
+        "moreActions": "Więcej akcji",
+        "colorPicker": {
+            "hue": "Odcień"
+        }
     },
     "toolbar": {
-        "languages": {
-            "polish": "Polski",
-            "english": "Angielski"
-        },
         "editor": "Edytor",
         "navigation": "Nawigacja główna",
         "sourceCode": "Kod źródłowy",
         "designSystem": "Design system",
         "author": "Autor",
         "language": "Zmień język",
+        "languageGroup": "Język",
         "theme": {
             "toLight": "Włącz jasny motyw",
             "toDark": "Włącz ciemny motyw",

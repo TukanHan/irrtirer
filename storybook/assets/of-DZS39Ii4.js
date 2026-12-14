@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-vtgMY1y5.js";import{n as t,s as n,t as r,u as i}from"./from-CoU5CVXs.js";function of(){var e=[...arguments],t=i(e);return r(e,t)}function init_of(){return(init_of=e((()=>{n(),t()})))()}export{of as n,init_of as t};

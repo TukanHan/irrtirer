@@ -25,19 +25,19 @@
         "previousElements": "Previous",
         "expand": "Expand",
         "collapse": "Collapse",
-        "moreActions": "More actions"
+        "moreActions": "More actions",
+        "colorPicker": {
+            "hue": "Hue"
+        }
     },
     "toolbar": {
-        "languages": {
-            "polish": "Polish",
-            "english": "English"
-        },
         "editor": "Editor",
         "navigation": "Main navigation",
         "sourceCode": "Source code",
         "designSystem": "Design system",
         "author": "Author",
         "language": "Change language",
+        "languageGroup": "Language",
         "theme": {
             "toLight": "Switch to light mode",
             "toDark": "Switch to dark mode",
