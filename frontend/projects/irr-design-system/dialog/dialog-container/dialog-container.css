@@ -3,5 +3,26 @@
 }
 
 .ids-dialog-panel {
-    --ids-floating-layer-padding: var(--ids-space-xl);
+    --ids-floating-layer-padding: var(--ids-space-xl) var(--ids-space-xl) var(--ids-space-lg);
+    --ids-floating-layer-fill-opacity: 90%;
+    --ids-floating-layer-fill: var(--ids-color-surface-modal);
+    --ids-floating-layer-blur: var(--ids-blur-modal);
+}
+
+.ids-dialog-panel-enter {
+    animation:
+        ids-floating-layer-fade-in calc(var(--ids-duration-layer) / 2) var(--ids-easing-fade),
+        ids-dialog-panel-grow var(--ids-duration-layer) var(--ids-easing-modal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ids-dialog-panel-enter {
+        animation: ids-floating-layer-fade-in calc(var(--ids-duration-layer) / 2) var(--ids-easing-fade);
+    }
+}
+
+@keyframes ids-dialog-panel-grow {
+    from {
+        scale: 0.85;
+    }
 }

@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
     selector: 'ids-dialog-container',
     imports: [CdkPortalOutlet],
     template: `
-        <div class="ids-floating-layer ids-dialog-panel" animate.enter="ids-floating-layer-enter">
+        <div class="ids-floating-layer ids-dialog-panel" animate.enter="ids-dialog-panel-enter">
             <ng-template cdkPortalOutlet />
         </div>
     `,

@@ -64,6 +64,7 @@ describe('IdsDialog', () => {
     it.each([
         { action: 'Vale', result: true },
         { action: 'Nulla', result: undefined },
+        { action: 'Close', result: undefined },
     ])('closes with $result on $action', async ({ action, result }) => {
         const { user, closed } = await openDialog();
 

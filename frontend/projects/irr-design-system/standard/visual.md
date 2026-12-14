@@ -40,7 +40,7 @@ Neutral text and icons use one of four levels:
 
 | Token                        | Used for                                                                                     |
 | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| `--ids-color-text-strong`    | emphasis by state: hover, current, selected                                                  |
+| `--ids-color-text-strong`    | headings; emphasis by state: hover, current, selected                                        |
 | `--ids-color-text`           | content, values                                                                              |
 | `--ids-color-text-secondary` | control labels, tooltips, shortcuts, icons beside text, items and borderless actions at rest |
 | `--ids-color-text-muted`     | placeholder                                                                                  |
@@ -112,7 +112,7 @@ A glow is light, not a shadow: it takes its element's tone, spreads evenly witho
 - Light fades in and out, never jumps.
 - What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
 - The group indicator moves only when the user switches items, not on first render or layout change.
-- Floating layers unroll from their trigger side and leave the same way, without scaling.
+- A floating layer with an origin (trigger, screen edge) unrolls from it and leaves the same way, without scaling; one without an origin (modal dialog) grows from the center.
 - Looping motion (pulse, rotation, shimmer) is reserved for extraordinary and loading states.
 
 **Check (review):** grep `transition` and `animation` for easings and durations outside motion tokens and for `infinite`; review transitions in Storybook.
