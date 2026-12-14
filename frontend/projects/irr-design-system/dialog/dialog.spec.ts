@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Provider, signal } from '@angular/core';
 import { fireEvent, render, screen, waitFor } from '@testing-library/angular';
 import userEvent, { UserEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { IdsFlatButton } from 'irr-design-system/action';
+import { IDS_LANGUAGE } from 'irr-design-system/i18n';
 import { IdsDialog } from './dialog';
 import { IdsDialogActions } from './dialog-actions/dialog-actions';
 import { IdsDialogContent } from './dialog-content/dialog-content';
@@ -39,9 +40,9 @@ class TestOpener {
     }
 }
 
-async function openDialog(): Promise<{ user: UserEvent; closed: TestOpener['closed'] }> {
+async function openDialog(providers: Provider[] = []): Promise<{ user: UserEvent; closed: TestOpener['closed'] }> {
     const user = userEvent.setup();
-    const { fixture } = await render(TestOpener);
+    const { fixture } = await render(TestOpener, { providers });
 
     await user.click(screen.getByRole('button', { name: 'Open' }));
     await screen.findByRole('dialog');
@@ -53,6 +54,15 @@ describe('IdsDialog', () => {
         await openDialog();
 
         expect(screen.getByRole('dialog', { name: 'Lorem' })).toBeTruthy();
+    });
+
+    it('names the close button in the current language', async () => {
+        const language = signal('en');
+        await openDialog([{ provide: IDS_LANGUAGE, useValue: language }]);
+
+        language.set('pl');
+
+        expect(await screen.findByRole('button', { name: 'Zamknij' })).toBeTruthy();
     });
 
     it('passes data to the dialog', async () => {

@@ -65,6 +65,20 @@ describe('injectIdsI18n', () => {
         expect(setup({ pl: { close: undefined } })().close).toBe('Zamknij');
     });
 
+    it('lets a later provider override an earlier one', () => {
+        TestBed.configureTestingModule({
+            providers: [
+                { provide: IDS_LANGUAGE, useValue: language },
+                provideIdsI18n(I18N, { pl: { close: 'Ipsum', next: 'Dolor' } }),
+                provideIdsI18n(I18N, { pl: { close: 'Amet' } }),
+            ],
+        });
+
+        const texts = TestBed.runInInjectionContext(() => injectIdsI18n(I18N));
+
+        expect(texts()).toEqual({ close: 'Amet', next: 'Dolor' });
+    });
+
     it('overrides a built-in phrase', () => {
         expect(setup({ pl: { close: 'Zamknij okno' } })()).toEqual({ close: 'Zamknij okno', next: 'Dalej' });
     });
