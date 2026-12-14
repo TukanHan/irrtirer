@@ -24,7 +24,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Storybook
 
-- [ ] Story tests: axe checks `ids-icon` ligatures as text (4.5:1), but icons are non-text (WCAG 1.4.11, 3:1) - exclude `ids-icon` from `color-contrast` and verify icon colors reach 3:1 in both themes; until then the dialog story fails on the muted close button
 - [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.scss`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
 
 ## Open: Components and features
