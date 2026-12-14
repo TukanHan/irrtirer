@@ -4,9 +4,7 @@
 
 .ids-dialog-panel {
     --ids-floating-layer-padding: var(--ids-space-xl) var(--ids-space-xl) var(--ids-space-lg);
-    --ids-floating-layer-fill-opacity: 90%;
     --ids-floating-layer-fill: var(--ids-color-surface-modal);
-    --ids-floating-layer-blur: var(--ids-blur-modal);
 }
 
 .ids-dialog-panel-enter {

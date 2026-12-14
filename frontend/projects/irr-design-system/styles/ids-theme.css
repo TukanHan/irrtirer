@@ -101,8 +101,7 @@
     --ids-shadow-floating:
         0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent),
         0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent);
-    --ids-blur-floating: 8px;
-    --ids-blur-modal: 16px;
+    --ids-theme-sign: 1;
 
     --ids-radius-none: 0;
     --ids-radius-sm: 4px;
@@ -170,6 +169,7 @@
         0 12px 28px color-mix(in srgb, var(--ids-color-shadow) calc(12% * var(--ids-shadow-strength)), transparent);
 
     --ids-opacity-light-line-rest: 1;
+    --ids-theme-sign: -1;
     --ids-bloom-accent: drop-shadow(0 0 0.5px var(--ids-color-accent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-accent) 52%, transparent))
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-accent) 22%, transparent));

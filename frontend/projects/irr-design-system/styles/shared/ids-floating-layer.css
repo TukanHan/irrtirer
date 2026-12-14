@@ -6,18 +6,16 @@
         var(--ids-floating-layer-shadow-room) var(--ids-floating-layer-shadow-room) 100% var(--ids-floating-layer-shadow-room)
     );
     --ids-floating-layer-hidden-shift: 0 -6px;
+    --ids-floating-layer-fill-color: var(--ids-floating-layer-fill, var(--ids-color-surface-floating));
 
     padding: var(--ids-floating-layer-padding, unset);
     min-inline-size: min(var(--ids-floating-layer-min-inline-size, 0rem), calc(100vw - 2 * var(--ids-space-sm)));
     max-inline-size: min(var(--ids-floating-layer-max-inline-size, 100vw), calc(100vw - 2 * var(--ids-space-sm)));
-    border: var(--ids-border-width) solid var(--ids-color-border);
+    border: var(--ids-border-width) solid oklch(from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * 0.025) c h / 90%);
     border-radius: var(--ids-radius-md);
-    background-color: color-mix(
-        in srgb,
-        var(--ids-floating-layer-fill, var(--ids-color-surface-floating)) var(--ids-floating-layer-fill-opacity, 70%),
-        transparent
-    );
-    backdrop-filter: blur(var(--ids-floating-layer-blur, var(--ids-blur-floating))) saturate(1.35);
+    background-color: oklch(from var(--ids-floating-layer-fill-color) l c h / 90%);
+    background-clip: padding-box;
+    backdrop-filter: blur(16px) saturate(1.5);
     box-shadow: var(--ids-shadow-floating);
     clip-path: var(--ids-floating-layer-reveal);
 }
