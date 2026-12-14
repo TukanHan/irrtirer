@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { IActiveCanvas, Viewport } from 'active-canvas';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { saveAs } from '../core/helpers/download-helper';
 import { ImageHelper } from '../core/helpers/image-helper';
 import { Size } from '../core/models/math/size.interface';
@@ -12,7 +12,7 @@ import { SnapshotOptions } from './snapshot-options-dialog/snapshot-options.inte
 
 @Service({ autoProvided: false })
 export class CanvasToolkit {
-    private readonly matDialog = inject(MatDialog);
+    private readonly dialog = inject(IdsDialog);
 
     public static async createImageObject(mosaicConfig: MosaicConfig): Promise<ImageObject> {
         const image = await ImageHelper.getImageObjectBySrc(mosaicConfig.base64Image);
@@ -35,20 +35,17 @@ export class CanvasToolkit {
     }
 
     public openTakeSnapshotDialog(activeCanvas: IActiveCanvas, fileName: string): void {
-        this.matDialog
-            .open<SnapshotOptionsDialog, unknown, SnapshotOptions>(SnapshotOptionsDialog)
-            .afterClosed()
-            .subscribe((result) => {
-                if (!result) {
-                    return;
-                }
+        this.dialog.open<SnapshotOptions>(SnapshotOptionsDialog).closed.subscribe((result) => {
+            if (!result) {
+                return;
+            }
 
-                activeCanvas
-                    .saveAsImage({
-                        scaleFactor: result.scaleFactor,
-                        transparentBackground: result.transparentBackground,
-                    })
-                    .then((blob) => saveAs(blob, fileName));
-            });
+            activeCanvas
+                .saveAsImage({
+                    scaleFactor: result.scaleFactor,
+                    transparentBackground: result.transparentBackground,
+                })
+                .then((blob) => saveAs(blob, fileName));
+        });
     }
 }

@@ -2,5 +2,5 @@
     display: flex;
     justify-content: flex-end;
     gap: var(--ids-space-sm);
-    margin-block-start: var(--ids-space-lg);
+    margin-block-start: calc(var(--ids-space-lg) - var(--ids-space-sm));
 }
