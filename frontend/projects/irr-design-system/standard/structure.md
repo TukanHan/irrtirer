@@ -64,9 +64,15 @@ A file declares one class.
 
 ## presentational-only · MUST
 
-Components know nothing about the app that uses them: no imports from app code and no app-level infrastructure (state management, translations, data access). Text comes in through inputs or content projection.
+Components know nothing about the app that uses them: no imports from app code and no app-level infrastructure (state management, translations, data access). Text comes in through inputs or content projection; text the component renders on its own comes from its i18n dictionary (`structure/own-texts`).
 
 **Check (review):** grep imports for app paths and such libraries (e.g. `@ngrx`, `@ngx-translate`, `HttpClient`).
+
+## own-texts · MUST
+
+Text a component renders on its own (a close button's label, "next" / "previous") is not a literal in its template. The entry point declares the component's dictionary with `createIdsI18n`, with `en` and `pl`, in `<family>-i18n/<family>-i18n.ts`, exported as `IDS_<FAMILY>_I18N`. The component reads it with `injectIdsI18n`, a signal of texts in the current language taken from `IDS_LANGUAGE`; a missing language or phrase falls back to `en`. The app sets `IDS_LANGUAGE` and adds languages or overrides phrases with `provideIdsI18n(IDS_<FAMILY>_I18N, { ... })`.
+
+**Check (review):** grep templates for literal text, including attributes (`ariaLabel`, `title`, `alt`).
 
 ## dependencies · MUST
 

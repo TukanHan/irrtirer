@@ -22,11 +22,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Toggle state on buttons: `flat-button` cannot expose `aria-expanded` (disclosure) or `aria-pressed` (toggle), so app toggles (chevrons, tile visibility, theme) swap their `label` instead - consider state inputs with a stable label
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 
-## Open: Translations
-
-- [ ] `ids-dialog-title`: close button label is hardcoded `Close` (breaks `structure/` "text comes in through inputs"; must be in the UI language)
-- [ ] Built-in texts: once a component renders its own text (e.g. a close button label), decide how the library gets translations without depending on ngx-translate (e.g. an injection token / provider the app fills)
-
 ## Open: Storybook
 
 - [ ] Story tests: axe checks `ids-icon` ligatures as text (4.5:1), but icons are non-text (WCAG 1.4.11, 3:1) - exclude `ids-icon` from `color-contrast` and verify icon colors reach 3:1 in both themes; until then the dialog story fails on the muted close button

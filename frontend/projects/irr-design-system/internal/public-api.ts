@@ -7,3 +7,5 @@ export { formFieldErrorsId } from './tools/identity-generation/form-field-errors
 export { IdentityCounter } from './tools/identity-generation/identity-counter';
 export { IdentityGenerator, injectControlId } from './tools/identity-generation/identity-generator';
 export { getOverlaySide, type OverlaySide } from './tools/overlay-side/overlay-side';
+export { createIdsI18n } from './tools/i18n/create-i18n';
+export { injectIdsI18n } from './tools/i18n/inject-i18n';
