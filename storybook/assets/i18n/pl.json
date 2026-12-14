@@ -65,7 +65,6 @@
                 "rejectProject": "Odrzuć projekt",
                 "rejectProjectWarning": "Czy na pewno chcesz porzucić projekt? Jeśli nie masz zapisanego pliku, nie będzie można do niego wrócić.",
                 "enterValidName": "Wprowadź poprawną nazwę",
-                "chooseFileName": "Wybierz nazwę pliku",
                 "fileName": "Nazwa pliku",
                 "projectSavedMessage": "Projekt zapisany jako {{projectName}}.irr",
                 "loadProjectDialogTitle": "Wczytaj projekt",
