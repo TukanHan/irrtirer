@@ -17,7 +17,7 @@ interface FileNameFormData {
 @Component({
     selector: 'app-project-name-dialog',
     imports: [IdsTextInput, IdsError, IdsDialogTitle, IdsDialogContent, IdsDialogActions, TranslatePipe, FormField, IdsFlatButton],
-    host: { class: 'block w-[350px]' },
+    host: { class: 'block w-[400px]' },
     template: `
         <ids-dialog-title>{{ 'tool.config.menu.saveProject' | translate }}</ids-dialog-title>
         <ids-dialog-content>
