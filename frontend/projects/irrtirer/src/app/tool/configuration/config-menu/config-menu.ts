@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -46,9 +45,7 @@ export class ConfigMenu {
 
     protected readonly mosaicConfig = this.store.selectSignal(selectMosaicConfig);
 
-    private readonly dialog = inject(MatDialog);
-
-    private readonly idsDialog = inject(IdsDialog);
+    private readonly dialog = inject(IdsDialog);
 
     private readonly router = inject(Router);
 
@@ -70,7 +67,7 @@ export class ConfigMenu {
             message: this.translate.instant('tool.config.menu.rejectProjectWarning'),
         };
 
-        this.idsDialog
+        this.dialog
             .open<boolean, DialogData>(Dialog, { data: dialogData })
             .closed.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {
@@ -82,16 +79,16 @@ export class ConfigMenu {
     }
 
     protected saveProject(): void {
-        const dialogRef = this.dialog.open<ProjectNameDialog, ProjectNameDialogData, string>(ProjectNameDialog, {
-            data: { defaultName: DEFAULT_PROJECT_NAME },
-        });
-        dialogRef.afterClosed().subscribe((projectName: string | undefined) => {
-            if (projectName) {
-                this.projectArchive.saveProject(projectName);
-                const message = this.translate.instant('tool.config.menu.projectSavedMessage', { projectName });
-                this.snackBar.open(message, this.translate.instant('common.ok'), { duration: 3000 });
-            }
-        });
+        this.dialog
+            .open<string, ProjectNameDialogData>(ProjectNameDialog, { data: { defaultName: DEFAULT_PROJECT_NAME } })
+            .closed.pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((projectName) => {
+                if (projectName) {
+                    this.projectArchive.saveProject(projectName);
+                    const message = this.translate.instant('tool.config.menu.projectSavedMessage', { projectName });
+                    this.snackBar.open(message, this.translate.instant('common.ok'), { duration: 3000 });
+                }
+            });
     }
 
     protected loadNewProject(): void {
@@ -108,7 +105,7 @@ export class ConfigMenu {
             message: this.translate.instant('tool.config.menu.loadProjectDialogMessage'),
         };
 
-        this.idsDialog
+        this.dialog
             .open<boolean, DialogData>(Dialog, { data: dialogData })
             .closed.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {

@@ -65,7 +65,6 @@
                 "rejectProject": "Reject project",
                 "rejectProjectWarning": "Are you sure you want to reject the project? If you haven't saved the file, it will not be recoverable.",
                 "enterValidName": "Enter a valid name",
-                "chooseFileName": "Choose file name",
                 "fileName": "File name",
                 "projectSavedMessage": "Project saved as {{projectName}}.irr",
                 "loadProjectDialogTitle": "Load project",
