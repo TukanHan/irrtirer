@@ -6,6 +6,7 @@ import { setCompodocJson } from '@storybook/addon-docs/angular';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import { applicationConfig, Preview } from '@storybook/angular';
 import type { IndexEntry, Parameters } from 'storybook/internal/types';
+import { provideIdsLanguage } from '../../irrtirer/src/app/core/i18n/provide-ids-language';
 import docJson from '../documentation.json';
 import { StorybookLanguageSync } from './storybook-language-sync';
 import '../../irrtirer/src/styles.scss';
@@ -87,6 +88,7 @@ const preview: Preview = {
                     fallbackLang: 'pl',
                     lang: 'pl',
                 }),
+                provideIdsLanguage(),
                 StorybookLanguageSync,
                 provideAppInitializer(() => {
                     inject(StorybookLanguageSync);
