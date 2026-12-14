@@ -11,27 +11,3 @@
         --ids-icon-size: 1rem;
     }
 }
-
-.lang-radio-group {
-    display: flex;
-    flex-direction: column;
-    margin-left: -6px;
-    --ids-icon-size: 24px;
-    --mat-radio-state-layer-size: 36px;
-
-    .lang-radio {
-        ::ng-deep {
-            .mdc-form-field {
-                width: 100%;
-
-                .mdc-label {
-                    display: flex;
-                    width: 100%;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 16px;
-                }
-            }
-        }
-    }
-}

@@ -2,13 +2,12 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { UpperCasePipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { MatRadioButton, MatRadioChange, MatRadioGroup } from '@angular/material/radio';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { IdsFlatButton, IdsFlatLink } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
-import { IdsMenu, IdsMenuTrigger } from 'irr-design-system/menu';
+import { IdsMenu, IdsMenuItem, IdsMenuTrigger } from 'irr-design-system/menu';
 import { IdsTooltip } from 'irr-design-system/tooltip';
 import { IdsTopNav } from 'irr-design-system/top-nav';
 import { ThemePreference } from '../core/models/user-preferences.interface';
@@ -24,19 +23,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
 @Component({
     selector: 'app-toolbar',
     host: { class: 'overflow-hidden border-b border-line-bar bg-bar' },
-    imports: [
-        UpperCasePipe,
-        IdsIcon,
-        MatRadioGroup,
-        MatRadioButton,
-        TranslatePipe,
-        IdsFlatButton,
-        IdsFlatLink,
-        IdsTopNav,
-        IdsMenu,
-        IdsMenuTrigger,
-        IdsTooltip,
-    ],
+    imports: [UpperCasePipe, IdsIcon, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsTopNav, IdsMenu, IdsMenuItem, IdsMenuTrigger, IdsTooltip],
     template: `
         <span class="mr-8 text-xl font-medium tracking-wide text-fg-strong">{{ 'title' | translate }}</span>
 
@@ -77,17 +64,14 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
             <ids-icon class="icon-weight-300" [name]="currentTheme().icon" />
         </ids-flat-button>
 
-        <ids-menu #menu panelClass="[--ids-menu-padding:0.5rem_1rem]">
-            <mat-radio-group class="lang-radio-group" (change)="languageChanged($event)" [value]="selectedLanguage()">
-                <mat-radio-button value="pl" class="lang-radio">
-                    {{ 'toolbar.languages.polish' | translate }}
-                    <ids-icon svg="pl" />
-                </mat-radio-button>
-                <mat-radio-button value="en" class="lang-radio">
-                    {{ 'toolbar.languages.english' | translate }}
-                    <ids-icon svg="gb" />
-                </mat-radio-button>
-            </mat-radio-group>
+        <ids-menu #menu>
+            @for (language of languages; track language.code) {
+                <ids-menu-item (clicked)="languageChanged(language.code)">
+                    <span class="w-6 text-xs font-medium text-fg-secondary uppercase" aria-hidden="true">{{ language.code }}</span>
+                    <span [lang]="language.code">{{ language.name }}</span>
+                    <ids-icon class="[--ids-icon-margin-inline:auto_0]" [class.invisible]="language.code !== selectedLanguage()" name="check" />
+                </ids-menu-item>
+            }
         </ids-menu>
     `,
     styleUrl: './toolbar.scss',
@@ -105,6 +89,11 @@ export class Toolbar implements OnInit {
         { link: 'https://github.com/TukanHan/irrtirer', icon: 'github', label: 'toolbar.sourceCode' },
         { link: 'https://tukanhan.github.io/irrtirer/storybook/', icon: 'storybook', label: 'toolbar.designSystem' },
         { link: 'https://www.linkedin.com/in/patrykzbiciak/', icon: 'linkedin', label: 'toolbar.author' },
+    ];
+
+    protected readonly languages = [
+        { code: 'pl', name: 'Polski' },
+        { code: 'en', name: 'English' },
     ];
 
     protected readonly compact = toSignal(
@@ -128,9 +117,9 @@ export class Toolbar implements OnInit {
             .subscribe((languageChange) => this.selectedLanguage.set(languageChange.lang));
     }
 
-    protected languageChanged(selected: MatRadioChange<string>): void {
-        this.translate.use(selected.value);
-        this.store.dispatch(UserPreferencesActions.languageChanged({ lang: selected.value }));
+    protected languageChanged(lang: string): void {
+        this.translate.use(lang);
+        this.store.dispatch(UserPreferencesActions.languageChanged({ lang }));
     }
 
     protected toggleTheme(): void {

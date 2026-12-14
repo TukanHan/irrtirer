@@ -31,10 +31,6 @@
         }
     },
     "toolbar": {
-        "languages": {
-            "polish": "Polski",
-            "english": "Angielski"
-        },
         "editor": "Edytor",
         "navigation": "Nawigacja główna",
         "sourceCode": "Kod źródłowy",
