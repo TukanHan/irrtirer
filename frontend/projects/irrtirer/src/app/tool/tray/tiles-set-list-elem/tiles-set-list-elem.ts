@@ -1,11 +1,11 @@
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { IdsFlatButton } from 'irr-design-system/action';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger } from 'irr-design-system/menu';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
@@ -81,7 +81,7 @@ export class TilesSetListElem {
 
     private readonly store = inject(Store);
 
-    private readonly dialog = inject(MatDialog);
+    private readonly dialog = inject(IdsDialog);
 
     private readonly translate = inject(TranslateService);
 
@@ -103,13 +103,13 @@ export class TilesSetListElem {
             });
     }
 
-    private showRemoveTilesSetWarning(): Observable<boolean> {
+    private showRemoveTilesSetWarning(): Observable<boolean | undefined> {
         const dialogData: DialogData = {
             title: this.translate.instant('tool.tiles.menu.removeTilesSet'),
             message: this.translate.instant('tool.tiles.menu.removeTilesSetQuery', { name: this.tilesSet().name }),
         };
 
-        return this.dialog.open(Dialog, { data: dialogData }).afterClosed();
+        return this.dialog.open<boolean, DialogData>(Dialog, { data: dialogData }).closed;
     }
 
     protected navigateToRandomSetAgain(): void {

@@ -1,11 +1,11 @@
 import { CdkDragDrop, CdkDropList, CdkDrag } from '@angular/cdk/drag-drop';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton, IdsFramedButton } from 'irr-design-system/action';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger } from 'irr-design-system/menu';
 import { SectorSchema } from '../../../core/models/mosaic-project.model';
@@ -71,7 +71,7 @@ export class SectorsContoursList {
 
     protected readonly translate = inject(TranslateService);
 
-    private readonly dialog = inject(MatDialog);
+    private readonly dialog = inject(IdsDialog);
 
     private readonly router = inject(Router);
 
@@ -90,9 +90,8 @@ export class SectorsContoursList {
         };
 
         this.dialog
-            .open<Dialog, DialogData, boolean>(Dialog, { data: dialogData })
-            .afterClosed()
-            .pipe(takeUntilDestroyed(this.destroyRef))
+            .open<boolean, DialogData>(Dialog, { data: dialogData })
+            .closed.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {
                 if (result) {
                     this.store.dispatch(MosaicProjectActions.sectorRemoved({ sector }));

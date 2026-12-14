@@ -1,4 +1,5 @@
-.ids-type-body {
+.ids-type-body,
+:host(.ids-type-body) {
     font-family: var(--ids-font-family);
     font-size: var(--ids-font-size-sm);
     font-weight: var(--ids-font-weight-regular);

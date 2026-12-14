@@ -1,46 +1,47 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { IDS_DIALOG_DATA, IdsDialogRef } from 'irr-design-system/dialog';
 import { Dialog } from './dialog';
+import { DialogData } from './dialog-data.interface';
+
+async function renderDialog(data: DialogData): Promise<ReturnType<typeof vi.fn>> {
+    const close = vi.fn();
+    await render(Dialog, {
+        providers: [provideTranslateService({}), { provide: IDS_DIALOG_DATA, useValue: data }, { provide: IdsDialogRef, useValue: { close } }],
+    });
+    return close;
+}
 
 describe('Dialog', () => {
-    let component: Dialog;
-    let fixture: ComponentFixture<Dialog>;
-    let closeDialog: ReturnType<typeof vi.fn>;
+    it('shows the title and message', async () => {
+        await renderDialog({ title: 'Lorem', message: 'Ipsum dolor' });
 
-    beforeEach(async () => {
-        closeDialog = vi.fn();
-
-        await TestBed.configureTestingModule({
-            imports: [Dialog],
-            providers: [
-                provideTranslateService({}),
-                { provide: MAT_DIALOG_DATA, useValue: {} },
-                { provide: MatDialogRef, useValue: { close: closeDialog } },
-            ],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(Dialog);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
+        expect(screen.getByRole('heading', { name: 'Lorem' })).toBeTruthy();
+        expect(screen.getByText('Ipsum dolor')).toBeTruthy();
     });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+    it('closes without a result when declining', async () => {
+        const close = await renderDialog({ title: 'Lorem', message: 'Ipsum' });
+
+        await userEvent.click(screen.getByRole('button', { name: 'common.no' }));
+
+        expect(close).toHaveBeenCalledWith();
     });
 
-    it('should close without a result when declining', () => {
-        const buttons = fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
-        buttons[0].click();
+    it('closes with true when confirming', async () => {
+        const close = await renderDialog({ title: 'Lorem', message: 'Ipsum' });
 
-        expect(closeDialog).toHaveBeenCalledWith();
+        await userEvent.click(screen.getByRole('button', { name: 'common.yes' }));
+
+        expect(close).toHaveBeenCalledWith(true);
     });
 
-    it('should close with true when confirming', () => {
-        const buttons = fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
-        buttons[1].click();
+    it('uses custom labels when given', async () => {
+        await renderDialog({ title: 'Lorem', message: 'Ipsum', noCustomLabel: 'Nulla', yesCustomLabel: 'Vale' });
 
-        expect(closeDialog).toHaveBeenCalledWith(true);
+        expect(screen.getByRole('button', { name: 'Nulla' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Vale' })).toBeTruthy();
     });
 });

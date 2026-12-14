@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { openFilePicker } from '../../../core/helpers/download-helper';
 import { ProjectArchive } from '../../../core/services/project-archive/project-archive';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
@@ -47,6 +48,8 @@ export class ConfigMenu {
 
     private readonly dialog = inject(MatDialog);
 
+    private readonly idsDialog = inject(IdsDialog);
+
     private readonly router = inject(Router);
 
     private readonly configEventBus = inject(ConfigurationEventBus);
@@ -67,10 +70,9 @@ export class ConfigMenu {
             message: this.translate.instant('tool.config.menu.rejectProjectWarning'),
         };
 
-        this.dialog
-            .open(Dialog, { data: dialogData })
-            .afterClosed()
-            .pipe(takeUntilDestroyed(this.destroyRef))
+        this.idsDialog
+            .open<boolean, DialogData>(Dialog, { data: dialogData })
+            .closed.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {
                 if (result) {
                     this.store.dispatch(MosaicProjectActions.projectCanceled());
@@ -106,10 +108,9 @@ export class ConfigMenu {
             message: this.translate.instant('tool.config.menu.loadProjectDialogMessage'),
         };
 
-        this.dialog
-            .open(Dialog, { data: dialogData })
-            .afterClosed()
-            .pipe(takeUntilDestroyed(this.destroyRef))
+        this.idsDialog
+            .open<boolean, DialogData>(Dialog, { data: dialogData })
+            .closed.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {
                 if (result) {
                     this.selectProjectToLoad();

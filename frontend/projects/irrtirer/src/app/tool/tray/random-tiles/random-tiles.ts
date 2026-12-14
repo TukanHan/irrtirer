@@ -1,6 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { form, max, min, required, validate, FieldState, submit, FormField } from '@angular/forms/signals';
-import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -8,6 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsAutocomplete, IdsOption } from 'irr-design-system/autocomplete';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
@@ -86,7 +86,7 @@ export class RandomTiles implements OnInit {
 
     private readonly translate = inject(TranslateService);
 
-    private readonly dialog = inject(MatDialog);
+    private readonly dialog = inject(IdsDialog);
 
     protected readonly radiusStep = RADIUS_STEP;
 
@@ -273,12 +273,12 @@ export class RandomTiles implements OnInit {
         return tilesSet.source === 'generated';
     }
 
-    private openWarningDialog(): Observable<boolean> {
+    private openWarningDialog(): Observable<boolean | undefined> {
         const dialogData: DialogData = {
             title: this.translate.instant('common.warning'),
             message: this.translate.instant('tool.tiles.random.overrideTileSetWarning'),
         };
 
-        return this.dialog.open(Dialog, { data: dialogData }).afterClosed();
+        return this.dialog.open<boolean, DialogData>(Dialog, { data: dialogData }).closed;
     }
 }

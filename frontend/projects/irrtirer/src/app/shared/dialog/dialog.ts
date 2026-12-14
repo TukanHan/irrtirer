@@ -1,30 +1,28 @@
 import { Component, inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
+import { IDS_DIALOG_DATA, IdsDialogActions, IdsDialogContent, IdsDialogRef, IdsDialogTitle } from 'irr-design-system/dialog';
 import { DialogData } from './dialog-data.interface';
 
 @Component({
     selector: 'app-dialog',
-    imports: [MatDialogTitle, MatDialogContent, MatDialogActions, IdsFlatButton],
+    imports: [IdsDialogTitle, IdsDialogContent, IdsDialogActions, IdsFlatButton],
+    host: { class: 'block max-w-[400px]' },
     template: `
-        <div class="dialog-content">
-            <h1 mat-dialog-title>{{ data.title }}</h1>
-            <div mat-dialog-content>{{ data.message }}</div>
-            <div mat-dialog-actions align="end">
-                <ids-flat-button (clicked)="cancel()">{{ noLabel }}</ids-flat-button>
-                <ids-flat-button (clicked)="confirm()">{{ yesLabel }}</ids-flat-button>
-            </div>
-        </div>
+        <ids-dialog-title>{{ data.title }}</ids-dialog-title>
+        <ids-dialog-content>{{ data.message }}</ids-dialog-content>
+        <ids-dialog-actions>
+            <ids-flat-button (clicked)="cancel()">{{ noLabel }}</ids-flat-button>
+            <ids-flat-button (clicked)="confirm()">{{ yesLabel }}</ids-flat-button>
+        </ids-dialog-actions>
     `,
-    styleUrl: './dialog.scss',
 })
 export class Dialog {
     protected readonly translate = inject<TranslateService>(TranslateService);
 
-    protected readonly data = inject<DialogData>(MAT_DIALOG_DATA);
+    protected readonly data = inject<DialogData>(IDS_DIALOG_DATA);
 
-    private readonly dialogRef = inject<MatDialogRef<Dialog, boolean>>(MatDialogRef);
+    private readonly dialogRef = inject<IdsDialogRef<boolean>>(IdsDialogRef);
 
     protected readonly noLabel: string = this.data.noCustomLabel ?? this.translate.instant('common.no');
 

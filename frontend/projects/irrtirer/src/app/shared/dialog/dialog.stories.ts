@@ -1,7 +1,7 @@
 import { Component, inject, input } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { Dialog } from './dialog';
 import { DialogData } from './dialog-data.interface';
 
@@ -13,10 +13,10 @@ import { DialogData } from './dialog-data.interface';
 class DialogHostComponent {
     public readonly dialogData = input.required<DialogData>();
 
-    private readonly dialog = inject(MatDialog);
+    private readonly dialog = inject(IdsDialog);
 
     public openDialog(): void {
-        this.dialog.open(Dialog, { data: this.dialogData() }).afterClosed();
+        this.dialog.open(Dialog, { data: this.dialogData() });
     }
 }
 

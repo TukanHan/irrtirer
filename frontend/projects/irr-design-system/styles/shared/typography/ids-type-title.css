@@ -1,0 +1,7 @@
+.ids-type-title {
+    font-family: var(--ids-font-family);
+    font-size: var(--ids-font-size-lg);
+    font-weight: var(--ids-font-weight-medium);
+    line-height: var(--ids-line-height-lg);
+    letter-spacing: var(--ids-letter-spacing-none);
+}

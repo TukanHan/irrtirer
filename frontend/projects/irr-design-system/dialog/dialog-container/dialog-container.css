@@ -1,0 +1,7 @@
+:host {
+    display: block;
+}
+
+.ids-dialog-panel {
+    --ids-floating-layer-padding: var(--ids-space-xl);
+}
