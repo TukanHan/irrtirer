@@ -70,7 +70,7 @@ Components know nothing about the app that uses them: no imports from app code a
 
 ## own-texts · MUST
 
-Text a component renders on its own (a close button's label, "next" / "previous") is not a literal in its template. The entry point declares the component's dictionary with `createIdsI18n`, with `en` and `pl`, in `<family>-i18n/<family>-i18n.ts`, exported as `IDS_<FAMILY>_I18N`. The component reads it with `injectIdsI18n`, a signal of texts in the current language taken from `IDS_LANGUAGE`; a missing language or phrase falls back to `en`. The app sets `IDS_LANGUAGE` and adds languages or overrides phrases with `provideIdsI18n(IDS_<FAMILY>_I18N, { ... })`.
+Text a component renders on its own (a close button's label, "next" / "previous") is not a literal in its template. The entry point declares the component's dictionary with `createIdsI18n`, with `en` and `pl`, in `<family>-i18n/<family>-i18n.ts`, exported as `IDS_<FAMILY>_I18N`. The component reads it with `injectIdsI18n`, a signal of texts in the current language taken from `IDS_LANGUAGE`; a missing language or phrase falls back to `en`. The app sets `IDS_LANGUAGE` and adds languages or overrides phrases with `provideIdsI18n(IDS_<FAMILY>_I18N, { ... })` in its app config.
 
 **Check (review):** grep templates for literal text, including attributes (`ariaLabel`, `title`, `alt`).
 

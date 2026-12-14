@@ -1,4 +1,4 @@
-import { InjectionToken, Provider } from '@angular/core';
+import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 
 /** Phrases per language; any language or phrase may be missing. */
 export type IdsI18nOverrides<T> = Partial<Record<string, Partial<T>>>;
@@ -9,7 +9,7 @@ export interface IdsI18n<T> {
     readonly overrides: InjectionToken<IdsI18nOverrides<T>[]>;
 }
 
-/** Adds languages to a component family's texts or overrides its phrases. */
-export function provideIdsI18n<T>(i18n: IdsI18n<T>, overrides: IdsI18nOverrides<T>): Provider {
-    return { provide: i18n.overrides, useValue: overrides, multi: true };
+/** Adds languages to a component family's texts or overrides its phrases. Register it in the app config: a lower injector replaces these overrides, it does not extend them. */
+export function provideIdsI18n<T>(i18n: IdsI18n<T>, overrides: IdsI18nOverrides<T>): EnvironmentProviders {
+    return makeEnvironmentProviders([{ provide: i18n.overrides, useValue: overrides, multi: true }]);
 }
