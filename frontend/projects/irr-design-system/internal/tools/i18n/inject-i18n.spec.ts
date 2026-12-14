@@ -61,6 +61,10 @@ describe('injectIdsI18n', () => {
         expect(texts().close).toBe('Zamknij');
     });
 
+    it('keeps the built-in phrase when an override is undefined', () => {
+        expect(setup({ pl: { close: undefined } })().close).toBe('Zamknij');
+    });
+
     it('overrides a built-in phrase', () => {
         expect(setup({ pl: { close: 'Zamknij okno' } })()).toEqual({ close: 'Zamknij okno', next: 'Dalej' });
     });

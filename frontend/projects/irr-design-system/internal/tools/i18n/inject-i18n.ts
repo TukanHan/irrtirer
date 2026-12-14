@@ -8,6 +8,21 @@ export function injectIdsI18n<T>(i18n: IdsI18n<T>): Signal<T> {
     return computed(() => {
         const lang = language();
         const [baseLang] = lang.split('-');
-        return Object.assign({}, ...['en', baseLang, lang].flatMap((code) => dictionaries.map((d) => d[code]))) as T;
+        const fromWeakestToStrongest = ['en', baseLang, lang];
+        const texts = {};
+
+        for (const code of fromWeakestToStrongest) {
+            for (const dictionary of dictionaries) {
+                Object.assign(texts, withoutUndefined(dictionary[code]));
+            }
+        }
+
+        return texts as T;
     });
+}
+
+function withoutUndefined(phrases: object = {}): object {
+    const defined = Object.entries(phrases).filter(([, text]) => text !== undefined);
+
+    return Object.fromEntries(defined);
 }
