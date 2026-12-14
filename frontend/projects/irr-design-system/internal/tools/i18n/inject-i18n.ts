@@ -7,6 +7,7 @@ export function injectIdsI18n<T>(i18n: IdsI18n<T>): Signal<T> {
 
     return computed(() => {
         const lang = language();
-        return Object.assign({}, ...dictionaries.map((d) => d['en']), ...dictionaries.map((d) => d[lang])) as T;
+        const [baseLang] = lang.split('-');
+        return Object.assign({}, ...['en', baseLang, lang].flatMap((code) => dictionaries.map((d) => d[code]))) as T;
     });
 }
