@@ -1,0 +1,9 @@
+.ids-menu-item-check {
+    --ids-icon-margin-inline: auto 0;
+    padding-inline-start: var(--ids-space-lg);
+    box-sizing: content-box;
+}
+
+[aria-checked='false'] .ids-menu-item-check {
+    visibility: hidden;
+}

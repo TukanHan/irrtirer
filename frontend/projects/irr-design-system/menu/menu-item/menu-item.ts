@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, ElementRef, input, output, viewChild } from '@angular/core';
-import { Clickable, NativeControlHost } from 'irr-design-system/internal';
+import { Clickable, IDS_MENU_ITEM, MenuItem, NativeControlHost } from 'irr-design-system/internal';
 
 export type IdsMenuItemVariant = 'neutral' | 'danger';
 
@@ -7,6 +7,7 @@ export type IdsMenuItemVariant = 'neutral' | 'danger';
 @Component({
     selector: 'ids-menu-item',
     host: { '[attr.data-variant]': 'variant()' },
+    providers: [{ provide: IDS_MENU_ITEM, useExisting: IdsMenuItem }],
     template: `
         <button
             #control
@@ -29,10 +30,11 @@ export type IdsMenuItemVariant = 'neutral' | 'danger';
         '../../styles/shared/typography/ids-type-caption.css',
         '../../styles/shared/ids-item.css',
         '../../styles/shared/ids-focus-ring.css',
+        '../../styles/shared/ids-menu-item.css',
         './menu-item.css',
     ],
 })
-export class IdsMenuItem implements Clickable, NativeControlHost {
+export class IdsMenuItem implements Clickable, NativeControlHost, MenuItem {
     /** Emitted when the item is activated by click, `Enter` or `Space`. */
     public readonly clicked = output<MouseEvent>();
 

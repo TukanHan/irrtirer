@@ -1,0 +1,13 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ids-space-2xs);
+}
+
+:host(:not(:first-child))::before,
+:host(:not(:last-child))::after {
+    content: '';
+    height: var(--ids-border-width);
+    margin: var(--ids-space-2xs) var(--ids-space-sm);
+    background-color: var(--ids-color-border);
+}

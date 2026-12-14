@@ -8,6 +8,8 @@ import { pseudoStates, StateMatrix } from 'storybook-doc/state-matrix';
 import { elem, type ElemBuilder } from 'storybook-doc/template-builder';
 import { IdsMenu } from './menu';
 import { IdsMenuItem } from './menu-item/menu-item';
+import { IdsMenuRadioGroup } from './menu-radio-group/menu-radio-group';
+import { IdsMenuRadioItem } from './menu-radio-item/menu-radio-item';
 import { IdsMenuSeparator } from './menu-separator/menu-separator';
 import { IdsMenuTrigger } from './menu-trigger/menu-trigger';
 
@@ -21,11 +23,11 @@ type IdsMenuStoryArgs = IdsMenu & {
 const meta: Meta<IdsMenuStoryArgs> = {
     title: 'Design System/Menu',
     component: IdsMenu,
-    subcomponents: { IdsMenuTrigger, IdsMenuItem, IdsMenuSeparator },
+    subcomponents: { IdsMenuTrigger, IdsMenuItem, IdsMenuRadioGroup, IdsMenuRadioItem, IdsMenuSeparator },
     tags: ['autodocs'],
     decorators: [
         moduleMetadata({
-            imports: [IdsFramedButton, IdsMenuTrigger, IdsMenuItem, IdsMenuSeparator, IdsIcon],
+            imports: [IdsFramedButton, IdsMenuTrigger, IdsMenuItem, IdsMenuRadioGroup, IdsMenuRadioItem, IdsMenuSeparator, IdsIcon],
         }),
     ],
     argTypes: {
@@ -70,13 +72,17 @@ function menuItem(args: Pick<IdsMenuStoryArgs, 'icons' | 'shortcuts'>, label: st
         .withContent(...content);
 }
 
+function radioItem(label: string): ElemBuilder {
+    return elem('ids-menu-radio-item').withInput('value', label.toLowerCase()).withOutput('clicked').withContent(label);
+}
+
 export const Default: Story = {
     args: {
         icons: true,
         shortcuts: true,
     },
     render: (args) => ({
-        props: { ...args, clicked: action('clicked') },
+        props: { ...args, clicked: action('clicked'), realm: 'lunaris' },
         template: [
             elem('ids-framed-button').withBinding('idsMenuTriggerFor', 'menu').withContent('Aldoria').build(),
             elem('ids-menu')
@@ -88,6 +94,10 @@ export const Default: Story = {
                     menuItem(args, 'Ostravel', 'forest', 'Control+O').withInput('disabled', true, false),
                     elem('ids-menu-separator'),
                     menuItem(args, 'Brennhal', 'delete', 'Delete').withInput('variant', 'danger', 'neutral'),
+                    elem('ids-menu-radio-group')
+                        .withInput('ariaLabel', 'Realm')
+                        .withAttribute('[(value)]', 'realm')
+                        .withContent(radioItem('Lunaris'), radioItem('Solveig')),
                 )
                 .build(),
         ].join('\n'),
@@ -109,7 +119,7 @@ export const States: Story = {
     },
     render: () => ({
         props: {
-            sections: [{ name: 'neutral' }, { name: 'danger' }],
+            sections: [{ name: 'neutral' }, { name: 'danger' }, { name: 'checked' }],
             states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
         },
         // `role="menu"` gives each `menuitem` its required parent; the real panel lives in an overlay the matrix cannot hold.
@@ -117,7 +127,13 @@ export const States: Story = {
             <sb-state-matrix [sections]="sections" [states]="states" layout="flow">
                 <ng-template let-section let-state="state">
                     <div role="menu" [attr.aria-label]="state">
-                        <ids-menu-item [variant]="section.name" [disabled]="state === 'disabled'">{{ state }}</ids-menu-item>
+                        @if (section.name === 'checked') {
+                            <ids-menu-radio-group [ariaLabel]="state" [value]="state">
+                                <ids-menu-radio-item [value]="state" [disabled]="state === 'disabled'">{{ state }}</ids-menu-radio-item>
+                            </ids-menu-radio-group>
+                        } @else {
+                            <ids-menu-item [variant]="section.name" [disabled]="state === 'disabled'">{{ state }}</ids-menu-item>
+                        }
                     </div>
                 </ng-template>
             </sb-state-matrix>

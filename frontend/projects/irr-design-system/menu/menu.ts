@@ -1,8 +1,7 @@
 import { ListKeyManager } from '@angular/cdk/a11y';
 import { CdkConnectedOverlay, ConnectedOverlayPositionChange, ConnectedPosition } from '@angular/cdk/overlay';
 import { Component, contentChildren, ElementRef, inject, input, OutputRefSubscription, Signal, signal } from '@angular/core';
-import { getOverlaySide, IdentityCounter, OVERLAY_SPACING, OverlaySide } from 'irr-design-system/internal';
-import { IdsMenuItem } from './menu-item/menu-item';
+import { getOverlaySide, IdentityCounter, IDS_MENU_ITEM, OVERLAY_SPACING, OverlaySide } from 'irr-design-system/internal';
 
 /**
  * List of actions in a floating panel, opened by a control with `[idsMenuTriggerFor]`.
@@ -53,7 +52,7 @@ export class IdsMenu {
 
     private readonly host = inject(ElementRef<HTMLElement>);
 
-    private readonly items = contentChildren(IdsMenuItem, { descendants: true });
+    private readonly items = contentChildren(IDS_MENU_ITEM, { descendants: true });
 
     private readonly openState = signal<boolean>(false);
 

@@ -4,9 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsMenu } from './menu';
 import { IdsMenuItem } from './menu-item/menu-item';
+import { IdsMenuRadioGroup } from './menu-radio-group/menu-radio-group';
+import { IdsMenuRadioItem } from './menu-radio-item/menu-radio-item';
 import { IdsMenuTrigger } from './menu-trigger/menu-trigger';
 
-const imports = [IdsFramedButton, IdsMenu, IdsMenuItem, IdsMenuTrigger];
+const imports = [IdsFramedButton, IdsMenu, IdsMenuItem, IdsMenuRadioGroup, IdsMenuRadioItem, IdsMenuTrigger];
 
 const keyCodes = { Tab: 9, Escape: 27, ArrowUp: 38, ArrowDown: 40, Home: 36, End: 35 } as const;
 type Key = keyof typeof keyCodes;
@@ -87,6 +89,21 @@ describe('IdsMenu', () => {
         await user.click(screen.getByRole('menuitem', { name: 'Ipsum' }));
 
         expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open' }));
+        await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    });
+
+    it('moves focus through radio items and closes when one is clicked', async () => {
+        const user = await openMenu(`
+            <ids-menu-item>Lorem</ids-menu-item>
+            <ids-menu-radio-group ariaLabel="Sit" value="amet"><ids-menu-radio-item value="ipsum">Ipsum</ids-menu-radio-item></ids-menu-radio-group>
+        `);
+
+        press('ArrowDown');
+
+        expect(document.activeElement).toBe(screen.getByRole('menuitemradio', { name: 'Ipsum' }));
+
+        await user.click(screen.getByRole('menuitemradio', { name: 'Ipsum' }));
+
         await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
     });
 

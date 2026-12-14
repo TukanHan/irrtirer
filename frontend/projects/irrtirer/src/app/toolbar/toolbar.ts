@@ -7,7 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { IdsFlatButton, IdsFlatLink } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
-import { IdsMenu, IdsMenuItem, IdsMenuTrigger } from 'irr-design-system/menu';
+import { IdsMenu, IdsMenuRadioGroup, IdsMenuRadioItem, IdsMenuTrigger } from 'irr-design-system/menu';
 import { IdsTooltip } from 'irr-design-system/tooltip';
 import { IdsTopNav } from 'irr-design-system/top-nav';
 import { ThemePreference } from '../core/models/user-preferences.interface';
@@ -23,7 +23,19 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
 @Component({
     selector: 'app-toolbar',
     host: { class: 'overflow-hidden border-b border-line-bar bg-bar' },
-    imports: [UpperCasePipe, IdsIcon, TranslatePipe, IdsFlatButton, IdsFlatLink, IdsTopNav, IdsMenu, IdsMenuItem, IdsMenuTrigger, IdsTooltip],
+    imports: [
+        UpperCasePipe,
+        IdsIcon,
+        TranslatePipe,
+        IdsFlatButton,
+        IdsFlatLink,
+        IdsTopNav,
+        IdsMenu,
+        IdsMenuRadioGroup,
+        IdsMenuRadioItem,
+        IdsMenuTrigger,
+        IdsTooltip,
+    ],
     template: `
         <span class="mr-8 text-xl font-medium tracking-wide text-fg-strong">{{ 'title' | translate }}</span>
 
@@ -65,13 +77,18 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
         </ids-flat-button>
 
         <ids-menu #menu>
-            @for (language of languages; track language.code) {
-                <ids-menu-item (clicked)="languageChanged(language.code)">
-                    <span class="w-6 text-xs font-medium text-fg-secondary uppercase" aria-hidden="true">{{ language.code }}</span>
-                    <span [lang]="language.code">{{ language.name }}</span>
-                    <ids-icon class="[--ids-icon-margin-inline:auto_0]" [class.invisible]="language.code !== selectedLanguage()" name="check" />
-                </ids-menu-item>
-            }
+            <ids-menu-radio-group
+                [ariaLabel]="'toolbar.languageGroup' | translate"
+                [value]="selectedLanguage()"
+                (valueChange)="languageChanged($event)"
+            >
+                @for (language of languages; track language.code) {
+                    <ids-menu-radio-item [value]="language.code">
+                        <span class="w-6 text-xs font-medium text-fg-secondary uppercase" aria-hidden="true">{{ language.code }}</span>
+                        <span [lang]="language.code">{{ language.name }}</span>
+                    </ids-menu-radio-item>
+                }
+            </ids-menu-radio-group>
         </ids-menu>
     `,
     styleUrl: './toolbar.scss',

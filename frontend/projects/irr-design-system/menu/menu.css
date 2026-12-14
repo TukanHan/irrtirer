@@ -10,7 +10,7 @@
     flex-direction: column;
     gap: var(--ids-space-2xs);
 
-    &:has(ids-icon) {
+    &:has(ids-icon:not(.ids-menu-item-check)) {
         --ids-menu-has-icons: 1;
     }
 }

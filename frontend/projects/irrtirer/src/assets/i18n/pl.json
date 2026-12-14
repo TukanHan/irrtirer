@@ -37,6 +37,7 @@
         "designSystem": "Design system",
         "author": "Autor",
         "language": "Zmień język",
+        "languageGroup": "Język",
         "theme": {
             "toLight": "Włącz jasny motyw",
             "toDark": "Włącz ciemny motyw",
