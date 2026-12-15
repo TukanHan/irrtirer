@@ -96,6 +96,40 @@ describe('IdsSnackbar', () => {
             expect(screen.queryByText('Lorem')).toBeTruthy();
         });
 
+        it.each([
+            { length: 5, delay: 3000 },
+            { length: 20, delay: 3000 },
+            { length: 90, delay: 6500 },
+            { length: 160, delay: 10_000 },
+            { length: 500, delay: 10_000 },
+        ])('closes a message of $length characters after $delay ms', async ({ length, delay }) => {
+            const message = 'x'.repeat(length);
+            const snackbar = await renderSnackbar();
+            snackbar.open(message);
+            await screen.findByText(message);
+
+            await vi.advanceTimersByTimeAsync(delay - 500);
+            expect(screen.queryByText(message)).toBeTruthy();
+
+            await vi.advanceTimersByTimeAsync(500);
+            await waitFor(() => expect(screen.queryByText(message)).toBeNull());
+        });
+
+        it('stays open while the pointer is over it', async () => {
+            const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+            const snackbar = await renderSnackbar();
+            snackbar.open('Lorem');
+            const message = await screen.findByText('Lorem');
+
+            await user.hover(message);
+            await vi.advanceTimersByTimeAsync(60_000);
+            expect(screen.queryByText('Lorem')).toBeTruthy();
+
+            await user.unhover(message);
+            await vi.advanceTimersByTimeAsync(5000);
+            await waitFor(() => expect(screen.queryByText('Lorem')).toBeNull());
+        });
+
         it('stays open while its close button is focused', async () => {
             const snackbar = await renderSnackbar();
             snackbar.open('Lorem');

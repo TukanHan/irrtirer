@@ -1,4 +1,4 @@
-import { AnimationCallbackEvent, Component, computed, effect, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { AnimationCallbackEvent, booleanAttribute, Component, computed, effect, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { injectIdsI18n } from 'irr-design-system/internal';
@@ -6,13 +6,22 @@ import { IDS_SNACKBAR_I18N } from '../snackbar-i18n/snackbar-i18n';
 
 export type IdsSnackbarVariant = 'accent' | 'neutral' | 'danger';
 
-const AUTO_CLOSE_DELAY = 4000;
+const SHORT_MESSAGE = { length: 20, closeDelay: 3000 };
+const LONG_MESSAGE = { length: 160, closeDelay: 10_000 };
 
 const icons: Record<IdsSnackbarVariant, string> = {
     accent: 'check_circle',
     neutral: 'info',
     danger: 'error',
 };
+
+function getCloseDelay(message: string): number {
+    const lengthRange = LONG_MESSAGE.length - SHORT_MESSAGE.length;
+    const delayRange = LONG_MESSAGE.closeDelay - SHORT_MESSAGE.closeDelay;
+    const progress = (message.length - SHORT_MESSAGE.length) / lengthRange;
+    const clampedProgress = Math.min(Math.max(progress, 0), 1);
+    return SHORT_MESSAGE.closeDelay + clampedProgress * delayRange;
+}
 
 @Component({
     selector: 'ids-snackbar-panel',
@@ -42,7 +51,7 @@ export class IdsSnackbarPanel {
 
     public readonly variant = input.required<IdsSnackbarVariant>();
 
-    public readonly persistent = input.required<boolean>();
+    public readonly persistent = input.required<boolean, unknown>({ transform: booleanAttribute });
 
     public readonly closed = output<void>();
 
@@ -76,7 +85,7 @@ export class IdsSnackbarPanel {
                 return;
             }
 
-            const timer = setTimeout(() => this.closed.emit(), AUTO_CLOSE_DELAY);
+            const timer = setTimeout(() => this.closed.emit(), getCloseDelay(this.message()));
             onCleanup(() => clearTimeout(timer));
         });
     }
