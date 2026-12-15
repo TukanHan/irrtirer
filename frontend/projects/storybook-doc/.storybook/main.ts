@@ -14,7 +14,7 @@ const config: StorybookConfig = {
     framework: {
         name: '@analogjs/storybook-angular',
         // Absolute, because the Vitest addon runs without the Angular builder that would resolve it.
-        options: { tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)) },
+        options: { tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)), experimentalZoneless: true },
     },
     staticDirs: [{ from: '../../irrtirer/src/assets/i18n', to: 'assets/i18n' }],
     viteFinal: async (viteConfig) =>
