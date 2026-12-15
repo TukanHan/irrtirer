@@ -24,7 +24,7 @@ import { IDS_COLOR_INPUT_I18N } from '../color-input-i18n/color-input-i18n';
                 (valueChange)="pickHue($event)"
             />
             <div class="ids-color-panel-result">
-                <span class="ids-color-panel-preview" aria-hidden="true" [style.background-color]="hexColor()"></span>
+                <span class="ids-color-panel-preview" aria-hidden="true" [style.color]="hexColor()"></span>
                 <ids-text-input
                     class="ids-color-panel-code"
                     hideLabel

@@ -68,7 +68,7 @@ export const States: Story = {
     decorators: [moduleMetadata({ imports: [StateMatrix] })],
     parameters: {
         controls: { disable: true },
-        pseudo: pseudoStates(':is(.ids-field-control, .ids-color-input-swatch)'),
+        pseudo: pseudoStates('.ids-field-control'),
     },
     render: () => ({
         props: {
@@ -78,7 +78,7 @@ export const States: Story = {
                 { name: 'invalid', invalid: true, disabled: false },
                 { name: 'disabled', invalid: false, disabled: true },
             ],
-            states: ['rest', 'hover', 'focus', 'focus-visible', 'active'],
+            states: ['rest', 'hover', 'focus', 'active'],
         },
         template: `
             <sb-state-matrix [sections]="sections" [states]="states">

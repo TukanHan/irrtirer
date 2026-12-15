@@ -63,11 +63,11 @@
             opacity: var(--ids-opacity-light-line-rest);
         }
 
-        &:has(:is(input, textarea, select)[aria-invalid='true']:focus:not(:disabled)) {
+        &:has(:is(input, textarea, select)[aria-invalid='true']:is(:focus, [aria-expanded='true']):not(:disabled)) {
             --ids-form-field-line-bloom: var(--ids-bloom-danger);
         }
 
-        &:has(:is(input, textarea, select):focus:not(:disabled))::after {
+        &:has(:is(input, textarea, select):is(:focus, [aria-expanded='true']):not(:disabled))::after {
             opacity: 1;
             transition-duration: var(--ids-duration-base);
         }

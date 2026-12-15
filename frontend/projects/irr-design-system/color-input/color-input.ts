@@ -19,12 +19,13 @@ import { normalizeHex } from './color-conversion/color-conversion';
 import { IDS_COLOR_INPUT_I18N } from './color-input-i18n/color-input-i18n';
 import { IdsColorPanel } from './color-panel/color-panel';
 
-const COLOR_WHEN_EMPTY = '#FF0000';
+const COLOR_WHEN_EMPTY = '#FFFFFF';
+const PANEL_MIN_WIDTH = '20rem';
 
 /**
- * Field for a hex color code with a label and error messages; its swatch opens a panel for picking the color.
+ * Read-only field showing a hex color code with a label and error messages; clicking it, or pressing Enter, Space or ArrowDown, opens a panel for picking the color.
  * Bind it to Signal Forms with `[formField]`.
- * Renders a native `<input>` and a native `<button>` that opens a non-modal dialog.
+ * Renders a native `<input>` that opens a non-modal dialog.
  */
 @Component({
     selector: 'ids-color-input',
@@ -34,33 +35,28 @@ const COLOR_WHEN_EMPTY = '#FF0000';
     template: `
         <ids-form-field [label]="label()" [hideLabel]="hideLabel()" [required]="required()" [showError]="showError()" [id]="identifier()">
             <input
+                #field
                 [value]="value()"
-                (change)="onChange($event)"
+                (click)="togglePanel()"
+                (keydown)="onFieldKeydown($event)"
                 (blur)="touch.emit()"
                 [disabled]="disabled()"
                 [required]="required()"
                 [placeholder]="placeholder()"
                 [attr.aria-invalid]="showError() ? 'true' : null"
                 [attr.aria-describedby]="showError() ? errorsId() : null"
-                type="text"
-                autocomplete="off"
-                spellcheck="false"
-                class="ids-field-control ids-type-value"
-                [id]="identifier()"
-            />
-            <button
-                #swatch
-                idsSuffix
-                type="button"
-                class="ids-color-input-swatch ids-focus-ring"
-                aria-haspopup="dialog"
-                [attr.aria-label]="panelLabel()"
                 [attr.aria-expanded]="isOpen()"
                 [attr.aria-controls]="isOpen() ? panelId : null"
-                [disabled]="disabled()"
-                [style.background-color]="hexColor()"
-                (click)="togglePanel()"
-            ></button>
+                type="text"
+                role="combobox"
+                aria-haspopup="dialog"
+                readonly
+                autocomplete="off"
+                spellcheck="false"
+                class="ids-field-control ids-type-value ids-color-input-field"
+                [id]="identifier()"
+            />
+            <span idsSuffix aria-hidden="true" class="ids-color-input-swatch" [style.color]="hexColor()" (click)="togglePanel()"></span>
             <ng-content select="ids-error" ngProjectAs="ids-error" />
         </ids-form-field>
 
@@ -79,7 +75,8 @@ const COLOR_WHEN_EMPTY = '#FF0000';
                 cdkTrapFocus
                 role="dialog"
                 tabindex="-1"
-                class="ids-floating-layer ids-color-input-panel"
+                class="ids-floating-layer"
+                [style.--ids-floating-layer-min-inline-size]="panelMinWidth()"
                 animate.enter="ids-floating-layer-enter"
                 animate.leave="ids-floating-layer-leave"
                 [id]="panelId"
@@ -104,7 +101,6 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
 
     /**
      * The color as `#RRGGBB`, or an empty string when the field is empty, for two-way binding with `[(value)]`.
-     * A typed code is applied on Enter or blur; an incorrect one returns to the last color.
      * Colors picked in the panel are applied while dragging.
      * Managed by the form when bound with `[formField]`.
      */
@@ -150,40 +146,45 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
     protected readonly viewportMargin = OVERLAY_SPACING;
 
     protected readonly positions: ConnectedPosition[] = [
-        { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top' },
-        { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom' },
+        { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+        { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
     ];
 
     protected readonly side = signal<OverlaySide>('bottom');
+
+    private readonly fieldWidth = signal<number>(0);
+
+    protected readonly panelMinWidth = computed(() => `max(${PANEL_MIN_WIDTH}, ${this.fieldWidth()}px)`);
 
     private readonly openState = signal<boolean>(false);
 
     protected readonly isOpen = computed(() => this.openState() && !this.disabled());
 
-    private readonly swatch = viewChild.required<ElementRef<HTMLButtonElement>>('swatch');
+    private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 
     private readonly formField = viewChild.required(IdsFormField);
 
     /** @internal */
     public readonly overlayAnchor = computed(() => this.formField().frame());
 
-    protected onChange(event: Event): void {
-        const input = event.target as HTMLInputElement;
-        const isCleared = input.value.trim() === '';
-        const color = isCleared ? '' : normalizeHex(input.value);
-
-        if (color !== null) {
-            this.value.set(color);
+    protected onFieldKeydown(event: KeyboardEvent): void {
+        if (['Enter', ' ', 'ArrowDown'].includes(event.key)) {
+            event.preventDefault();
+            this.openPanel();
         }
-        input.value = this.value();
     }
 
     protected togglePanel(): void {
         if (this.isOpen()) {
             this.closePanel();
         } else {
-            this.openState.set(true);
+            this.openPanel();
         }
+    }
+
+    private openPanel(): void {
+        this.fieldWidth.set(this.overlayAnchor().nativeElement.offsetWidth);
+        this.openState.set(true);
     }
 
     protected closePanel(): void {
@@ -194,7 +195,7 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
     protected onPanelKeydown(event: KeyboardEvent): void {
         if (event.key === 'Escape') {
             this.closePanel();
-            this.swatch().nativeElement.focus();
+            this.field().nativeElement.focus();
         }
     }
 
