@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 
 const themeProject = (theme: 'dark' | 'light') => ({
     extends: true as const,
-    plugins: [storybookTest({ configDir: fileURLToPath(new URL('.storybook', import.meta.url)) })],
+    plugins: [storybookTest({ configDir: fileURLToPath(new URL('.storybook', import.meta.url)), initialGlobals: { theme } })],
     test: {
         name: theme,
         provide: { theme },

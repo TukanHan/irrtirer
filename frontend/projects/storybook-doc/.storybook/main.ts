@@ -9,6 +9,7 @@ const config: StorybookConfig = {
         '../../irr-design-system/standard/*.mdx',
         '../../irr-design-system/**/*.stories.ts',
     ],
+    storySorts: [(a, b) => (a.title === b.title ? Number(!!b.tags?.includes('pinned')) - Number(!!a.tags?.includes('pinned')) : 0)],
     addons: ['@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-vitest', 'storybook-addon-pseudo-states'],
     framework: {
         name: '@analogjs/storybook-angular',

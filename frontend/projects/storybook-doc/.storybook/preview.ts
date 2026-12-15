@@ -5,7 +5,6 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { setCompodocJson } from '@storybook/addon-docs/angular';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import { applicationConfig, Preview } from '@storybook/angular';
-import type { IndexEntry, Parameters } from 'storybook/internal/types';
 import { provideIdsLanguage } from '../../irrtirer/src/app/core/i18n/provide-ids-language';
 import docJson from '../documentation.json';
 import { StorybookLanguageSync } from './storybook-language-sync';
@@ -14,15 +13,10 @@ import './theme-backgrounds.css';
 
 setCompodocJson(docJson);
 
-type SortableParameters = Parameters & { options: { storySort: (a: IndexEntry, b: IndexEntry) => number } };
-
 let CURRENT_LANG = 'pl';
 
 const preview: Preview = {
     parameters: {
-        options: {
-            storySort: (a, b) => (a.title === b.title ? Number(!!b.tags?.includes('pinned')) - Number(!!a.tags?.includes('pinned')) : 0),
-        },
         a11y: {
             test: 'error',
             // Gives random results on icon-only buttons: the ligature text of the icon counts as visible text.
@@ -54,11 +48,13 @@ const preview: Preview = {
                 gray100: { name: 'gray-100', value: '#000000' },
             },
         },
-    } satisfies SortableParameters,
+    },
+    initialGlobals: {
+        locale: 'pl',
+    },
     globalTypes: {
         locale: {
             description: 'App language',
-            defaultValue: 'pl',
             toolbar: {
                 icon: 'globe',
                 items: [
