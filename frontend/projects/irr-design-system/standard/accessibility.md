@@ -20,7 +20,7 @@ Every interactive component has an accessible name, from `label` or `ariaLabel` 
 
 ## keyboard · MUST
 
-Everything operable with a pointer is operable with a keyboard. Overlays close on `Escape` and return focus to the element that opened them.
+Everything operable with a pointer is operable with a keyboard. An overlay closes on `Escape` when focus is inside it or on its trigger. One that takes focus when it opens returns it to the element that opened it.
 
 **Check (review):** keyboard walk-through in Storybook.
 

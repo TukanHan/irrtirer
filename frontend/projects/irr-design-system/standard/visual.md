@@ -12,7 +12,7 @@ Every component belongs to one archetype and takes its recipe; it gets no look o
 | Field          | text input, select, textarea                         | Field surface, label above.                                                                                                                                                                                                                                 |
 | Value control  | checkbox, radio, switch, slider                      | Small indicator next to its label; the checked or filled part takes the accent fill.                                                                                                                                                                        |
 | Item in group  | nav items, menu items, options, tabs, list rows      | No border. In a group with a current or selected state, the others rest muted and the group indicator marks the current one; without such a state (menu), items rest at full text color.                                                                    |
-| Floating layer | menu, tooltip, hover card, dialog, toast             | Glass and a clear shadow; emerges from its trigger (toast: from its screen edge).                                                                                                                                                                           |
+| Floating layer | menu, tooltip, hover card, dialog, snackbar          | Glass and a clear shadow; emerges from its trigger (snackbar: from its screen edge).                                                                                                                                                                        |
 | Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                                                                                                          |
 
 **Check (review):** each component takes its archetype's recipe, included or through a composed component (`styles/shared-recipes`); no component-specific colors, borders or effects beyond the recipe's knobs.
@@ -73,7 +73,8 @@ At rest, the accent appears only in:
 
 - the primary action (one per view),
 - the current or selected indicator,
-- checked or filled values.
+- checked or filled values,
+- the mark of a high-priority message
 
 Hover only strengthens it. Text is not accent-colored at rest. The danger color marks only errors and destructive actions. Content colors (e.g. canvas sectors) stay outside the UI palette.
 
