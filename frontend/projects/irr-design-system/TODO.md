@@ -24,7 +24,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Storybook
 
-- [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.scss`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
+- [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.css`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
 - [ ] `text-input` `States` story: the hover and focus columns look like rest, because `pseudoStates` targets `.ids-text-input-control`, a class the component no longer has
 
 ## Open: Components and features

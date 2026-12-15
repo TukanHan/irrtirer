@@ -8,7 +8,7 @@ import { applicationConfig, Preview } from '@storybook/angular';
 import { provideIdsLanguage } from '../../irrtirer/src/app/core/i18n/provide-ids-language';
 import docJson from '../documentation.json';
 import { StorybookLanguageSync } from './storybook-language-sync';
-import '../../irrtirer/src/styles.scss';
+import '../../irrtirer/src/styles.css';
 import './theme-backgrounds.css';
 
 setCompodocJson(docJson);
