@@ -1,0 +1,35 @@
+:host {
+    display: block;
+    position: relative;
+    height: 12rem;
+    overflow: hidden;
+    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    cursor: pointer;
+    touch-action: none;
+
+    .ids-color-area-thumb {
+        position: absolute;
+        translate: -50% -50%;
+        border: var(--ids-border-width) solid rgb(0 0 0 / 30%);
+        border-radius: var(--ids-radius-full);
+        pointer-events: none;
+    }
+
+    .ids-color-area-indicator {
+        display: block;
+        box-sizing: border-box;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid #fff;
+        border-radius: inherit;
+    }
+
+    .ids-color-area-slider {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+    }
+}

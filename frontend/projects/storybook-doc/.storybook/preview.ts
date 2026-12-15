@@ -9,6 +9,7 @@ import { provideIdsLanguage } from '../../irrtirer/src/app/core/i18n/provide-ids
 import docJson from '../documentation.json';
 import { StorybookLanguageSync } from './storybook-language-sync';
 import '../../irrtirer/src/styles.css';
+import './canvas.css';
 import './theme-backgrounds.css';
 
 setCompodocJson(docJson);

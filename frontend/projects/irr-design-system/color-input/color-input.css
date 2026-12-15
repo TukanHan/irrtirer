@@ -1,0 +1,36 @@
+:host {
+    display: block;
+
+    .ids-color-input-swatch {
+        flex-shrink: 0;
+        box-sizing: border-box;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+        border: var(--ids-border-width) solid var(--ids-color-border-control);
+        border-radius: var(--ids-radius-full);
+        background-color: transparent;
+        cursor: pointer;
+        transition:
+            border-color var(--ids-duration-base) var(--ids-easing-fade),
+            transform var(--ids-duration-press) var(--ids-easing-standard);
+
+        &:hover:not(:disabled) {
+            border-color: var(--ids-color-border-control-hover);
+        }
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+}
+
+.ids-color-input-panel {
+    --ids-floating-layer-min-inline-size: 20rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :host .ids-color-input-swatch:active:not(:disabled) {
+        transform: scale(var(--ids-press-scale-indicator));
+    }
+}
