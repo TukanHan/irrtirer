@@ -29,7 +29,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Components and features
 
-- [ ] Snackbar: no component yet (the app still uses `MatSnackBar`)
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
 
 ## Design decisions to make (UX sessions)

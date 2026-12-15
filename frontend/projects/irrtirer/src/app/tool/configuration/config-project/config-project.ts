@@ -1,12 +1,12 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { disabled, FieldState, form, FormField, max, min, required } from '@angular/forms/signals';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
+import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { MosaicProjectModel } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
@@ -60,7 +60,7 @@ interface ProjectConfigForm {
     host: { class: 'flex flex-col gap-5' },
 })
 export class ConfigProject {
-    private readonly snackBar = inject(MatSnackBar);
+    private readonly snackbar = inject(IdsSnackbar);
 
     private readonly router = inject(Router);
 
@@ -121,7 +121,7 @@ export class ConfigProject {
             this.save();
         } else {
             const errorMessage = this.getErrorMessage();
-            this.snackBar.open(errorMessage!, this.translate.instant('common.ok'), { duration: 2000 });
+            this.snackbar.open(errorMessage!, { variant: 'danger', persistent: false });
         }
     }
 
@@ -142,7 +142,7 @@ export class ConfigProject {
             };
 
             this.createNewProject(project);
-            this.snackBar.open(this.translate.instant('tool.config.project.projectCreated'), this.translate.instant('common.ok'), { duration: 2000 });
+            this.snackbar.open(this.translate.instant('tool.config.project.projectCreated'));
             this.navigateToConfiguration();
         };
     }

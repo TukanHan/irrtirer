@@ -1,6 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { form, max, min, required, validate, FieldState, submit, FormField } from '@angular/forms/signals';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -10,6 +9,7 @@ import { IdsAutocomplete, IdsOption } from 'irr-design-system/autocomplete';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
+import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { ImageHelper } from '../../../core/helpers/image-helper';
 import { GeneratedTilesSet, TilesSet } from '../../../core/models/mosaic-project.model';
@@ -82,7 +82,7 @@ export class RandomTiles implements OnInit {
 
     private readonly store = inject(Store);
 
-    private readonly snackBar = inject(MatSnackBar);
+    private readonly snackbar = inject(IdsSnackbar);
 
     private readonly translate = inject(TranslateService);
 
@@ -231,9 +231,7 @@ export class RandomTiles implements OnInit {
     }
 
     private async saveTileSet(originalId: string | null): Promise<void> {
-        this.snackBar.open(this.translate.instant('tool.tiles.random.tilesSeriesGenerated'), this.translate.instant('common.ok'), {
-            duration: 3000,
-        });
+        this.snackbar.open(this.translate.instant('tool.tiles.random.tilesSeriesGenerated'));
         this.store.dispatch(
             MosaicProjectActions.tilesSetCommitted({
                 tilesSet: await this.buildTileSet(originalId),

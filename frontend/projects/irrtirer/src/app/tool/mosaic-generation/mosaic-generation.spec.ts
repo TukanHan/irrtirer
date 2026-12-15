@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -16,11 +15,6 @@ const initialState = {
     },
 };
 
-export const mockMatSnackBar = {
-    open: vi.fn(() => ({ dismiss: vi.fn() })),
-    dismiss: vi.fn(),
-};
-
 describe('MosaicGeneration', () => {
     let component: MosaicGeneration;
     let fixture: ComponentFixture<MosaicGeneration>;
@@ -28,12 +22,7 @@ describe('MosaicGeneration', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [MosaicGeneration],
-            providers: [
-                provideMockStore({ initialState }),
-                provideTranslateService({}),
-                { provide: MatSnackBar, useValue: mockMatSnackBar },
-                { provide: CanvasToolkit, useValue: {} },
-            ],
+            providers: [provideMockStore({ initialState }), provideTranslateService({}), { provide: CanvasToolkit, useValue: {} }],
         }).compileComponents();
 
         vi.spyOn(CanvasToolkit, 'createImageObject').mockResolvedValue(imageObjectMock);

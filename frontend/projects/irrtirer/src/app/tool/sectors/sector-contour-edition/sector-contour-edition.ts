@@ -2,13 +2,13 @@ import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk
 import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FieldState, form, FormField, required } from '@angular/forms/signals';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFlatButton, IdsFramedButton } from 'irr-design-system/action';
 import { IdsError } from 'irr-design-system/form';
 import { IdsIcon } from 'irr-design-system/icon';
+import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { IdsTextInput } from 'irr-design-system/text-input';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { Vector } from '../../../core/models/math/vector.model';
@@ -72,7 +72,7 @@ export class SectorContourEdition implements OnInit {
 
     private readonly store = inject(Store);
 
-    private readonly snackbarService = inject(MatSnackBar);
+    private readonly snackbar = inject(IdsSnackbar);
 
     private readonly sectorsEventBus = inject(SectorsEventBus);
 
@@ -187,7 +187,7 @@ export class SectorContourEdition implements OnInit {
     }
 
     private showWarning(message: string): void {
-        this.snackbarService.open(message, this.translate.instant('common.ok'), { duration: 3000 });
+        this.snackbar.open(message, { variant: 'danger', persistent: false });
     }
 
     protected onBoxSelected(vertex: Vector): void {

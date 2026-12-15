@@ -1,11 +1,11 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsDialog } from 'irr-design-system/dialog';
+import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { openFilePicker } from '../../../core/helpers/download-helper';
 import { ProjectArchive } from '../../../core/services/project-archive/project-archive';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
@@ -55,7 +55,7 @@ export class ConfigMenu {
 
     private readonly destroyRef = inject(DestroyRef);
 
-    private readonly snackBar = inject(MatSnackBar);
+    private readonly snackbar = inject(IdsSnackbar);
 
     protected navigateToProjectConfiguration(): void {
         this.router.navigate(['/tool/config/project']);
@@ -86,7 +86,7 @@ export class ConfigMenu {
                 if (projectName) {
                     this.projectArchive.saveProject(projectName);
                     const message = this.translate.instant('tool.config.menu.projectSavedMessage', { projectName });
-                    this.snackBar.open(message, this.translate.instant('common.ok'), { duration: 3000 });
+                    this.snackbar.open(message);
                 }
             });
     }
@@ -124,7 +124,7 @@ export class ConfigMenu {
                     this.configEventBus.emitImageChange(project.config, true);
                 })
                 .catch(() => {
-                    this.snackBar.open(this.translate.instant('tool.config.menu.loadProjectError'));
+                    this.snackbar.open(this.translate.instant('tool.config.menu.loadProjectError'), { variant: 'danger' });
                 });
         };
 

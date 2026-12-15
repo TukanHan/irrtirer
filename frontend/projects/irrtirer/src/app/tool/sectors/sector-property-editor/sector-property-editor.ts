@@ -1,13 +1,13 @@
 import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, required, min, max, submit, validate, FieldState, FormField, SchemaPath } from '@angular/forms/signals';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
+import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { IdsTooltip } from 'irr-design-system/tooltip';
 import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { SectorTriangulationRequestModel } from '../../../core/models/api/api.models';
@@ -251,7 +251,7 @@ export class SectorPropertyEditor implements OnInit {
 
     private readonly triangulationApi = inject(TriangulationApi);
 
-    private readonly snackBar = inject(MatSnackBar);
+    private readonly snackbar = inject(IdsSnackbar);
 
     private readonly service = inject(SectorsEventBus);
 
@@ -412,8 +412,6 @@ export class SectorPropertyEditor implements OnInit {
     }
 
     private showPolygonTriangulationError(): void {
-        this.snackBar.open(this.translate.instant('tool.sectors.sectorProperty.errorOnSectorMeshRequesting'), this.translate.instant('common.ok'), {
-            duration: 2000,
-        });
+        this.snackbar.open(this.translate.instant('tool.sectors.sectorProperty.errorOnSectorMeshRequesting'), { variant: 'danger' });
     }
 }

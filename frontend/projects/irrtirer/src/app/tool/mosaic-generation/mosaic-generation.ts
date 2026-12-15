@@ -1,10 +1,10 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { IActiveCanvas, CanvasObject } from 'active-canvas';
+import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { transformPolygon } from '../../core/helpers/polygon/trigonometry-helper';
 import { SectorTriangulationMeshModel, SectorTriangulationMeshPartsModel, TileRequestModel } from '../../core/models/api/api.models';
 import { Size } from '../../core/models/math/size.interface';
@@ -92,7 +92,7 @@ export class MosaicGeneration implements OnInit, ToolView {
 
     private readonly destroyRef = inject(DestroyRef);
 
-    private readonly snackBar = inject(MatSnackBar);
+    private readonly snackbar = inject(IdsSnackbar);
 
     private readonly generationHub = inject(MosaicGenerationHub);
 
@@ -182,14 +182,14 @@ export class MosaicGeneration implements OnInit, ToolView {
 
                 this.generationHub
                     .startLongRunningTask(tiles)
-                    .catch(() => this.showMessage(this.translate.instant('tool.generation.message.errorOnStartingMosaicGeneration')));
+                    .catch(() => this.showError(this.translate.instant('tool.generation.message.errorOnStartingMosaicGeneration')));
             });
     }
 
     private subscribeOnMeshGenerationFinished(): void {
         this.generationHub.generationFinished$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
             this.progressState.set(null);
-            this.showMessage(this.translate.instant('tool.generation.message.generationCompleted'));
+            this.snackbar.open(this.translate.instant('tool.generation.message.generationCompleted'), { variant: 'accent', persistent: true });
         });
     }
 
@@ -266,11 +266,11 @@ export class MosaicGeneration implements OnInit, ToolView {
 
     private setError(message: string): void {
         this.progressState.set(null);
-        this.showMessage(message);
+        this.showError(message);
     }
 
-    private showMessage(message: string): void {
-        this.snackBar.open(message, this.translate.instant('common.ok'), { duration: 3000 });
+    private showError(message: string): void {
+        this.snackbar.open(message, { variant: 'danger' });
     }
 
     public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {
