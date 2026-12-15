@@ -3,13 +3,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsColorInput } from 'irr-design-system/color-input';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
-import { ColorPicker } from '../../../shared/color-picker/color-picker';
 
 @Component({
     selector: 'app-tile-detail',
-    imports: [TranslatePipe, IdsFramedButton, ColorPicker],
+    imports: [TranslatePipe, IdsFramedButton, IdsColorInput],
     template: `
         <div class="flex flex-row gap-3">
             <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
@@ -23,7 +23,7 @@ import { ColorPicker } from '../../../shared/color-picker/color-picker';
                     <div class="text-xs truncate">{{ tile.id }}</div>
                 </div>
 
-                <app-color-picker [disabled]="true" [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
+                <ids-color-input [disabled]="true" [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
             } @else {
                 <div class="m-auto text-fg-muted">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
             }
