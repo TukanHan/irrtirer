@@ -34,7 +34,7 @@ import { InfoState } from './progress-info/progress-info.interface';
 
         @let progress = progressState();
         @if (progress) {
-            <app-progress-info class="absolute bottom-[30px] -left-[250px]" [infoState]="progress" />
+            <app-progress-info class="absolute right-[270px] bottom-[30px]" [infoState]="progress" />
         }
     `,
     host: { class: 'block' },
