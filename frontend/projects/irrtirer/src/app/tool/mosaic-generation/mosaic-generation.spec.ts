@@ -7,6 +7,7 @@ import { imageObjectMock } from '../../../test-data/image-object.data';
 import { faceSector } from '../../../test-data/sector.data';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { MosaicGeneration } from './mosaic-generation';
+import { MosaicGenerationHub } from './mosaic-generation-hub';
 
 const initialState = {
     mosaicProject: {
@@ -26,6 +27,8 @@ describe('MosaicGeneration', () => {
         }).compileComponents();
 
         vi.spyOn(CanvasToolkit, 'createImageObject').mockResolvedValue(imageObjectMock);
+        const pendingConnection = new Promise<void>(() => {});
+        vi.spyOn(MosaicGenerationHub.prototype, 'startConnection').mockReturnValue(pendingConnection);
 
         fixture = TestBed.createComponent(MosaicGeneration);
         component = fixture.componentInstance;
