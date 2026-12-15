@@ -14,7 +14,7 @@ import { TileTreemap } from './tile-treemap';
     selector: 'app-tray',
     imports: [RouterOutlet],
     template: `<router-outlet />`,
-    styleUrl: './tray.scss',
+    host: { class: 'block' },
 })
 export class Tray implements ToolView, AfterViewInit {
     private readonly store = inject(Store);

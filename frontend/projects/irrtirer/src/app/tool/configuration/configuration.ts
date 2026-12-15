@@ -18,7 +18,7 @@ import { ConfigurationEventBus } from './configuration-event-bus';
     imports: [RouterOutlet],
     providers: [ConfigurationEventBus],
     template: `<router-outlet (activate)="onRouterChange()" />`,
-    styleUrl: './configuration.scss',
+    host: { class: 'block' },
 })
 export class Configuration implements ToolView {
     private readonly store = inject(Store);

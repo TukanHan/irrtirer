@@ -1,5 +1,0 @@
-@use './../../../styles/utils/mixins.scss' as *;
-
-:host {
-    @include tool-panel();
-}

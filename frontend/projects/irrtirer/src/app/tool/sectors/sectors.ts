@@ -23,7 +23,7 @@ import { SectorsEventBus } from './sectors-event-bus';
     imports: [RouterOutlet],
     providers: [SectorsEventBus],
     template: `<router-outlet />`,
-    styleUrl: './sectors.scss',
+    host: { class: 'block h-full' },
 })
 export class Sectors implements OnInit, AfterViewInit, ToolView {
     private readonly store = inject(Store);

@@ -34,10 +34,10 @@ import { InfoState } from './progress-info/progress-info.interface';
 
         @let progress = progressState();
         @if (progress) {
-            <app-progress-info class="info" [infoState]="progress" />
+            <app-progress-info class="absolute bottom-[30px] -left-[250px]" [infoState]="progress" />
         }
     `,
-    styleUrl: './mosaic-generation.scss',
+    host: { class: 'block' },
 })
 export class MosaicGeneration implements OnInit, ToolView {
     private readonly canvasToolkit = inject(CanvasToolkit);
