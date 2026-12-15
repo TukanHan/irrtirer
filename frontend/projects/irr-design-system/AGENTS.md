@@ -1,6 +1,6 @@
 # irr-design-system (ids) - local AI guidelines
 
-Shared UI kit and design tokens, replacing Angular Material.
+Shared UI kit and design tokens.
 
 Extends `../../AGENTS.md`.
 

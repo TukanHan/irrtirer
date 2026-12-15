@@ -6,12 +6,12 @@ Extends `../AGENTS.md`. Each project in `projects/` has its own `AGENTS.md`; loc
 
 ## Projects
 
-| Project             | Type    | Selector prefix | Purpose                                                   |
-| ------------------- | ------- | --------------- | --------------------------------------------------------- |
-| `irrtirer`          | app     | `app`           | Main app: mosaic generation, sector management, UI        |
-| `irr-design-system` | library | `ids`           | Own UI kit replacing Angular Material, plus design tokens |
-| `active-canvas`     | library | `ac`            | Interactive canvas, drawing, geometry                     |
-| `storybook-doc`     | tooling | -               | Storybook config hosting stories of the other projects    |
+| Project             | Type    | Selector prefix | Purpose                                                |
+| ------------------- | ------- | --------------- | ------------------------------------------------------ |
+| `irrtirer`          | app     | `app`           | Main app: mosaic generation, sector management, UI     |
+| `irr-design-system` | library | `ids`           | Own UI kit and design tokens                           |
+| `active-canvas`     | library | `ac`            | Interactive canvas, drawing, geometry                  |
+| `storybook-doc`     | tooling | -               | Storybook config hosting stories of the other projects |
 
 ## Technical standards
 
