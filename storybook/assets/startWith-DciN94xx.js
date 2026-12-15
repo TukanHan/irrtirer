@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{Qr as t,Tr as n,ei as r,mi as i,pi as a,wr as o}from"./iframe-aVeiFqNY.js";function startWith(){var e=[...arguments],t=r(e);return i(function(n,r){(t?o(e,n,t):o(e,n)).subscribe(r)})}function init_startWith(){return(init_startWith=e((()=>{n(),t(),a()})))()}export{startWith as n,init_startWith as t};

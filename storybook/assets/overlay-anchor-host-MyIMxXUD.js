@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{jn as t,yt as n}from"./iframe-aVeiFqNY.js";var r;function init_overlay_anchor_host(){return(init_overlay_anchor_host=e((()=>{n(),r=new t(`IdsOverlayAnchorHost`)})))()}export{init_overlay_anchor_host as n,r as t};
