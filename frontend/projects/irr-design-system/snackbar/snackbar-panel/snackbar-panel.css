@@ -1,0 +1,40 @@
+:host {
+    display: block;
+}
+
+.ids-snackbar-panel {
+    --ids-floating-layer-padding: var(--ids-space-sm) var(--ids-space-sm) var(--ids-space-sm) var(--ids-space-lg);
+    --ids-floating-layer-min-inline-size: 18rem;
+    --ids-floating-layer-max-inline-size: 32rem;
+
+    display: flex;
+    align-items: center;
+    gap: var(--ids-space-md);
+    box-sizing: border-box;
+    color: var(--ids-color-text);
+}
+
+.ids-snackbar-panel-icon {
+    --ids-icon-color: var(--ids-color-text-secondary);
+    --ids-icon-weight: 300;
+
+    text-shadow: var(--ids-glow-icon);
+}
+
+:host([data-variant='accent']) .ids-snackbar-panel-icon {
+    --ids-icon-color: var(--ids-color-accent-text);
+}
+
+:host([data-variant='danger']) .ids-snackbar-panel-icon {
+    --ids-icon-color: var(--ids-color-danger-text);
+}
+
+.ids-snackbar-panel-message {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.ids-snackbar-panel-close {
+    --ids-flat-button-size: 1.75rem;
+    --ids-icon-weight: 300;
+}
