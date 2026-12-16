@@ -25,10 +25,6 @@
     .vertex-box {
         cursor: move;
 
-        .vertex-remove {
-            margin: -6px;
-        }
-
         &.cdk-drag-placeholder {
             opacity: 0;
         }
@@ -41,10 +37,6 @@
 
 .cdk-drag-preview {
     cursor: grab;
-
-    .vertex-remove {
-        display: none;
-    }
 }
 
 .cdk-drag-animating {

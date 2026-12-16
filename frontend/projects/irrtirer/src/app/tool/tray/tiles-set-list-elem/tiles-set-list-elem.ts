@@ -34,38 +34,38 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
     ],
     template: `
         @let tilesSetValue = tilesSet();
-        <app-list-item class="list-elem">
+        <app-list-item>
             <span class="block-label">{{ tilesSetValue.name }}</span>
-            <div class="flex -m-1.5">
-                <ids-flat-button
-                    class="button-size-8 button-content-fg-muted"
-                    [ariaLabel]="'common.moreActions' | translate"
-                    [idsMenuTriggerFor]="menu"
-                >
-                    <ids-icon class="icon-weight-400" name="more_vert" />
-                </ids-flat-button>
-                <ids-flat-button
-                    class="button-size-8 button-content-fg-muted"
-                    [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
-                    (clicked)="toggleTilesList()"
-                >
-                    <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
-                </ids-flat-button>
+            <ids-flat-button
+                actions
+                class="button-size-8 button-content-fg-muted"
+                [ariaLabel]="'common.moreActions' | translate"
+                [idsMenuTriggerFor]="menu"
+            >
+                <ids-icon class="icon-weight-400" name="more_vert" />
+            </ids-flat-button>
+            <ids-flat-button
+                actions
+                class="button-size-8 button-content-fg-muted"
+                [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
+                (clicked)="toggleTilesList()"
+            >
+                <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
+            </ids-flat-button>
 
-                <ids-menu #menu>
-                    @if (tilesSetValue.source === 'generated') {
-                        <ids-menu-item (clicked)="navigateToRandomSetAgain()">
-                            <ids-icon name="shuffle" />
-                            {{ 'tool.tiles.menu.generateAgain' | translate }}
-                        </ids-menu-item>
-                        <ids-menu-separator />
-                    }
-                    <ids-menu-item variant="danger" (clicked)="removeTilesSet()">
-                        <ids-icon name="delete" />
-                        {{ 'tool.tiles.menu.removeTilesSet' | translate }}
+            <ids-menu #menu>
+                @if (tilesSetValue.source === 'generated') {
+                    <ids-menu-item (clicked)="navigateToRandomSetAgain()">
+                        <ids-icon name="shuffle" />
+                        {{ 'tool.tiles.menu.generateAgain' | translate }}
                     </ids-menu-item>
-                </ids-menu>
-            </div>
+                    <ids-menu-separator />
+                }
+                <ids-menu-item variant="danger" (clicked)="removeTilesSet()">
+                    <ids-icon name="delete" />
+                    {{ 'tool.tiles.menu.removeTilesSet' | translate }}
+                </ids-menu-item>
+            </ids-menu>
         </app-list-item>
         <app-expandable-panel [isOpen]="isOpen()">
             <app-scrollable-list class="mt-1.5" [items]="tilesSetValue.tiles">

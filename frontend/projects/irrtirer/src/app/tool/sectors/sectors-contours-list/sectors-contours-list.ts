@@ -46,9 +46,9 @@ import { SectorsEventBus } from '../sectors-event-bus';
                             <span class="block-label">{{ sector.name }}</span>
 
                             <ids-flat-button
-                                class="sector-actions button-size-8 button-content-fg-muted"
+                                actions
+                                class="button-size-8 button-content-fg-muted"
                                 [ariaLabel]="'common.moreActions' | translate"
-                                (mousedown)="$event.stopPropagation()"
                                 [idsMenuTriggerFor]="menu"
                             >
                                 <ids-icon class="icon-weight-400" name="more_vert" />

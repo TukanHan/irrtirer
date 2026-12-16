@@ -1,18 +1,6 @@
 :host {
-    .parent-elem {
-        .sector-actions {
-            display: flex;
-            flex-direction: row;
-            gap: 12px;
-
-            .visibility-icon {
-                --ids-icon-weight: 300;
-            }
-
-            .sector-action {
-                margin: -6px;
-            }
-        }
+    .visibility-icon {
+        --ids-icon-weight: 300;
     }
 
     .panel {

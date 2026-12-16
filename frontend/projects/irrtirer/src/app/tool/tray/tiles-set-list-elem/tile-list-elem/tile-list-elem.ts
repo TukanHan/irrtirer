@@ -13,22 +13,21 @@ import { ListItem } from '../../../../shared/list-item/list-item';
     template: `
         <app-list-item class="gap-3">
             <span class="block-label-sm"> {{ tile().id }} </span>
-            <div class="flex -m-1.5">
-                <ids-flat-button
-                    class="button-size-8 button-content-fg-muted"
-                    [ariaLabel]="'common.moreActions' | translate"
-                    [idsMenuTriggerFor]="menu"
-                >
-                    <ids-icon class="icon-weight-400" name="more_vert" />
-                </ids-flat-button>
+            <ids-flat-button
+                actions
+                class="button-size-8 button-content-fg-muted"
+                [ariaLabel]="'common.moreActions' | translate"
+                [idsMenuTriggerFor]="menu"
+            >
+                <ids-icon class="icon-weight-400" name="more_vert" />
+            </ids-flat-button>
 
-                <ids-menu #menu>
-                    <ids-menu-item (clicked)="navigateToTileDetails()">
-                        <ids-icon name="page_info" />
-                        {{ 'common.details' | translate }}
-                    </ids-menu-item>
-                </ids-menu>
-            </div>
+            <ids-menu #menu>
+                <ids-menu-item (clicked)="navigateToTileDetails()">
+                    <ids-icon name="page_info" />
+                    {{ 'common.details' | translate }}
+                </ids-menu-item>
+            </ids-menu>
         </app-list-item>
     `,
     host: { class: 'block' },

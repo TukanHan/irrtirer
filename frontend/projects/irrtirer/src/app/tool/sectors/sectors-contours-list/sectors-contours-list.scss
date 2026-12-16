@@ -23,10 +23,6 @@
     .sector-box {
         cursor: move;
 
-        .sector-actions {
-            margin: -6px;
-        }
-
         &.cdk-drag-placeholder {
             opacity: 0;
         }
@@ -39,10 +35,6 @@
 
 .cdk-drag-preview {
     cursor: grab;
-
-    .sector-actions {
-        display: none;
-    }
 }
 
 .cdk-drag-animating {

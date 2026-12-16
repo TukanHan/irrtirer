@@ -13,24 +13,24 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
     selector: 'app-sector-list-elem',
     imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, ScrollableList, ListItem],
     template: `
-        <app-list-item class="parent-elem">
+        <app-list-item>
             <span class="block-label">{{ sector().schema.name }}</span>
-            <div class="sector-actions">
-                <ids-flat-button
-                    class="sector-action visibility-icon button-size-8 button-content-fg-muted"
-                    [ariaLabel]="(areTilesVisible() ? 'tool.generation.sectorList.hideTiles' : 'tool.generation.sectorList.showTiles') | translate"
-                    (clicked)="toggleTilesVisibility()"
-                >
-                    <ids-icon [name]="areTilesVisible() ? 'visibility' : 'visibility_off'" />
-                </ids-flat-button>
-                <ids-flat-button
-                    class="sector-action button-size-8 button-content-fg-muted"
-                    [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
-                    (clicked)="toggleTilesList()"
-                >
-                    <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
-                </ids-flat-button>
-            </div>
+            <ids-flat-button
+                actions
+                class="visibility-icon button-size-8 button-content-fg-muted"
+                [ariaLabel]="(areTilesVisible() ? 'tool.generation.sectorList.hideTiles' : 'tool.generation.sectorList.showTiles') | translate"
+                (clicked)="toggleTilesVisibility()"
+            >
+                <ids-icon [name]="areTilesVisible() ? 'visibility' : 'visibility_off'" />
+            </ids-flat-button>
+            <ids-flat-button
+                actions
+                class="button-size-8 button-content-fg-muted"
+                [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
+                (clicked)="toggleTilesList()"
+            >
+                <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
+            </ids-flat-button>
         </app-list-item>
         <app-expandable-panel class="panel" [isOpen]="isOpen()">
             @let items = items$() | async;

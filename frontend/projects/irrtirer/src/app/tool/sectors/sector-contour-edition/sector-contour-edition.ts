@@ -62,10 +62,10 @@ import { polygonValidator } from './polygon.validator';
                             <app-list-item [selected]="vertex === selectedVertex()">
                                 <span class="block-label">{{ getVertexLabel(vertex) }}</span>
                                 <ids-flat-button
-                                    class="vertex-remove button-size-8 button-content-fg-muted"
+                                    actions
+                                    class="button-size-8 button-content-fg-muted"
                                     [ariaLabel]="'tool.sectors.sectorContour.removeVertex' | translate"
                                     (clicked)="removeVertex(vertex)"
-                                    (mousedown)="$event.stopPropagation()"
                                 >
                                     <ids-icon class="icon-weight-400" name="close" />
                                 </ids-flat-button>

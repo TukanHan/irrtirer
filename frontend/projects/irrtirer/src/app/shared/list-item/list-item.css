@@ -9,6 +9,11 @@
     background: var(--list-item-fill);
 }
 
+.actions {
+    display: flex;
+    margin: -6px;
+}
+
 :host(.selected) {
     --list-item-fill: oklch(from var(--color-surface-item) calc(l + var(--ids-theme-sign) * 0.05) c h);
 }
