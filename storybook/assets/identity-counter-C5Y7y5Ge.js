@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{fr as t,h as n,or as r,tt as i}from"./core-ghoMrQs2.js";var a;function init_identity_counter(){return(init_identity_counter=e((()=>{t(),n(),a=class IdentityCounter{counter=0;getNextIdNumber(){return this.counter+=1,this.counter}},a=r([i()],a)})))()}export{init_identity_counter as n,a as t};
