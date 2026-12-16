@@ -14,7 +14,7 @@ import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
 import { ExpandablePanel } from '../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../shared/list-item/list-item';
-import { ScrollableList } from '../../../shared/scrollable-list/scrollable-list';
+import { PagedList } from '../../../shared/paged-list/paged-list';
 import { TileListElem } from './tile-list-elem/tile-list-elem';
 
 @Component({
@@ -28,7 +28,7 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
         IdsMenuSeparator,
         TileListElem,
         TranslatePipe,
-        ScrollableList,
+        PagedList,
         IdsIcon,
         ListItem,
     ],
@@ -68,11 +68,11 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
             </ids-menu>
         </app-list-item>
         <app-expandable-panel [isOpen]="isOpen()">
-            <app-scrollable-list class="mt-1.5" [items]="tilesSetValue.tiles">
+            <app-paged-list class="mt-1.5" [items]="tilesSetValue.tiles">
                 <ng-template #element let-tile>
                     <app-tile-list-elem [tile]="tile" />
                 </ng-template>
-            </app-scrollable-list>
+            </app-paged-list>
         </app-expandable-panel>
     `,
 })

@@ -2,26 +2,26 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ScrollableList } from './scrollable-list';
+import { PagedList } from './paged-list';
 
 const ITEMS_COUNT = 10;
 
 @Component({
     template: `
-        <app-scrollable-list [items]="items" [pageSize]="count">
+        <app-paged-list [items]="items" [pageSize]="count">
             <ng-template #element let-item>
                 <span class="item">{{ item }}</span>
             </ng-template>
-        </app-scrollable-list>
+        </app-paged-list>
     `,
-    imports: [ScrollableList],
+    imports: [PagedList],
 })
 class HostComponent {
     protected readonly count = ITEMS_COUNT;
     protected readonly items = Array.from({ length: 120 }, (_, i) => `Item ${i + 1}`);
 }
 
-describe('ScrollableList', () => {
+describe('PagedList', () => {
     let fixture: ComponentFixture<HostComponent>;
 
     beforeEach(async () => {

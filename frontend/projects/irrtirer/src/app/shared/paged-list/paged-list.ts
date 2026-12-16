@@ -4,7 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 
 @Component({
-    selector: 'app-scrollable-list',
+    selector: 'app-paged-list',
     imports: [NgTemplateOutlet, IdsFlatButton, TranslatePipe],
     template: `
         @if (hasPreviousPage()) {
@@ -25,9 +25,9 @@ import { IdsFlatButton } from 'irr-design-system/action';
             </ids-flat-button>
         }
     `,
-    styleUrl: './scrollable-list.scss',
+    host: { class: 'flex flex-col gap-1.5' },
 })
-export class ScrollableList<T> {
+export class PagedList<T> {
     public readonly template = contentChild.required<TemplateRef<unknown>>('element');
 
     public readonly pageSize = input<number>(50);

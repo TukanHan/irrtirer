@@ -6,12 +6,12 @@ import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../../shared/list-item/list-item';
-import { ScrollableList } from '../../../../shared/scrollable-list/scrollable-list';
+import { PagedList } from '../../../../shared/paged-list/paged-list';
 import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generation.interface';
 
 @Component({
     selector: 'app-sector-list-elem',
-    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, ScrollableList, ListItem],
+    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, PagedList, ListItem],
     template: `
         <app-list-item>
             <span class="block-label">{{ sector().schema.name }}</span>
@@ -35,13 +35,13 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
         <app-expandable-panel class="panel" [isOpen]="isOpen()">
             @let items = items$() | async;
             @if (items && items.length) {
-                <app-scrollable-list [items]="items">
+                <app-paged-list [items]="items">
                     <ng-template #element let-tile>
                         <app-list-item>
                             <span class="block-label-sm"> {{ tile.tileTransform.tileId }} </span>
                         </app-list-item>
                     </ng-template>
-                </app-scrollable-list>
+                </app-paged-list>
             } @else {
                 <span class="empty">{{ 'tool.generation.sectorList.noTiles' | translate }}</span>
             }
