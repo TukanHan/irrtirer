@@ -1,6 +1,5 @@
 :host {
     display: block;
-    --ids-progress-pulse-duration: 2s;
     --ids-progress-sweep-duration: 1.6s;
     --ids-progress-bloom-reach: 0.5rem;
     height: var(--ids-progress-height, 0.1875rem);
@@ -8,20 +7,10 @@
     background: var(--ids-color-border-control);
 
     .ids-progress-bar {
-        position: relative;
         height: 100%;
         border-radius: inherit;
         background: var(--ids-color-accent);
-
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: inherit;
-            filter: var(--ids-bloom-accent);
-            opacity: 0.7;
-        }
+        filter: var(--ids-bloom-accent);
     }
 }
 
@@ -31,17 +20,6 @@
 
 :host(:not([aria-valuenow])) .ids-progress-bar {
     opacity: 0.5;
-}
-
-@keyframes ids-progress-pulse {
-    from,
-    to {
-        opacity: 0.35;
-    }
-
-    50% {
-        opacity: 1;
-    }
 }
 
 @keyframes ids-progress-sweep {
@@ -57,10 +35,6 @@
 @media (prefers-reduced-motion: no-preference) {
     :host .ids-progress-bar {
         transition: width var(--ids-duration-base) var(--ids-easing-standard);
-
-        &::after {
-            animation: ids-progress-pulse var(--ids-progress-pulse-duration) ease-in-out infinite;
-        }
     }
 
     :host(:not([aria-valuenow])) .ids-progress-bar {
