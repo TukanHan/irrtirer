@@ -1,0 +1,67 @@
+:host {
+    display: block;
+    height: 0.1875rem;
+    border-radius: var(--ids-radius-full);
+    background: var(--ids-color-border-control);
+
+    .ids-progress-bar {
+        position: relative;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--ids-color-accent);
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: inherit;
+            filter: var(--ids-bloom-accent);
+            opacity: 0.7;
+        }
+    }
+}
+
+:host(:not([aria-valuenow])) {
+    clip-path: inset(-0.5rem 0);
+}
+
+:host(:not([aria-valuenow])) .ids-progress-bar {
+    width: 40%;
+    translate: 75% 0;
+}
+
+@keyframes ids-progress-pulse {
+    from,
+    to {
+        opacity: 0.35;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes ids-progress-sweep {
+    from {
+        translate: -100% 0;
+    }
+
+    to {
+        translate: 250% 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :host .ids-progress-bar {
+        transition: width var(--ids-duration-base) var(--ids-easing-standard);
+
+        &::after {
+            animation: ids-progress-pulse 2s ease-in-out infinite;
+        }
+    }
+
+    :host(:not([aria-valuenow])) .ids-progress-bar {
+        animation: ids-progress-sweep 1.6s ease-in-out infinite;
+    }
+}
