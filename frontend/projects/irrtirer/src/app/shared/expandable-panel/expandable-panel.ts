@@ -1,5 +1,6 @@
 import { Component, computed, ElementRef, inject, input } from '@angular/core';
 
+/** Container that expands and collapses its projected content with a height animation; the duration grows with the content height. */
 @Component({
     selector: 'app-expandable-panel',
     template: `<ng-content />`,
@@ -10,6 +11,7 @@ import { Component, computed, ElementRef, inject, input } from '@angular/core';
     },
 })
 export class ExpandablePanel {
+    /** Expands the panel when `true`, collapses it when `false`. */
     public readonly isOpen = input.required<boolean>();
 
     private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);

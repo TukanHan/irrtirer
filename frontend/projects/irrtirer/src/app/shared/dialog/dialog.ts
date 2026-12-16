@@ -4,6 +4,7 @@ import { IdsFlatButton } from 'irr-design-system/action';
 import { IDS_DIALOG_DATA, IdsDialogActions, IdsDialogContent, IdsDialogRef, IdsDialogTitle } from 'irr-design-system/dialog';
 import { DialogData } from './dialog-data.interface';
 
+/** Yes/no confirmation dialog opened with `IdsDialog`; configured with `DialogData`. Closes with `true` on confirm and without a result on cancel. */
 @Component({
     selector: 'app-dialog',
     imports: [IdsDialogTitle, IdsDialogContent, IdsDialogActions, IdsFlatButton],

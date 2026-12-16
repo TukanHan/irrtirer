@@ -30,6 +30,20 @@ const meta: Meta<DialogData> = {
             imports: [DialogHostComponent],
         }),
     ],
+    argTypes: {
+        title: { description: 'Heading of the dialog.', control: 'text', table: { category: 'inputs' } },
+        message: { description: 'Body text of the dialog.', control: 'text', table: { category: 'inputs' } },
+        noCustomLabel: {
+            description: 'Label of the cancel button; the translated "no" when empty.',
+            control: 'text',
+            table: { category: 'inputs' },
+        },
+        yesCustomLabel: {
+            description: 'Label of the confirm button; the translated "yes" when empty.',
+            control: 'text',
+            table: { category: 'inputs' },
+        },
+    },
 };
 
 export default meta;
@@ -39,13 +53,15 @@ export const Default: Story = {
     args: {
         title: lorem(2, 5),
         message: lorem(10, 20),
+        noCustomLabel: '',
+        yesCustomLabel: '',
     },
     render: (args) => {
         const dialogData: DialogData = {
             title: args.title,
             message: args.message,
-            noCustomLabel: args.noCustomLabel,
-            yesCustomLabel: args.yesCustomLabel,
+            noCustomLabel: args.noCustomLabel || undefined,
+            yesCustomLabel: args.yesCustomLabel || undefined,
         };
         return {
             props: { dialogData },
