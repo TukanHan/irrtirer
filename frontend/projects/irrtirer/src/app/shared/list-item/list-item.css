@@ -1,25 +1,66 @@
 :host {
-    --list-item-fill: var(--color-surface-item);
-
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 10px 15px;
     border-radius: var(--ids-radius-sm);
-    background: var(--list-item-fill);
+    background-color: var(--color-surface-item);
+}
+
+:host(.draggable)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--ids-color-overlay-hover);
+    opacity: 0;
+    transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
+}
+
+:host(.draggable:hover)::before,
+:host-context(.cdk-drag-preview)::before {
+    opacity: 1;
+}
+
+:host::after {
+    --light-color: var(--ids-color-indicator);
+    --light-line: linear-gradient(transparent, var(--light-color) 25%, var(--light-color) 75%, transparent);
+    --light-spill: radial-gradient(
+        ellipse 65% 130% at left,
+        color-mix(in srgb, var(--light-color) 16%, transparent),
+        color-mix(in srgb, var(--light-color) 5%, transparent) 45%,
+        transparent
+    );
+
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+        var(--light-line) left / 2px 100% no-repeat,
+        var(--light-spill);
+    opacity: 0;
+    transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
+}
+
+:host(.selected) {
+    --color-fg: var(--color-fg-strong);
+}
+
+:host(.selected)::after {
+    opacity: 1;
+}
+
+:host-context(.cdk-drag-preview) {
+    background-color: oklch(from var(--color-surface-item) l c h / var(--ids-opacity-floating));
+    backdrop-filter: blur(16px) saturate(1.5);
 }
 
 .actions {
     display: flex;
     margin: -6px;
-}
-
-:host(.selected) {
-    --list-item-fill: oklch(from var(--color-surface-item) calc(l + var(--ids-theme-sign) * 0.05) c h);
-}
-
-:host-context(.cdk-drag-preview) {
-    --list-item-fill: oklch(from var(--color-surface-item) calc(l + var(--ids-theme-sign) * 0.065) c h / var(--ids-opacity-floating));
-
-    backdrop-filter: blur(16px) saturate(1.5);
 }

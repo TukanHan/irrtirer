@@ -1,4 +1,5 @@
-import { booleanAttribute, Component, input } from '@angular/core';
+import { CdkDrag } from '@angular/cdk/drag-drop';
+import { booleanAttribute, Component, inject, input } from '@angular/core';
 
 @Component({
     selector: 'app-list-item',
@@ -9,8 +10,13 @@ import { booleanAttribute, Component, input } from '@angular/core';
         </div>
     `,
     styleUrl: './list-item.css',
-    host: { '[class.selected]': 'selected()' },
+    host: {
+        '[class.selected]': 'selected()',
+        '[class.draggable]': 'isDraggable',
+    },
 })
 export class ListItem {
     public readonly selected = input(false, { transform: booleanAttribute });
+
+    protected readonly isDraggable = !!inject(CdkDrag, { optional: true });
 }
