@@ -1,6 +1,9 @@
 :host {
     display: block;
-    height: 0.1875rem;
+    --ids-progress-pulse-duration: 2s;
+    --ids-progress-sweep-duration: 1.6s;
+    --ids-progress-bloom-reach: 0.5rem;
+    height: var(--ids-progress-height, 0.1875rem);
     border-radius: var(--ids-radius-full);
     background: var(--ids-color-border-control);
 
@@ -23,12 +26,11 @@
 }
 
 :host(:not([aria-valuenow])) {
-    clip-path: inset(-0.5rem 0);
+    clip-path: inset(calc(var(--ids-progress-bloom-reach) * -1) 0);
 }
 
 :host(:not([aria-valuenow])) .ids-progress-bar {
-    width: 40%;
-    translate: 75% 0;
+    opacity: 0.5;
 }
 
 @keyframes ids-progress-pulse {
@@ -57,11 +59,13 @@
         transition: width var(--ids-duration-base) var(--ids-easing-standard);
 
         &::after {
-            animation: ids-progress-pulse 2s ease-in-out infinite;
+            animation: ids-progress-pulse var(--ids-progress-pulse-duration) ease-in-out infinite;
         }
     }
 
     :host(:not([aria-valuenow])) .ids-progress-bar {
-        animation: ids-progress-sweep 1.6s ease-in-out infinite;
+        width: 40%;
+        opacity: 1;
+        animation: ids-progress-sweep var(--ids-progress-sweep-duration) ease-in-out infinite;
     }
 }

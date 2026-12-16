@@ -20,14 +20,14 @@ const MAX_PERCENT = 100;
     styleUrl: './progress.css',
 })
 export class IdsProgress {
-    /** How much of the task is done, from `0` to `100`. Without a value the bar shows a task of unknown length. */
-    public readonly value = input<number | undefined>();
+    /** How much of the task is done, from `0` to `100`. Without a value (or with `null`) the bar shows a task of unknown length. */
+    public readonly value = input<number | null | undefined>();
 
     /** Accessible name of the progress bar. */
     public readonly ariaLabel = input.required<string>();
 
     protected readonly percent = computed(() => {
         const value = this.value();
-        return value === undefined ? null : Math.min(Math.max(value, MIN_PERCENT), MAX_PERCENT);
+        return value === undefined || value === null || Number.isNaN(value) ? null : Math.min(Math.max(value, MIN_PERCENT), MAX_PERCENT);
     });
 }

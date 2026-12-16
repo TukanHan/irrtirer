@@ -28,6 +28,15 @@ describe('IdsProgress', () => {
         expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe(expected);
     });
 
+    it.each([{ value: null }, { value: undefined }, { value: NaN }])('exposes no value for $value', async ({ value }) => {
+        await render('<ids-progress ariaLabel="Lorem" [value]="value" />', {
+            imports: [IdsProgress],
+            componentProperties: { value },
+        });
+
+        expect(screen.getByRole('progressbar').hasAttribute('aria-valuenow')).toBe(false);
+    });
+
     it('exposes no value without one', async () => {
         await render('<ids-progress ariaLabel="Lorem" />', { imports: [IdsProgress] });
 

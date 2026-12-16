@@ -1,8 +1,9 @@
 import { type Meta, type StoryObj } from '@storybook/angular';
+import { cssPropertyArgTypes } from 'storybook-doc/css-properties';
 import { elem } from 'storybook-doc/template-builder';
 import { IdsProgress } from './progress';
 
-type ProgressStoryArgs = IdsProgress & { indeterminate: boolean };
+type ProgressStoryArgs = IdsProgress & { indeterminate: boolean; '--ids-progress-height': string };
 
 const meta: Meta<ProgressStoryArgs> = {
     title: 'Design System/Progress',
@@ -15,6 +16,13 @@ const meta: Meta<ProgressStoryArgs> = {
             table: { category: 'playground' },
         },
         value: { control: { type: 'range', min: 0, max: 100, step: 1 }, if: { arg: 'indeterminate', truthy: false } },
+        ...cssPropertyArgTypes({
+            '--ids-progress-height': {
+                description: 'Thickness of the bar.',
+                syntax: '<length>',
+                defaultValue: '0.1875rem',
+            },
+        }),
     },
 };
 
@@ -26,12 +34,14 @@ export const Default: Story = {
         indeterminate: false,
         value: 40,
         ariaLabel: 'Lorem ipsum',
+        '--ids-progress-height': '',
     },
     render: (args) => ({
         props: args,
         template: elem('ids-progress')
             .withInput('value', args.indeterminate ? undefined : args.value, undefined)
             .withInput('ariaLabel', args.ariaLabel)
+            .withStyle('--ids-progress-height', args['--ids-progress-height'])
             .build(),
     }),
 };
