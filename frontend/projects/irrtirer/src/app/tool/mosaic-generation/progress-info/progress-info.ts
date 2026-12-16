@@ -8,23 +8,34 @@ import { InfoState } from './progress-info.interface';
     imports: [IdsProgress, TranslatePipe],
     template: `
         @let info = infoState();
-        <div class="flex justify-between text-xs">
-            <span class="font-medium text-fg-strong">{{ labelKey() | translate }}</span>
-            @if (info.type === 'progress') {
-                <span class="text-fg-muted">{{ percent() }}%</span>
-            }
-        </div>
-        <ids-progress [ariaLabel]="labelKey() | translate" [value]="fraction()" />
-        @if (info.type === 'progress') {
-            <div class="flex justify-between gap-2 text-xs text-fg-muted">
-                <span class="shrink-0">{{
-                    'tool.generation.progress.sector' | translate: { current: info.sectorNumber, total: info.sectorCount }
-                }}</span>
-                <span class="truncate">{{ info.sectorName }}</span>
+        @if (info.type === 'done') {
+            <span class="text-xs font-medium text-fg-strong">{{ 'tool.generation.progress.done' | translate }}</span>
+            <span class="text-xs text-fg-muted">{{
+                'tool.generation.progress.summary' | translate: { tiles: info.tileCount, sectors: info.sectorCount }
+            }}</span>
+        } @else {
+            <div class="flex justify-between text-xs">
+                <span class="font-medium text-fg-strong">{{ labelKey() | translate }}</span>
+                @if (info.type === 'progress') {
+                    <span class="text-fg-muted">{{ percent() }}%</span>
+                }
             </div>
+            <ids-progress [ariaLabel]="labelKey() | translate" [value]="fraction()" />
+            @if (info.type === 'progress') {
+                <div class="flex justify-between gap-2 text-xs text-fg-muted">
+                    <span class="shrink-0">{{
+                        'tool.generation.progress.sector' | translate: { current: info.sectorNumber, total: info.sectorCount }
+                    }}</span>
+                    <span class="truncate">{{ info.sectorName }}</span>
+                </div>
+            }
         }
     `,
-    host: { class: 'grid gap-2 rounded-(--ids-radius-md) border border-(--ids-color-border-control) bg-panel px-3 py-2.5' },
+    styleUrl: './progress-info.css',
+    host: {
+        class: 'grid gap-2 rounded-(--ids-radius-md) border border-(--ids-color-border-control) bg-panel px-3 py-2.5 data-done:border-(--ids-color-accent)/50 data-done:shadow-(--ids-glow-accent-fill)',
+        '[attr.data-done]': "infoState().type === 'done' ? '' : null",
+    },
 })
 export class ProgressInfo {
     public readonly infoState = input.required<InfoState>();

@@ -182,8 +182,7 @@ export class MosaicGeneration implements OnInit, ToolView {
 
     private subscribeOnMeshGenerationFinished(): void {
         this.generationHub.generationFinished$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-            this.progressState.set(null);
-            this.snackbar.open(this.translate.instant('tool.generation.message.generationCompleted'), { variant: 'accent', persistent: true });
+            this.progressState.set(this.generationState.getGenerationSummary());
         });
     }
 

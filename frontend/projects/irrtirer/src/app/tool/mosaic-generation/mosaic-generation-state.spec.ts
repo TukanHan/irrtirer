@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { faceSector } from '../../../test-data/sector.data';
 import { MosaicGenerationState } from './mosaic-generation-state';
+import { GeneratedTileModel } from './mosaic-generation.interface';
 
 describe('MosaicGenerationState', () => {
     let service: MosaicGenerationState;
@@ -43,6 +44,19 @@ describe('MosaicGenerationState', () => {
             const progress = service.getGenerationProgress(secondSector.id);
 
             expect(progress).toEqual({ type: 'progress', sectorName: 'Niebo', sectorNumber: 2, sectorCount: 2, fraction: 1 });
+        });
+    });
+
+    describe('getGenerationSummary', () => {
+        const tilesOf = (count: number): GeneratedTileModel[] => Array.from({ length: count }, () => ({}) as GeneratedTileModel);
+
+        it('should count tiles of all sectors', () => {
+            const secondSector = { ...faceSector, id: 'second-sector', name: 'Niebo' };
+            service.initGeneratedSectorsData([faceSector, secondSector]);
+            service.getSectorById(faceSector.id).sections.push({ tiles: tilesOf(2) }, { tiles: tilesOf(1) });
+            service.getSectorById(secondSector.id).sections.push({ tiles: tilesOf(1) });
+
+            expect(service.getGenerationSummary()).toEqual({ type: 'done', tileCount: 4, sectorCount: 2 });
         });
     });
 });

@@ -10,4 +10,10 @@ export interface MeshGenerationProgress {
     type: 'init';
 }
 
-export type InfoState = GenerationProgress | MeshGenerationProgress;
+export interface GenerationSummary {
+    type: 'done';
+    tileCount: number;
+    sectorCount: number;
+}
+
+export type InfoState = GenerationProgress | MeshGenerationProgress | GenerationSummary;

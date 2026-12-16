@@ -179,13 +179,14 @@
             "progress": {
                 "generating": "Generowanie mozaiki…",
                 "meshGeneration": "Generowanie siatki sektorów…",
-                "sector": "Sektor {{current}} z {{total}}"
+                "sector": "Sektor {{current}} z {{total}}",
+                "done": "Mozaika wygenerowana",
+                "summary": "Kafelki: {{tiles}} · Sektory: {{sectors}}"
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "Wystąpił błąd na etapie generowania siatki sektorów.",
                 "errorOnServerConnection": "Wystąpił błąd na etapie połączenia z serwerem.",
-                "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania.",
-                "generationCompleted": "Ukończono generowanie mozaiki"
+                "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania."
             }
         },
         "snapshotDialog": {

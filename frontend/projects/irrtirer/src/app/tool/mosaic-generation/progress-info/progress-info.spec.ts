@@ -39,4 +39,15 @@ describe('ProgressInfo', () => {
         expect(text()).toContain('Twarz');
         expect(bar().getAttribute('aria-valuenow')).toBe('43');
     });
+
+    it('should show the summary without a bar when done', async () => {
+        infoState.set({ type: 'done', tileCount: 1234, sectorCount: 2 });
+        await fixture.whenStable();
+
+        expect(text()).toContain('tool.generation.progress.done');
+        expect(text()).toContain('tool.generation.progress.summary');
+        expect(text()).not.toContain('%');
+        expect(bar()).toBeNull();
+        expect(fixture.nativeElement.hasAttribute('data-done')).toBe(true);
+    });
 });

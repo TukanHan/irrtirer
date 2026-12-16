@@ -179,13 +179,14 @@
             "progress": {
                 "generating": "Generating mosaic…",
                 "meshGeneration": "Generating sector mesh…",
-                "sector": "Sector {{current}} of {{total}}"
+                "sector": "Sector {{current}} of {{total}}",
+                "done": "Mosaic generated",
+                "summary": "Tiles: {{tiles}} · Sectors: {{sectors}}"
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "There was an error on generating sector mesh.",
                 "errorOnServerConnection": "There was an error on connecting to server.",
-                "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic.",
-                "generationCompleted": "Mosaic generation has been completed"
+                "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic."
             }
         },
         "snapshotDialog": {

@@ -4,7 +4,7 @@ import { InitMosaicGenerationRequestModel, SectorTriangulationMeshPartsModel } f
 import { Size } from '../../core/models/math/size.interface';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { GeneratedSectorModel, GeneratedTileModel } from './mosaic-generation.interface';
-import { GenerationProgress } from './progress-info/progress-info.interface';
+import { GenerationProgress, GenerationSummary } from './progress-info/progress-info.interface';
 
 @Service({ autoProvided: false })
 export class MosaicGenerationState {
@@ -69,6 +69,13 @@ export class MosaicGenerationState {
             sectorCount: sectors.length,
             fraction: generatedSections / allSections,
         };
+    }
+
+    public getGenerationSummary(): GenerationSummary {
+        const sectors = this.getSectors();
+        const tileCount = sectors.flatMap((sector) => sector.sections).reduce((sum, section) => sum + section.tiles.length, 0);
+
+        return { type: 'done', tileCount, sectorCount: sectors.length };
     }
 
     public getSectorById(sectorId: string): GeneratedSectorModel {
