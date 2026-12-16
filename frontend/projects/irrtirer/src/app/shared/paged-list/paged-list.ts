@@ -9,7 +9,10 @@ import { IdsFlatButton } from 'irr-design-system/action';
     template: `
         @if (hasPreviousPage()) {
             @let previousPages = previousPageNumbers();
-            <ids-flat-button class="page-button" (clicked)="goToPreviousPage()">
+            <ids-flat-button
+                class="page-button button-size-9 [--ids-flat-button-fill:var(--color-surface-item)] [--ids-flat-button-radius:var(--ids-radius-sm)]"
+                (clicked)="goToPreviousPage()"
+            >
                 {{ 'common.previousElements' | translate }} {{ previousPages.from }}-{{ previousPages.to }}
             </ids-flat-button>
         }
@@ -20,7 +23,10 @@ import { IdsFlatButton } from 'irr-design-system/action';
 
         @if (hasNextPage()) {
             @let nextPages = nextPageNumbers();
-            <ids-flat-button class="page-button" (clicked)="goToNextPage()">
+            <ids-flat-button
+                class="page-button button-size-9 [--ids-flat-button-fill:var(--color-surface-item)] [--ids-flat-button-radius:var(--ids-radius-sm)]"
+                (clicked)="goToNextPage()"
+            >
                 {{ 'common.nextElements' | translate }} {{ nextPages.from }}-{{ nextPages.to }}
             </ids-flat-button>
         }

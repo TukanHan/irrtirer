@@ -11,6 +11,8 @@ type IdsFlatButtonStoryArgs = IdsFlatButton & {
     iconName: string;
     text: string;
     '--ids-flat-button-content-color': string;
+    '--ids-flat-button-fill': string;
+    '--ids-flat-button-radius': string;
     '--ids-flat-button-size': string;
 };
 
@@ -49,6 +51,16 @@ const meta: Meta<IdsFlatButtonStoryArgs> = {
                 syntax: '<color>',
                 defaultValue: 'var(--ids-color-text-secondary)',
             },
+            '--ids-flat-button-fill': {
+                description: 'Background of the button at rest.',
+                syntax: '<color>',
+                defaultValue: 'transparent',
+            },
+            '--ids-flat-button-radius': {
+                description: 'Corner radius of the button.',
+                syntax: '<length>',
+                defaultValue: 'var(--ids-radius-full)',
+            },
             '--ids-flat-button-size': {
                 description: 'Height of the button; an icon-only button is as wide as it is tall.',
                 syntax: '<length>',
@@ -70,12 +82,16 @@ export const Default: Story = {
         disabled: false,
         type: 'button',
         '--ids-flat-button-content-color': '',
+        '--ids-flat-button-fill': '',
+        '--ids-flat-button-radius': '',
         '--ids-flat-button-size': '',
     },
     render: (args) => ({
         props: args,
         template: elem('ids-flat-button')
             .withStyle('--ids-flat-button-content-color', args['--ids-flat-button-content-color'])
+            .withStyle('--ids-flat-button-fill', args['--ids-flat-button-fill'])
+            .withStyle('--ids-flat-button-radius', args['--ids-flat-button-radius'])
             .withStyle('--ids-flat-button-size', args['--ids-flat-button-size'])
             .withInput('ariaLabel', args.ariaLabel, '')
             .withInput('type', args.type, 'button')
