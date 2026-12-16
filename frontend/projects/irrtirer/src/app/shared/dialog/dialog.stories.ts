@@ -2,13 +2,14 @@ import { Component, inject, input } from '@angular/core';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsDialog } from 'irr-design-system/dialog';
+import { lorem } from 'storybook-doc/lorem';
 import { Dialog } from './dialog';
 import { DialogData } from './dialog-data.interface';
 
 @Component({
     selector: 'app-dialog-host',
     imports: [IdsFramedButton],
-    template: ` <ids-framed-button (clicked)="openDialog()"> Otwórz Dialog </ids-framed-button> `,
+    template: ` <ids-framed-button (clicked)="openDialog()"> Lorem ipsum </ids-framed-button> `,
 })
 class DialogHostComponent {
     public readonly dialogData = input.required<DialogData>();
@@ -36,8 +37,8 @@ type Story = StoryObj<DialogData>;
 
 export const Default: Story = {
     args: {
-        title: 'Przykładowy tytuł dialogu',
-        message: 'To jest przykładowa wiadomość wyświetlana w oknie dialogowym.',
+        title: lorem(2, 5),
+        message: lorem(10, 20),
     },
     render: (args) => {
         const dialogData: DialogData = {

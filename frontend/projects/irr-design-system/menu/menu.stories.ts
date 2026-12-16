@@ -95,7 +95,7 @@ export const Default: Story = {
                     elem('ids-menu-separator'),
                     menuItem(args, 'Brennhal', 'delete', 'Delete').withInput('variant', 'danger', 'neutral'),
                     elem('ids-menu-radio-group')
-                        .withInput('ariaLabel', 'Realm')
+                        .withInput('ariaLabel', 'Lorem ipsum')
                         .withAttribute('[(value)]', 'realm')
                         .withContent(radioItem('Lunaris'), radioItem('Solveig')),
                 )

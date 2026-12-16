@@ -24,7 +24,7 @@ export const Example: StoryObj = {
                 <ids-flat-button ariaLabel="Lorem ipsum" (clicked)="isOpen.update(v => !v)">
                     <ids-icon class="chevron" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
                 </ids-flat-button>
-                {{ isOpen() ? 'Otwarty' : 'Zamknięty' }}
+                Lorem ipsum
             </div>
         `,
     }),

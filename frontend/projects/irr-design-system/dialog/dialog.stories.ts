@@ -3,6 +3,7 @@ import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { action } from 'storybook/actions';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
 import { IdsFlatButton, IdsFramedButton } from 'irr-design-system/action';
+import { lorem } from 'storybook-doc/lorem';
 import { IdsDialog } from './dialog';
 import { IdsDialogActions } from './dialog-actions/dialog-actions';
 import { IdsDialogContent } from './dialog-content/dialog-content';
@@ -10,8 +11,8 @@ import { IdsDialogTitle } from './dialog-title/dialog-title';
 import { IdsDialogRef } from './public-api';
 
 const dialogTemplate = `
-        <ids-dialog-title>Velmora</ids-dialog-title>
-        <ids-dialog-content>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</ids-dialog-content>
+        <ids-dialog-title>${lorem(2, 5)}</ids-dialog-title>
+        <ids-dialog-content>${lorem(10, 20)}</ids-dialog-content>
         <ids-dialog-actions>
             <ids-flat-button (clicked)="dialogRef.close()">Nulla</ids-flat-button>
             <ids-flat-button (clicked)="dialogRef.close(true)">Vale</ids-flat-button>

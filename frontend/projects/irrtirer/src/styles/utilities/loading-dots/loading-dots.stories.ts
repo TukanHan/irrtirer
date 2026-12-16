@@ -10,7 +10,7 @@ const meta: Meta<LoadingDotsStoryProps> = {
     argTypes: {
         phrase: {
             control: 'text',
-            description: 'Tekst, po którym będą pojawiać się kropki',
+            description: 'Text followed by the animated dots.',
             table: {
                 category: 'Content',
             },
@@ -18,7 +18,7 @@ const meta: Meta<LoadingDotsStoryProps> = {
         loadingDotsDuration: {
             name: '--loading-dots-duration',
             control: 'number',
-            description: 'Czas trwania animacji kropek w sekundach',
+            description: 'Duration of the dots animation in seconds.',
             table: {
                 defaultValue: { summary: '2s' },
                 category: 'CSS Variable',
@@ -34,7 +34,7 @@ type Story = StoryObj<LoadingDotsStoryProps>;
 
 export const Example: Story = {
     args: {
-        phrase: 'Ładowanie',
+        phrase: 'Lorem ipsum',
         loadingDotsDuration: 2,
     },
     render: (args) => ({

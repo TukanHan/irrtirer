@@ -10,7 +10,7 @@ const meta: Meta<TypographyStoryProps> = {
     argTypes: {
         phrase: {
             control: 'text',
-            description: 'Tekst, który będzie wyświetlany jako przykład typografii',
+            description: 'Sample text.',
             table: {
                 category: 'Content',
             },
@@ -18,7 +18,7 @@ const meta: Meta<TypographyStoryProps> = {
         typography: {
             control: 'radio',
             options: ['heading-hero', 'block-label', 'block-label-sm'],
-            description: 'Styl typografii do wyświetlenia',
+            description: 'Typography class applied to the text.',
             table: {
                 category: 'Class',
             },
