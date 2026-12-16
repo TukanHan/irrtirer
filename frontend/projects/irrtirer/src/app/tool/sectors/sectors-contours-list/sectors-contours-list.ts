@@ -41,7 +41,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
         @if (sectors().length) {
             <div cdkDropList class="sectors-list" (cdkDropListDropped)="dropSectorBox($event)">
                 @for (sector of sectors(); track sector) {
-                    <div class="sector-box" cdkDrag (mousedown)="onSectorSelected(sector)">
+                    <div cdkDrag (mousedown)="onSectorSelected(sector)">
                         <app-list-item [selected]="sector === selectedSector">
                             <span class="block-label">{{ sector.name }}</span>
 

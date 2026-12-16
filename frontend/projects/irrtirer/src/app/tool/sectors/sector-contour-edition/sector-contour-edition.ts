@@ -58,7 +58,7 @@ import { polygonValidator } from './polygon.validator';
             @if (form.vertices().value().length) {
                 <div cdkDropList class="vertices-list" (cdkDropListDropped)="dropVertexBox($event)">
                     @for (vertex of form.vertices().value(); track vertex) {
-                        <div cdkDrag class="vertex-box" (mousedown)="onBoxSelected(vertex)">
+                        <div cdkDrag (mousedown)="onBoxSelected(vertex)">
                             <app-list-item [selected]="vertex === selectedVertex()">
                                 <span class="block-label">{{ getVertexLabel(vertex) }}</span>
                                 <ids-flat-button

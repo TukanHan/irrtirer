@@ -19,24 +19,4 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-
-    .sector-box {
-        cursor: move;
-
-        &.cdk-drag-placeholder {
-            opacity: 0;
-        }
-    }
-
-    &.cdk-drop-list-dragging .cdk-drag {
-        transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
-    }
-}
-
-.cdk-drag-preview {
-    cursor: grab;
-}
-
-.cdk-drag-animating {
-    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
 }
