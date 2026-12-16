@@ -17,12 +17,25 @@ import { SectorSchema } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { nonUniqueValueValidator } from '../../../core/validators/unique-value.validator';
+import { ListItem } from '../../../shared/list-item/list-item';
 import { SectorsEventBus } from '../sectors-event-bus';
 import { polygonValidator } from './polygon.validator';
 
 @Component({
     selector: 'app-sector-contour-edition',
-    imports: [IdsFramedButton, IdsFlatButton, CdkDropList, CdkDrag, IdsTextInput, IdsError, IdsIcon, IdsColorInput, TranslatePipe, FormField],
+    imports: [
+        IdsFramedButton,
+        IdsFlatButton,
+        CdkDropList,
+        CdkDrag,
+        IdsTextInput,
+        IdsError,
+        IdsIcon,
+        IdsColorInput,
+        TranslatePipe,
+        FormField,
+        ListItem,
+    ],
     template: `
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
@@ -46,7 +59,7 @@ import { polygonValidator } from './polygon.validator';
                 <div cdkDropList class="vertices-list" (cdkDropListDropped)="dropVertexBox($event)">
                     @for (vertex of form.vertices().value(); track vertex) {
                         <div cdkDrag class="vertex-box" (mousedown)="onBoxSelected(vertex)">
-                            <div class="list-item-box" [class.selected]="vertex === selectedVertex()">
+                            <app-list-item [selected]="vertex === selectedVertex()">
                                 <span class="block-label">{{ getVertexLabel(vertex) }}</span>
                                 <ids-flat-button
                                     class="vertex-remove button-size-8 button-content-fg-muted"
@@ -56,7 +69,7 @@ import { polygonValidator } from './polygon.validator';
                                 >
                                     <ids-icon class="icon-weight-400" name="close" />
                                 </ids-flat-button>
-                            </div>
+                            </app-list-item>
                         </div>
                     }
                 </div>

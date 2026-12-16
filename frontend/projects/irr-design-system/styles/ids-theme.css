@@ -76,6 +76,7 @@
     --ids-press-transform: scale(var(--ids-press-scale));
     --ids-press-scale-indicator: 0.85;
     --ids-opacity-disabled: 0.45;
+    --ids-opacity-floating: 0.85;
     --ids-opacity-light-line-rest: 0.4;
 
     --ids-color-focus: var(--ids-color-accent);

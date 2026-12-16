@@ -13,11 +13,24 @@ import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-
 import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
+import { ListItem } from '../../../shared/list-item/list-item';
 import { SectorsEventBus } from '../sectors-event-bus';
 
 @Component({
     selector: 'app-sectors-contours-list',
-    imports: [IdsFramedButton, IdsMenuTrigger, IdsMenu, IdsMenuItem, IdsMenuSeparator, CdkDropList, CdkDrag, TranslatePipe, IdsFlatButton, IdsIcon],
+    imports: [
+        IdsFramedButton,
+        IdsMenuTrigger,
+        IdsMenu,
+        IdsMenuItem,
+        IdsMenuSeparator,
+        CdkDropList,
+        CdkDrag,
+        TranslatePipe,
+        IdsFlatButton,
+        IdsIcon,
+        ListItem,
+    ],
     template: `
         <div class="actions">
             <ids-framed-button variant="accent" (clicked)="navigateToNewSectorPanel()">
@@ -29,7 +42,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
             <div cdkDropList class="sectors-list" (cdkDropListDropped)="dropSectorBox($event)">
                 @for (sector of sectors(); track sector) {
                     <div class="sector-box" cdkDrag (mousedown)="onSectorSelected(sector)">
-                        <div class="list-item-box" [class.selected]="sector === selectedSector">
+                        <app-list-item [selected]="sector === selectedSector">
                             <span class="block-label">{{ sector.name }}</span>
 
                             <ids-flat-button
@@ -56,7 +69,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
                                     {{ 'tool.sectors.contourList.removeSector' | translate }}
                                 </ids-menu-item>
                             </ids-menu>
-                        </div>
+                        </app-list-item>
                     </div>
                 }
             </div>

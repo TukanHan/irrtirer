@@ -12,7 +12,6 @@
     --color-surface: light-dark(var(--ids-palette-gray-96), var(--ids-palette-slate-24));
     --color-surface-inverse: light-dark(var(--ids-palette-gray-20), var(--ids-palette-gray-92));
     --color-surface-item: var(--ids-color-surface-field);
-    --color-surface-item-selected: light-dark(var(--ids-palette-gray-90), var(--ids-palette-slate-36));
 
     --color-bar: light-dark(var(--ids-palette-gray-99), var(--ids-palette-gray-28));
     --color-line-bar: oklch(from var(--color-bar) calc(l - 0.025) c h);
@@ -34,4 +33,5 @@
 
 .force {
     @apply bg-floating-bar border-floating-bar-line;
+    @apply bg-surface-item;
 }

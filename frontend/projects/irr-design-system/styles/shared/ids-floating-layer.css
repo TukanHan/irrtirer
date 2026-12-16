@@ -11,9 +11,10 @@
     padding: var(--ids-floating-layer-padding, unset);
     min-inline-size: min(var(--ids-floating-layer-min-inline-size, 0rem), calc(100vw - 2 * var(--ids-space-sm)));
     max-inline-size: min(var(--ids-floating-layer-max-inline-size, 100vw), calc(100vw - 2 * var(--ids-space-sm)));
-    border: var(--ids-border-width) solid oklch(from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * 0.025) c h / 90%);
+    border: var(--ids-border-width) solid
+        oklch(from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * 0.025) c h / var(--ids-opacity-floating));
     border-radius: var(--ids-radius-md);
-    background-color: oklch(from var(--ids-floating-layer-fill-color) l c h / 90%);
+    background-color: oklch(from var(--ids-floating-layer-fill-color) l c h / var(--ids-opacity-floating));
     background-clip: padding-box;
     backdrop-filter: blur(16px) saturate(1.5);
     box-shadow: var(--ids-shadow-floating);

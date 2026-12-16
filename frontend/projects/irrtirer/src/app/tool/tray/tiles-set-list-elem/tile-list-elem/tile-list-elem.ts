@@ -5,26 +5,33 @@ import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuItem, IdsMenuTrigger } from 'irr-design-system/menu';
 import { TileModel } from '../../../../core/models/mosaic-project.model';
+import { ListItem } from '../../../../shared/list-item/list-item';
 
 @Component({
     selector: 'app-tile-list-elem',
-    imports: [IdsFlatButton, IdsMenu, IdsMenuItem, IdsMenuTrigger, TranslatePipe, IdsIcon],
+    imports: [IdsFlatButton, IdsMenu, IdsMenuItem, IdsMenuTrigger, TranslatePipe, IdsIcon, ListItem],
     template: `
-        <span class="block-label-sm"> {{ tile().id }} </span>
-        <div class="flex -m-1.5">
-            <ids-flat-button class="button-size-8 button-content-fg-muted" [ariaLabel]="'common.moreActions' | translate" [idsMenuTriggerFor]="menu">
-                <ids-icon class="icon-weight-400" name="more_vert" />
-            </ids-flat-button>
+        <app-list-item class="gap-3">
+            <span class="block-label-sm"> {{ tile().id }} </span>
+            <div class="flex -m-1.5">
+                <ids-flat-button
+                    class="button-size-8 button-content-fg-muted"
+                    [ariaLabel]="'common.moreActions' | translate"
+                    [idsMenuTriggerFor]="menu"
+                >
+                    <ids-icon class="icon-weight-400" name="more_vert" />
+                </ids-flat-button>
 
-            <ids-menu #menu>
-                <ids-menu-item (clicked)="navigateToTileDetails()">
-                    <ids-icon name="page_info" />
-                    {{ 'common.details' | translate }}
-                </ids-menu-item>
-            </ids-menu>
-        </div>
+                <ids-menu #menu>
+                    <ids-menu-item (clicked)="navigateToTileDetails()">
+                        <ids-icon name="page_info" />
+                        {{ 'common.details' | translate }}
+                    </ids-menu-item>
+                </ids-menu>
+            </div>
+        </app-list-item>
     `,
-    host: { class: 'list-item-box gap-3' },
+    host: { class: 'block' },
 })
 export class TileListElem {
     public readonly tile = input.required<TileModel>();

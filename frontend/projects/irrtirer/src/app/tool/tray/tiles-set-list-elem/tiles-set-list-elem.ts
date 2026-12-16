@@ -13,6 +13,7 @@ import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
 import { ExpandablePanel } from '../../../shared/expandable-panel/expandable-panel';
+import { ListItem } from '../../../shared/list-item/list-item';
 import { ScrollableList } from '../../../shared/scrollable-list/scrollable-list';
 import { TileListElem } from './tile-list-elem/tile-list-elem';
 
@@ -29,10 +30,11 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
         TranslatePipe,
         ScrollableList,
         IdsIcon,
+        ListItem,
     ],
     template: `
         @let tilesSetValue = tilesSet();
-        <div class="list-elem list-item-box">
+        <app-list-item class="list-elem">
             <span class="block-label">{{ tilesSetValue.name }}</span>
             <div class="flex -m-1.5">
                 <ids-flat-button
@@ -64,7 +66,7 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
                     </ids-menu-item>
                 </ids-menu>
             </div>
-        </div>
+        </app-list-item>
         <app-expandable-panel [isOpen]="isOpen()">
             <app-scrollable-list class="mt-1.5" [items]="tilesSetValue.tiles">
                 <ng-template #element let-tile>

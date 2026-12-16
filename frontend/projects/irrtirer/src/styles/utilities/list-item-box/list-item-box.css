@@ -1,7 +1,0 @@
-@utility list-item-box {
-    @apply flex flex-row items-center justify-between rounded-sm bg-surface-item px-4 py-2.5;
-
-    &.selected {
-        @apply bg-surface-item-selected;
-    }
-}

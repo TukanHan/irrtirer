@@ -5,14 +5,15 @@ import { Observable } from 'rxjs';
 import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-panel';
+import { ListItem } from '../../../../shared/list-item/list-item';
 import { ScrollableList } from '../../../../shared/scrollable-list/scrollable-list';
 import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generation.interface';
 
 @Component({
     selector: 'app-sector-list-elem',
-    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, ScrollableList],
+    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, ScrollableList, ListItem],
     template: `
-        <div class="parent-elem list-item-box">
+        <app-list-item class="parent-elem">
             <span class="block-label">{{ sector().schema.name }}</span>
             <div class="sector-actions">
                 <ids-flat-button
@@ -30,15 +31,15 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
                     <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
                 </ids-flat-button>
             </div>
-        </div>
+        </app-list-item>
         <app-expandable-panel class="panel" [isOpen]="isOpen()">
             @let items = items$() | async;
             @if (items && items.length) {
                 <app-scrollable-list [items]="items">
                     <ng-template #element let-tile>
-                        <div class="list-item-box">
+                        <app-list-item>
                             <span class="block-label-sm"> {{ tile.tileTransform.tileId }} </span>
-                        </div>
+                        </app-list-item>
                     </ng-template>
                 </app-scrollable-list>
             } @else {
