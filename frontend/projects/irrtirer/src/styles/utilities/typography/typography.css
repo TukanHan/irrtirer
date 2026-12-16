@@ -12,3 +12,11 @@
 @utility block-label-sm {
     @apply text-xs font-sans text-fg truncate;
 }
+
+@utility caption {
+    @apply text-xs text-fg-muted;
+}
+
+@utility caption-strong {
+    @apply text-xs font-medium text-fg-strong;
+}

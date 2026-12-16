@@ -2,7 +2,7 @@ import { Meta, StoryObj } from '@storybook/angular';
 
 interface TypographyStoryProps {
     phrase: string;
-    typography: 'heading-hero' | 'block-label' | 'block-label-sm';
+    typography: 'heading-hero' | 'block-label' | 'block-label-sm' | 'caption' | 'caption-strong';
 }
 
 const meta: Meta<TypographyStoryProps> = {
@@ -17,7 +17,7 @@ const meta: Meta<TypographyStoryProps> = {
         },
         typography: {
             control: 'radio',
-            options: ['heading-hero', 'block-label', 'block-label-sm'],
+            options: ['heading-hero', 'block-label', 'block-label-sm', 'caption', 'caption-strong'],
             description: 'Typography class applied to the text.',
             table: {
                 category: 'Class',
@@ -60,6 +60,20 @@ export const BlockLabel: StoryObj = {
 export const BlockLabelSm: StoryObj = {
     render: () => ({
         template: `<span class="block-label-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
+export const Caption: StoryObj = {
+    render: () => ({
+        template: `<span class="caption">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
+export const CaptionStrong: StoryObj = {
+    render: () => ({
+        template: `<span class="caption-strong">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
     }),
     parameters: { controls: { disable: true } },
 };
