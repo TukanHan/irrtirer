@@ -1,0 +1,1 @@
+export { lorem } from './lorem';
