@@ -13,6 +13,7 @@ Every component belongs to one archetype and takes its recipe; it gets no look o
 | Value control  | checkbox, radio, switch, slider                      | Small indicator next to its label; the checked or filled part takes the accent fill.                                                                                                                                                                        |
 | Item in group  | nav items, menu items, options, tabs, list rows      | No border. In a group with a current or selected state, the others rest muted and the group indicator marks the current one; without such a state (menu), items rest at full text color.                                                                    |
 | Floating layer | menu, tooltip, hover card, dialog, snackbar          | Glass and a clear shadow; emerges from its trigger (snackbar: from its screen edge).                                                                                                                                                                        |
+| Display        | progress bar                                         | Passive, no interaction states. A neutral track; the accent line with bloom shows the value.                                                                                                                                                                |
 | Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                                                                                                          |
 
 **Check (review):** each component takes its archetype's recipe, included or through a composed component (`styles/shared-recipes`); no component-specific colors, borders or effects beyond the recipe's knobs.
@@ -114,7 +115,7 @@ A glow is light, not a shadow: it takes its element's tone, spreads evenly witho
 - What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
 - The group indicator moves only when the user switches items, not on first render or layout change.
 - A floating layer with an origin (trigger, screen edge) unrolls from it and leaves the same way, without scaling; one without an origin (modal dialog) grows from the center.
-- Looping motion (pulse, rotation, shimmer) is reserved for extraordinary and loading states.
+- Looping motion (pulse, rotation, shimmer) is reserved for extraordinary and loading states and eases in and out.
 
 **Check (review):** grep `transition` and `animation` for easings and durations outside motion tokens and for `infinite`; review transitions in Storybook.
 

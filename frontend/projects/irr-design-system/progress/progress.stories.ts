@@ -15,7 +15,7 @@ const meta: Meta<ProgressStoryArgs> = {
             control: 'boolean',
             table: { category: 'playground' },
         },
-        value: { control: { type: 'range', min: 0, max: 100, step: 1 }, if: { arg: 'indeterminate', truthy: false } },
+        value: { control: { type: 'range', min: 0, max: 1, step: 0.01 }, if: { arg: 'indeterminate', truthy: false } },
         ...cssPropertyArgTypes({
             '--ids-progress-height': {
                 description: 'Thickness of the bar.',
@@ -32,7 +32,7 @@ type Story = StoryObj<ProgressStoryArgs>;
 export const Default: Story = {
     args: {
         indeterminate: false,
-        value: 40,
+        value: 0.4,
         ariaLabel: 'Lorem ipsum',
         '--ids-progress-height': '',
     },

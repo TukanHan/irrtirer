@@ -1,7 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
-const MIN_PERCENT = 0;
-const MAX_PERCENT = 100;
+const MIN_RATIO = 0;
+const MAX_RATIO = 1;
+const PERCENT_SCALE = 100;
 
 /**
  * Progress bar for a task that is running, with a known or an unknown length.
@@ -12,15 +13,15 @@ const MAX_PERCENT = 100;
     host: {
         role: 'progressbar',
         '[attr.aria-label]': 'ariaLabel()',
-        '[attr.aria-valuenow]': 'percent()',
-        '[attr.aria-valuemin]': 'percent() === null ? null : ' + MIN_PERCENT,
-        '[attr.aria-valuemax]': 'percent() === null ? null : ' + MAX_PERCENT,
+        '[attr.aria-valuenow]': 'valueNow()',
+        '[attr.aria-valuemin]': 'valueNow() === null ? null : 0',
+        '[attr.aria-valuemax]': 'valueNow() === null ? null : ' + PERCENT_SCALE,
     },
     template: `<div class="ids-progress-bar" [style.width.%]="percent()"></div>`,
     styleUrl: './progress.css',
 })
 export class IdsProgress {
-    /** How much of the task is done, from `0` to `100`. Without a value (or with `null`) the bar shows a task of unknown length. */
+    /** How much of the task is done, from `0` to `1`. Without a value (or with `null`) the bar shows a task of unknown length. */
     public readonly value = input<number | null | undefined>();
 
     /** Accessible name of the progress bar. */
@@ -28,6 +29,14 @@ export class IdsProgress {
 
     protected readonly percent = computed(() => {
         const value = this.value();
-        return value === undefined || value === null || Number.isNaN(value) ? null : Math.min(Math.max(value, MIN_PERCENT), MAX_PERCENT);
+        if (value === undefined || value === null || Number.isNaN(value)) {
+            return null;
+        }
+        return Math.min(Math.max(value, MIN_RATIO), MAX_RATIO) * PERCENT_SCALE;
+    });
+
+    protected readonly valueNow = computed(() => {
+        const percent = this.percent();
+        return percent === null ? null : Math.round(percent);
     });
 }
