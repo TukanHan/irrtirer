@@ -176,8 +176,12 @@
                 "showTiles": "Pokaż kafelki",
                 "hideTiles": "Ukryj kafelki"
             },
+            "progress": {
+                "generating": "Generowanie mozaiki…",
+                "meshGeneration": "Generowanie siatki sektorów…",
+                "sector": "Sektor {{current}} z {{total}}"
+            },
             "message": {
-                "sectorsMeshGeneration": "Generowanie siatki sektorów",
                 "errorOnSectorsMeshGeneration": "Wystąpił błąd na etapie generowania siatki sektorów.",
                 "errorOnServerConnection": "Wystąpił błąd na etapie połączenia z serwerem.",
                 "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania.",

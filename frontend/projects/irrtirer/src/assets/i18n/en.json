@@ -176,8 +176,12 @@
                 "showTiles": "Show tiles",
                 "hideTiles": "Hide tiles"
             },
+            "progress": {
+                "generating": "Generating mosaic…",
+                "meshGeneration": "Generating sector mesh…",
+                "sector": "Sector {{current}} of {{total}}"
+            },
             "message": {
-                "sectorsMeshGeneration": "Generating sector mesh",
                 "errorOnSectorsMeshGeneration": "There was an error on generating sector mesh.",
                 "errorOnServerConnection": "There was an error on connecting to server.",
                 "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic.",

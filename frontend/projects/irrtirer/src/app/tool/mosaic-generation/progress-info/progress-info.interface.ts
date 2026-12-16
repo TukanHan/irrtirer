@@ -1,16 +1,13 @@
-export interface ProgressInfoState extends BaseInfoState {
+export interface GenerationProgress {
     type: 'progress';
-    sector: string;
-    percent: number;
+    sectorName: string;
+    sectorNumber: number;
+    sectorCount: number;
+    fraction: number;
 }
 
-export interface InitInfoState extends BaseInfoState {
+export interface MeshGenerationProgress {
     type: 'init';
-    message: string;
 }
 
-interface BaseInfoState {
-    type: 'progress' | 'init';
-}
-
-export type InfoState = ProgressInfoState | InitInfoState;
+export type InfoState = GenerationProgress | MeshGenerationProgress;

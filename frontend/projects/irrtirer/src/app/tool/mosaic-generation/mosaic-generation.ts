@@ -30,14 +30,14 @@ import { InfoState } from './progress-info/progress-info.interface';
     imports: [MosaicHierarchy, ProgressInfo],
     providers: [MosaicGenerationState],
     template: `
-        <app-mosaic-hierarchy />
-
         @let progress = progressState();
         @if (progress) {
-            <app-progress-info class="absolute right-[270px] bottom-[30px]" [infoState]="progress" />
+            <app-progress-info [infoState]="progress" />
         }
+
+        <app-mosaic-hierarchy />
     `,
-    host: { class: 'block' },
+    host: { class: 'flex flex-col gap-3' },
 })
 export class MosaicGeneration implements OnInit, ToolView {
     private readonly canvasToolkit = inject(CanvasToolkit);
@@ -132,7 +132,7 @@ export class MosaicGeneration implements OnInit, ToolView {
 
                 this.availableTiles = this.getAvailableTiles();
 
-                this.progressState.set({ type: 'init', message: this.translate.instant('tool.generation.message.sectorsMeshGeneration') });
+                this.progressState.set({ type: 'init' });
 
                 this.generationHub
                     .initMosaicTriangulation(initMosaicGenerationRequest)
@@ -153,14 +153,8 @@ export class MosaicGeneration implements OnInit, ToolView {
                 sectionTileObjects.push({ tileObject, tileTransform });
             }
 
-            const sectorInfo = this.generationState.getSectorById(sectionGenerationResult.sectorId);
             this.generationState.addSectionTilesObjects(sectionGenerationResult.sectorId, sectionTileObjects);
-
-            this.progressState.set({
-                type: 'progress',
-                sector: sectorInfo.schema.name,
-                percent: Math.floor((sectorInfo.sections.length / sectorInfo.countOfSections) * 100),
-            });
+            this.progressState.set(this.generationState.getGenerationProgress(sectionGenerationResult.sectorId));
 
             this.activeCanvas.redraw();
         });
