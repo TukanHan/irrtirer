@@ -3,6 +3,10 @@ import { Component, computed, contentChild, input, signal, TemplateRef } from '@
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 
+/**
+ * Renders a long list one page at a time, with buttons to the previous and next page, so that only one page is in the DOM.
+ * Each item is rendered with the projected `<ng-template #element let-item>`.
+ */
 @Component({
     selector: 'app-paged-list',
     imports: [NgTemplateOutlet, IdsFlatButton, TranslatePipe],
@@ -10,7 +14,7 @@ import { IdsFlatButton } from 'irr-design-system/action';
         @if (hasPreviousPage()) {
             @let previousPages = previousPageNumbers();
             <ids-flat-button
-                class="page-button button-size-9 [--ids-flat-button-fill:var(--color-surface-item)] [--ids-flat-button-radius:var(--ids-radius-sm)]"
+                class="button-size-9 [--ids-flat-button-fill:var(--color-surface-item)] [--ids-flat-button-radius:var(--ids-radius-sm)]"
                 (clicked)="goToPreviousPage()"
             >
                 {{ 'common.previousElements' | translate }} {{ previousPages.from }}-{{ previousPages.to }}
@@ -24,7 +28,7 @@ import { IdsFlatButton } from 'irr-design-system/action';
         @if (hasNextPage()) {
             @let nextPages = nextPageNumbers();
             <ids-flat-button
-                class="page-button button-size-9 [--ids-flat-button-fill:var(--color-surface-item)] [--ids-flat-button-radius:var(--ids-radius-sm)]"
+                class="button-size-9 [--ids-flat-button-fill:var(--color-surface-item)] [--ids-flat-button-radius:var(--ids-radius-sm)]"
                 (clicked)="goToNextPage()"
             >
                 {{ 'common.nextElements' | translate }} {{ nextPages.from }}-{{ nextPages.to }}
@@ -34,10 +38,12 @@ import { IdsFlatButton } from 'irr-design-system/action';
     host: { class: 'flex flex-col gap-1.5' },
 })
 export class PagedList<T> {
-    public readonly template = contentChild.required<TemplateRef<unknown>>('element');
+    protected readonly template = contentChild.required<TemplateRef<unknown>>('element');
 
+    /** Number of items on a page; the buttons show only when there are more items. */
     public readonly pageSize = input<number>(50);
 
+    /** All items, not only those of the current page. */
     public readonly items = input.required<T[]>();
 
     private readonly page = signal<number>(1);

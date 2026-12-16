@@ -1,55 +1,70 @@
-import { Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
 import { PagedList } from './paged-list';
 
-const ITEMS_COUNT = 10;
-
-@Component({
-    template: `
-        <app-paged-list [items]="items" [pageSize]="count">
+async function renderPagedList(itemsCount: number): Promise<void> {
+    const template = `
+        <app-paged-list [items]="items" [pageSize]="2">
             <ng-template #element let-item>
-                <span class="item">{{ item }}</span>
+                <span>{{ item }}</span>
             </ng-template>
         </app-paged-list>
-    `,
-    imports: [PagedList],
-})
-class HostComponent {
-    protected readonly count = ITEMS_COUNT;
-    protected readonly items = Array.from({ length: 120 }, (_, i) => `Item ${i + 1}`);
+    `;
+
+    await render(template, {
+        imports: [PagedList],
+        providers: [provideTranslateService({})],
+        componentProperties: { items: Array.from({ length: itemsCount }, (_, i) => `Item ${i + 1}`) },
+    });
+}
+
+function visibleItems(): (string | null)[] {
+    return screen.queryAllByText(/^Item/).map((item) => item.textContent);
 }
 
 describe('PagedList', () => {
-    let fixture: ComponentFixture<HostComponent>;
+    it('shows the first page with a button to the next one only', async () => {
+        await renderPagedList(5);
 
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [HostComponent],
-            providers: [provideTranslateService({})],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(HostComponent);
-        fixture.detectChanges();
+        expect(visibleItems()).toEqual(['Item 1', 'Item 2']);
+        expect(screen.getAllByRole('button')).toEqual([screen.getByRole('button', { name: 'common.nextElements 3-4' })]);
     });
 
-    it('should render first page of items', () => {
-        const items = fixture.nativeElement.querySelectorAll('.item');
-        expect(items.length).toBe(ITEMS_COUNT);
-        expect(items[0].textContent).toContain('Item 1');
-        expect(items[9].textContent).toContain('Item 10');
+    it('goes to the next page', async () => {
+        const user = userEvent.setup();
+        await renderPagedList(5);
+
+        await user.click(screen.getByRole('button', { name: 'common.nextElements 3-4' }));
+
+        expect(visibleItems()).toEqual(['Item 3', 'Item 4']);
     });
 
-    it('should go to next page and render next items', () => {
-        const buttonNext = fixture.nativeElement.querySelectorAll('.page-button button');
-        expect(buttonNext.length).toBe(1);
-        buttonNext[0].click();
-        fixture.detectChanges();
+    it('goes back to the previous page', async () => {
+        const user = userEvent.setup();
+        await renderPagedList(5);
+        await user.click(screen.getByRole('button', { name: 'common.nextElements 3-4' }));
 
-        const items = fixture.nativeElement.querySelectorAll('.item');
-        expect(items.length).toBe(ITEMS_COUNT);
-        expect(items[0].textContent).toContain('Item 11');
-        expect(items[9].textContent).toContain('Item 20');
+        await user.click(screen.getByRole('button', { name: 'common.previousElements 1-2' }));
+
+        expect(visibleItems()).toEqual(['Item 1', 'Item 2']);
+    });
+
+    it('shows no button to the next page on the last one', async () => {
+        const user = userEvent.setup();
+        await renderPagedList(3);
+
+        await user.click(screen.getByRole('button', { name: 'common.nextElements 3-3' }));
+
+        expect(visibleItems()).toEqual(['Item 3']);
+        expect(screen.queryByRole('button', { name: /common.nextElements/ })).toBeNull();
+    });
+
+    it('shows no buttons when all items fit on one page', async () => {
+        await renderPagedList(2);
+
+        expect(visibleItems()).toEqual(['Item 1', 'Item 2']);
+        expect(screen.queryAllByRole('button')).toEqual([]);
     });
 });
