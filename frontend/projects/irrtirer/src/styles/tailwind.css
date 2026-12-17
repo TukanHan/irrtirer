@@ -14,7 +14,7 @@
     --color-bar: light-dark(var(--ids-palette-gray-99), var(--ids-palette-gray-28));
     --color-line-bar: oklch(from var(--color-bar) calc(l - 0.025) c h);
 
-    --color-panel: light-dark(var(--ids-palette-gray-98), var(--ids-palette-slate-25));
+    --color-panel: light-dark(var(--ids-palette-gray-97), var(--ids-palette-slate-25));
     --color-panel-line: oklch(from var(--color-panel) calc(l + var(--ids-theme-sign) * 0.05) c h);
 
     --color-floating-bar: light-dark(var(--ids-palette-gray-96), var(--ids-palette-slate-25));

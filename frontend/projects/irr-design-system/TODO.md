@@ -30,6 +30,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Components and features
 
 - [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
+- [ ] Consider moving the app's expandable panel to the library
 
 ## Design decisions to make (UX sessions)
 
