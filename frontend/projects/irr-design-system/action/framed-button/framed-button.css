@@ -1,8 +1,8 @@
 :host {
     --ids-action-border-width: var(--ids-border-width);
     --ids-action-fill: var(--ids-color-surface-field);
-    --ids-action-border-shift: 0.1;
-    --ids-action-border-shift-hover: 0.2;
+    --ids-action-border-shift: 0.05;
+    --ids-action-border-shift-hover: 0.1;
     --ids-action-border-color: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-border-shift)) c h);
     --ids-action-border-color-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-border-shift-hover)) c h);
     --ids-action-glow: var(--ids-glow-control);
