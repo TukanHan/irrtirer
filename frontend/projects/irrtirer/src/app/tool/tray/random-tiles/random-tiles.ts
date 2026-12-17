@@ -17,6 +17,7 @@ import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-
 import { selectMosaicConfig, selectMosaicImage, selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
+import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { TileGenerator } from './tile-generator';
 
 const MIN_RADIUS: number = 0.1;
@@ -33,13 +34,17 @@ interface RandomTileSetModel {
 
 @Component({
     selector: 'app-random-tiles',
-    imports: [TranslatePipe, IdsFramedButton, IdsAutocomplete, IdsOption, FormField, IdsNumberInput, IdsError, IdsSuffix],
+    imports: [TranslatePipe, IdsFramedButton, IdsAutocomplete, IdsOption, FormField, IdsNumberInput, IdsError, IdsSuffix, PanelHeader],
     template: `
-        <div class="actions">
-            <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
-            <ids-framed-button class="flex-1" variant="accent" (clicked)="trySaveTileSet()">
-                {{ 'tool.tiles.random.randomTiles' | translate }}
-            </ids-framed-button>
+        <div class="flex flex-col gap-2.5">
+            <app-panel-header [title]="'tool.tiles.random.title' | translate" [description]="'tool.tiles.random.description' | translate" />
+
+            <div class="actions">
+                <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
+                <ids-framed-button class="flex-1" variant="accent" (clicked)="trySaveTileSet()">
+                    {{ 'tool.tiles.random.randomTiles' | translate }}
+                </ids-framed-button>
+            </div>
         </div>
 
         <form class="form">

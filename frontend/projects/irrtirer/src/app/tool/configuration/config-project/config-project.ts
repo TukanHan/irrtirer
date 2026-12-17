@@ -11,6 +11,7 @@ import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
 import { MosaicProjectModel } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectMosaicConfig } from '../../../core/state/mosaic-project/mosaic-project.selectors';
+import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { ConfigurationEventBus } from '../configuration-event-bus';
 
 const MIN_WIDTH: number = 1;
@@ -23,8 +24,10 @@ interface ProjectConfigForm {
 
 @Component({
     selector: 'app-config-project',
-    imports: [TranslatePipe, IdsFramedButton, IdsNumberInput, IdsError, IdsSuffix, FormField],
+    imports: [TranslatePipe, IdsFramedButton, IdsNumberInput, IdsError, IdsSuffix, FormField, PanelHeader],
     template: `
+        <app-panel-header [title]="'tool.config.menu.projectSettings' | translate" [description]="'tool.config.project.description' | translate" />
+
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="navigateToConfiguration()"> {{ 'common.return' | translate }} </ids-framed-button>
             <ids-framed-button

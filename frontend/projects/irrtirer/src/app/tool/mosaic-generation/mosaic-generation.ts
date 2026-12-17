@@ -1,7 +1,7 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { IActiveCanvas, CanvasObject } from 'active-canvas';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
@@ -15,6 +15,7 @@ import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-
 import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { TriangulatedContourObject } from '../../shared/canvas-objects/triangulated-contour-object';
+import { PanelHeader } from '../../shared/panel-header/panel-header';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
@@ -27,9 +28,11 @@ import { InfoState } from './progress-info/progress-info.interface';
 
 @Component({
     selector: 'app-mosaic-generation',
-    imports: [MosaicHierarchy, ProgressInfo],
+    imports: [MosaicHierarchy, PanelHeader, ProgressInfo, TranslatePipe],
     providers: [MosaicGenerationState],
     template: `
+        <app-panel-header [title]="'tool.nav.generation' | translate" [description]="'tool.generation.description' | translate" />
+
         @let progress = progressState();
         @if (progress) {
             <app-progress-info [infoState]="progress" />

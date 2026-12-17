@@ -12,6 +12,7 @@ import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-
 import { selectMosaicConfig } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
+import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { ConfigurationEventBus } from '../configuration-event-bus';
 import { ProjectNameDialog, ProjectNameDialogData } from '../project-name-dialog/project-name-dialog';
 
@@ -19,9 +20,10 @@ const DEFAULT_PROJECT_NAME: string = 'irrtirer_project';
 
 @Component({
     selector: 'app-config-menu',
-    imports: [TranslatePipe, IdsFramedButton],
+    imports: [TranslatePipe, IdsFramedButton, PanelHeader],
     template: `
         @let isMosaicSet = !!mosaicConfig();
+        <app-panel-header [title]="'tool.nav.project' | translate" [description]="'tool.config.menu.description' | translate" />
         @if (isMosaicSet) {
             <ids-framed-button (clicked)="navigateToProjectConfiguration()"> {{ 'tool.config.menu.projectSettings' | translate }} </ids-framed-button>
             <ids-framed-button variant="accent" (clicked)="saveProject()"> {{ 'tool.config.menu.saveProject' | translate }} </ids-framed-button>

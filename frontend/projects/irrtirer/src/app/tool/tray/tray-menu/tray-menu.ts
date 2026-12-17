@@ -5,13 +5,15 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
+import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { TilesSetListElem } from './../tiles-set-list-elem/tiles-set-list-elem';
 
 @Component({
     selector: 'app-tray-menu',
-    imports: [IdsFramedButton, TilesSetListElem, TranslatePipe],
+    imports: [IdsFramedButton, PanelHeader, TilesSetListElem, TranslatePipe],
     template: `
         <div class="flex flex-col gap-2.5">
+            <app-panel-header [title]="'tool.nav.tileTrey' | translate" [description]="'tool.tiles.menu.description' | translate" />
             <ids-framed-button disabled> {{ 'tool.tiles.menu.loadFromFile' | translate }} </ids-framed-button>
             <ids-framed-button disabled> {{ 'tool.tiles.menu.createTile' | translate }} </ids-framed-button>
             <ids-framed-button variant="accent" (clicked)="navigateToRandomTiles()">

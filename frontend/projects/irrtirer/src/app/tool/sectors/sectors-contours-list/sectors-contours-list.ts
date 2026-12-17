@@ -14,6 +14,7 @@ import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
 import { ListItem } from '../../../shared/list-item/list-item';
+import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { SectorsEventBus } from '../sectors-event-bus';
 
 @Component({
@@ -30,9 +31,12 @@ import { SectorsEventBus } from '../sectors-event-bus';
         IdsFlatButton,
         IdsIcon,
         ListItem,
+        PanelHeader,
     ],
     template: `
-        <div class="actions">
+        <div class="actions gap-2.5">
+            <app-panel-header [title]="'tool.nav.sectors' | translate" [description]="'tool.sectors.contourList.description' | translate" />
+
             <ids-framed-button variant="accent" (clicked)="navigateToNewSectorPanel()">
                 {{ 'tool.sectors.contourList.addSector' | translate }}
             </ids-framed-button>

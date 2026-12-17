@@ -18,6 +18,7 @@ import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-
 import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { nonUniqueValueValidator } from '../../../core/validators/unique-value.validator';
 import { ListItem } from '../../../shared/list-item/list-item';
+import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { SectorsEventBus } from '../sectors-event-bus';
 import { polygonValidator } from './polygon.validator';
 
@@ -35,11 +36,19 @@ import { polygonValidator } from './polygon.validator';
         TranslatePipe,
         FormField,
         ListItem,
+        PanelHeader,
     ],
     template: `
-        <div class="flex flex-row gap-2.5">
-            <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
-            <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
+        <div class="flex flex-col gap-2.5">
+            <app-panel-header
+                [title]="'tool.sectors.sectorContour.title' | translate"
+                [description]="'tool.sectors.sectorContour.description' | translate"
+            />
+
+            <div class="flex flex-row gap-2.5">
+                <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
+                <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
+            </div>
         </div>
 
         <div class="info">

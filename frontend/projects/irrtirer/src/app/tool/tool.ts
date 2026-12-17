@@ -22,7 +22,7 @@ import { ViewportSize } from './viewport-size/viewport-size';
     providers: [CanvasToolkit, ProjectArchive],
     template: `
         <ids-side-nav>
-            <ids-side-nav-item link="config" icon="flowsheet" [label]="translate.instant('tool.nav.projectSettings')" />
+            <ids-side-nav-item link="config" icon="flowsheet" [label]="translate.instant('tool.nav.project')" />
             <ids-side-nav-item
                 link="tray"
                 icon="dashboard"
@@ -54,7 +54,7 @@ import { ViewportSize } from './viewport-size/viewport-size';
                     }
                     <app-viewport-size class="absolute bottom-5 left-5" [size]="viewportSize()" />
                 </div>
-                <div class="w-[250px] shrink-0 overflow-x-hidden overflow-y-auto border-l border-panel-line bg-panel px-2.5 py-5">
+                <div class="w-[250px] shrink-0 overflow-x-hidden overflow-y-auto border-l border-panel-line bg-panel px-3 py-5">
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
                 </div>
             </div>
