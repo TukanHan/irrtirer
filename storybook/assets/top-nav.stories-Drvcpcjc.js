@@ -1,0 +1,25 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{Jt as t,P as n,R as r,S as i,Tn as a,V as o,c as s,f as c,fr as l,g as u,h as d,i as f,l as p,mn as m,or as h,ut as g,wn as _}from"./core-ghoMrQs2.js";import{i as v,t as y}from"./rxjs-interop-BUL_Xd_v.js";import{a as b,c as x,i as S,l as C,o as w,r as T,s as E}from"./_router_module-chunk-tQih83eJ.js";import{a as D,b as O,n as k,r as A,t as j,x as M}from"./dist-DBxFy0XI.js";import{n as N,t as P}from"./elem-builder-C1NrXFOM.js";import{n as F,t as I}from"./flat-link-CPmw7qXz.js";var L;function init_top_nav(){return(init_top_nav=e((()=>{L=`:host{display:block}:host .ids-top-nav{align-items:center;display:flex;position:relative}:host .ids-top-nav-indicator{bottom:0;left:var(--ids-top-nav-indicator-x,0px);width:var(--ids-top-nav-indicator-width,0px);height:var(--ids-light-line-width);border-radius:var(--ids-light-line-width);background-color:var(--ids-color-indicator);filter:var(--ids-bloom-indicator);opacity:0;pointer-events:none;transition-property:left,width,opacity;transition-duration:var(--ids-duration-base);transition-timing-function:var(--ids-easing-standard), var(--ids-easing-standard), var(--ids-easing-fade);position:absolute}:host .ids-top-nav:has([aria-current]:not([aria-disabled=true])) .ids-top-nav-indicator{opacity:1}@media (prefers-reduced-motion:reduce){:host .ids-top-nav-indicator{transition-property:opacity}}`})))()}var R;function init_top_nav$1(){return(init_top_nav$1=e((()=>{l(),init_top_nav(),d(),F(),R=class IdsTopNav{ariaLabel=u(``);nav=i.required(`nav`);indicator=i.required(`indicator`);links=c(I,{read:r});destroyRef=m(t);hasCurrent=!1;constructor(){this.trackLayout(),g(()=>this.trackCurrentLink())}trackLayout(){let e=new ResizeObserver(()=>this.placeIndicator(!1));this.destroyRef.onDestroy(()=>e.disconnect()),p(()=>{e.disconnect(),e.observe(this.nav().nativeElement),this.links().forEach(t=>e.observe(t.nativeElement))})}trackCurrentLink(){let e=new MutationObserver(()=>this.placeIndicator(!0));e.observe(this.nav().nativeElement,{subtree:!0,attributeFilter:[`aria-current`]}),this.destroyRef.onDestroy(()=>e.disconnect())}placeIndicator(e){let t=this.nav().nativeElement,n=this.indicator().nativeElement,r=t.querySelector(`[aria-current]`),i=e&&this.hasCurrent;if(this.hasCurrent=!!r,!r)return;let a=t.getBoundingClientRect(),o=r.getBoundingClientRect();i||(n.style.transitionProperty=`opacity`),n.style.setProperty(`--ids-top-nav-indicator-x`,`${o.left-a.left}px`),n.style.setProperty(`--ids-top-nav-indicator-width`,`${o.width}px`),i||(n.offsetWidth,n.style.transitionProperty=``)}static ctorParameters=()=>[];static propDecorators={ariaLabel:[{type:o,args:[{isSignal:!0,alias:`ariaLabel`,required:!1}]}],nav:[{type:s,args:[`nav`,{isSignal:!0}]}],indicator:[{type:s,args:[`indicator`,{isSignal:!0}]}],links:[{type:f,args:[I,{read:r,isSignal:!0}]}]}},R=h([n({selector:`ids-top-nav`,template:`
+        <nav #nav class="ids-top-nav" [attr.aria-label]="ariaLabel() || null">
+            <ng-content />
+            <span #indicator class="ids-top-nav-indicator" aria-hidden="true"></span>
+        </nav>
+    `,styles:[L]})],R)})))()}var z,B,V,H;function init_top_nav_stories(){return(init_top_nav_stories=e((()=>{l(),d(),y(),C(),T(),j(),M(),_(),F(),N(),init_top_nav$1(),z=class TopNavDestinationStory{router=m(E);currentUrl=v(this.router.events.pipe(O(e=>e instanceof w),a(e=>e.urlAfterRedirects)),{initialValue:this.router.url})},z=h([n({template:`<code>{{ currentUrl() }}</code>`})],z),B={title:`Design System/Top Nav`,component:R,subcomponents:{IdsFlatLink:I},tags:[`autodocs`],decorators:[k({providers:[S([{path:`**`,component:z}],b())]}),D({imports:[I,z,x]}),A(e=>`
+                ${e}
+                <br />
+                <router-outlet />
+            `)],parameters:{docs:{source:{excludeDecorators:!0}}}},V={args:{ariaLabel:`Lorem ipsum`},render:e=>({props:e,template:P(`ids-top-nav`).withInput(`ariaLabel`,e.ariaLabel,``).withContent(P(`ids-flat-link`).withInput(`link`,`/`).withContent(`Aldoria`),P(`ids-flat-link`).withInput(`link`,`/velmora`).withContent(`Velmora`),P(`ids-flat-link`).withInput(`link`,`/kharzun`).withContent(`Kharzun`)).build()})},H=[`Default`],V.parameters={...V.parameters,docs:{...V.parameters?.docs,source:{originalSource:`{
+    args: {
+        ariaLabel: 'Lorem ipsum',
+    },
+    render: (args) => ({
+        props: args,
+        template: elem('ids-top-nav')
+            .withInput('ariaLabel', args.ariaLabel, '')
+            .withContent(
+                elem('ids-flat-link').withInput('link', '/').withContent('Aldoria'),
+                elem('ids-flat-link').withInput('link', '/velmora').withContent('Velmora'),
+                elem('ids-flat-link').withInput('link', '/kharzun').withContent('Kharzun'),
+            )
+            .build(),
+    }),
+}`,...V.parameters?.docs?.source}}}})))()}init_top_nav_stories();export{V as Default,H as __namedExportsOrder,B as default};
