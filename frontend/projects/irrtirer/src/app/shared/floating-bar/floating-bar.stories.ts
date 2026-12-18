@@ -13,13 +13,10 @@ type FloatingBarStoryArgs = FloatingBar & {
 const ICON_NAMES = ['zoom_in', 'zoom_out', 'crop'];
 
 const meta: Meta<FloatingBarStoryArgs> = {
-    title: 'Komponenty/Floating Bar',
+    title: 'Irrtirer/Components/Floating Bar',
     component: FloatingBar,
     tags: ['autodocs'],
-    decorators: [
-        moduleMetadata({ imports: [IdsFlatButton, IdsIcon] }),
-        componentWrapperDecorator((story) => `<div class="p-6">${story}</div>`),
-    ],
+    decorators: [moduleMetadata({ imports: [IdsFlatButton, IdsIcon] }), componentWrapperDecorator((story) => `<div class="p-6">${story}</div>`)],
     parameters: {
         docs: { source: { excludeDecorators: true } },
     },

@@ -10,7 +10,7 @@ type ExpandablePanelStoryProps = ExpandablePanel & {
 };
 
 const meta: Meta<ExpandablePanelStoryProps> = {
-    title: 'Komponenty/Expandable Panel',
+    title: 'Irrtirer/Components/Expandable Panel',
     component: ExpandablePanel,
     tags: ['autodocs'],
     decorators: [moduleMetadata({ imports: [ListItem] })],

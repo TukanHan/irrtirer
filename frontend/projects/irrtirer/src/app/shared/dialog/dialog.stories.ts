@@ -22,7 +22,7 @@ class DialogHostComponent {
 }
 
 const meta: Meta<DialogData> = {
-    title: 'Komponenty/Dialog',
+    title: 'Irrtirer/Components/Dialog',
     component: Dialog,
     tags: ['autodocs'],
     decorators: [

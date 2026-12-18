@@ -14,7 +14,7 @@ type PagedListStoryArgs = PagedList<string> & {
 };
 
 const meta: Meta<PagedListStoryArgs> = {
-    title: 'Komponenty/Paged List',
+    title: 'Irrtirer/Components/Paged List',
     component: PagedList,
     tags: ['autodocs'],
     decorators: [moduleMetadata({ imports: [ListItem, IdsFlatButton, IdsIcon] })],

@@ -12,7 +12,7 @@ type ListItemStoryArgs = ListItem & {
 };
 
 const meta: Meta<ListItemStoryArgs> = {
-    title: 'Komponenty/List Item',
+    title: 'Irrtirer/Components/List Item',
     component: ListItem,
     tags: ['autodocs'],
     decorators: [moduleMetadata({ imports: [CdkDropList, CdkDrag, IdsFlatButton, IdsIcon] })],

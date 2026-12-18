@@ -3,11 +3,12 @@ import type { StorybookConfig } from '@analogjs/storybook-angular';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
+    // The sidebar follows the order of these globs.
     stories: [
-        '../../irrtirer/src/**/*.mdx',
-        '../../irrtirer/src/**/*.stories.ts',
+        '../src/*.mdx',
         '../../irr-design-system/standard/*.mdx',
         '../../irr-design-system/**/*.stories.ts',
+        '../../irrtirer/src/**/*.stories.ts',
     ],
     storySorts: [(a, b) => (a.title === b.title ? Number(!!b.tags?.includes('pinned')) - Number(!!a.tags?.includes('pinned')) : 0)],
     addons: ['@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-vitest', 'storybook-addon-pseudo-states'],
