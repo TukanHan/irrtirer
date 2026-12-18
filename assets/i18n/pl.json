@@ -49,13 +49,14 @@
     },
     "tool": {
         "nav": {
-            "projectSettings": "Ustawienia projektu",
+            "project": "Projekt",
             "tileTrey": "Zasobnik kafelków",
             "sectors": "Wyznaczenie sektorów",
             "generation": "Układanie mozaiki"
         },
         "config": {
             "menu": {
+                "description": "Zacznij od nowego lub wczytanego projektu. Zapisz go, by wrócić później.",
                 "projectSettings": "Ustawienia projektu",
                 "saveProject": "Zapisz projekt",
                 "loadProject": "Wczytaj projekt",
@@ -71,6 +72,7 @@
                 "loadProjectError": "Wystąpił problem na etapie ładowania danych."
             },
             "project": {
+                "description": "Obraz i szerokość mozaiki ustawiasz raz, przy tworzeniu projektu.",
                 "changeImage": "Zmień obraz",
                 "chooseImage": "Wybierz obraz",
                 "mosaicWidth": "Szerokość mozaiki",
@@ -83,6 +85,7 @@
         },
         "tiles": {
             "menu": {
+                "description": "Kafelki, z których powstanie mozaika. Dodaj własne lub wylosuj.",
                 "removeTilesSet": "Usuń zestaw kafelków",
                 "removeTilesSetQuery": "Czy na pewno chcesz usunąć zestaw kafelków {{name}}?",
                 "noTiles": "Brak kafelków",
@@ -92,6 +95,8 @@
                 "generateAgain": "Edytuj i generuj"
             },
             "random": {
+                "title": "Losowanie kafelków",
+                "description": "Wylosuj zestaw kafelków w kolorach z obrazu. Ustaw promień i ilość.",
                 "randomTiles": "Losuj",
                 "seriesName": "Nazwa serii",
                 "maxRadius": "Maksymalny promień",
@@ -104,6 +109,8 @@
                 "overrideTileSetWarning": "Przegenerowanie edytowanego zbioru kafelków spowoduje utworzenie nowego zbioru i usunięcie starego."
             },
             "details": {
+                "title": "Szczegóły kafelka",
+                "description": "Podgląd właściwości wybranego kafelka.",
                 "tileId": "Id kafelka",
                 "tileColor": "Kolor kafelka",
                 "tileNoExist": "Kafelek nie istnieje"
@@ -111,6 +118,7 @@
         },
         "sectors": {
             "contourList": {
+                "description": "Dodaj sektory – obszary obrazu, które zostaną wypełnione kafelkami.",
                 "addSector": "Dodaj sektor",
                 "noSectors": "Dodaj sektory",
                 "removeSector": "Usuń sektor",
@@ -119,6 +127,8 @@
                 "editContour": "Edytuj kontur"
             },
             "sectorProperty": {
+                "title": "Właściwości sektora",
+                "description": "Sekcje, ograniczenia kafelków i parametry algorytmu tego sektora.",
                 "sectorsSize": "Rozmiary sekcji",
                 "maxArea": "Maks. powierzchnia",
                 "maxAreaHint": "Maksymalna powierzchnia kwadratowa poszczególnych trójkątów będących sekcjami budującymi sektory.",
@@ -159,6 +169,8 @@
                 "minRadiusAboveMax": "Minimalny promień jest większy niż maksymalny"
             },
             "sectorContour": {
+                "title": "Kontur sektora",
+                "description": "Klikaj na obrazie, by dodać wierzchołki. Nazwij sektor i wybierz kolor.",
                 "sectorName": "Nazwa sektora",
                 "sectorNamePlaceholder": "np. Ramka",
                 "addSectorVertices": "Dodaj wierzchołki sektora",
@@ -171,6 +183,7 @@
             }
         },
         "generation": {
+            "description": "Kafelki są układane sektor po sektorze. Możesz je pokazywać i ukrywać.",
             "sectorList": {
                 "noTiles": "Nie ma kafelków",
                 "showTiles": "Pokaż kafelki",

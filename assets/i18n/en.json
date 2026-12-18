@@ -49,13 +49,14 @@
     },
     "tool": {
         "nav": {
-            "projectSettings": "Project settings",
+            "project": "Project",
             "tileTrey": "Tile tray",
             "sectors": "Sector selection",
             "generation": "Mosaic ordering"
         },
         "config": {
             "menu": {
+                "description": "Start with a new or loaded project. Save it to come back later.",
                 "projectSettings": "Project settings",
                 "saveProject": "Save project",
                 "loadProject": "Load project",
@@ -71,6 +72,7 @@
                 "loadProjectError": "There was an issue loading the project data."
             },
             "project": {
+                "description": "The image and mosaic width are set once, when creating the project.",
                 "changeImage": "Change image",
                 "chooseImage": "Choose image",
                 "mosaicWidth": "Mosaic width",
@@ -83,6 +85,7 @@
         },
         "tiles": {
             "menu": {
+                "description": "The tiles your mosaic is built from. Add your own or generate some.",
                 "removeTilesSet": "Remove tiles set",
                 "removeTilesSetQuery": "Are you sure you want to remove the tiles set {{name}}?",
                 "noTiles": "No tiles",
@@ -92,6 +95,8 @@
                 "generateAgain": "Edit and generate"
             },
             "random": {
+                "title": "Tile randomization",
+                "description": "Generate a tile set in colors from the image. Set the radius and count.",
                 "randomTiles": "Randomize",
                 "seriesName": "Series name",
                 "maxRadius": "Maximum radius",
@@ -104,6 +109,8 @@
                 "overrideTileSetWarning": "Regenerating the tile set will result in the deletion of the current set and the creation of a new one."
             },
             "details": {
+                "title": "Tile details",
+                "description": "Preview of the selected tile's properties.",
                 "tileId": "Tile Id",
                 "tileColor": "Tile color",
                 "tileNoExist": "Tile does not exist"
@@ -111,6 +118,7 @@
         },
         "sectors": {
             "contourList": {
+                "description": "Add sectors: the image areas that will be filled with tiles.",
                 "addSector": "Add sector",
                 "noSectors": "Add sectors",
                 "removeSector": "Remove sector",
@@ -119,6 +127,8 @@
                 "editContour": "Edit contour"
             },
             "sectorProperty": {
+                "title": "Sector properties",
+                "description": "Sections, tile limits and algorithm parameters of this sector.",
                 "sectorsSize": "Section size",
                 "maxArea": "Max section area",
                 "maxAreaHint": "Maximum square surface of individual triangles that are sectors building sections.",
@@ -159,6 +169,8 @@
                 "minRadiusAboveMax": "Minimum radius is larger than maximum radius"
             },
             "sectorContour": {
+                "title": "Sector contour",
+                "description": "Click on the image to add vertices. Name the sector and pick a color.",
                 "sectorName": "Sector name",
                 "sectorNamePlaceholder": "e.g. Frame",
                 "addSectorVertices": "Add sector vertices",
@@ -171,6 +183,7 @@
             }
         },
         "generation": {
+            "description": "Tiles are placed sector by sector. You can show or hide them.",
             "sectorList": {
                 "noTiles": "There are no tiles",
                 "showTiles": "Show tiles",
