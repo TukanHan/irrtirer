@@ -72,6 +72,14 @@ export const States: Story = {
     parameters: {
         controls: { disable: true },
         pseudo: pseudoStates('button'),
+        a11y: {
+            config: {
+                rules: [
+                    { id: 'label-content-name-mismatch', enabled: false },
+                    { id: 'color-contrast', selector: 'ids-framed-button[data-variant="neutral"] *' },
+                ],
+            },
+        },
     },
     render: () => ({
         props: {

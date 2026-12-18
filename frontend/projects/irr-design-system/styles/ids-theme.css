@@ -21,10 +21,10 @@
     --ids-palette-slate-26: oklch(0.26 0.01 260);
     --ids-palette-slate-25: oklch(0.25 0.01 260);
     --ids-palette-slate-24: oklch(0.24 0.01 260);
-    --ids-palette-blue-62: oklch(0.62 0.205 260);
-    --ids-palette-blue-57: oklch(0.57 0.18 260);
-    --ids-palette-red-62: oklch(0.62 0.205 27);
-    --ids-palette-red-57: oklch(0.57 0.18 27);
+    --ids-palette-blue-light: oklch(0.6 0.19 260);
+    --ids-palette-blue-dark: oklch(0.62 0.2 260);
+    --ids-palette-red-light: oklch(0.6 0.19 27);
+    --ids-palette-red-dark: oklch(0.62 0.2 27);
 }
 
 /* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
@@ -47,11 +47,11 @@
     --ids-color-border-control: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) - 3%), transparent);
     --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
 
-    --ids-color-accent: light-dark(var(--ids-palette-blue-57), var(--ids-palette-blue-62));
+    --ids-color-accent: light-dark(var(--ids-palette-blue-light), var(--ids-palette-blue-dark));
     --ids-color-accent-text: light-dark(oklch(from var(--ids-color-accent) 0.57 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.25 h));
     --ids-color-accent-fill: light-dark(var(--ids-color-accent), color-mix(in srgb, var(--ids-color-accent) 75%, var(--ids-color-surface-field)));
     --ids-color-on-accent: var(--ids-palette-white);
-    --ids-color-danger: light-dark(var(--ids-palette-red-57), var(--ids-palette-red-62));
+    --ids-color-danger: light-dark(var(--ids-palette-red-light), var(--ids-palette-red-dark));
     --ids-color-danger-text: light-dark(oklch(from var(--ids-color-danger) 0.57 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.25 h));
     --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 70%, var(--ids-color-surface-field)));
 
