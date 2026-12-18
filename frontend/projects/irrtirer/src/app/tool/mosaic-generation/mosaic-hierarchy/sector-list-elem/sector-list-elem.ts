@@ -35,7 +35,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
         <app-expandable-panel class="panel" [isOpen]="isOpen()">
             @let items = items$() | async;
             @if (items && items.length) {
-                <app-paged-list [items]="items">
+                <app-paged-list class="mt-1.5" [items]="items">
                     <ng-template #element let-tile>
                         <app-list-item>
                             <span class="block-label-sm"> {{ tile.tileTransform.tileId }} </span>
@@ -43,7 +43,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
                     </ng-template>
                 </app-paged-list>
             } @else {
-                <span class="empty">{{ 'tool.generation.sectorList.noTiles' | translate }}</span>
+                <span class="empty mt-1.5">{{ 'tool.generation.sectorList.noTiles' | translate }}</span>
             }
         </app-expandable-panel>
     `,

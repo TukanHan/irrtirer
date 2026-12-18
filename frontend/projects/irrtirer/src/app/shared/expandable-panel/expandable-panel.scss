@@ -1,13 +1,21 @@
 :host {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-
-    height: 0;
-    interpolate-size: allow-keywords;
-    transition: height var(--expand-duration, 300ms) ease-out;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--expand-duration, 300ms) ease-out;
 
     &.open {
-        height: auto;
+        grid-template-rows: 1fr;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+    min-height: 0;
+    overflow: hidden;
 }

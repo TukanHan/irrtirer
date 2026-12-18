@@ -43,8 +43,6 @@ export const Default: Story = {
         styles: [
             `
             .panel {
-                display: flex;
-                flex-direction: column;
                 gap: 8px;
             }
         `,

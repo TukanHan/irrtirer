@@ -1,5 +1,5 @@
 @utility chevron {
-    @apply transition-all duration-250 ease-in-out;
+    @apply transition-transform duration-(--ids-duration-base) ease-(--ids-easing-standard) motion-reduce:transition-none;
 
     &.closed {
         @apply rotate-180;

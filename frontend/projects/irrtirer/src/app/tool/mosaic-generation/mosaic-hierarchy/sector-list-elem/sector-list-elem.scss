@@ -4,18 +4,11 @@
     }
 
     .panel {
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
         gap: 6px;
 
         .empty {
             align-self: center;
             color: var(--color-fg-muted);
         }
-    }
-
-    .panel > *:first-child {
-        margin-top: 6px;
     }
 }

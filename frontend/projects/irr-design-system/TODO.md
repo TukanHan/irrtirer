@@ -26,11 +26,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.css`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
 - [ ] `text-input` `States` story: the hover and focus columns look like rest, because `pseudoStates` targets `.ids-text-input-control`, a class the component no longer has
 
-## Open: Components and features
-
-- [ ] Drag blocks: how they tell entity types apart (icon, label, content color)
-- [ ] Consider moving the app's expandable panel to the library
-
 ## Design decisions to make (UX sessions)
 
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line

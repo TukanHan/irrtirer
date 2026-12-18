@@ -1,26 +1,19 @@
-import { inputBinding } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import { describe, expect, it } from 'vitest';
 import { ExpandablePanel } from './expandable-panel';
 
 describe('ExpandablePanel', () => {
-    let component: ExpandablePanel;
-    let fixture: ComponentFixture<ExpandablePanel>;
-
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
+    it.each([
+        { isOpen: true, inert: false },
+        { isOpen: false, inert: true },
+    ])('makes content inert: $inert when isOpen is $isOpen', async ({ isOpen, inert }) => {
+        await render('<app-expandable-panel [isOpen]="isOpen"><button>Lorem</button></app-expandable-panel>', {
             imports: [ExpandablePanel],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(ExpandablePanel, {
-            bindings: [inputBinding('isOpen', () => true)],
+            componentProperties: { isOpen },
         });
 
-        component = fixture.componentInstance;
-        fixture.detectChanges();
-    });
+        const button = screen.getByRole('button', { name: 'Lorem' });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+        expect(button.closest('[inert]') !== null).toBe(inert);
     });
 });
