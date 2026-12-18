@@ -13,12 +13,13 @@ import { selectMosaicProject, selectSectors } from '../core/state/mosaic-project
 import { CanvasAction } from './canvas-actions/canvas-action.interface';
 import { CanvasActions } from './canvas-actions/canvas-actions';
 import { CanvasToolkit } from './canvas-toolkit';
+import { NoiseBackground } from './noise-background/noise-background';
 import { ToolView } from './tool-view.interface';
 import { ViewportSize } from './viewport-size/viewport-size';
 
 @Component({
     selector: 'app-tool',
-    imports: [AsyncPipe, IdsSideNav, IdsSideNavItem, RouterOutlet, CanvasActions, ViewportSize, ActiveCanvas],
+    imports: [AsyncPipe, IdsSideNav, IdsSideNavItem, RouterOutlet, CanvasActions, ViewportSize, ActiveCanvas, NoiseBackground],
     providers: [CanvasToolkit, ProjectArchive],
     template: `
         <ids-side-nav>
@@ -42,12 +43,13 @@ import { ViewportSize } from './viewport-size/viewport-size';
                 [disabled]="mosaicGeneratingLinkDisabled$ | async"
             />
         </ids-side-nav>
-        <div class="flex flex-col w-full">
+        <div class="relative isolate flex flex-col w-full">
+            <app-noise-background />
             <div class="flex flex-row w-full flex-1 overflow-hidden">
                 <div class="relative flex flex-1">
                     <ac-active-canvas
                         #activeCanvas
-                        class="flex flex-1 [--ac-background:var(--color-canvas)] [--ac-grid-color:var(--color-canvas-grid)] after:pointer-events-none after:absolute after:inset-0 after:shadow-canvas-inset"
+                        class="flex flex-1 [--ac-snapshot-background:var(--color-bg-noise-0)] [--ac-grid-color:var(--color-canvas-grid)] after:pointer-events-none after:absolute after:inset-0 after:shadow-canvas-inset"
                     />
                     @if (canvasActions().length) {
                         <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" />

@@ -4,7 +4,7 @@
     initial-value: #3f3f3f;
 }
 
-@property --ac-background {
+@property --ac-snapshot-background {
     syntax: '<color>';
     inherits: true;
     initial-value: transparent;

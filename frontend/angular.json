@@ -32,7 +32,8 @@
                         "inlineStyleLanguage": "scss",
                         "assets": ["projects/irrtirer/src/assets"],
                         "styles": ["projects/irrtirer/src/styles.css"],
-                        "scripts": []
+                        "scripts": [],
+                        "loader": { ".glsl": "text" }
                     },
                     "configurations": {
                         "production": {

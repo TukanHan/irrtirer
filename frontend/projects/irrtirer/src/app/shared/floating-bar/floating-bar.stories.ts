@@ -18,7 +18,7 @@ const meta: Meta<FloatingBarStoryArgs> = {
     tags: ['autodocs'],
     decorators: [
         moduleMetadata({ imports: [IdsFlatButton, IdsIcon] }),
-        componentWrapperDecorator((story) => `<div class="bg-canvas p-6">${story}</div>`),
+        componentWrapperDecorator((story) => `<div class="p-6">${story}</div>`),
     ],
     parameters: {
         docs: { source: { excludeDecorators: true } },

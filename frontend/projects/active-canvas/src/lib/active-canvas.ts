@@ -214,7 +214,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             this.gridObject.gridBaseColor = this.readHostColor('--ac-grid-color');
         }
 
-        ActiveCanvas.drawBackground(canvasContext, viewport.pxSize, this.readHostColor('--ac-background'));
+        canvasContext.clearRect(0, 0, viewport.pxSize.width, viewport.pxSize.height);
         ActiveCanvas.drawObjects(canvasContext, this.canvasObjects, viewport);
 
         this.cd.markForCheck();
@@ -233,7 +233,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         const offscreenCanvas = new OffscreenCanvas(pxSize.width, pxSize.height);
         const canvasContext = offscreenCanvas.getContext('2d')!;
 
-        const backgroundColor = options?.transparentBackground ? 'transparent' : this.readHostColor('--ac-background');
+        const backgroundColor = options?.transparentBackground ? 'transparent' : this.readHostColor('--ac-snapshot-background');
         ActiveCanvas.drawBackground(canvasContext, pxSize, backgroundColor);
         ActiveCanvas.drawObjects(canvasContext, this.canvasObjects, snapshotViewport);
 
