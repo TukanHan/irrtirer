@@ -1,8 +1,7 @@
-/* Default canvas per theme (gray-87 / gray-0, as in manager.ts); a background picked in the toolbar overrides it with !important. */
-[data-theme='dark'] :is(.sb-show-main, .docs-story) {
-    background: #212121;
+[data-theme] {
+    --sb-color-panel: color-mix(in srgb, rgb(from var(--color-panel) r g b / 1) 60%, var(--color-bg-noise-0));
 }
 
-[data-theme='light'] :is(.sb-show-main, .docs-story) {
-    background: #ffffff;
+[data-theme] :is(.sb-show-main, .docs-story) {
+    background: var(--sb-color-panel);
 }
