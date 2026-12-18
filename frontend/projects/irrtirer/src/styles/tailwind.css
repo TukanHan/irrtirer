@@ -25,7 +25,7 @@
         inset 0 2px 4px -2px light-dark(color-mix(in srgb, var(--ids-color-shadow) 6%, transparent), transparent),
         inset 0 0 6px light-dark(color-mix(in srgb, var(--ids-color-shadow) 3%, transparent), transparent),
         inset 0 0 12px
-            light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 70%, var(--ids-palette-white)) 5%, transparent));
+            light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 70%, var(--ids-palette-white)) 3%, transparent));
 
     --text-shadow-heading: 0 0 12px
         light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 25%, var(--ids-palette-white)) 14%, transparent));
