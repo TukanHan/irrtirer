@@ -91,7 +91,7 @@ export const States: Story = {
     decorators: [moduleMetadata({ imports: [StateMatrix] })],
     parameters: {
         controls: { disable: true },
-        pseudo: pseudoStates('.ids-text-input-control'),
+        pseudo: pseudoStates('.ids-field-control'),
     },
     render: () => ({
         props: {
