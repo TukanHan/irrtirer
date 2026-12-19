@@ -21,14 +21,8 @@
     --color-floating-bar: light-dark(var(--ids-palette-gray-light-96), var(--ids-palette-gray-dark-25));
     --color-floating-bar-line: oklch(from var(--color-floating-bar) calc(l + var(--ids-theme-sign) * 0.05) c h);
 
-    --color-divider: light-dark(
-        color-mix(in srgb, var(--ids-color-overlay) 25%, transparent),
-        color-mix(in srgb, var(--ids-color-overlay) 11%, transparent)
-    );
-    --color-divider-strong: light-dark(
-        color-mix(in srgb, var(--ids-color-overlay) 36%, transparent),
-        color-mix(in srgb, var(--ids-color-overlay) 22%, transparent)
-    );
+    --color-divider: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
+    --color-divider-strong: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-50));
 
     --color-canvas-grid: oklch(from var(--color-bg-noise-0) calc(l + var(--ids-theme-sign) * 0.075) c h);
     --shadow-canvas-inset:
