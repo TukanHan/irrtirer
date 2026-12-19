@@ -40,17 +40,17 @@
     --ids-color-text: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-gray-dark-90));
     --ids-color-text-secondary: light-dark(var(--ids-palette-gray-light-45), var(--ids-palette-gray-dark-70));
     --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
+    --ids-color-text-accent: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.25 h));
+    --ids-color-text-danger: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.25 h));
 
     --ids-color-overlay: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
     --ids-color-divider: oklch(from var(--ids-color-overlay) l c h / var(--ids-opacity-divider));
     --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 
     --ids-color-accent: light-dark(var(--ids-palette-blue-light), var(--ids-palette-blue-dark));
-    --ids-color-accent-text: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.25 h));
     --ids-color-accent-fill: light-dark(var(--ids-color-accent), color-mix(in srgb, var(--ids-color-accent) 75%, var(--ids-color-surface-field)));
     --ids-color-on-accent: var(--ids-palette-white);
     --ids-color-danger: light-dark(var(--ids-palette-red-light), var(--ids-palette-red-dark));
-    --ids-color-danger-text: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.25 h));
     --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 70%, var(--ids-color-surface-field)));
 
     --ids-color-indicator: var(--ids-color-accent);
@@ -139,8 +139,8 @@
 }
 
 .ids-floating-layer {
-    --ids-color-accent-text: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.15 h));
-    --ids-color-danger-text: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.73 0.165 h));
+    --ids-color-text-accent: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.15 h));
+    --ids-color-text-danger: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.73 0.165 h));
 }
 
 [data-theme='dark'] {

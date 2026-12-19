@@ -22,11 +22,11 @@
 }
 
 :host([data-variant='accent']) .ids-snackbar-panel-icon {
-    --ids-icon-color: var(--ids-color-accent-text);
+    --ids-icon-color: var(--ids-color-text-accent);
 }
 
 :host([data-variant='danger']) .ids-snackbar-panel-icon {
-    --ids-icon-color: var(--ids-color-danger-text);
+    --ids-icon-color: var(--ids-color-text-danger);
 }
 
 .ids-snackbar-panel-message {
