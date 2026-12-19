@@ -26,7 +26,8 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             <ids-flat-button
                 actions
                 class="button-size-8 button-content-fg-muted"
-                [ariaLabel]="(isOpen() ? 'common.collapse' : 'common.expand') | translate"
+                [ariaLabel]="sector().schema.name"
+                [expanded]="isOpen()"
                 (clicked)="toggleTilesList()"
             >
                 <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />

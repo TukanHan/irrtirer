@@ -12,6 +12,8 @@ The same concept uses the same name and type in every component:
 - `ariaLabel: string` - accessible name only, when the visible content is projected and is not text (e.g. icon only)
 - `variant: 'accent' | 'neutral' | 'danger'`, default `'neutral'`
 - `clicked: MouseEvent` - click output
+- `expanded: boolean | undefined` - `aria-expanded` of a disclosure trigger; `undefined` renders no attribute
+- `pressed: boolean | undefined` - `aria-pressed` of a toggle; `undefined` renders no attribute
 
 **Check (review):** grep `input(`/`output(` for synonyms (`isDisabled`, `text`, `color`, `click`...).
 

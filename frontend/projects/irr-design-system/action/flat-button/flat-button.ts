@@ -15,6 +15,8 @@ import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-desig
             [disabled]="disabled()"
             [type]="type()"
             [attr.aria-label]="ariaLabel() || null"
+            [attr.aria-expanded]="expanded()"
+            [attr.aria-pressed]="pressed()"
             (click)="clicked.emit($event)"
         >
             <ng-content />
@@ -39,6 +41,12 @@ export class IdsFlatButton implements Clickable, NativeControlHost {
 
     /** Accessible name; required when the content is not text (e.g. icon only). */
     public readonly ariaLabel = input<string>('');
+
+    /** Whether the content this button discloses is shown; leave unset when it discloses nothing. */
+    public readonly expanded = input<boolean | undefined>(undefined);
+
+    /** Whether this toggle button is on; leave unset when it is not a toggle. */
+    public readonly pressed = input<boolean | undefined>(undefined);
 
     /** @internal */
     public readonly nativeControl = viewChild.required<ElementRef<HTMLButtonElement>>('control');

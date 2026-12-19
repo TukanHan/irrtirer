@@ -44,6 +44,8 @@ const meta: Meta<IdsFlatButtonStoryArgs> = {
             if: { arg: 'layout', neq: 'Icon' },
             table: { category: 'playground' },
         },
+        expanded: { control: 'boolean' },
+        pressed: { control: 'boolean' },
         clicked: { control: false },
         ...cssPropertyArgTypes({
             '--ids-flat-button-content-color': {
@@ -81,6 +83,8 @@ export const Default: Story = {
         ariaLabel: 'Lorem ipsum',
         disabled: false,
         type: 'button',
+        expanded: undefined,
+        pressed: undefined,
         '--ids-flat-button-content-color': '',
         '--ids-flat-button-fill': '',
         '--ids-flat-button-radius': '',
@@ -96,6 +100,8 @@ export const Default: Story = {
             .withInput('ariaLabel', args.ariaLabel, '')
             .withInput('type', args.type, 'button')
             .withInput('disabled', args.disabled)
+            .when(args.expanded !== undefined, (builder) => builder.withBinding('expanded', String(args.expanded)))
+            .when(args.pressed !== undefined, (builder) => builder.withBinding('pressed', String(args.pressed)))
             .withOutput('clicked')
             .withContent(args.layout !== 'Text' && elem('ids-icon').withAttribute('name', args.iconName), args.layout !== 'Icon' && args.text)
             .build(),

@@ -74,4 +74,30 @@ describe('IdsFlatButton', () => {
 
         expect(screen.getByRole<HTMLButtonElement>('button').type).toBe(type);
     });
+
+    it('sets neither aria-expanded nor aria-pressed by default', async () => {
+        await render('<ids-flat-button>Lorem ipsum</ids-flat-button>', { imports: [IdsFlatButton] });
+        const button = screen.getByRole('button');
+
+        expect(button.hasAttribute('aria-expanded')).toBe(false);
+        expect(button.hasAttribute('aria-pressed')).toBe(false);
+    });
+
+    it.each([true, false])('reflects expanded %s as aria-expanded', async (expanded) => {
+        await render('<ids-flat-button [expanded]="expanded">Lorem ipsum</ids-flat-button>', {
+            imports: [IdsFlatButton],
+            componentProperties: { expanded },
+        });
+
+        expect(screen.getByRole('button').getAttribute('aria-expanded')).toBe(String(expanded));
+    });
+
+    it.each([true, false])('reflects pressed %s as aria-pressed', async (pressed) => {
+        await render('<ids-flat-button [pressed]="pressed">Lorem ipsum</ids-flat-button>', {
+            imports: [IdsFlatButton],
+            componentProperties: { pressed },
+        });
+
+        expect(screen.getByRole('button').getAttribute('aria-pressed')).toBe(String(pressed));
+    });
 });

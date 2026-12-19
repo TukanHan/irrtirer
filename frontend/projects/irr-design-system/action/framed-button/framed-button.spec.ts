@@ -75,6 +75,32 @@ describe('IdsFramedButton', () => {
         expect(screen.getByRole<HTMLButtonElement>('button').type).toBe(type);
     });
 
+    it('sets neither aria-expanded nor aria-pressed by default', async () => {
+        await render('<ids-framed-button>Lorem ipsum</ids-framed-button>', { imports: [IdsFramedButton] });
+        const button = screen.getByRole('button');
+
+        expect(button.hasAttribute('aria-expanded')).toBe(false);
+        expect(button.hasAttribute('aria-pressed')).toBe(false);
+    });
+
+    it.each([true, false])('reflects expanded %s as aria-expanded', async (expanded) => {
+        await render('<ids-framed-button [expanded]="expanded">Lorem ipsum</ids-framed-button>', {
+            imports: [IdsFramedButton],
+            componentProperties: { expanded },
+        });
+
+        expect(screen.getByRole('button').getAttribute('aria-expanded')).toBe(String(expanded));
+    });
+
+    it.each([true, false])('reflects pressed %s as aria-pressed', async (pressed) => {
+        await render('<ids-framed-button [pressed]="pressed">Lorem ipsum</ids-framed-button>', {
+            imports: [IdsFramedButton],
+            componentProperties: { pressed },
+        });
+
+        expect(screen.getByRole('button').getAttribute('aria-pressed')).toBe(String(pressed));
+    });
+
     // Variants are purely visual - the host's data-variant attribute is the only observable effect in the DOM.
     it('defaults to the neutral variant', async () => {
         await render('<ids-framed-button>Lorem ipsum</ids-framed-button>', { imports: [IdsFramedButton] });

@@ -17,6 +17,8 @@ const meta: Meta<IdsFramedButtonArgs> = {
             options: ['block', 'flex'],
             table: { category: 'playground' },
         },
+        expanded: { control: 'boolean' },
+        pressed: { control: 'boolean' },
         clicked: { control: false },
     },
 };
@@ -31,6 +33,8 @@ export const Default: Story = {
         disabled: false,
         variant: 'neutral',
         type: 'button',
+        expanded: undefined,
+        pressed: undefined,
         hostDisplay: 'block',
     },
     render: (args) => {
@@ -39,6 +43,8 @@ export const Default: Story = {
             .withInput('variant', args.variant, 'neutral')
             .withInput('type', args.type, 'button')
             .withInput('disabled', args.disabled)
+            .when(args.expanded !== undefined, (builder) => builder.withBinding('expanded', String(args.expanded)))
+            .when(args.pressed !== undefined, (builder) => builder.withBinding('pressed', String(args.pressed)))
             .withOutput('clicked')
             .withContent(args.text);
         const root = args.hostDisplay === 'flex' ? elem('div').withClass('resizable-container').withContent(button) : button;
