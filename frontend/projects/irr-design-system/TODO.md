@@ -19,6 +19,9 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Tokens
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
+- [ ] Hover and press tint: one way of writing it (`--ids-color-overlay-hover` token, inline `color-mix` with `--ids-overlay-hover`/`-press`, or full `--ids-color-overlay` with `opacity` in `ids-item`)
+- [ ] `--ids-press-scale-indicator`: rename, it scales the checkbox mark and slider thumb and is unrelated to `--ids-color-indicator`
+- [ ] `--ids-color-overlay`, `--ids-overlay-hover`/`-press`, `--ids-color-overlay-hover`: rename to `tint`, `overlay` reads as floating layers
 
 ## Open: Accessibility
 

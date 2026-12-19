@@ -45,7 +45,7 @@ const meta: Meta<SliderStoryArgs> = {
             '--ids-slider-thumb-color': {
                 description: 'Color of the thumb.',
                 syntax: '<color>',
-                defaultValue: 'var(--ids-color-on-accent)',
+                defaultValue: 'var(--ids-color-on-fill)',
             },
             '--ids-slider-track-height': {
                 description: 'Thickness of the track.',

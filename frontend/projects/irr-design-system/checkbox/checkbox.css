@@ -94,7 +94,7 @@
         width: 100%;
         height: 100%;
         fill: none;
-        stroke: var(--ids-color-on-accent);
+        stroke: var(--ids-color-on-fill);
         stroke-width: 2;
         stroke-linecap: round;
         stroke-linejoin: round;

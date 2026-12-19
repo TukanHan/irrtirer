@@ -10,7 +10,7 @@
     --ids-slider-thumb-size: 1rem;
     --ids-slider-thumb-border-shift: 0.2;
     --ids-slider-thumb-border-fallback-color: oklch(
-        from var(--ids-slider-thumb-color, var(--ids-color-on-accent)) calc(l + var(--ids-theme-sign) * var(--ids-slider-thumb-border-shift)) c h
+        from var(--ids-slider-thumb-color, var(--ids-color-on-fill)) calc(l + var(--ids-theme-sign) * var(--ids-slider-thumb-border-shift)) c h
     );
     --ids-slider-thumb-border: var(--ids-slider-thumb-border-width, var(--ids-border-width)) solid
         var(--ids-slider-thumb-border-color, var(--ids-slider-thumb-border-fallback-color));
@@ -74,7 +74,7 @@
             appearance: none;
             border: var(--ids-slider-thumb-border);
             border-radius: var(--ids-radius-full);
-            background: var(--ids-slider-thumb-color, var(--ids-color-on-accent));
+            background: var(--ids-slider-thumb-color, var(--ids-color-on-fill));
             box-shadow: 0 0 0 var(--ids-size-halo) var(--ids-slider-halo-color);
             transition:
                 box-shadow var(--ids-duration-base) var(--ids-easing-fade),
@@ -87,7 +87,7 @@
             height: var(--ids-slider-thumb-size);
             border: var(--ids-slider-thumb-border);
             border-radius: var(--ids-radius-full);
-            background: var(--ids-slider-thumb-color, var(--ids-color-on-accent));
+            background: var(--ids-slider-thumb-color, var(--ids-color-on-fill));
             box-shadow: 0 0 0 var(--ids-size-halo) var(--ids-slider-halo-color);
             transition:
                 box-shadow var(--ids-duration-base) var(--ids-easing-fade),
