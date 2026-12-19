@@ -1,7 +1,10 @@
 :host {
     display: block;
     border-style: solid;
-    border-color: var(--ids-surface-border-color, var(--ids-color-border));
+    border-color: var(
+        --ids-surface-border-color,
+        oklch(from var(--ids-surface-background) calc(l + var(--ids-theme-sign) * var(--ids-border-shift-surface)) c h)
+    );
     border-width: var(--ids-surface-border-width, var(--ids-border-width));
     border-radius: var(--ids-surface-radius, var(--ids-radius-md));
     background-color: var(--ids-surface-background);
