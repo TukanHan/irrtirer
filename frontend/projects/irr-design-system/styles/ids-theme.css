@@ -10,15 +10,15 @@
     --ids-palette-gray-light-60: oklch(0.6 0.022 260);
     --ids-palette-gray-light-45: oklch(0.45 0.026 260);
     --ids-palette-gray-light-20: oklch(0.2 0.03 260);
-    --ids-palette-gray-dark-90: oklch(0.9 0.005 260);
-    --ids-palette-gray-dark-70: oklch(0.7 0.007 260);
-    --ids-palette-gray-dark-60: oklch(0.6 0.008 260);
-    --ids-palette-gray-dark-34: oklch(0.34 0.011 260);
+    --ids-palette-gray-dark-90: oklch(0.9 0.006 260);
+    --ids-palette-gray-dark-70: oklch(0.7 0.008 260);
+    --ids-palette-gray-dark-60: oklch(0.6 0.009 260);
+    --ids-palette-gray-dark-34: oklch(0.34 0.0116 260);
     --ids-palette-gray-dark-30: oklch(0.3 0.012 260);
-    --ids-palette-gray-dark-28: oklch(0.28 0.013 260);
-    --ids-palette-gray-dark-26: oklch(0.26 0.014 260);
-    --ids-palette-gray-dark-25: oklch(0.25 0.014 260);
-    --ids-palette-gray-dark-24: oklch(0.24 0.015 260);
+    --ids-palette-gray-dark-28: oklch(0.28 0.0122 260);
+    --ids-palette-gray-dark-26: oklch(0.26 0.0124 260);
+    --ids-palette-gray-dark-25: oklch(0.25 0.0125 260);
+    --ids-palette-gray-dark-24: oklch(0.24 0.0126 260);
     --ids-palette-blue-light: oklch(0.6 0.19 260);
     --ids-palette-blue-dark: oklch(0.62 0.2 260);
     --ids-palette-red-light: oklch(0.6 0.19 27);
@@ -30,7 +30,7 @@
 [data-theme] {
     --ids-color-surface-field: light-dark(var(--ids-palette-gray-light-91), var(--ids-palette-gray-dark-30));
     --ids-color-surface-floating: light-dark(var(--ids-palette-white), var(--ids-palette-gray-dark-34));
-    --ids-color-surface-modal: light-dark(var(--ids-palette-gray-light-99), var(--ids-palette-gray-dark-30));
+    --ids-color-surface-modal: light-dark(var(--ids-palette-gray-light-99), var(--ids-palette-gray-dark-28));
     --ids-color-surface-rail: light-dark(var(--ids-palette-gray-light-98), var(--ids-palette-gray-dark-30));
 
     --ids-color-text-strong: light-dark(var(--ids-palette-black), var(--ids-palette-white));
@@ -71,7 +71,7 @@
     --ids-press-transform: scale(var(--ids-press-scale));
     --ids-press-scale-indicator: 0.85;
     --ids-opacity-disabled: 0.45;
-    --ids-opacity-floating: 0.85;
+    --ids-opacity-floating: 0.9;
     --ids-opacity-light-line-rest: 0.4;
 
     --ids-color-focus: var(--ids-color-accent);
