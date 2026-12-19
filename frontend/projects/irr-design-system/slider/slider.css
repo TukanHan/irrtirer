@@ -48,7 +48,7 @@
                 transparent 0
             ),
             linear-gradient(var(--ids-slider-track-overlay), var(--ids-slider-track-overlay)),
-            var(--ids-slider-track-background, var(--ids-color-border-control)) center / calc(100% - var(--ids-slider-thumb-size)) 100% no-repeat;
+            var(--ids-slider-track-background, var(--ids-color-track)) center / calc(100% - var(--ids-slider-thumb-size)) 100% no-repeat;
 
         &::-webkit-slider-runnable-track {
             height: var(--ids-slider-track-size);

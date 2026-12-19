@@ -4,7 +4,7 @@
     --ids-progress-bloom-reach: 0.5rem;
     height: var(--ids-progress-height, 0.1875rem);
     border-radius: var(--ids-radius-full);
-    background: var(--ids-color-border-control);
+    background: var(--ids-color-track);
 
     .ids-progress-bar {
         height: 100%;

@@ -15,6 +15,8 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Tokens
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
+- [ ] Add a standard rule for color primitives: the two gray palettes, lightness steps and how chroma is chosen
+- [ ] Consider a standard rule: a control base uses a primitive, its borders, highlights and the like are derived from it by changing lightness
 
 ## Open: Accessibility
 
