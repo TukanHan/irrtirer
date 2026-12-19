@@ -22,8 +22,6 @@
         },
         "nextElements": "Next",
         "previousElements": "Previous",
-        "expand": "Expand",
-        "collapse": "Collapse",
         "moreActions": "More actions",
         "colorPicker": {
             "hue": "Hue"
