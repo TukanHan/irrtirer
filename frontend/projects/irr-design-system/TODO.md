@@ -2,12 +2,6 @@
 
 Known deviations from the standard (`standard/`), grouped by rule. Remove an item once fixed.
 
-## accessibility/semantics-source, accessibility/keyboard
-
-## visual/channel-meaning
-
-- [ ] `ids-action`: `:active` does not strengthen the overlay (no `--ids-overlay-press`)
-
 ## tokens/color-derivation
 
 - [ ] `--ids-color-accent-fill`, `--ids-color-danger-fill`: mix the accent color with `surface-field`
