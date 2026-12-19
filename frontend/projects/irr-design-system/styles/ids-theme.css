@@ -59,7 +59,7 @@
     --ids-color-on-selected: var(--ids-color-on-accent);
 
     --ids-color-shadow: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black));
-    --ids-color-scrim: color-mix(in srgb, light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black)) 45%, transparent);
+    --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
 
     --ids-color-accent-bright: color-mix(in srgb, var(--ids-color-accent), var(--ids-palette-white) 45%);
     --ids-gradient-extraordinary: var(--ids-color-accent), var(--ids-color-accent-bright), var(--ids-color-accent);
@@ -71,7 +71,7 @@
     --ids-press-transform: scale(var(--ids-press-scale));
     --ids-press-scale-indicator: 0.85;
     --ids-opacity-disabled: 0.45;
-    --ids-opacity-floating: 0.9;
+    --ids-opacity-floating: 0.85;
     --ids-opacity-light-line-rest: 0.4;
 
     --ids-color-focus: var(--ids-color-accent);

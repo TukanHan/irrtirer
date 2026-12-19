@@ -1,6 +1,6 @@
 import { CdkDialogContainer } from '@angular/cdk/dialog';
 import { CdkPortalOutlet } from '@angular/cdk/portal';
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
     selector: 'ids-dialog-container',
@@ -11,5 +11,6 @@ import { Component } from '@angular/core';
         </div>
     `,
     styleUrls: ['../../styles/shared/ids-floating-layer.css', './dialog-container.css'],
+    encapsulation: ViewEncapsulation.None,
 })
 export class IdsDialogContainer extends CdkDialogContainer {}

@@ -21,6 +21,7 @@ export class IdsDialog {
         return this.dialog.open<R, D, C>(component, {
             data: config?.data,
             container: IdsDialogContainer,
+            backdropClass: 'ids-dialog-backdrop',
             providers: (_dialogRef, _config, container) => [{ provide: IdsDialogContainer, useValue: container }],
         });
     }

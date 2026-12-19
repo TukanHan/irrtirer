@@ -1,5 +1,9 @@
-:host {
+ids-dialog-container {
     display: block;
+}
+
+.ids-dialog-backdrop {
+    background: var(--ids-color-scrim);
 }
 
 .ids-dialog-panel {
