@@ -37,13 +37,10 @@
     --ids-color-surface-modal: light-dark(var(--ids-palette-gray-light-99), var(--ids-palette-gray-dark-28));
     --ids-color-surface-rail: light-dark(var(--ids-palette-gray-light-98), var(--ids-palette-gray-dark-30));
 
-    /* Text colors: neutral from strongest to faintest, then accent and danger */
-    --ids-color-text-strong: light-dark(var(--ids-palette-black), var(--ids-palette-white));
-    --ids-color-text: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-gray-dark-90));
-    --ids-color-text-secondary: light-dark(var(--ids-palette-gray-light-45), var(--ids-palette-gray-dark-70));
-    --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
-    --ids-color-text-accent: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.25 h));
-    --ids-color-text-danger: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.25 h));
+    /* Lines: dividers between content, tracks of sliders and progress bars */
+    --ids-color-divider: oklch(from var(--ids-color-overlay) l c h / var(--ids-opacity-divider));
+    --ids-opacity-divider: 0.075;
+    --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 
     /* Accent and danger colors: base, filled control background, content on the fill */
     --ids-color-accent: light-dark(var(--ids-palette-blue-light), var(--ids-palette-blue-dark));
@@ -52,60 +49,13 @@
     --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 70%, var(--ids-color-surface-field)));
     --ids-color-on-fill: var(--ids-palette-white);
 
-    /* Markers: focus ring and the indicator of the current or selected item */
-    --ids-color-focus: var(--ids-color-accent);
-    --ids-focus-ring-width: 2px;
-    --ids-focus-ring-offset: 2px;
-    --ids-color-indicator: var(--ids-color-accent);
-    --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-indicator) 14%, transparent);
-
-    /* Lines: dividers between content, tracks of sliders and progress bars */
-    --ids-color-divider: oklch(from var(--ids-color-overlay) l c h / var(--ids-opacity-divider));
-    --ids-opacity-divider: 0.075;
-    --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
-
-    /* Interaction states: hover and press tint, press scale, disabled opacity */
-    --ids-color-overlay: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
-    --ids-overlay-hover: 0.05;
-    --ids-overlay-press: 0.1;
-    --ids-color-overlay-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
-    --ids-press-scale: 0.97;
-    --ids-press-transform: scale(var(--ids-press-scale));
-    --ids-press-scale-indicator: 0.85;
-    --ids-opacity-disabled: 0.45;
-
-    /* Light: light lines, blooms on lines and icons, glows around filled controls */
-    --ids-light-strength: 1;
-    --ids-light-line-width: 1px;
-    --ids-opacity-light-line-rest: 0.4;
-    --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
-    --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
-    --ids-bloom-danger-rest: none;
-    --ids-bloom-indicator: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-indicator) 55%, transparent));
-    --ids-glow-icon: 0 0 8px color-mix(in srgb, currentColor calc(50% * var(--ids-light-strength)), transparent);
-    --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
-    --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
-
-    /* Depth: shadows under raised and floating elements, scrim behind modals */
-    --ids-color-shadow: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black));
-    --ids-shadow-strength: 0.7;
-    --ids-shadow-raised:
-        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
-        0 6px 16px color-mix(in srgb, var(--ids-color-shadow) calc(25% * var(--ids-shadow-strength)), transparent);
-    --ids-shadow-floating:
-        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent),
-        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent);
-    --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
-    --ids-opacity-floating: 0.85;
-
-    /* Corner radii */
-    --ids-radius-none: 0;
-    --ids-radius-sm: 4px;
-    --ids-radius-md: 8px;
-    --ids-radius-full: 9999px;
-
-    /* Border width */
-    --ids-border-width: 1px;
+    /* Text colors: neutral from strongest to faintest, then accent and danger */
+    --ids-color-text-strong: light-dark(var(--ids-palette-black), var(--ids-palette-white));
+    --ids-color-text: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-gray-dark-90));
+    --ids-color-text-secondary: light-dark(var(--ids-palette-gray-light-45), var(--ids-palette-gray-dark-70));
+    --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
+    --ids-color-text-accent: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.25 h));
+    --ids-color-text-danger: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.25 h));
 
     /* Typeface */
     --ids-font-family: 'Geist', system-ui, sans-serif;
@@ -141,6 +91,32 @@
     --ids-size-control: 2.25rem;
     --ids-size-halo: 6px;
 
+    /* Corner radii */
+    --ids-radius-none: 0;
+    --ids-radius-sm: 4px;
+    --ids-radius-md: 8px;
+    --ids-radius-full: 9999px;
+
+    /* Border width */
+    --ids-border-width: 1px;
+
+    /* Interaction states: hover and press tint, press scale, disabled opacity */
+    --ids-color-overlay: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
+    --ids-overlay-hover: 0.05;
+    --ids-overlay-press: 0.1;
+    --ids-color-overlay-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
+    --ids-press-scale: 0.97;
+    --ids-press-transform: scale(var(--ids-press-scale));
+    --ids-press-scale-indicator: 0.85;
+    --ids-opacity-disabled: 0.45;
+
+    /* Markers: focus ring and the indicator of the current or selected item */
+    --ids-color-focus: var(--ids-color-accent);
+    --ids-focus-ring-width: 2px;
+    --ids-focus-ring-offset: 2px;
+    --ids-color-indicator: var(--ids-color-accent);
+    --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-indicator) 14%, transparent);
+
     /* Control state transitions: hover, focus, press */
     --ids-duration-base: 200ms;
     --ids-duration-exit: 140ms;
@@ -153,6 +129,30 @@
     --ids-duration-layer-exit: 120ms;
     --ids-easing-modal: cubic-bezier(0, 0, 0.2, 1);
     --ids-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Depth: shadows under raised and floating elements, scrim behind modals */
+    --ids-color-shadow: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black));
+    --ids-shadow-strength: 0.7;
+    --ids-shadow-raised:
+        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
+        0 6px 16px color-mix(in srgb, var(--ids-color-shadow) calc(25% * var(--ids-shadow-strength)), transparent);
+    --ids-shadow-floating:
+        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent),
+        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent);
+    --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
+    --ids-opacity-floating: 0.85;
+
+    /* Light: light lines, blooms on lines and icons, glows around filled controls */
+    --ids-light-strength: 1;
+    --ids-light-line-width: 1px;
+    --ids-opacity-light-line-rest: 0.4;
+    --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
+    --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
+    --ids-bloom-danger-rest: none;
+    --ids-bloom-indicator: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-indicator) 55%, transparent));
+    --ids-glow-icon: 0 0 8px color-mix(in srgb, currentColor calc(50% * var(--ids-light-strength)), transparent);
+    --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
+    --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -170,6 +170,14 @@
 [data-theme='light'] {
     color-scheme: light;
 
+    --ids-shadow-strength: 1;
+    --ids-shadow-raised:
+        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
+        0 4px 12px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
+    --ids-shadow-floating:
+        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(4% * var(--ids-shadow-strength)), transparent),
+        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
+
     --ids-light-strength: 0.7;
     --ids-opacity-light-line-rest: 1;
     --ids-bloom-accent: drop-shadow(0 0 0.5px var(--ids-color-accent))
@@ -180,14 +188,6 @@
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-danger) 22%, transparent));
     --ids-bloom-danger-rest: drop-shadow(0 0 0.5px color-mix(in srgb, var(--ids-color-danger) 50%, transparent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-danger) 20%, transparent));
-
-    --ids-shadow-strength: 1;
-    --ids-shadow-raised:
-        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
-        0 4px 12px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
-    --ids-shadow-floating:
-        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(4% * var(--ids-shadow-strength)), transparent),
-        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
 
     --ids-theme-sign: -1;
 }
