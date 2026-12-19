@@ -61,11 +61,12 @@ export class MosaicGenerationState {
         const currentSector = this.getSectorById(currentSectorId);
         const allSections = sectors.reduce((sum, sector) => sum + sector.countOfSections, 0);
         const generatedSections = sectors.reduce((sum, sector) => sum + sector.sections.length, 0);
+        const generationOrder = [...sectors].reverse();
 
         return {
             type: 'progress',
             sectorName: currentSector.schema.name,
-            sectorNumber: sectors.indexOf(currentSector) + 1,
+            sectorNumber: generationOrder.indexOf(currentSector) + 1,
             sectorCount: sectors.length,
             fraction: generatedSections / allSections,
         };

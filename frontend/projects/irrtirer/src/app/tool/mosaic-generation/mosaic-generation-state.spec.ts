@@ -35,15 +35,21 @@ describe('MosaicGenerationState', () => {
             expect(progress.fraction).toBe(0.25);
         });
 
-        it('should point to the current sector by its position', () => {
-            service.addSectionTilesObjects(faceSector.id, []);
-            service.addSectionTilesObjects(faceSector.id, []);
-            service.addSectionTilesObjects(faceSector.id, []);
+        it('should number sectors in generation order, from the last one', () => {
             service.addSectionTilesObjects(secondSector.id, []);
 
             const progress = service.getGenerationProgress(secondSector.id);
 
-            expect(progress).toEqual({ type: 'progress', sectorName: 'Niebo', sectorNumber: 2, sectorCount: 2, fraction: 1 });
+            expect(progress).toEqual({ type: 'progress', sectorName: 'Niebo', sectorNumber: 1, sectorCount: 2, fraction: 0.25 });
+        });
+
+        it('should number the first sector last', () => {
+            service.addSectionTilesObjects(secondSector.id, []);
+            service.addSectionTilesObjects(faceSector.id, []);
+
+            const progress = service.getGenerationProgress(faceSector.id);
+
+            expect(progress.sectorNumber).toBe(2);
         });
     });
 
