@@ -25,7 +25,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Accessibility
 
-- [ ] Toggle state on buttons: `flat-button` cannot expose `aria-expanded` (disclosure) or `aria-pressed` (toggle), so app toggles (chevrons, tile visibility, theme) swap their `label` instead - consider state inputs with a stable label
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 
 ## Open: Storybook

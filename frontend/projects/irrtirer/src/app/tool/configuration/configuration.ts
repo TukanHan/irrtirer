@@ -39,13 +39,13 @@ export class Configuration implements ToolView {
         {
             iconName: 'crop',
             tooltipKey: 'tool.ribbon.takeSnapshot',
-            visibility: signal('on'),
+            visibility: signal('enabled'),
             onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'configuration_snapshot.png'),
         },
         {
             iconName: 'recenter',
             tooltipKey: 'tool.ribbon.focusOnImage',
-            visibility: computed(() => (this.imageObject() ? 'on' : 'disabled')),
+            visibility: computed(() => (this.imageObject() ? 'enabled' : 'disabled')),
             onClick: () => {
                 this.focusOnImage(this.imageObject()!);
                 this.activeCanvas.redraw();

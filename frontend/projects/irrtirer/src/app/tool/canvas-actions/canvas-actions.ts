@@ -4,7 +4,7 @@ import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsTooltip } from 'irr-design-system/tooltip';
 import { FloatingBar } from '../../shared/floating-bar/floating-bar';
-import { ActionVisibility, CanvasAction } from './canvas-action.interface';
+import { CanvasAction } from './canvas-action.interface';
 
 @Component({
     selector: 'app-canvas-actions',
@@ -16,8 +16,9 @@ import { ActionVisibility, CanvasAction } from './canvas-action.interface';
                     class="action"
                     [hidden]="action.visibility() === 'hidden'"
                     [disabled]="action.visibility() === 'disabled'"
-                    [class.active]="action.visibility() === 'on'"
-                    (click)="onClick(action)"
+                    [pressed]="action.pressed?.()"
+                    [class.active]="action.visibility() === 'enabled' && action.pressed?.() !== false"
+                    (clicked)="action.onClick()"
                     [ariaLabel]="translate.instant(action.tooltipKey)"
                     [idsTooltip]="translate.instant(action.tooltipKey)"
                     idsTooltipPosition="bottom"
@@ -33,14 +34,4 @@ export class CanvasActions {
     public readonly actions = input.required<CanvasAction[]>();
 
     protected readonly translate = inject(TranslateService);
-
-    protected onClick(action: CanvasAction): void {
-        if (this.isActive(action.visibility())) {
-            action.onClick();
-        }
-    }
-
-    private isActive(action: ActionVisibility): boolean {
-        return action === 'off' || action === 'on';
-    }
 }

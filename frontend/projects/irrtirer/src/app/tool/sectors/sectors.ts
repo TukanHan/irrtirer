@@ -49,13 +49,13 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     protected readonly canvasActions: CanvasAction[] = [
         {
             iconName: 'crop',
-            visibility: signal('on'),
+            visibility: signal('enabled'),
             tooltipKey: 'tool.ribbon.takeSnapshot',
             onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'sectors_snapshot.png'),
         },
         {
             iconName: 'recenter',
-            visibility: signal('on'),
+            visibility: signal('enabled'),
             tooltipKey: 'tool.ribbon.focusOnImage',
             onClick: () => {
                 this.focusOnImage();

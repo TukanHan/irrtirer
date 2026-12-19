@@ -43,7 +43,7 @@ export class Tray implements ToolView, AfterViewInit {
             canvasActions: [
                 {
                     iconName: 'crop',
-                    visibility: signal('on'),
+                    visibility: signal('enabled'),
                     tooltipKey: 'tool.ribbon.takeSnapshot',
                     onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'sectors_snapshot.png'),
                 },

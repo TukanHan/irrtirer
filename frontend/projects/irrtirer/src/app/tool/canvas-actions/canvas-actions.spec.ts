@@ -6,19 +6,27 @@ import { describe, expect, it, vi } from 'vitest';
 import { ActionVisibility, CanvasAction } from './canvas-action.interface';
 import { CanvasActions } from './canvas-actions';
 
-function createAction(visibility: ActionVisibility): CanvasAction {
-    return { visibility: signal(visibility), onClick: vi.fn(), iconName: 'crop', tooltipKey: 'lorem' };
+function createAction(visibility: ActionVisibility, pressed?: boolean): CanvasAction {
+    const action: CanvasAction = { visibility: signal(visibility), onClick: vi.fn(), iconName: 'crop', tooltipKey: 'lorem' };
+    if (pressed !== undefined) {
+        action.pressed = signal(pressed);
+    }
+    return action;
+}
+
+async function renderActions(actions: CanvasAction[]): Promise<void> {
+    await render('<app-canvas-actions [actions]="actions" />', {
+        imports: [CanvasActions],
+        providers: [provideTranslateService({})],
+        componentProperties: { actions },
+    });
 }
 
 describe('CanvasActions', () => {
     it('runs the action when clicked', async () => {
         const user = userEvent.setup();
-        const action = createAction('off');
-        await render('<app-canvas-actions [actions]="actions" />', {
-            imports: [CanvasActions],
-            providers: [provideTranslateService({})],
-            componentProperties: { actions: [action] },
-        });
+        const action = createAction('enabled');
+        await renderActions([action]);
 
         await user.click(screen.getByRole('button', { name: 'lorem' }));
 
@@ -26,12 +34,20 @@ describe('CanvasActions', () => {
     });
 
     it('disables an action with disabled visibility', async () => {
-        await render('<app-canvas-actions [actions]="actions" />', {
-            imports: [CanvasActions],
-            providers: [provideTranslateService({})],
-            componentProperties: { actions: [createAction('disabled')] },
-        });
+        await renderActions([createAction('disabled')]);
 
         expect(screen.getByRole('button', { name: 'lorem' })).toHaveProperty('disabled', true);
+    });
+
+    it('does not mark a plain action as a toggle', async () => {
+        await renderActions([createAction('enabled')]);
+
+        expect(screen.getByRole('button', { name: 'lorem' }).hasAttribute('aria-pressed')).toBe(false);
+    });
+
+    it.each([true, false])('reflects pressed %s of a toggle action', async (pressed) => {
+        await renderActions([createAction('enabled', pressed)]);
+
+        expect(screen.getByRole('button', { name: 'lorem' }).getAttribute('aria-pressed')).toBe(String(pressed));
     });
 });

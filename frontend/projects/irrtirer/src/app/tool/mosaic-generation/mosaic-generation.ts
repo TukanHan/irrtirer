@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -60,13 +60,13 @@ export class MosaicGeneration implements OnInit, ToolView {
     protected readonly canvasActions: CanvasAction[] = [
         {
             iconName: 'crop',
-            visibility: signal('on'),
+            visibility: signal('enabled'),
             tooltipKey: 'tool.ribbon.takeSnapshot',
             onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'generating_snapshot.png'),
         },
         {
             iconName: 'recenter',
-            visibility: signal('on'),
+            visibility: signal('enabled'),
             tooltipKey: 'tool.ribbon.focusOnImage',
             onClick: () => {
                 this.focusOnImage();
@@ -77,13 +77,15 @@ export class MosaicGeneration implements OnInit, ToolView {
             iconName: 'graph_3',
             tooltipKey: 'tool.ribbon.toggleMeshVisibility',
             onClick: () => this.toggleMeshVisibility(),
-            visibility: computed(() => (this.isMeshVisible() ? 'on' : 'off')),
+            visibility: signal('enabled'),
+            pressed: this.isMeshVisible,
         },
         {
             iconName: 'image',
             tooltipKey: 'tool.ribbon.toggleImageVisibility',
             onClick: () => this.toggleImageVisibility(),
-            visibility: computed(() => (this.isImageVisible() ? 'on' : 'off')),
+            visibility: signal('enabled'),
+            pressed: this.isImageVisible,
         },
     ];
 
