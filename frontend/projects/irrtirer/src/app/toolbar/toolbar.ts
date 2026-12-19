@@ -53,7 +53,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
             </ids-flat-link>
         }
 
-        <span class="mx-1 h-5 w-px shrink-0 bg-(--ids-color-border-control-hover)" aria-hidden="true"></span>
+        <span class="mx-1 h-5 w-px shrink-0 bg-divider-strong" aria-hidden="true"></span>
 
         <ids-flat-button
             class="toolbar-item"

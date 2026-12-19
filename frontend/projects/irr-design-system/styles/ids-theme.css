@@ -42,8 +42,6 @@
 
     --ids-color-overlay: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
     --ids-color-border: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix), transparent);
-    --ids-color-border-control: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) - 3%), transparent);
-    --ids-color-border-control-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-border-mix-hover) + 8%), transparent);
     --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 
     --ids-color-accent: light-dark(var(--ids-palette-blue-light), var(--ids-palette-blue-dark));
@@ -86,7 +84,6 @@
     --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
 
     --ids-border-mix: 5%;
-    --ids-border-mix-hover: 14%;
     --ids-border-shift: 0.15;
     --ids-border-shift-hover: 0.2;
     --ids-border-shift-field: 0.05;
@@ -153,7 +150,6 @@
     color-scheme: light;
 
     --ids-border-mix: 12%;
-    --ids-border-mix-hover: 28%;
     --ids-shadow-strength: 1;
     --ids-shadow-raised:
         0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
