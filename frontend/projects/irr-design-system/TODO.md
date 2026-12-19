@@ -8,6 +8,11 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] `ids-action`: `:active` does not strengthen the overlay (no `--ids-overlay-press`)
 
+## tokens/color-derivation
+
+- [ ] `--ids-color-border`: transparent overlay instead of a lightness shift from the background (menu separators, `ids-surface` default border)
+- [ ] `--ids-color-accent-fill`, `--ids-color-danger-fill`: mix the accent color with `surface-field`
+
 ## Open: Styles (continue later)
 
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `standard/styles.md` to a pointer to the config
@@ -15,8 +20,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Tokens
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
-- [ ] Add a standard rule for color primitives: the two gray palettes, lightness steps and how chroma is chosen
-- [ ] Consider a standard rule: a control base uses a primitive, its borders, highlights and the like are derived from it by changing lightness
 
 ## Open: Accessibility
 
