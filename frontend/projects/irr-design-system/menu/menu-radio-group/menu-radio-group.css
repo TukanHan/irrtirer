@@ -9,5 +9,5 @@
     content: '';
     height: var(--ids-border-width);
     margin: var(--ids-space-2xs) var(--ids-space-sm);
-    background-color: var(--ids-color-border);
+    background-color: var(--ids-color-divider);
 }

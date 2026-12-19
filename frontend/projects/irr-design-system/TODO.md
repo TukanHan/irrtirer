@@ -10,7 +10,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## tokens/color-derivation
 
-- [ ] `--ids-color-border`: transparent overlay instead of a lightness shift from the background (menu separators, `ids-surface` default border)
 - [ ] `--ids-color-accent-fill`, `--ids-color-danger-fill`: mix the accent color with `surface-field`
 
 ## Open: Styles (continue later)

@@ -41,7 +41,7 @@
     --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
 
     --ids-color-overlay: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
-    --ids-color-border: color-mix(in srgb, var(--ids-color-overlay) var(--ids-border-mix), transparent);
+    --ids-color-divider: oklch(from var(--ids-color-overlay) l c h / var(--ids-opacity-divider));
     --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 
     --ids-color-accent: light-dark(var(--ids-palette-blue-light), var(--ids-palette-blue-dark));
@@ -66,6 +66,7 @@
     --ids-press-scale-indicator: 0.85;
     --ids-opacity-disabled: 0.45;
     --ids-opacity-floating: 0.85;
+    --ids-opacity-divider: 0.075;
     --ids-opacity-light-line-rest: 0.4;
 
     --ids-color-focus: var(--ids-color-accent);
@@ -83,7 +84,6 @@
     --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
     --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
 
-    --ids-border-mix: 5%;
     --ids-border-shift: 0.15;
     --ids-border-shift-hover: 0.2;
     --ids-border-shift-field: 0.05;
@@ -149,7 +149,6 @@
 [data-theme='light'] {
     color-scheme: light;
 
-    --ids-border-mix: 12%;
     --ids-shadow-strength: 1;
     --ids-shadow-raised:
         0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
