@@ -5,6 +5,8 @@
     padding: var(--ids-space-sm) var(--ids-space-xs);
 
     --ids-surface-background: var(--ids-color-surface-rail);
+    --ids-side-nav-hairline-shift: 0.02;
+    --ids-surface-border-color: oklch(from var(--ids-color-surface-rail) calc(l + var(--ids-theme-sign) * var(--ids-side-nav-hairline-shift)) c h);
     --ids-surface-border-width: 0 var(--ids-border-width) 0 0;
     --ids-surface-radius: var(--ids-radius-none);
 

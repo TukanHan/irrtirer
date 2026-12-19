@@ -8,8 +8,12 @@
     display: block;
     --ids-slider-track-size: var(--ids-slider-track-height, 0.25rem);
     --ids-slider-thumb-size: 1rem;
+    --ids-slider-thumb-border-shift: 0.2;
+    --ids-slider-thumb-border-fallback-color: oklch(
+        from var(--ids-slider-thumb-color, var(--ids-color-on-accent)) calc(l + var(--ids-theme-sign) * var(--ids-slider-thumb-border-shift)) c h
+    );
     --ids-slider-thumb-border: var(--ids-slider-thumb-border-width, var(--ids-border-width)) solid
-        var(--ids-slider-thumb-border-color, var(--ids-color-border-control));
+        var(--ids-slider-thumb-border-color, var(--ids-slider-thumb-border-fallback-color));
     --ids-slider-tick-size: 0.125rem;
     --ids-slider-halo-color: transparent;
 
