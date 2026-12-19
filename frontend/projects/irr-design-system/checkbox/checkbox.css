@@ -55,7 +55,8 @@
         height: 100%;
         margin: 0;
         appearance: none;
-        border: var(--ids-border-width) solid oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-border-shift)) c h);
+        --ids-checkbox-border-color: oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-border-shift)) c h);
+        border: var(--ids-border-width) solid var(--ids-checkbox-border-color);
         border-radius: var(--ids-radius-sm);
         background-color: var(--ids-color-surface-field);
         background-image: linear-gradient(var(--ids-checkbox-press-overlay), var(--ids-checkbox-press-overlay));
@@ -77,7 +78,7 @@
     }
 
     .ids-checkbox-row:hover .ids-checkbox-control:not(:disabled, :checked) {
-        border-color: oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-border-shift-hover)) c h);
+        --ids-checkbox-border-color: oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-border-shift-hover)) c h);
         transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-exit);
     }
 

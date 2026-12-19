@@ -62,7 +62,7 @@
     --ids-color-shadow: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black));
     --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
 
-    --ids-overlay-hover: 0.06;
+    --ids-overlay-hover: 0.05;
     --ids-overlay-press: 0.1;
     --ids-color-overlay-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
     --ids-press-scale: 0.97;
@@ -91,6 +91,8 @@
     --ids-border-mix-hover: 14%;
     --ids-border-shift: 0.15;
     --ids-border-shift-hover: 0.2;
+    --ids-border-shift-field: 0.05;
+    --ids-border-shift-field-hover: 0.15;
     --ids-shadow-strength: 0.7;
     --ids-shadow-raised:
         0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
@@ -152,8 +154,6 @@
 [data-theme='light'] {
     color-scheme: light;
 
-    --ids-overlay-hover: 0.05;
-    --ids-overlay-press: 0.09;
     --ids-border-mix: 12%;
     --ids-border-mix-hover: 28%;
     --ids-shadow-strength: 1;
