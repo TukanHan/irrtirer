@@ -22,10 +22,19 @@
     --ids-palette-gray-dark-26: oklch(0.26 0.0124 260);
     --ids-palette-gray-dark-25: oklch(0.25 0.0125 260);
     --ids-palette-gray-dark-24: oklch(0.24 0.0126 260);
-    --ids-palette-blue-light: oklch(0.6 0.19 260);
-    --ids-palette-blue-dark: oklch(0.62 0.2 260);
-    --ids-palette-red-light: oklch(0.6 0.19 27);
-    --ids-palette-red-dark: oklch(0.62 0.2 27);
+    --ids-palette-blue-light-66: oklch(0.66 0.163 260);
+    --ids-palette-blue-light-60: oklch(0.6 0.19 260);
+    --ids-palette-blue-light-56: oklch(0.56 0.205 260);
+    --ids-palette-blue-dark-75: oklch(0.75 0.25 260);
+    --ids-palette-blue-dark-62: oklch(0.62 0.185 260);
+    --ids-palette-blue-dark-54: oklch(0.54 0.16 260);
+    --ids-palette-red-light-66: oklch(0.66 0.163 27);
+    --ids-palette-red-light-60: oklch(0.6 0.19 27);
+    --ids-palette-red-light-56: oklch(0.56 0.205 27);
+    --ids-palette-red-dark-75: oklch(0.75 0.25 27);
+    --ids-palette-red-dark-73: oklch(0.73 0.165 27);
+    --ids-palette-red-dark-62: oklch(0.62 0.185 27);
+    --ids-palette-red-dark-52: oklch(0.52 0.15 27);
 }
 
 /* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
@@ -43,10 +52,10 @@
     --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 
     /* Accent and danger colors: base, filled control background, content on the fill */
-    --ids-color-accent: light-dark(var(--ids-palette-blue-light), var(--ids-palette-blue-dark));
-    --ids-color-accent-fill: light-dark(var(--ids-color-accent), color-mix(in srgb, var(--ids-color-accent) 75%, var(--ids-color-surface-field)));
-    --ids-color-danger: light-dark(var(--ids-palette-red-light), var(--ids-palette-red-dark));
-    --ids-color-danger-fill: light-dark(var(--ids-color-danger), color-mix(in srgb, var(--ids-color-danger) 70%, var(--ids-color-surface-field)));
+    --ids-color-accent-fill: light-dark(var(--ids-palette-blue-light-60), var(--ids-palette-blue-dark-54));
+    --ids-color-accent: light-dark(var(--ids-palette-blue-light-66), var(--ids-palette-blue-dark-62));
+    --ids-color-danger-fill: light-dark(var(--ids-palette-red-light-60), var(--ids-palette-red-dark-52));
+    --ids-color-danger: light-dark(var(--ids-palette-red-light-66), var(--ids-palette-red-dark-62));
     --ids-color-on-fill: var(--ids-palette-white);
 
     /* Text colors: neutral from strongest to faintest, then accent and danger */
@@ -54,8 +63,8 @@
     --ids-color-text: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-gray-dark-90));
     --ids-color-text-secondary: light-dark(var(--ids-palette-gray-light-45), var(--ids-palette-gray-dark-70));
     --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
-    --ids-color-text-accent: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.25 h));
-    --ids-color-text-danger: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.75 0.25 h));
+    --ids-color-text-accent: light-dark(var(--ids-palette-blue-light-56), var(--ids-palette-blue-dark-75));
+    --ids-color-text-danger: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-75));
 
     /* Typeface */
     --ids-font-family: 'Geist', system-ui, sans-serif;
@@ -159,8 +168,7 @@
 }
 
 .ids-floating-layer {
-    --ids-color-text-accent: light-dark(oklch(from var(--ids-color-accent) 0.56 0.18 h), oklch(from var(--ids-color-accent) 0.75 0.15 h));
-    --ids-color-text-danger: light-dark(oklch(from var(--ids-color-danger) 0.56 0.18 h), oklch(from var(--ids-color-danger) 0.73 0.165 h));
+    --ids-color-text-danger: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-73));
 }
 
 [data-theme='dark'] {

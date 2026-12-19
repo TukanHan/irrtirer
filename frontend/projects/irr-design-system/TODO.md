@@ -2,10 +2,6 @@
 
 Known deviations from the standard (`standard/`), grouped by rule. Remove an item once fixed.
 
-## tokens/color-derivation
-
-- [ ] `--ids-color-accent-fill`, `--ids-color-danger-fill`: mix the accent color with `surface-field`
-
 ## Open: Styles (continue later)
 
 - [ ] Look into stylelint (e.g. allowed units per property) - once it enforces a styles rule, shorten that rule in `standard/styles.md` to a pointer to the config
