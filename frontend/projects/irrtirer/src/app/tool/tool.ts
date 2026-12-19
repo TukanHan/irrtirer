@@ -49,20 +49,22 @@ import { ViewportSize } from './viewport-size/viewport-size';
                 <div class="relative flex flex-1">
                     <ac-active-canvas
                         #activeCanvas
-                        class="flex flex-1 [--ac-snapshot-background:var(--color-bg-noise-0)] [--ac-grid-color:var(--color-canvas-grid)] after:pointer-events-none after:absolute after:inset-0 after:shadow-canvas-inset"
+                        class="flex flex-1 [--ac-snapshot-background:var(--color-bg-noise-0)] [--ac-grid-color:var(--color-canvas-grid)]"
                     />
                     @if (canvasActions().length) {
                         <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" />
                     }
                     <app-viewport-size class="absolute bottom-5 left-5" [size]="viewportSize()" />
                 </div>
-                <div class="w-[250px] shrink-0 overflow-x-hidden overflow-y-auto border-l border-panel-line bg-panel px-3 py-5">
+                <div
+                    class="relative w-[250px] shrink-0 shadow-panel-cast overflow-x-hidden overflow-y-auto border-l border-panel-line bg-panel px-3 py-5"
+                >
                     <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
                 </div>
             </div>
         </div>
     `,
-    host: { class: 'flex h-full' },
+    host: { class: 'relative flex h-full overlay-shadow-under-bar' },
 })
 export class Tool {
     private readonly store = inject(Store);

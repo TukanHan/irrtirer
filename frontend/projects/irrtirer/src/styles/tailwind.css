@@ -25,11 +25,8 @@
     --color-divider-strong: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-50));
 
     --color-canvas-grid: oklch(from var(--color-bg-noise-0) calc(l + var(--ids-theme-sign) * 0.075) c h);
-    --shadow-canvas-inset:
-        inset 0 2px 4px -2px light-dark(color-mix(in srgb, var(--ids-color-shadow) 6%, transparent), transparent),
-        inset 0 0 6px light-dark(color-mix(in srgb, var(--ids-color-shadow) 3%, transparent), transparent),
-        inset 0 0 12px
-            light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 70%, var(--ids-palette-white)) 3%, transparent));
+    --shadow-under-bar: inset 0 8px 16px -8px var(--ids-color-shadow-cast);
+    --shadow-panel-cast: -8px 0 16px -8px var(--ids-color-shadow-cast);
 
     --text-shadow-heading: 0 0 12px
         light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 25%, var(--ids-palette-white)) 14%, transparent));

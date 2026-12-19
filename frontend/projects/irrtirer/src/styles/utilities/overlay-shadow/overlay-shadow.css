@@ -1,0 +1,10 @@
+@utility overlay-shadow-* {
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        box-shadow: --value(--shadow-*);
+    }
+}

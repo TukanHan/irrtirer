@@ -139,15 +139,14 @@
     --ids-easing-modal: cubic-bezier(0, 0, 0.2, 1);
     --ids-easing-exit: cubic-bezier(0.4, 0, 1, 1);
 
-    /* Depth: shadows under raised and floating elements, scrim behind modals */
+    /* Depth: shadows cast by rails and floating elements, scrim behind modals */
     --ids-color-shadow: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black));
     --ids-shadow-strength: 0.7;
-    --ids-shadow-raised:
-        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),
-        0 6px 16px color-mix(in srgb, var(--ids-color-shadow) calc(25% * var(--ids-shadow-strength)), transparent);
     --ids-shadow-floating:
         0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent),
         0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(20% * var(--ids-shadow-strength)), transparent);
+    --ids-color-shadow-cast: color-mix(in srgb, var(--ids-color-shadow) calc(4% * var(--ids-shadow-strength)), transparent);
+    --ids-shadow-rail: 8px 0 16px -8px var(--ids-color-shadow-cast);
     --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
     --ids-opacity-floating: 0.85;
 
@@ -179,9 +178,6 @@
     color-scheme: light;
 
     --ids-shadow-strength: 1;
-    --ids-shadow-raised:
-        0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent),
-        0 4px 12px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
     --ids-shadow-floating:
         0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(4% * var(--ids-shadow-strength)), transparent),
         0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
