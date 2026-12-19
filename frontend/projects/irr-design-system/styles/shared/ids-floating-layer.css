@@ -7,12 +7,16 @@
     );
     --ids-floating-layer-hidden-shift: 0 -6px;
     --ids-floating-layer-fill-color: var(--ids-floating-layer-fill, var(--ids-color-surface-floating));
+    --ids-floating-layer-border-shift: 0.025;
+    --ids-floating-layer-border-color: oklch(
+        from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * var(--ids-floating-layer-border-shift)) c h /
+            var(--ids-opacity-floating)
+    );
 
     padding: var(--ids-floating-layer-padding, unset);
     min-inline-size: min(var(--ids-floating-layer-min-inline-size, 0rem), calc(100vw - 2 * var(--ids-space-sm)));
     max-inline-size: min(var(--ids-floating-layer-max-inline-size, 100vw), calc(100vw - 2 * var(--ids-space-sm)));
-    border: var(--ids-border-width) solid
-        oklch(from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * 0.025) c h / var(--ids-opacity-floating));
+    border: var(--ids-border-width) solid var(--ids-floating-layer-border-color);
     border-radius: var(--ids-radius-md);
     background-color: oklch(from var(--ids-floating-layer-fill-color) l c h / var(--ids-opacity-floating));
     background-clip: padding-box;
