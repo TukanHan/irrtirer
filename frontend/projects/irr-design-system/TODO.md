@@ -17,10 +17,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 
-## Open: Storybook
-
-- [ ] Stories render with the app's global styles (`storybook-doc` imports `irrtirer` `styles.css`), so a component that works only thanks to app styles goes unnoticed - consider rendering `ids` stories with library styles only
-
 ## Design decisions to make (UX sessions)
 
 - [ ] Current indicator in horizontal groups: keep or revisit the glowing line
