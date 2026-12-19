@@ -85,10 +85,6 @@
     --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
     --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
 
-    --ids-border-shift: 0.15;
-    --ids-border-shift-hover: 0.2;
-    --ids-border-shift-field: 0.05;
-    --ids-border-shift-field-hover: 0.15;
     --ids-shadow-strength: 0.7;
     --ids-shadow-raised:
         0 1px 2px color-mix(in srgb, var(--ids-color-shadow) calc(30% * var(--ids-shadow-strength)), transparent),

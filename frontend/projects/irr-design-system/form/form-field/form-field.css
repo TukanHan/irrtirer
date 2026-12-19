@@ -1,5 +1,7 @@
 :host {
     display: block;
+    --ids-form-field-border-shift: 0.05;
+    --ids-form-field-border-shift-hover: 0.15;
 
     .ids-form-field-label {
         display: block;
@@ -21,7 +23,9 @@
         box-sizing: border-box;
         height: var(--ids-size-control);
         padding-inline: var(--ids-space-md);
-        --ids-form-field-border-color: oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-border-shift-field)) c h);
+        --ids-form-field-border-color: oklch(
+            from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-form-field-border-shift)) c h
+        );
         border: var(--ids-border-width) solid var(--ids-form-field-border-color);
         border-radius: var(--ids-radius-md);
         background-color: var(--ids-color-surface-field);
@@ -52,7 +56,7 @@
 
         &:has(:is(input, textarea, select):hover:not(:disabled)) {
             --ids-form-field-border-color: oklch(
-                from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-border-shift-field-hover)) c h
+                from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-form-field-border-shift-hover)) c h
             );
         }
 
