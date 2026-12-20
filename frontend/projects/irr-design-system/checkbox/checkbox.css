@@ -77,7 +77,7 @@
         }
 
         &:active:not(:disabled) {
-            --ids-checkbox-press-tint: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-press) * 100%), transparent);
+            --ids-checkbox-press-tint: var(--ids-color-tint-press);
         }
     }
 

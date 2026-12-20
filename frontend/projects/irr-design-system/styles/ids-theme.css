@@ -106,16 +106,19 @@
     --ids-radius-md: 8px;
     --ids-radius-full: 9999px;
 
-    /* Border width */
+    /* Borders: width, hairline and border lightness shifts */
     --ids-border-width: 1px;
+    --ids-shift-hairline: 0.025;
+    --ids-shift-border: 0.05;
+    --ids-shift-border-hover: 0.15;
 
     /* Interaction states: hover and press tint, press scale, disabled opacity */
     --ids-color-tint: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
     --ids-tint-hover: 0.05;
     --ids-tint-press: 0.1;
     --ids-color-tint-hover: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-hover) * 100%), transparent);
+    --ids-color-tint-press: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-press) * 100%), transparent);
     --ids-press-scale: 0.97;
-    --ids-press-transform: scale(var(--ids-press-scale));
     --ids-press-scale-mark: 0.85;
     --ids-opacity-disabled: 0.45;
 
@@ -157,7 +160,6 @@
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-danger-rest: none;
-    --ids-bloom-indicator: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-indicator) 55%, transparent));
     --ids-glow-icon: 0 0 8px color-mix(in srgb, currentColor calc(50% * var(--ids-light-strength)), transparent);
     --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
     --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);

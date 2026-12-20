@@ -16,6 +16,7 @@
         var(--ids-slider-thumb-border-color, var(--ids-slider-thumb-border-fallback-color));
     --ids-slider-tick-size: 0.125rem;
     --ids-slider-halo-color: transparent;
+    --ids-slider-track-tint-hover: 10%;
 
     .ids-slider-head {
         display: flex;
@@ -99,7 +100,7 @@
         }
 
         &:active:not(:disabled) {
-            --ids-slider-halo-color: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-press) * 100%), transparent);
+            --ids-slider-halo-color: var(--ids-color-tint-press);
         }
 
         &:disabled {
@@ -113,7 +114,7 @@
         transition: --ids-slider-track-tint var(--ids-duration-exit) var(--ids-easing-fade);
 
         &:has(.ids-slider-control:hover:not(:disabled)) {
-            --ids-slider-track-tint: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-hover) * 200%), transparent);
+            --ids-slider-track-tint: color-mix(in srgb, var(--ids-color-tint) var(--ids-slider-track-tint-hover), transparent);
             transition-duration: var(--ids-duration-base);
         }
 

@@ -7,10 +7,8 @@
     );
     --ids-floating-layer-hidden-shift: 0 -6px;
     --ids-floating-layer-fill-color: var(--ids-floating-layer-fill, var(--ids-color-surface-floating));
-    --ids-floating-layer-border-shift: 0.025;
     --ids-floating-layer-border-color: oklch(
-        from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * var(--ids-floating-layer-border-shift)) c h /
-            var(--ids-opacity-floating)
+        from var(--ids-floating-layer-fill-color) calc(l + var(--ids-theme-sign) * var(--ids-shift-hairline)) c h / var(--ids-opacity-floating)
     );
 
     padding: var(--ids-floating-layer-padding, unset);

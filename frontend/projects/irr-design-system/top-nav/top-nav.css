@@ -15,7 +15,7 @@
         height: var(--ids-light-line-width);
         border-radius: var(--ids-light-line-width);
         background-color: var(--ids-color-indicator);
-        filter: var(--ids-bloom-indicator);
+        filter: var(--ids-bloom-accent);
         opacity: 0;
         pointer-events: none;
         transition-property: left, width, opacity;

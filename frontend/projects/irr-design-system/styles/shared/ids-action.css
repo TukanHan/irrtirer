@@ -33,7 +33,7 @@
 
     &:active:not(:disabled, [aria-disabled='true']) {
         background-color: var(--ids-action-fill-press);
-        transform: var(--ids-press-transform);
+        transform: scale(var(--ids-press-scale));
         transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
     }
 
