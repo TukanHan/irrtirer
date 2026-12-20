@@ -199,10 +199,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
     :host .ids-slider-control:active:not(:disabled)::-webkit-slider-thumb {
-        transform: scale(var(--ids-press-scale-indicator));
+        transform: scale(var(--ids-press-scale-mark));
     }
 
     :host .ids-slider-control:active:not(:disabled)::-moz-range-thumb {
-        transform: scale(var(--ids-press-scale-indicator));
+        transform: scale(var(--ids-press-scale-mark));
     }
 }

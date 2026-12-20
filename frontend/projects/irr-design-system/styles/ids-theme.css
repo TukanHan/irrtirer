@@ -116,7 +116,7 @@
     --ids-color-overlay-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
     --ids-press-scale: 0.97;
     --ids-press-transform: scale(var(--ids-press-scale));
-    --ids-press-scale-indicator: 0.85;
+    --ids-press-scale-mark: 0.85;
     --ids-opacity-disabled: 0.45;
 
     /* Markers: focus ring and the indicator of the current or selected item */

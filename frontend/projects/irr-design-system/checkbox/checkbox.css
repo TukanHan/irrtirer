@@ -113,6 +113,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
     :host .ids-checkbox-control:active:not(:disabled) + .ids-checkbox-mark {
-        transform: scale(var(--ids-press-scale-indicator));
+        transform: scale(var(--ids-press-scale-mark));
     }
 }
