@@ -27,12 +27,12 @@
 
     &:hover:not(:disabled, [aria-disabled='true']) {
         border-color: var(--ids-action-border-color-hover, var(--ids-action-border-color, transparent));
-        background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), var(--ids-action-fill, transparent));
+        background-color: var(--ids-action-fill-hover);
         color: var(--ids-action-color-hover, var(--ids-color-text-strong));
     }
 
     &:active:not(:disabled, [aria-disabled='true']) {
-        background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-press) * 100%), var(--ids-action-fill, transparent));
+        background-color: var(--ids-action-fill-press);
         transform: var(--ids-press-transform);
         transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
     }

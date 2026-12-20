@@ -5,6 +5,10 @@
     --ids-action-border-shift-hover: 0.1;
     --ids-action-border-color: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-border-shift)) c h);
     --ids-action-border-color-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-border-shift-hover)) c h);
+    --ids-action-fill-shift-hover: 0.04;
+    --ids-action-fill-shift-press: 0.08;
+    --ids-action-fill-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-fill-shift-hover)) c h);
+    --ids-action-fill-press: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-fill-shift-press)) c h);
     --ids-action-glow: 0 0 6px 1px color-mix(in srgb, var(--ids-color-overlay) 2%, transparent);
     /* The visible edge gets the ring outside it; the absolutely positioned ring does not include the border. */
     --ids-action-focus-ring-inset: calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)));

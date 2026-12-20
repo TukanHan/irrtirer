@@ -4,6 +4,8 @@
     --ids-action-padding-inline: max(0px, calc((var(--ids-action-size) - var(--ids-icon-size, 1lh)) / 2 + var(--ids-space-xs)));
     --ids-action-radius: var(--ids-flat-button-radius, var(--ids-radius-full));
     --ids-action-fill: var(--ids-flat-button-fill, transparent);
+    --ids-action-fill-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), var(--ids-action-fill));
+    --ids-action-fill-press: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-press) * 100%), var(--ids-action-fill));
     --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-secondary));
     --ids-icon-container-margin-inline: calc(-1 * var(--ids-space-xs));
 }
