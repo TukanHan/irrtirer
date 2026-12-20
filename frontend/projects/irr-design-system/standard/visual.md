@@ -104,9 +104,9 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 
 ## glow · MUST
 
-A glow is light, not a shadow: it takes its element's tone, spreads evenly without an offset and does not lift the element. It sits on a line, on the text or icon itself, or as a faint resting glow around a framed action; never as a halo around any other box.
+A glow is light, not a shadow: its color is its element's tone or a lighter, more saturated shade of it, never darker, and it does not lift the element. It sits on a line, on the text or icon itself, or as a faint resting glow around a framed action; never as a halo around any other box.
 
-**Check (review):** grep component styles for glow tokens (`--ids-glow-*`) and `box-shadow` with a colored spread outside lines, text, icons and the framed-action recipe.
+**Check (review):** grep component styles for glow tokens (`--ids-glow-*`) and `box-shadow` with a colored spread outside lines, text, icons and the framed-action recipe; glow colors in the theme file derive from the element's tone, never from neutrals or darker shades.
 
 ## motion · MUST
 
@@ -127,6 +127,6 @@ Under `prefers-reduced-motion: reduce`, only opacity and lightness changes remai
 
 ## theme-translation · SHOULD
 
-The light theme translates the dark one rather than inverting it: light becomes solid color (bloom turns into a soft layered colored shadow) and each theme's values are chosen independently in the semantic layer. The workspace stays dark in both themes.
+The light theme translates the dark one rather than inverting it: light becomes solid color and each theme's values are chosen independently in the semantic layer. The workspace stays dark in both themes.
 
 **Check (review):** compare both themes in the `States` stories.

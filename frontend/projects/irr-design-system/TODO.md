@@ -10,11 +10,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 
-## Open: Visual
-
-- [ ] `visual/glow`: the light theme main action breaks "spreads evenly without an offset" (halo offset down, light source below the button) - rewrite the rule with the light roles rule (LIGHT-NOTES.md, batch 7)
-- [ ] Framed button light source: offset down twice (uneven `inset` and `55%` gradient center) - keep one of them
-
 ## Open: Accessibility
 
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook

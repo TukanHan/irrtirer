@@ -30,9 +30,9 @@
     content: '';
     position: absolute;
     z-index: -1;
-    inset: -8px 18% -10px;
+    inset: -4px calc(18% - 1px) -11px;
     filter: blur(4px);
-    background: radial-gradient(closest-side at 50% 55%, var(--ids-action-glow-source), transparent);
+    background: radial-gradient(closest-side, var(--ids-action-glow-source), transparent);
 }
 
 :host(:has(.ids-action:is(:disabled, [aria-disabled='true'])))::before {
