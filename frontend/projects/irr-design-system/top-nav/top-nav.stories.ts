@@ -29,7 +29,15 @@ const meta: Meta<IdsTopNav> = {
     tags: ['autodocs'],
     decorators: [
         applicationConfig({
-            providers: [provideRouter([{ path: '**', component: TopNavDestinationStory }], withHashLocation())],
+            providers: [
+                provideRouter(
+                    [
+                        { path: '', pathMatch: 'full', redirectTo: 'aldoria' },
+                        { path: '**', component: TopNavDestinationStory },
+                    ],
+                    withHashLocation(),
+                ),
+            ],
         }),
         moduleMetadata({
             imports: [IdsFlatLink, TopNavDestinationStory, RouterOutlet],
@@ -60,7 +68,7 @@ export const Default: Story = {
         template: elem('ids-top-nav')
             .withInput('ariaLabel', args.ariaLabel, '')
             .withContent(
-                elem('ids-flat-link').withInput('link', '/').withContent('Aldoria'),
+                elem('ids-flat-link').withInput('link', '/aldoria').withContent('Aldoria'),
                 elem('ids-flat-link').withInput('link', '/velmora').withContent('Velmora'),
                 elem('ids-flat-link').withInput('link', '/kharzun').withContent('Kharzun'),
             )
