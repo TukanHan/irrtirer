@@ -5,6 +5,21 @@
         0 0 1rem color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
 }
 
+@utility text-heading {
+    [data-theme='dark'] & {
+        color: var(--color-fg-strong);
+        text-shadow: var(--text-shadow-heading);
+    }
+
+    [data-theme='light'] & {
+        width: fit-content;
+        background: linear-gradient(90deg in oklch, var(--color-heading-start), var(--color-heading-end)) 0 0 / 7em 100% no-repeat
+            var(--color-heading-end);
+        background-clip: text;
+        color: transparent;
+    }
+}
+
 @utility block-label {
     @apply text-sm font-sans text-fg truncate;
 }
