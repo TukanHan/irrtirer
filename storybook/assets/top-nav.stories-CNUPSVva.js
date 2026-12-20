@@ -1,0 +1,24 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{P as t,Tn as n,V as r,fr as i,g as a,h as o,lt as s,mn as c,or as l,wn as u}from"./core-ghoMrQs2.js";import{i as d,t as f}from"./rxjs-interop-BUL_Xd_v.js";import{a as p,c as m,i as h,l as g,o as _,r as v,s as y}from"./_router_module-chunk-Dw4InvbL.js";import{a as b,b as x,n as S,r as C,t as w,x as T}from"./dist-DBxFy0XI.js";import{n as E,t as D}from"./elem-builder-C1NrXFOM.js";import{n as O,t as k}from"./flat-link-XCESdDm2.js";var A;function init_top_nav(){return(init_top_nav=e((()=>{A=`ids-top-nav{width:fit-content;display:block}.ids-top-nav{padding-inline:var(--ids-space-sm);align-items:center;display:flex;position:relative}.ids-top-nav:before{content:"";background:linear-gradient(90deg, transparent, var(--ids-color-indicator) 15%, var(--ids-color-indicator) 85%, transparent);height:1px;filter:drop-shadow(0 0 3px color-mix(in srgb, var(--ids-color-indicator) 60%, transparent));opacity:var(--ids-opacity-light-line-rest);pointer-events:none;border-radius:2px;position:absolute;inset:auto 0 0}.ids-top-nav ids-flat-link{--ids-item-current-text-shadow:0 0 4px oklch(from var(--ids-color-accent) l c h / 30%);position:relative}.ids-top-nav ids-flat-link:before,.ids-top-nav ids-flat-link:after{content:"";opacity:0;pointer-events:none;transition:opacity calc(2 * var(--ids-duration-base)) var(--ids-easing-exit), scale 0s calc(2 * var(--ids-duration-base));position:absolute}.ids-top-nav ids-flat-link:before{inset:0 calc(-1 * var(--ids-space-sm));z-index:-1;background:radial-gradient(ellipse 50% 100% at bottom, oklch(from var(--ids-color-accent-fill) l c h / 20%) 40%, transparent);transform-origin:bottom;scale:1 0}.ids-top-nav ids-flat-link:after{inset:auto calc(-1 * var(--ids-space-sm)) 0;height:var(--ids-light-line-width);border-radius:var(--ids-light-line-width);background:linear-gradient(90deg, transparent, var(--ids-color-accent) 15%, var(--ids-color-accent) 85%, transparent);filter:var(--ids-bloom-accent);scale:0 1}.ids-top-nav ids-flat-link:has([aria-current]):before{opacity:1;transition:opacity var(--ids-duration-base) var(--ids-easing-fade), scale var(--ids-duration-base) var(--ids-easing-standard);scale:1}.ids-top-nav ids-flat-link:has([aria-current]):after{opacity:1;transition:opacity var(--ids-duration-base) var(--ids-easing-fade), scale var(--ids-duration-base) var(--ids-easing-standard);scale:1}@media (prefers-reduced-motion:reduce){.ids-top-nav ids-flat-link:before,.ids-top-nav ids-flat-link:after{scale:none}}`})))()}var j;function init_top_nav$1(){return(init_top_nav$1=e((()=>{i(),init_top_nav(),o(),j=class IdsTopNav{ariaLabel=a(``);static propDecorators={ariaLabel:[{type:r,args:[{isSignal:!0,alias:`ariaLabel`,required:!1}]}]}},j=l([t({selector:`ids-top-nav`,template:`
+        <nav class="ids-top-nav" [attr.aria-label]="ariaLabel() || null">
+            <ng-content />
+        </nav>
+    `,encapsulation:s.None,styles:[A]})],j)})))()}var M,N,P,F;function init_top_nav_stories(){return(init_top_nav_stories=e((()=>{i(),o(),f(),g(),v(),w(),T(),u(),O(),E(),init_top_nav$1(),M=class TopNavDestinationStory{router=c(y);currentUrl=d(this.router.events.pipe(x(e=>e instanceof _),n(e=>e.urlAfterRedirects)),{initialValue:this.router.url})},M=l([t({template:`<code>{{ currentUrl() }}</code>`})],M),N={title:`Design System/Top Nav`,component:j,subcomponents:{IdsFlatLink:k},tags:[`autodocs`],decorators:[S({providers:[h([{path:``,pathMatch:`full`,redirectTo:`aldoria`},{path:`**`,component:M}],p())]}),b({imports:[k,M,m]}),C(e=>`
+                ${e}
+                <br />
+                <router-outlet />
+            `)],parameters:{docs:{source:{excludeDecorators:!0}}}},P={args:{ariaLabel:`Lorem ipsum`},render:e=>({props:e,template:D(`ids-top-nav`).withInput(`ariaLabel`,e.ariaLabel,``).withContent(D(`ids-flat-link`).withInput(`link`,`/aldoria`).withContent(`Aldoria`),D(`ids-flat-link`).withInput(`link`,`/velmora`).withContent(`Velmora`),D(`ids-flat-link`).withInput(`link`,`/kharzun`).withContent(`Kharzun`)).build()})},F=[`Default`],P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+    args: {
+        ariaLabel: 'Lorem ipsum',
+    },
+    render: (args) => ({
+        props: args,
+        template: elem('ids-top-nav')
+            .withInput('ariaLabel', args.ariaLabel, '')
+            .withContent(
+                elem('ids-flat-link').withInput('link', '/aldoria').withContent('Aldoria'),
+                elem('ids-flat-link').withInput('link', '/velmora').withContent('Velmora'),
+                elem('ids-flat-link').withInput('link', '/kharzun').withContent('Kharzun'),
+            )
+            .build(),
+    }),
+}`,...P.parameters?.docs?.source}}}})))()}init_top_nav_stories();export{P as Default,F as __namedExportsOrder,N as default};
