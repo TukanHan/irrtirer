@@ -16,6 +16,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Design decisions to make (UX sessions)
 
-- [ ] Current indicator in horizontal groups: keep or revisit the glowing line
 - [ ] Spacing language: one step of the spacing scale per relation (inside a control, between controls, between groups and sections)
 - [ ] Value control indicator size: one line of its label (`1lh`)?
+- [ ] Color preview in light theme: separate the color from the background without a `currentColor` glow
