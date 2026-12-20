@@ -9,7 +9,7 @@
     --ids-action-fill-shift-press: 0.08;
     --ids-action-fill-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-fill-shift-hover)) c h);
     --ids-action-fill-press: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-action-fill-shift-press)) c h);
-    --ids-action-glow: 0 0 6px 1px color-mix(in srgb, var(--ids-color-overlay) 2%, transparent);
+    --ids-action-glow: 0 0 6px 1px color-mix(in srgb, var(--ids-color-tint) 2%, transparent);
     /* The visible edge gets the ring outside it; the absolutely positioned ring does not include the border. */
     --ids-action-focus-ring-inset: calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)));
 }

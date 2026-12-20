@@ -9,7 +9,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Tokens
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
-- [ ] `--ids-color-overlay`, `--ids-overlay-hover`/`-press`, `--ids-color-overlay-hover`: rename to `tint`, `overlay` reads as floating layers
 
 ## Open: Accessibility
 

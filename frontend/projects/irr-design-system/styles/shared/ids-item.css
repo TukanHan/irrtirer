@@ -20,7 +20,7 @@
         inset: 0;
         z-index: -1;
         border-radius: inherit;
-        background-color: var(--ids-color-overlay);
+        background-color: var(--ids-color-tint);
         opacity: 0;
         pointer-events: none;
         transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
@@ -30,7 +30,7 @@
         color: var(--ids-item-color-hover, var(--ids-color-text));
 
         &::before {
-            opacity: var(--ids-overlay-hover);
+            opacity: var(--ids-tint-hover);
         }
     }
 
@@ -39,7 +39,7 @@
         transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
 
         &::before {
-            opacity: var(--ids-overlay-press);
+            opacity: var(--ids-tint-press);
         }
     }
 

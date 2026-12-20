@@ -57,12 +57,12 @@
         }
 
         &:hover:not(:disabled) {
-            background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
+            background-color: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-hover) * 100%), transparent);
             color: var(--ids-color-text-strong);
         }
 
         &:active:not(:disabled) {
-            background-color: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-press) * 100%), transparent);
+            background-color: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-press) * 100%), transparent);
         }
     }
 }

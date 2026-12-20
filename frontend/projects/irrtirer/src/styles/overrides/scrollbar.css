@@ -5,5 +5,5 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--ids-color-overlay) 30%, transparent);
+    background: color-mix(in srgb, var(--ids-color-tint) 30%, transparent);
 }

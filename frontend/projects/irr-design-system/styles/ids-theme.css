@@ -47,7 +47,7 @@
     --ids-color-surface-rail: light-dark(var(--ids-palette-gray-light-98), var(--ids-palette-gray-dark-30));
 
     /* Lines: dividers between content, tracks of sliders and progress bars */
-    --ids-color-divider: oklch(from var(--ids-color-overlay) l c h / var(--ids-opacity-divider));
+    --ids-color-divider: oklch(from var(--ids-color-tint) l c h / var(--ids-opacity-divider));
     --ids-opacity-divider: 0.075;
     --ids-color-track: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 
@@ -110,10 +110,10 @@
     --ids-border-width: 1px;
 
     /* Interaction states: hover and press tint, press scale, disabled opacity */
-    --ids-color-overlay: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
-    --ids-overlay-hover: 0.05;
-    --ids-overlay-press: 0.1;
-    --ids-color-overlay-hover: color-mix(in srgb, var(--ids-color-overlay) calc(var(--ids-overlay-hover) * 100%), transparent);
+    --ids-color-tint: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
+    --ids-tint-hover: 0.05;
+    --ids-tint-press: 0.1;
+    --ids-color-tint-hover: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-hover) * 100%), transparent);
     --ids-press-scale: 0.97;
     --ids-press-transform: scale(var(--ids-press-scale));
     --ids-press-scale-mark: 0.85;
