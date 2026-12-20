@@ -46,10 +46,10 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
     - **edge mist:** tight soft light at the outline, lighter than the fill; gives the character. Either a sharp line or a clear mist, never in between (a half-blurred ring smears the shape),
     - **halo:** soft, all around, in the fill's own hue, slightly stronger below,
     - **source:** a light source from below, hidden mostly behind the button, peeking out below and a little above the middle; much lighter and more saturated than the fill, concentrated in the middle of the width, not fog.
-- Source hue derived from the fill (relative color), so variants get it automatically:
-    - accent: shifted toward cyan,
-    - danger: hue close to its own (between pink and orange, a light coral).
-- Danger is calibrated weaker than accent: red reads heavier at the same strength.
+- Source colors are palette primitives sharing lightness and chroma, differing only in hue:
+    - accent: cyan,
+    - danger: a light coral (between pink and orange).
+- Accent and danger share the same strengths.
 - Quiet: tuned down in the app until it stops shouting; the layers stay subtle, the character comes from their mix, not their strength.
 
 ### Current (light, accepted as direction; details open)
@@ -81,62 +81,19 @@ Deferred: light stays static across states for now.
 
 One commit per batch, in this order:
 
-1. Main action in light: the recipe from the appendix.
+1. Main action in light: the recipe from the appendix. Done.
 2. Current in light: side-nav icon glow through a token, aurora on the top-nav indicator.
 3. Status in light: progress and snackbar icon with the Current patterns, checked live.
-4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light.
+4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
 6. Color preview: the hardcoded glow becomes a token (swatch and panel preview).
 7. Wrap-up: remove unused tokens, add the light roles rule to `standard/`, move open items (focus, states) to `TODO.md`, delete this file.
 
 ## Appendix: recipes
 
-### Main action, light theme - accepted recipe
+### Main action, light theme - implemented
 
-Approved by the owner after a try-on in the app (accent and danger framed buttons, light theme). Directions are in LIGHT-NOTES.md section 3; this file keeps the exact values, sketched the way they could land in code. Not implemented: tokens and component CSS are unchanged.
-
-#### Tokens (`styles/ids-theme.css`, `[data-theme='light']`)
-
-```css
---ids-glow-accent-fill:
-    0 0 4px 1px oklch(from var(--ids-color-accent-fill) calc(l + 0.15) c h / 35%), 0 3px 12px oklch(from var(--ids-color-accent-fill) l c h / 28%);
---ids-glow-danger-fill:
-    0 0 4px 1px oklch(from var(--ids-color-danger-fill) calc(l + 0.15) c h / 22%), 0 3px 12px oklch(from var(--ids-color-danger-fill) l c h / 19%);
---ids-glow-accent-source: oklch(from var(--ids-color-accent-fill) calc(l + 0.3) calc(c + 0.05) calc(h - 60) / 40%);
---ids-glow-danger-source: oklch(from var(--ids-color-danger-fill) calc(l + 0.3) calc(c + 0.05) calc(h - 19) / 40%);
-```
-
-Dark theme: `--ids-glow-*-source: transparent` (no source), glow tokens unchanged.
-
-#### Component (`action/framed-button/framed-button.css`)
-
-```css
-:host {
-    position: relative;
-    isolation: isolate;
-}
-
-:host::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -8px 18% -10px;
-    filter: blur(4px);
-    background: radial-gradient(closest-side at 50% 55%, var(--ids-action-glow-source, transparent), transparent);
-}
-
-:host([data-variant='accent']) {
-    --ids-action-glow-source: var(--ids-glow-accent-source);
-}
-
-:host([data-variant='danger']) {
-    --ids-action-glow-source: var(--ids-glow-danger-source);
-}
-```
-
-The single-stop gradient was checked in the app: it looks the same as the two-stop one used during tuning.
-The source must sit on the host, not on the button: a pseudo-element with negative z-index inside the button paints over the button's fill.
-Open for the states step: what the layers do on hover, press, focus and disabled.
+Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-glow-*-source`, source colors `--ids-palette-cyan-light-90`, `--ids-palette-coral-light-90`) and `action/framed-button/framed-button.css`; the code is the source of truth.
 
 ### Current, light theme - accepted direction, try-on values
 

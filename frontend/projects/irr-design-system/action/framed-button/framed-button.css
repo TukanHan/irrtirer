@@ -5,7 +5,7 @@
     --ids-action-border-color-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-shift-border-hover)) c h);
     --ids-action-fill-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-tint-hover)) c h);
     --ids-action-fill-press: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-tint-press)) c h);
-    --ids-action-glow: 0 0 6px 1px color-mix(in srgb, var(--ids-color-tint) 2%, transparent);
+    --ids-action-glow: var(--ids-glow-ambient);
     /* The visible edge gets the ring outside it; the absolutely positioned ring does not include the border. */
     --ids-action-focus-ring-inset: calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)));
 }
@@ -20,16 +20,35 @@
     --ids-action-border-color-hover: transparent;
     --ids-action-color: var(--ids-color-on-fill);
     --ids-action-color-hover: var(--ids-color-on-fill);
+
+    position: relative;
+    isolation: isolate;
+}
+
+:host([data-variant='accent'])::before,
+:host([data-variant='danger'])::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -8px 18% -10px;
+    filter: blur(4px);
+    background: radial-gradient(closest-side at 50% 55%, var(--ids-action-glow-source), transparent);
+}
+
+:host(:has(.ids-action:is(:disabled, [aria-disabled='true'])))::before {
+    opacity: var(--ids-opacity-disabled);
 }
 
 :host([data-variant='accent']) {
     --ids-action-fill: var(--ids-color-accent-fill);
     --ids-action-glow: var(--ids-glow-accent-fill);
+    --ids-action-glow-source: var(--ids-glow-accent-source);
 }
 
 :host([data-variant='danger']) {
     --ids-action-fill: var(--ids-color-danger-fill);
     --ids-action-glow: var(--ids-glow-danger-fill);
+    --ids-action-glow-source: var(--ids-glow-danger-source);
     --ids-focus-ring-color: var(--ids-color-danger);
     --ids-focus-ring-bloom: var(--ids-bloom-danger);
 }

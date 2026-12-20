@@ -29,9 +29,8 @@ import { InfoState } from './progress-info.interface';
             }
         }
     `,
-    styleUrl: './progress-info.css',
     host: {
-        class: 'grid gap-2 rounded-(--ids-radius-md) border border-panel-card-line px-3 py-2.5 data-done:border-(--ids-color-accent)/50 data-done:shadow-(--ids-glow-accent-fill)',
+        class: 'grid gap-2 rounded-(--ids-radius-md) border border-panel-card-line px-3 py-2.5 data-done:border-(--ids-color-accent)/50',
         '[attr.data-done]': "infoState().type === 'done' ? '' : null",
     },
 })

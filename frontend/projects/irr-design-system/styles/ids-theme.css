@@ -35,6 +35,8 @@
     --ids-palette-red-dark-73: oklch(0.73 0.165 27);
     --ids-palette-red-dark-62: oklch(0.62 0.185 27);
     --ids-palette-red-dark-52: oklch(0.52 0.15 27);
+    --ids-palette-cyan-light-90: oklch(0.9 0.24 200);
+    --ids-palette-coral-light-90: oklch(0.9 0.24 8);
 }
 
 /* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
@@ -161,8 +163,11 @@
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-danger-rest: none;
     --ids-glow-icon: 0 0 8px color-mix(in srgb, currentColor calc(50% * var(--ids-light-strength)), transparent);
-    --ids-glow-accent-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-accent) 8%, transparent);
-    --ids-glow-danger-fill: 0 0 8px 4px color-mix(in srgb, var(--ids-color-danger) 8%, transparent);
+    --ids-glow-accent-fill: 0 0 8px 4px oklch(from var(--ids-color-accent-fill) l c h / 10%);
+    --ids-glow-danger-fill: 0 0 8px 4px oklch(from var(--ids-color-danger-fill) l c h / 10%);
+    --ids-glow-accent-source: transparent;
+    --ids-glow-danger-source: transparent;
+    --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -194,6 +199,13 @@
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-danger) 22%, transparent));
     --ids-bloom-danger-rest: drop-shadow(0 0 0.5px color-mix(in srgb, var(--ids-color-danger) 50%, transparent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-danger) 20%, transparent));
+    --ids-glow-accent-fill:
+        0 0 4px 1px oklch(from var(--ids-color-accent-fill) calc(l + 0.15) c h / 30%), 0 3px 12px oklch(from var(--ids-color-accent-fill) l c h / 25%);
+    --ids-glow-danger-fill:
+        0 0 4px 1px oklch(from var(--ids-color-danger-fill) calc(l + 0.15) c h / 30%), 0 3px 12px oklch(from var(--ids-color-danger-fill) l c h / 25%);
+    --ids-glow-accent-source: color-mix(in oklch, var(--ids-palette-cyan-light-90) 40%, transparent);
+    --ids-glow-danger-source: color-mix(in oklch, var(--ids-palette-coral-light-90) 40%, transparent);
+    --ids-glow-ambient: none;
 
     --ids-theme-sign: -1;
 }
