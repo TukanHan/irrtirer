@@ -108,11 +108,12 @@
     --ids-radius-md: 8px;
     --ids-radius-full: 9999px;
 
-    /* Borders: width, hairline and border lightness shifts */
+    /* Borders and gradients: width, hairline, border and gradient lightness shifts */
     --ids-border-width: 1px;
     --ids-shift-hairline: 0.025;
     --ids-shift-border: 0.05;
     --ids-shift-border-hover: 0.15;
+    --ids-shift-gradient: 0.12;
 
     /* Interaction states: hover and press tint, press scale, disabled opacity */
     --ids-color-tint: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
@@ -129,6 +130,10 @@
     --ids-focus-ring-width: 2px;
     --ids-focus-ring-offset: 2px;
     --ids-color-indicator: var(--ids-color-accent);
+    --ids-color-indicator-deep: light-dark(
+        oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient)) c h),
+        var(--ids-color-indicator)
+    );
     --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-indicator) 15%, transparent);
 
     /* Control state transitions: hover, focus, press */
@@ -216,7 +221,7 @@
     --ids-bloom-current-line: none;
     --ids-glow-accent-icon: none;
     --ids-glow-danger-icon: none;
-    --ids-gradient-icon: linear-gradient(135deg, oklch(from currentColor calc(l + 0.12) c h) 10%, currentColor 70%);
+    --ids-gradient-icon: linear-gradient(135deg, oklch(from currentColor calc(l + var(--ids-shift-gradient)) c h) 10%, currentColor 70%);
     --ids-color-icon-over-gradient: transparent;
 
     --ids-theme-sign: -1;

@@ -31,7 +31,7 @@
 }
 
 :host::after {
-    --edge-bar: linear-gradient(light-dark(var(--ids-color-indicator), transparent) 0 100%);
+    --edge-bar: linear-gradient(light-dark(var(--ids-color-indicator), transparent), light-dark(var(--ids-color-indicator-deep), transparent));
     --edge-light: linear-gradient(transparent, var(--ids-color-indicator) 25% 75%, transparent);
     --frame-line: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l - 0.005) c h), transparent), transparent 40%);
     --light-spill: radial-gradient(
@@ -47,8 +47,8 @@
     z-index: -1;
     border-radius: inherit;
     background:
-        var(--edge-light) left / 2px 100% no-repeat,
         var(--edge-bar) left / 4px 100% no-repeat,
+        var(--edge-light) left / 2px 100% no-repeat,
         var(--frame-line) top / 100% 1px no-repeat,
         var(--frame-line) bottom / 100% 1px no-repeat,
         var(--light-spill);
