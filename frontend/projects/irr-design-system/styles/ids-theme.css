@@ -158,9 +158,8 @@
     /* Light: light lines, blooms on lines and icons, glows around filled controls */
     --ids-light-strength: 1;
     --ids-light-line-width: 1px;
-    --ids-color-light-line-track: light-dark(var(--ids-color-tint), var(--ids-color-indicator));
+    --ids-color-light-line-track: light-dark(oklch(from var(--ids-color-tint) l c h / 12.5%), oklch(from var(--ids-color-indicator) l c h / 40%));
     --ids-opacity-light-line-rest: 0.4;
-    --ids-opacity-light-line-track: 0.4;
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-danger-rest: none;
@@ -170,13 +169,8 @@
     --ids-glow-accent-source: transparent;
     --ids-glow-danger-source: transparent;
     --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
-    --ids-bloom-light-line-rest: drop-shadow(0 0 3px color-mix(in srgb, var(--ids-color-indicator) 60%, transparent));
     --ids-bloom-current-line: var(--ids-bloom-accent);
-    --ids-glow-current-source: oklch(from var(--ids-color-accent-fill) l c h / 28%);
-    --ids-glow-current-halo: oklch(from var(--ids-color-accent-fill) l c h / 12%);
-    --ids-glow-current-halo-position: 40%;
-    --ids-glow-current-edge: 90%;
-    --ids-glow-current-middle: 62%;
+    --ids-glow-current: light-dark(transparent, oklch(from var(--ids-color-accent-fill) l c h / 25%));
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -200,7 +194,6 @@
 
     --ids-light-strength: 0.7;
     --ids-opacity-light-line-rest: 1;
-    --ids-opacity-light-line-track: 0.125;
     --ids-bloom-accent: drop-shadow(0 0 0.5px var(--ids-color-accent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-accent) 52%, transparent))
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-accent) 22%, transparent));
@@ -216,11 +209,8 @@
     --ids-glow-accent-source: color-mix(in oklch, var(--ids-palette-cyan-light-85) 40%, transparent);
     --ids-glow-danger-source: color-mix(in oklch, var(--ids-palette-coral-light-85) 40%, transparent);
     --ids-glow-ambient: none;
-    --ids-bloom-light-line-rest: none;
     --ids-bloom-current-line: drop-shadow(0 0 2px color-mix(in oklch, var(--ids-palette-cyan-light-85) 40%, transparent))
         drop-shadow(0 0 1px color-mix(in srgb, var(--ids-color-accent) 25%, transparent));
-    --ids-glow-current-source: transparent;
-    --ids-glow-current-halo: transparent;
 
     --ids-theme-sign: -1;
 }

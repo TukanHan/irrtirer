@@ -96,7 +96,7 @@ Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fi
 
 ### Current, top-nav - implemented
 
-Lives in `styles/ids-theme.css` (`--ids-color-light-line-track`, `--ids-glow-current-*`, `--ids-bloom-current-line`, `--ids-bloom-light-line-rest`, `--ids-opacity-light-line-track`) and `top-nav/top-nav.css`; the code is the source of truth.
+Lives in `styles/ids-theme.css` (`--ids-color-light-line-track`, `--ids-glow-current`, `--ids-bloom-current-line`) and `top-nav/top-nav.css`; the code is the source of truth.
 
 ### Current, side-nav item, light theme - accepted direction, try-on values
 

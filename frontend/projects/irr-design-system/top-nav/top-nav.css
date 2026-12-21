@@ -10,76 +10,60 @@ ids-top-nav {
     padding-inline: var(--ids-space-xs);
 
     &::before {
+        --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 20%, transparent);
+
         content: '';
         position: absolute;
         inset: auto 0 0;
-        height: 1px;
-        border-radius: 2px;
+        height: var(--ids-light-line-width);
         background: linear-gradient(
             90deg,
-            oklch(from var(--ids-color-light-line-track) l c h / 20%),
-            var(--ids-color-light-line-track) 15%,
-            var(--ids-color-light-line-track) 85%,
-            oklch(from var(--ids-color-light-line-track) l c h / 20%)
+            var(--ids-top-nav-line-end-color),
+            var(--ids-color-light-line-track) 15% 85%,
+            var(--ids-top-nav-line-end-color)
         );
-        filter: var(--ids-bloom-light-line-rest);
-        opacity: var(--ids-opacity-light-line-track);
+        filter: drop-shadow(0 0 2px var(--ids-color-light-line-track));
         pointer-events: none;
     }
 
     ids-flat-link {
         position: relative;
-    }
 
-    ids-flat-link::before,
-    ids-flat-link::after {
-        content: '';
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
-        transition:
-            opacity calc(2 * var(--ids-duration-base)) var(--ids-easing-exit),
-            scale 0s calc(2 * var(--ids-duration-base));
-    }
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                opacity calc(2 * var(--ids-duration-base)) var(--ids-easing-fade),
+                scale 0s var(--ids-easing-standard) calc(2 * var(--ids-duration-base));
+        }
 
-    ids-flat-link::before {
-        inset: 0 calc(-1 * var(--ids-space-sm));
-        z-index: -1;
-        background: linear-gradient(
-            to top,
-            var(--ids-glow-current-source),
-            var(--ids-glow-current-halo) var(--ids-glow-current-halo-position),
-            transparent
-        );
-        mask-image: linear-gradient(
-            90deg,
-            transparent 2%,
-            rgb(0 0 0 / var(--ids-glow-current-edge)) 16%,
-            rgb(0 0 0 / var(--ids-glow-current-middle)) 42%,
-            rgb(0 0 0 / var(--ids-glow-current-middle)) 58%,
-            rgb(0 0 0 / var(--ids-glow-current-edge)) 84%,
-            transparent 98%
-        );
-        scale: 1 0;
-        transform-origin: bottom;
-    }
+        &::before {
+            inset: 0 calc(-1 * var(--ids-space-sm));
+            z-index: -1;
+            background: linear-gradient(to top, var(--ids-glow-current), 35%, transparent);
+            mask-image: linear-gradient(90deg, transparent, black 16%, rgb(0 0 0 / 65%) 50%, black 84%, transparent);
+            scale: 1 0;
+            transform-origin: bottom;
+        }
 
-    ids-flat-link::after {
-        inset: auto calc(-0.5 * var(--ids-space-sm)) 0;
-        height: var(--ids-light-line-width);
-        border-radius: var(--ids-light-line-width);
-        background: linear-gradient(90deg, transparent, var(--ids-color-accent) 25%, var(--ids-color-accent) 75%, transparent);
-        filter: var(--ids-bloom-current-line);
-        scale: 0 1;
-    }
+        &::after {
+            inset: auto calc(-0.5 * var(--ids-space-sm)) 0;
+            height: var(--ids-light-line-width);
+            background: linear-gradient(90deg, transparent, var(--ids-color-accent) 25% 75%, transparent);
+            filter: var(--ids-bloom-current-line);
+            scale: 0 1;
+        }
 
-    ids-flat-link:has([aria-current])::before,
-    ids-flat-link:has([aria-current])::after {
-        opacity: 1;
-        scale: 1;
-        transition:
-            opacity var(--ids-duration-base) var(--ids-easing-fade),
-            scale var(--ids-duration-base) var(--ids-easing-standard);
+        &:has([aria-current])::before,
+        &:has([aria-current])::after {
+            opacity: 1;
+            scale: 1;
+            transition-duration: var(--ids-duration-base);
+            transition-delay: 0s;
+        }
     }
 }
 
