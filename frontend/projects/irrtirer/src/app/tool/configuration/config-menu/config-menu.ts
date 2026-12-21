@@ -7,6 +7,7 @@ import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { openFilePicker } from '../../../core/helpers/download-helper';
+import { MosaicProjectModel } from '../../../core/models/mosaic-project.model';
 import { ProjectArchive } from '../../../core/services/project-archive/project-archive';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectMosaicConfig } from '../../../core/state/mosaic-project/mosaic-project.selectors';
@@ -29,7 +30,7 @@ const DEFAULT_PROJECT_NAME: string = 'irrtirer_project';
             <ids-framed-button variant="accent" (clicked)="saveProject()"> {{ 'tool.config.menu.saveProject' | translate }} </ids-framed-button>
         } @else {
             <ids-framed-button (clicked)="navigateToProjectConfiguration()"> {{ 'tool.config.menu.newProject' | translate }} </ids-framed-button>
-            <ids-framed-button disabled> {{ 'tool.config.menu.exampleProjects' | translate }} </ids-framed-button>
+            <ids-framed-button (clicked)="loadExampleProject()"> {{ 'tool.config.menu.loadExampleProject' | translate }} </ids-framed-button>
         }
 
         <ids-framed-button (clicked)="loadNewProject()"> {{ 'tool.config.menu.loadProject' | translate }} </ids-framed-button>
@@ -93,6 +94,10 @@ export class ConfigMenu {
             });
     }
 
+    protected loadExampleProject(): void {
+        this.openProject(this.projectArchive.loadExampleProject());
+    }
+
     protected loadNewProject(): void {
         if (this.mosaicConfig()) {
             this.confirmDiscardAndLoadNewProject();
@@ -118,18 +123,17 @@ export class ConfigMenu {
     }
 
     private selectProjectToLoad(): void {
-        const action = (file: File): void => {
-            this.projectArchive
-                .loadProject(file)
-                .then((project) => {
-                    this.store.dispatch(MosaicProjectActions.projectCreated({ project }));
-                    this.configEventBus.emitImageChange(project.config, true);
-                })
-                .catch(() => {
-                    this.snackbar.open(this.translate.instant('tool.config.menu.loadProjectError'), { variant: 'danger' });
-                });
-        };
+        openFilePicker('.irr', (file) => this.openProject(this.projectArchive.loadProject(file)));
+    }
 
-        openFilePicker('.irr', action);
+    private openProject(loadedProject: Promise<MosaicProjectModel>): void {
+        loadedProject
+            .then((project) => {
+                this.store.dispatch(MosaicProjectActions.projectCreated({ project }));
+                this.configEventBus.emitImageChange(project.config, true);
+            })
+            .catch(() => {
+                this.snackbar.open(this.translate.instant('tool.config.menu.loadProjectError'), { variant: 'danger' });
+            });
     }
 }

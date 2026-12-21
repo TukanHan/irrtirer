@@ -1,6 +1,8 @@
+import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Store } from '@ngrx/store';
 import JSZip from 'jszip';
+import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../environment/environment';
 import { saveAs } from '../../helpers/download-helper';
 import { ImageHelper } from '../../helpers/image-helper';
@@ -9,9 +11,13 @@ import { selectMosaicProject } from '../../state/mosaic-project/mosaic-project.s
 
 const PROJECT_FORMAT: string = 'irr';
 
+const EXAMPLE_PROJECT_URL: string = '/irrtirer/assets/projects/example.irr';
+
 @Service({ autoProvided: false })
 export class ProjectArchive {
     private readonly store = inject(Store);
+
+    private readonly http = inject(HttpClient);
 
     private readonly project = this.store.selectSignal(selectMosaicProject);
 
@@ -38,7 +44,12 @@ export class ProjectArchive {
         });
     }
 
-    public loadProject(file: File): Promise<MosaicProjectModel> {
+    public async loadExampleProject(): Promise<MosaicProjectModel> {
+        const file = await firstValueFrom(this.http.get(EXAMPLE_PROJECT_URL, { responseType: 'blob' }));
+        return this.loadProject(file);
+    }
+
+    public loadProject(file: Blob): Promise<MosaicProjectModel> {
         const zip = new JSZip();
         return file
             .arrayBuffer()

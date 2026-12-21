@@ -28,6 +28,10 @@ Setup: xUnit v3, one test project per library (`Irrtirer.Generator.Tests`, `Irrt
 - **Could** - Remove `Line`, `Triangle` and the point-in-polygon helper duplicated in `Irrtirer.Generator` and `Irrtirer.Library`.
 - **Could** - Add analyzers and `.editorconfig`, then modernize syntax with `dotnet format`.
 
+## Features
+
+- **Could** - Consider exclusion areas in a sector: a mask that cuts a part out of its contour, for places where the background shows through (e.g. gaps between the fingers of a hand).
+
 ## Later: run the generator in the browser (WebAssembly)
 
 - **Could** - Generator takes raw pixels instead of an encoded image.
