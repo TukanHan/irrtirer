@@ -46,10 +46,20 @@
 
 [data-theme='dark'] {
     --bg-noise-strength: 0.15;
+    --item-line-width: 2px;
+    --item-frame-color: transparent;
+    --item-fill-color: transparent;
+    --item-frame-end-color: transparent;
 }
 
 [data-theme='light'] {
     --bg-noise-strength: 0.5;
+    --item-line-width: 4px;
+    --item-frame-shift: 0.05;
+    --item-frame-color: oklch(from var(--item-fill-color) calc(l - var(--item-frame-shift)) c h);
+    --item-fill-shift: 0.03;
+    --item-fill-color: oklch(from var(--color-surface-item) calc(l + var(--item-fill-shift)) c h);
+    --item-frame-end-color: oklch(from var(--color-surface-item) calc(l - var(--item-frame-shift)) c h);
 }
 
 .force {

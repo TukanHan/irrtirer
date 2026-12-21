@@ -1,4 +1,6 @@
 :host {
+    --fade-end: 40%;
+
     position: relative;
     isolation: isolate;
     display: flex;
@@ -7,6 +9,7 @@
     padding: 10px 15px;
     border-radius: var(--ids-radius-sm);
     background-color: var(--color-surface-item);
+    transition: box-shadow var(--ids-duration-base) var(--ids-easing-fade);
 }
 
 :host(.draggable) {
@@ -30,12 +33,14 @@
 }
 
 :host::after {
-    --light-color: var(--ids-color-indicator);
-    --light-line: linear-gradient(transparent, var(--light-color) 25%, var(--light-color) 75%, transparent);
+    --light-line-end: light-dark(var(--ids-color-indicator), transparent);
+    --light-line: linear-gradient(var(--light-line-end), var(--ids-color-indicator) 25% 75%, var(--light-line-end));
+    --frame-line: linear-gradient(90deg, var(--item-frame-color), transparent var(--fade-end));
+    --light-spill-color: light-dark(transparent, var(--ids-color-indicator));
     --light-spill: radial-gradient(
         ellipse 65% 130% at left,
-        color-mix(in srgb, var(--light-color) 16%, transparent),
-        color-mix(in srgb, var(--light-color) 5%, transparent) 45%,
+        color-mix(in srgb, var(--light-spill-color) 16%, transparent),
+        color-mix(in srgb, var(--light-spill-color) 5%, transparent) 45%,
         transparent
     );
 
@@ -45,7 +50,9 @@
     z-index: -1;
     border-radius: inherit;
     background:
-        var(--light-line) left / 2px 100% no-repeat,
+        var(--light-line) left / var(--item-line-width) 100% no-repeat,
+        var(--frame-line) top / 100% 1px no-repeat,
+        var(--frame-line) bottom / 100% 1px no-repeat,
         var(--light-spill);
     opacity: 0;
     transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
@@ -53,6 +60,9 @@
 
 :host(.selected) {
     --color-fg: var(--color-fg-strong);
+
+    background-image: linear-gradient(90deg, var(--item-fill-color), transparent var(--fade-end));
+    box-shadow: inset 0 0 0 1px var(--item-frame-end-color);
 }
 
 :host(.selected)::after {
