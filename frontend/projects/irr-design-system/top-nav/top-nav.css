@@ -9,6 +9,7 @@ ids-top-nav {
     --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 20%, transparent);
     --ids-top-nav-current-fade: 25%;
     --ids-top-nav-current-outer-color: transparent;
+    --ids-top-nav-current-deep-color: var(--ids-color-accent);
 
     position: relative;
     display: flex;
@@ -60,7 +61,8 @@ ids-top-nav {
             background: linear-gradient(
                 90deg,
                 var(--ids-top-nav-current-start-color, transparent),
-                var(--ids-color-accent) var(--ids-top-nav-current-fade) calc(100% - var(--ids-top-nav-current-fade)),
+                var(--ids-color-accent) var(--ids-top-nav-current-fade),
+                var(--ids-top-nav-current-deep-color) calc(100% - var(--ids-top-nav-current-fade)),
                 var(--ids-top-nav-current-end-color, transparent)
             );
             filter: var(--ids-bloom-current-line);
@@ -97,6 +99,7 @@ ids-top-nav {
     --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 40%, transparent);
     --ids-top-nav-current-fade: 15%;
     --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-color-accent) 40%, transparent);
+    --ids-top-nav-current-deep-color: oklch(from var(--ids-color-accent) calc(l - 0.12) c h);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -57,7 +57,7 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 - Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in the accent color only in dark, in light it has the same soft gradient as the snackbar icon.
 - Top-nav (both themes, implemented): one shape; the column of light only in dark.
     - **column:** dark only; accent light rising from the line and fading out at the top; stronger along the side edges, softer in the middle,
-    - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light no bloom, twice as thick, with a shorter fade; at the outer ends of the navigation it dims like the base line instead of vanishing,
+    - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light no bloom, twice as thick, with a shorter fade and a soft gradient from the accent to its darker shade; at the outer ends of the navigation it dims like the base line instead of vanishing,
     - **base line:** quiet; accent with a bloom in dark, a plain gray line in light, a bit stronger than a divider, as thick as the current line, with rounded ends; its ends dim without vanishing, so the end of the navigation stays readable.
 
 ### Focus
