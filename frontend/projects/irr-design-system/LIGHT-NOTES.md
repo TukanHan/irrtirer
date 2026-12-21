@@ -54,7 +54,7 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 ### Current
 
-- Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in the accent color only in dark, in light it has no glow.
+- Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in the accent color only in dark, in light it has the same soft gradient as the snackbar icon.
 - Top-nav (both themes, implemented): one shape; the column of light only in dark.
     - **column:** dark only; accent light rising from the line and fading out at the top; stronger along the side edges, softer in the middle,
     - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light no bloom, twice as thick, with a shorter fade; at the outer ends of the navigation it dims like the base line instead of vanishing,
@@ -81,7 +81,7 @@ Deferred: light stays static across states for now.
 One commit per batch, in this order:
 
 1. Main action in light: the recipe from the appendix. Done.
-2. Current: top-nav column of light in dark, a plain line in light; side-nav icon glow only in dark. Done.
+2. Current: top-nav column of light in dark, a plain line in light; side-nav icon with a glow in dark, a gradient in light. Done.
 3. Status in light: progress with the top-nav pattern, checked live (open); snackbar icon with a gradient (done).
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
@@ -100,4 +100,4 @@ Lives in `styles/ids-theme.css` (`--ids-color-light-line-track`, `--ids-glow-cur
 
 ### Current, side-nav item - implemented
 
-Lives in `styles/ids-theme.css` (`--ids-glow-current-icon`) and `side-nav/side-nav-item/side-nav-item.css`; the code is the source of truth.
+Lives in `styles/ids-theme.css` (`--ids-glow-current-icon`, `--ids-gradient-icon`) and `side-nav/side-nav-item/side-nav-item.css`; the code is the source of truth.

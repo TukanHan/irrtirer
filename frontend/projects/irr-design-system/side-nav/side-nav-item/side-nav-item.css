@@ -10,4 +10,9 @@
         --ids-item-current-color: var(--ids-color-text-accent);
         --ids-item-current-text-shadow: var(--ids-glow-current-icon);
     }
+
+    .ids-side-nav-item[aria-current] ids-icon {
+        background: var(--ids-gradient-icon) text;
+        -webkit-text-fill-color: var(--ids-color-icon-over-gradient);
+    }
 }
