@@ -7,7 +7,6 @@
     padding: 10px 15px;
     border-radius: var(--ids-radius-sm);
     background-color: var(--color-surface-item);
-    transition: box-shadow var(--ids-duration-base) var(--ids-easing-fade);
 }
 
 :host(.draggable) {
@@ -59,8 +58,7 @@
 :host(.selected) {
     --color-fg: var(--color-fg-strong);
 
-    background-image: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l + 0.03) c h), transparent), transparent 40%);
-    box-shadow: inset 0 0 0 1px light-dark(oklch(from var(--color-surface-item) calc(l - 0.035) c h), transparent);
+    background-image: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l + 0.05) c h), transparent), transparent 40%);
 }
 
 :host(.selected)::after {
