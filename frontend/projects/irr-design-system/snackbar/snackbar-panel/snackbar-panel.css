@@ -21,6 +21,11 @@
     text-shadow: var(--ids-glow-ambient-icon);
 }
 
+:host(:not([data-variant='neutral'])) .ids-snackbar-panel-icon {
+    background: var(--ids-gradient-icon) text;
+    -webkit-text-fill-color: var(--ids-color-icon-over-gradient);
+}
+
 :host([data-variant='accent']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-accent);
 

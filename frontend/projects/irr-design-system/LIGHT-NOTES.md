@@ -69,7 +69,7 @@ Deferred: stays as it is for now.
 Reuses the existing patterns where they fit:
 
 - progress: the line with light rising from it, like the top-nav in Current,
-- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light in two layers: a tight one in the variant's own color and a wider, fainter one in its source color (cyan, coral); neutral has only a faint ambient glow in dark, none in light,
+- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light no glow, a soft diagonal gradient instead, from a lighter shade of the variant's color to its text color; neutral has only a faint ambient glow in dark, none in light,
 - invalid form field line: stays as it is, like Focus.
 
 ## 4. States
@@ -82,7 +82,7 @@ One commit per batch, in this order:
 
 1. Main action in light: the recipe from the appendix. Done.
 2. Current: top-nav column of light in dark, a plain line in light; side-nav icon glow only in dark. Done.
-3. Status in light: progress with the top-nav pattern, checked live (open); snackbar icon with a two-layer glow (done).
+3. Status in light: progress with the top-nav pattern, checked live (open); snackbar icon with a gradient (done).
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
 6. Color preview: the hardcoded glow becomes a token (swatch and panel preview).

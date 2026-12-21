@@ -165,6 +165,8 @@
     --ids-glow-accent-icon: 0 0 8px color-mix(in srgb, var(--ids-color-accent) 50%, transparent);
     --ids-glow-danger-icon: 0 0 8px color-mix(in srgb, var(--ids-color-danger) 50%, transparent);
     --ids-glow-current-icon: var(--ids-glow-accent-icon);
+    --ids-gradient-icon: none;
+    --ids-color-icon-over-gradient: currentColor;
     --ids-glow-accent-fill: 0 0 8px 4px oklch(from var(--ids-color-accent-fill) l c h / 10%);
     --ids-glow-danger-fill: 0 0 8px 4px oklch(from var(--ids-color-danger-fill) l c h / 10%);
     --ids-glow-accent-source: transparent;
@@ -212,9 +214,10 @@
     --ids-glow-ambient: none;
     --ids-glow-ambient-icon: none;
     --ids-bloom-current-line: none;
-    --ids-glow-accent-icon: 0 0 3px color-mix(in srgb, var(--ids-color-accent) 35%, transparent), 0 0 10px var(--ids-glow-accent-source);
-    --ids-glow-danger-icon: 0 0 3px color-mix(in srgb, var(--ids-color-danger) 35%, transparent), 0 0 10px var(--ids-glow-danger-source);
-    --ids-glow-current-icon: none;
+    --ids-glow-accent-icon: none;
+    --ids-glow-danger-icon: none;
+    --ids-gradient-icon: linear-gradient(135deg, oklch(from currentColor calc(l + 0.12) c h) 10%, currentColor 70%);
+    --ids-color-icon-over-gradient: transparent;
 
     --ids-theme-sign: -1;
 }
