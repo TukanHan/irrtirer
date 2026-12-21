@@ -17,10 +17,10 @@ ids-top-nav {
         border-radius: 2px;
         background: linear-gradient(
             90deg,
-            oklch(from var(--ids-color-indicator) l c h / 20%),
-            var(--ids-color-indicator) 15%,
-            var(--ids-color-indicator) 85%,
-            oklch(from var(--ids-color-indicator) l c h / 20%)
+            oklch(from var(--ids-color-light-line-track) l c h / 20%),
+            var(--ids-color-light-line-track) 15%,
+            var(--ids-color-light-line-track) 85%,
+            oklch(from var(--ids-color-light-line-track) l c h / 20%)
         );
         filter: var(--ids-bloom-light-line-rest);
         opacity: var(--ids-opacity-light-line-track);

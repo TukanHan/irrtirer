@@ -22,7 +22,7 @@
     --ids-palette-gray-dark-26: oklch(0.26 0.0124 260);
     --ids-palette-gray-dark-25: oklch(0.25 0.0125 260);
     --ids-palette-gray-dark-24: oklch(0.24 0.0126 260);
-    --ids-palette-blue-light-70: oklch(0.7 0.2 260);
+    --ids-palette-blue-light-68: oklch(0.68 0.18 260);
     --ids-palette-blue-light-60: oklch(0.6 0.19 260);
     --ids-palette-blue-light-56: oklch(0.56 0.205 260);
     --ids-palette-blue-dark-75: oklch(0.75 0.25 260);
@@ -35,8 +35,8 @@
     --ids-palette-red-dark-73: oklch(0.73 0.165 27);
     --ids-palette-red-dark-62: oklch(0.62 0.185 27);
     --ids-palette-red-dark-52: oklch(0.52 0.15 27);
-    --ids-palette-cyan-light-90: oklch(0.9 0.24 200);
-    --ids-palette-coral-light-90: oklch(0.9 0.24 8);
+    --ids-palette-cyan-light-85: oklch(0.85 0.22 200);
+    --ids-palette-coral-light-85: oklch(0.85 0.22 8);
 }
 
 /* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
@@ -55,7 +55,7 @@
 
     /* Accent and danger colors: base, filled control background, content on the fill */
     --ids-color-accent-fill: light-dark(var(--ids-palette-blue-light-60), var(--ids-palette-blue-dark-54));
-    --ids-color-accent: light-dark(var(--ids-palette-blue-light-70), var(--ids-palette-blue-dark-62));
+    --ids-color-accent: light-dark(var(--ids-palette-blue-light-68), var(--ids-palette-blue-dark-62));
     --ids-color-danger-fill: light-dark(var(--ids-palette-red-light-60), var(--ids-palette-red-dark-52));
     --ids-color-danger: light-dark(var(--ids-palette-red-light-66), var(--ids-palette-red-dark-62));
     --ids-color-on-fill: var(--ids-palette-white);
@@ -158,6 +158,7 @@
     /* Light: light lines, blooms on lines and icons, glows around filled controls */
     --ids-light-strength: 1;
     --ids-light-line-width: 1px;
+    --ids-color-light-line-track: light-dark(var(--ids-color-tint), var(--ids-color-indicator));
     --ids-opacity-light-line-rest: 0.4;
     --ids-opacity-light-line-track: 0.4;
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
@@ -199,7 +200,7 @@
 
     --ids-light-strength: 0.7;
     --ids-opacity-light-line-rest: 1;
-    --ids-opacity-light-line-track: 0.6;
+    --ids-opacity-light-line-track: 0.125;
     --ids-bloom-accent: drop-shadow(0 0 0.5px var(--ids-color-accent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-accent) 52%, transparent))
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-accent) 22%, transparent));
@@ -212,16 +213,14 @@
         0 0 4px 1px oklch(from var(--ids-color-accent-fill) calc(l + 0.15) c h / 30%), 0 3px 12px oklch(from var(--ids-color-accent-fill) l c h / 25%);
     --ids-glow-danger-fill:
         0 0 4px 1px oklch(from var(--ids-color-danger-fill) calc(l + 0.15) c h / 30%), 0 3px 12px oklch(from var(--ids-color-danger-fill) l c h / 25%);
-    --ids-glow-accent-source: color-mix(in oklch, var(--ids-palette-cyan-light-90) 40%, transparent);
-    --ids-glow-danger-source: color-mix(in oklch, var(--ids-palette-coral-light-90) 40%, transparent);
+    --ids-glow-accent-source: color-mix(in oklch, var(--ids-palette-cyan-light-85) 40%, transparent);
+    --ids-glow-danger-source: color-mix(in oklch, var(--ids-palette-coral-light-85) 40%, transparent);
     --ids-glow-ambient: none;
     --ids-bloom-light-line-rest: none;
-    --ids-bloom-current-line: none;
-    --ids-glow-current-source: oklch(from var(--ids-color-accent) calc(l + 0.1) c h / 30%);
-    --ids-glow-current-halo: color-mix(in oklch, var(--ids-palette-cyan-light-90) 8%, transparent);
-    --ids-glow-current-halo-position: 65%;
-    --ids-glow-current-edge: 100%;
-    --ids-glow-current-middle: 40%;
+    --ids-bloom-current-line: drop-shadow(0 0 2px color-mix(in oklch, var(--ids-palette-cyan-light-85) 40%, transparent))
+        drop-shadow(0 0 1px color-mix(in srgb, var(--ids-color-accent) 25%, transparent));
+    --ids-glow-current-source: transparent;
+    --ids-glow-current-halo: transparent;
 
     --ids-theme-sign: -1;
 }

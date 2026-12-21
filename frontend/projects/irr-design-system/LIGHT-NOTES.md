@@ -55,10 +55,10 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 ### Current
 
 - Side-nav item (light, accepted as direction; details open): the solid current fill stays; the icon gets a clean turquoise glow, in the main action's source hue, instead of the blurred accent smear.
-- Top-nav (both themes, implemented): one shape, only the colors and strengths depend on the theme.
-    - **column:** light rising from the line and fading out at the top; stronger along the side edges, softer in the middle; accent in dark; in light, light blue at the line turning into a faint turquoise, with a much quieter middle,
-    - **current line:** fades to nothing at its ends and blends into the base line; blooms in dark, sharp in light,
-    - **base line:** quiet, its ends dim without vanishing, so the end of the navigation stays readable.
+- Top-nav (both themes, implemented): one shape; the column of light only in dark.
+    - **column:** dark only; accent light rising from the line and fading out at the top; stronger along the side edges, softer in the middle,
+    - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light in a faint turquoise with a tighter, fainter layer of its own color,
+    - **base line:** quiet; accent with a bloom in dark, a plain gray line in light, a bit stronger than a divider; its ends dim without vanishing, so the end of the navigation stays readable.
 
 ### Focus
 
@@ -81,7 +81,7 @@ Deferred: light stays static across states for now.
 One commit per batch, in this order:
 
 1. Main action in light: the recipe from the appendix. Done.
-2. Current: top-nav column of light in both themes (done), side-nav icon glow in light through a token (open).
+2. Current: top-nav column of light in dark, a plain line in light (done), side-nav icon glow in light through a token (open).
 3. Status in light: progress and snackbar icon with the Current patterns, checked live.
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
@@ -92,11 +92,11 @@ One commit per batch, in this order:
 
 ### Main action, light theme - implemented
 
-Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-glow-*-source`, source colors `--ids-palette-cyan-light-90`, `--ids-palette-coral-light-90`) and `action/framed-button/framed-button.css`; the code is the source of truth.
+Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-glow-*-source`, source colors `--ids-palette-cyan-light-85`, `--ids-palette-coral-light-85`) and `action/framed-button/framed-button.css`; the code is the source of truth.
 
 ### Current, top-nav - implemented
 
-Lives in `styles/ids-theme.css` (`--ids-glow-current-*`, `--ids-bloom-current-line`, `--ids-bloom-light-line-rest`, `--ids-opacity-light-line-track`) and `top-nav/top-nav.css`; the code is the source of truth.
+Lives in `styles/ids-theme.css` (`--ids-color-light-line-track`, `--ids-glow-current-*`, `--ids-bloom-current-line`, `--ids-bloom-light-line-rest`, `--ids-opacity-light-line-track`) and `top-nav/top-nav.css`; the code is the source of truth.
 
 ### Current, side-nav item, light theme - accepted direction, try-on values
 
