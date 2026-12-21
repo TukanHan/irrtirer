@@ -129,7 +129,7 @@
     --ids-focus-ring-width: 2px;
     --ids-focus-ring-offset: 2px;
     --ids-color-indicator: var(--ids-color-accent);
-    --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-indicator) 14%, transparent);
+    --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-indicator) 15%, transparent);
 
     /* Control state transitions: hover, focus, press */
     --ids-duration-base: 200ms;
@@ -170,6 +170,7 @@
     --ids-glow-danger-source: transparent;
     --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
     --ids-bloom-current-line: var(--ids-bloom-accent);
+    --ids-glow-current-icon: var(--ids-glow-icon);
     --ids-glow-current: light-dark(transparent, oklch(from var(--ids-color-accent-fill) l c h / 25%));
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
@@ -211,6 +212,7 @@
     --ids-glow-ambient: none;
     --ids-bloom-current-line: drop-shadow(0 0 2px color-mix(in oklch, var(--ids-palette-cyan-light-85) 40%, transparent))
         drop-shadow(0 0 1px color-mix(in srgb, var(--ids-color-accent) 25%, transparent));
+    --ids-glow-current-icon: none;
 
     --ids-theme-sign: -1;
 }

@@ -54,7 +54,7 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 ### Current
 
-- Side-nav item (light, accepted as direction; details open): the solid current fill stays; the icon gets a clean turquoise glow, in the main action's source hue, instead of the blurred accent smear.
+- Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in its own color only in dark, in light it has no glow.
 - Top-nav (both themes, implemented): one shape; the column of light only in dark.
     - **column:** dark only; accent light rising from the line and fading out at the top; stronger along the side edges, softer in the middle,
     - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light in a faint turquoise with a tighter, fainter layer of its own color,
@@ -66,10 +66,10 @@ Deferred: stays as it is for now.
 
 ### Status (light, accepted as direction; checked during implementation)
 
-Reuses the existing patterns, nothing new:
+Reuses the existing patterns where they fit:
 
 - progress: the line with light rising from it, like the top-nav in Current,
-- snackbar icon: the clean icon glow, like the side-nav item in Current,
+- snackbar icon: open; the side-nav item it was to follow has no glow in light,
 - invalid form field line: stays as it is, like Focus.
 
 ## 4. States
@@ -81,8 +81,8 @@ Deferred: light stays static across states for now.
 One commit per batch, in this order:
 
 1. Main action in light: the recipe from the appendix. Done.
-2. Current: top-nav column of light in dark, a plain line in light (done), side-nav icon glow in light through a token (open).
-3. Status in light: progress and snackbar icon with the Current patterns, checked live.
+2. Current: top-nav column of light in dark, a plain line in light; side-nav icon glow only in dark. Done.
+3. Status in light: progress with the top-nav pattern, snackbar icon to be decided, checked live.
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
 6. Color preview: the hardcoded glow becomes a token (swatch and panel preview).
@@ -98,15 +98,6 @@ Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fi
 
 Lives in `styles/ids-theme.css` (`--ids-color-light-line-track`, `--ids-glow-current`, `--ids-bloom-current-line`) and `top-nav/top-nav.css`; the code is the source of truth.
 
-### Current, side-nav item, light theme - accepted direction, try-on values
+### Current, side-nav item - implemented
 
-Approved by the owner as a direction after a try-on in Storybook. Not implemented; values are not final.
-
-Fill unchanged (`--ids-color-indicator-fill`). Icon glow replaces `--ids-glow-icon`:
-
-```css
---ids-item-current-text-shadow: 0 0 6px oklch(from var(--ids-color-accent-fill) calc(l + 0.15) calc(c + 0.05) calc(h - 60) / 60%);
-```
-
-The source's own lightness (`l + 0.3`) was invisible on the pale fill; `l + 0.15` at 60% reads.
-Override note: `side-nav-item.css` sets `--ids-item-current-text-shadow` on `:host .ids-side-nav-item`, so the light value belongs in a token (e.g. a light `--ids-glow-icon` or a new current-icon glow token), not an outside override.
+Lives in `styles/ids-theme.css` (`--ids-glow-current-icon`) and `side-nav/side-nav-item/side-nav-item.css`; the code is the source of truth.
