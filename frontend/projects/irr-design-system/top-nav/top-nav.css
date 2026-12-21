@@ -4,18 +4,23 @@ ids-top-nav {
 }
 
 .ids-top-nav {
+    --ids-top-nav-line-width: var(--ids-light-line-width);
+    --ids-top-nav-line-radius: var(--ids-radius-none);
+    --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 20%, transparent);
+    --ids-top-nav-current-fade: 25%;
+    --ids-top-nav-current-outer-color: transparent;
+
     position: relative;
     display: flex;
     align-items: center;
     padding-inline: var(--ids-space-xs);
 
     &::before {
-        --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 20%, transparent);
-
         content: '';
         position: absolute;
         inset: auto 0 0;
-        height: var(--ids-light-line-width);
+        height: var(--ids-top-nav-line-width);
+        border-radius: var(--ids-top-nav-line-radius);
         background: linear-gradient(
             90deg,
             var(--ids-top-nav-line-end-color),
@@ -51,10 +56,29 @@ ids-top-nav {
 
         &::after {
             inset: auto calc(-0.5 * var(--ids-space-sm)) 0;
-            height: var(--ids-light-line-width);
-            background: linear-gradient(90deg, transparent, var(--ids-color-accent) 25% 75%, transparent);
+            height: var(--ids-top-nav-line-width);
+            background: linear-gradient(
+                90deg,
+                var(--ids-top-nav-current-start-color, transparent),
+                var(--ids-color-accent) var(--ids-top-nav-current-fade) calc(100% - var(--ids-top-nav-current-fade)),
+                var(--ids-top-nav-current-end-color, transparent)
+            );
             filter: var(--ids-bloom-current-line);
             scale: 0 1;
+        }
+
+        &:first-child::after {
+            --ids-top-nav-current-start-color: var(--ids-top-nav-current-outer-color);
+
+            border-start-start-radius: var(--ids-top-nav-line-radius);
+            border-end-start-radius: var(--ids-top-nav-line-radius);
+        }
+
+        &:last-child::after {
+            --ids-top-nav-current-end-color: var(--ids-top-nav-current-outer-color);
+
+            border-start-end-radius: var(--ids-top-nav-line-radius);
+            border-end-end-radius: var(--ids-top-nav-line-radius);
         }
 
         &:has([aria-current])::before,
@@ -65,6 +89,14 @@ ids-top-nav {
             transition-delay: 0s;
         }
     }
+}
+
+[data-theme='light'] .ids-top-nav {
+    --ids-top-nav-line-width: calc(2 * var(--ids-light-line-width));
+    --ids-top-nav-line-radius: var(--ids-radius-full);
+    --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 40%, transparent);
+    --ids-top-nav-current-fade: 15%;
+    --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-color-accent) 40%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

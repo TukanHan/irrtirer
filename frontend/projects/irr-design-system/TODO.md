@@ -9,6 +9,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 ## Open: Tokens
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
+- [ ] Decide where theme differences of a single component live: `top-nav.css` has a `[data-theme='light']` block, which breaks `tokens/theme-differences`
 
 ## Open: Accessibility
 

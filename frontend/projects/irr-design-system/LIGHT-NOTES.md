@@ -57,8 +57,8 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 - Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in the accent color only in dark, in light it has no glow.
 - Top-nav (both themes, implemented): one shape; the column of light only in dark.
     - **column:** dark only; accent light rising from the line and fading out at the top; stronger along the side edges, softer in the middle,
-    - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light in a faint turquoise with a tighter, fainter layer of its own color,
-    - **base line:** quiet; accent with a bloom in dark, a plain gray line in light, a bit stronger than a divider; its ends dim without vanishing, so the end of the navigation stays readable.
+    - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light no bloom, twice as thick, with a shorter fade; at the outer ends of the navigation it dims like the base line instead of vanishing,
+    - **base line:** quiet; accent with a bloom in dark, a plain gray line in light, a bit stronger than a divider, as thick as the current line, with rounded ends; its ends dim without vanishing, so the end of the navigation stays readable.
 
 ### Focus
 
@@ -69,7 +69,7 @@ Deferred: stays as it is for now.
 Reuses the existing patterns where they fit:
 
 - progress: the line with light rising from it, like the top-nav in Current,
-- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light in two layers, like the current line in the top-nav: a tight one in the variant's own color and a wider, fainter one in its source color (cyan, coral); neutral has only a faint ambient glow in dark, none in light,
+- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light in two layers: a tight one in the variant's own color and a wider, fainter one in its source color (cyan, coral); neutral has only a faint ambient glow in dark, none in light,
 - invalid form field line: stays as it is, like Focus.
 
 ## 4. States

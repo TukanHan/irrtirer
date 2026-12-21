@@ -211,8 +211,7 @@
     --ids-glow-danger-source: color-mix(in oklch, var(--ids-palette-coral-light-85) 40%, transparent);
     --ids-glow-ambient: none;
     --ids-glow-ambient-icon: none;
-    --ids-bloom-current-line: drop-shadow(0 0 2px color-mix(in oklch, var(--ids-palette-cyan-light-85) 40%, transparent))
-        drop-shadow(0 0 1px color-mix(in srgb, var(--ids-color-accent) 25%, transparent));
+    --ids-bloom-current-line: none;
     --ids-glow-accent-icon: 0 0 3px color-mix(in srgb, var(--ids-color-accent) 35%, transparent), 0 0 10px var(--ids-glow-accent-source);
     --ids-glow-danger-icon: 0 0 3px color-mix(in srgb, var(--ids-color-danger) 35%, transparent), 0 0 10px var(--ids-glow-danger-source);
     --ids-glow-current-icon: none;
