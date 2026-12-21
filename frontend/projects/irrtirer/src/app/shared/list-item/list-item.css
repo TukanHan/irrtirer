@@ -1,6 +1,4 @@
 :host {
-    --fade-end: 40%;
-
     position: relative;
     isolation: isolate;
     display: flex;
@@ -33,14 +31,13 @@
 }
 
 :host::after {
-    --light-line-end: light-dark(var(--ids-color-indicator), transparent);
-    --light-line: linear-gradient(var(--light-line-end), var(--ids-color-indicator) 25% 75%, var(--light-line-end));
-    --frame-line: linear-gradient(90deg, var(--item-frame-color), transparent var(--fade-end));
-    --light-spill-color: light-dark(transparent, var(--ids-color-indicator));
+    --edge-bar: linear-gradient(light-dark(var(--ids-color-indicator), transparent) 0 100%);
+    --edge-light: linear-gradient(transparent, var(--ids-color-indicator) 25% 75%, transparent);
+    --frame-line: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l - 0.005) c h), transparent), transparent 40%);
     --light-spill: radial-gradient(
         ellipse 65% 130% at left,
-        color-mix(in srgb, var(--light-spill-color) 16%, transparent),
-        color-mix(in srgb, var(--light-spill-color) 5%, transparent) 45%,
+        light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 16%, transparent)),
+        light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 5%, transparent)) 45%,
         transparent
     );
 
@@ -50,7 +47,8 @@
     z-index: -1;
     border-radius: inherit;
     background:
-        var(--light-line) left / var(--item-line-width) 100% no-repeat,
+        var(--edge-light) left / 2px 100% no-repeat,
+        var(--edge-bar) left / 4px 100% no-repeat,
         var(--frame-line) top / 100% 1px no-repeat,
         var(--frame-line) bottom / 100% 1px no-repeat,
         var(--light-spill);
@@ -61,8 +59,8 @@
 :host(.selected) {
     --color-fg: var(--color-fg-strong);
 
-    background-image: linear-gradient(90deg, var(--item-fill-color), transparent var(--fade-end));
-    box-shadow: inset 0 0 0 1px var(--item-frame-end-color);
+    background-image: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l + 0.03) c h), transparent), transparent 40%);
+    box-shadow: inset 0 0 0 1px light-dark(oklch(from var(--color-surface-item) calc(l - 0.035) c h), transparent);
 }
 
 :host(.selected)::after {
