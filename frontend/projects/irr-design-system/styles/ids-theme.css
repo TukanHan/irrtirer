@@ -22,7 +22,7 @@
     --ids-palette-gray-dark-26: oklch(0.26 0.0124 260);
     --ids-palette-gray-dark-25: oklch(0.25 0.0125 260);
     --ids-palette-gray-dark-24: oklch(0.24 0.0126 260);
-    --ids-palette-blue-light-66: oklch(0.66 0.163 260);
+    --ids-palette-blue-light-70: oklch(0.7 0.2 260);
     --ids-palette-blue-light-60: oklch(0.6 0.19 260);
     --ids-palette-blue-light-56: oklch(0.56 0.205 260);
     --ids-palette-blue-dark-75: oklch(0.75 0.25 260);
@@ -55,7 +55,7 @@
 
     /* Accent and danger colors: base, filled control background, content on the fill */
     --ids-color-accent-fill: light-dark(var(--ids-palette-blue-light-60), var(--ids-palette-blue-dark-54));
-    --ids-color-accent: light-dark(var(--ids-palette-blue-light-66), var(--ids-palette-blue-dark-62));
+    --ids-color-accent: light-dark(var(--ids-palette-blue-light-70), var(--ids-palette-blue-dark-62));
     --ids-color-danger-fill: light-dark(var(--ids-palette-red-light-60), var(--ids-palette-red-dark-52));
     --ids-color-danger: light-dark(var(--ids-palette-red-light-66), var(--ids-palette-red-dark-62));
     --ids-color-on-fill: var(--ids-palette-white);
@@ -159,6 +159,7 @@
     --ids-light-strength: 1;
     --ids-light-line-width: 1px;
     --ids-opacity-light-line-rest: 0.4;
+    --ids-opacity-light-line-track: 0.4;
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-danger-rest: none;
@@ -168,6 +169,13 @@
     --ids-glow-accent-source: transparent;
     --ids-glow-danger-source: transparent;
     --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
+    --ids-bloom-light-line-rest: drop-shadow(0 0 3px color-mix(in srgb, var(--ids-color-indicator) 60%, transparent));
+    --ids-bloom-current-line: var(--ids-bloom-accent);
+    --ids-glow-current-source: oklch(from var(--ids-color-accent-fill) l c h / 28%);
+    --ids-glow-current-halo: oklch(from var(--ids-color-accent-fill) l c h / 12%);
+    --ids-glow-current-halo-position: 40%;
+    --ids-glow-current-edge: 90%;
+    --ids-glow-current-middle: 62%;
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -191,6 +199,7 @@
 
     --ids-light-strength: 0.7;
     --ids-opacity-light-line-rest: 1;
+    --ids-opacity-light-line-track: 0.6;
     --ids-bloom-accent: drop-shadow(0 0 0.5px var(--ids-color-accent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-accent) 52%, transparent))
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-accent) 22%, transparent));
@@ -206,6 +215,13 @@
     --ids-glow-accent-source: color-mix(in oklch, var(--ids-palette-cyan-light-90) 40%, transparent);
     --ids-glow-danger-source: color-mix(in oklch, var(--ids-palette-coral-light-90) 40%, transparent);
     --ids-glow-ambient: none;
+    --ids-bloom-light-line-rest: none;
+    --ids-bloom-current-line: none;
+    --ids-glow-current-source: oklch(from var(--ids-color-accent) calc(l + 0.1) c h / 30%);
+    --ids-glow-current-halo: color-mix(in oklch, var(--ids-palette-cyan-light-90) 8%, transparent);
+    --ids-glow-current-halo-position: 65%;
+    --ids-glow-current-edge: 100%;
+    --ids-glow-current-middle: 40%;
 
     --ids-theme-sign: -1;
 }

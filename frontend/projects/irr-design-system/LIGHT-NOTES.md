@@ -52,14 +52,13 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 - Accent and danger share the same strengths.
 - Quiet: tuned down in the app until it stops shouting; the layers stay subtle, the character comes from their mix, not their strength.
 
-### Current (light, accepted as direction; details open)
+### Current
 
-- Layout stays as in dark: only the light is rebuilt, in the main action's source hue (light, saturated, shifted toward cyan).
-- Side-nav item: the solid current fill stays; the icon gets a clean turquoise glow instead of the blurred accent smear.
-- Top-nav: the light line stays (keeps the current marker in horizontal groups), as an aurora:
-    - **line:** sharp, no halo around it, ends fading out,
-    - **aurora:** light rising from the line into the link: turquoise source in the middle, fading into a faint accent halo.
-- Dark theme unchanged.
+- Side-nav item (light, accepted as direction; details open): the solid current fill stays; the icon gets a clean turquoise glow, in the main action's source hue, instead of the blurred accent smear.
+- Top-nav (both themes, implemented): one shape, only the colors and strengths depend on the theme.
+    - **column:** light rising from the line and fading out at the top; stronger along the side edges, softer in the middle; accent in dark; in light, light blue at the line turning into a faint turquoise, with a much quieter middle,
+    - **current line:** fades to nothing at its ends and blends into the base line; blooms in dark, sharp in light,
+    - **base line:** quiet, its ends dim without vanishing, so the end of the navigation stays readable.
 
 ### Focus
 
@@ -69,7 +68,7 @@ Deferred: stays as it is for now.
 
 Reuses the existing patterns, nothing new:
 
-- progress: the line with an aurora, like the top-nav indicator in Current,
+- progress: the line with light rising from it, like the top-nav in Current,
 - snackbar icon: the clean icon glow, like the side-nav item in Current,
 - invalid form field line: stays as it is, like Focus.
 
@@ -82,7 +81,7 @@ Deferred: light stays static across states for now.
 One commit per batch, in this order:
 
 1. Main action in light: the recipe from the appendix. Done.
-2. Current in light: side-nav icon glow through a token, aurora on the top-nav indicator.
+2. Current: top-nav column of light in both themes (done), side-nav icon glow in light through a token (open).
 3. Status in light: progress and snackbar icon with the Current patterns, checked live.
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
@@ -95,20 +94,13 @@ One commit per batch, in this order:
 
 Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-glow-*-source`, source colors `--ids-palette-cyan-light-90`, `--ids-palette-coral-light-90`) and `action/framed-button/framed-button.css`; the code is the source of truth.
 
-### Current, light theme - accepted direction, try-on values
+### Current, top-nav - implemented
 
-Approved by the owner as a direction after a try-on in Storybook ("roughly like this; details to work on"). Directions are in LIGHT-NOTES.md section 3; this file keeps the try-on values, sketched the way they could land in code. Not implemented: tokens and component CSS are unchanged. Values are not final - the owner wants to tune details.
+Lives in `styles/ids-theme.css` (`--ids-glow-current-*`, `--ids-bloom-current-line`, `--ids-bloom-light-line-rest`, `--ids-opacity-light-line-track`) and `top-nav/top-nav.css`; the code is the source of truth.
 
-#### Shared color
+### Current, side-nav item, light theme - accepted direction, try-on values
 
-The main action's source hue (see `main-action-light-recipe.md`), from `--ids-color-accent-fill`:
-
-```css
---source: oklch(from var(--ids-color-accent-fill) calc(l + 0.3) calc(c + 0.05) calc(h - 60) / 40%);
---halo: oklch(from var(--ids-color-accent-fill) l c h / 10%);
-```
-
-#### Side-nav item (light)
+Approved by the owner as a direction after a try-on in Storybook. Not implemented; values are not final.
 
 Fill unchanged (`--ids-color-indicator-fill`). Icon glow replaces `--ids-glow-icon`:
 
@@ -118,27 +110,3 @@ Fill unchanged (`--ids-color-indicator-fill`). Icon glow replaces `--ids-glow-ic
 
 The source's own lightness (`l + 0.3`) was invisible on the pale fill; `l + 0.15` at 60% reads.
 Override note: `side-nav-item.css` sets `--ids-item-current-text-shadow` on `:host .ids-side-nav-item`, so the light value belongs in a token (e.g. a light `--ids-glow-icon` or a new current-icon glow token), not an outside override.
-
-#### Top-nav indicator (light)
-
-```css
-.ids-top-nav-indicator {
-    filter: none;
-    background: linear-gradient(to right, transparent, var(--ids-color-indicator) 25%, var(--ids-color-indicator) 75%, transparent);
-}
-
-.ids-top-nav-indicator::before {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 14px;
-    background: radial-gradient(ellipse 60% 100% at bottom, var(--source), var(--halo) 45%, transparent);
-}
-```
-
-Replaces the light `--ids-bloom-accent` (three drop-shadows with a full 0.5px core) on the indicator. The `::before` inherits the indicator's opacity fade; it follows the slide since it is inside the indicator.
-Dark theme: unchanged (`--ids-bloom-accent` on a plain line). The aurora was seen in dark by accident and liked, but the turquoise is explicitly light-only.
-
-#### TODO decision
-
-"Current indicator in horizontal groups: keep or revisit the glowing line" - resolved: keep the line, its light becomes the aurora above. Item removed from TODO.md.
