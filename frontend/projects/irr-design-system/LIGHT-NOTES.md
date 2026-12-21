@@ -15,7 +15,7 @@ Temporary. Ends as a rule in `standard/` and a list of changes in `TODO.md`, the
 
 - Two layers of light:
     - **signal:** carries meaning,
-    - **ambient:** decoration, outside signals. Subliminal, only on elements with a body (framed buttons, form field frames), the same for all of a kind. Theme-dependent: dark only, none in light.
+    - **ambient:** decoration, outside signals. Subliminal, only on elements with a body (framed buttons, form field frames) and on the neutral snackbar icon, the same for all of a kind. Theme-dependent: dark only, none in light.
 - One light per element at a time: ambient yields to a signal, the signal replaces it instead of stacking. A focus ring is a separate element and does not count.
 - Signal in dark: emission, a soft halo in the element's own color.
 - Signal in light: its own translation, never a weakened copy of dark. Reference: owner's "Chromatic Neon Glow" mockup (glow in a lighter, more saturated hue than the element; lists get an accent edge instead of a halo). The exact look is settled on archetypes.
@@ -31,7 +31,7 @@ Roles are named by meaning; their look is settled on archetypes.
 | Current     | you are here                      | rest                 | top-nav indicator, side-nav item                                                               |
 | Main action | the most important button         | rest                 | framed button accent / danger                                                                  |
 | Status      | something is happening / is wrong | rest, while it lasts | progress, snackbar icon, invalid form field line                                               |
-| Ambient     | nothing, decoration               | rest, dark only      | framed button neutral, form field frame (new)                                                  |
+| Ambient     | nothing, decoration               | rest, dark only      | framed button neutral, neutral snackbar icon, form field frame (new)                           |
 | Function    | outside the light system          | rest                 | color preview: separates the color from the background; own token instead of a hardcoded value |
 | None        | -                                 | -                    | checkbox, slider at rest, flat button, flat link, menu items                                   |
 
@@ -54,7 +54,7 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 ### Current
 
-- Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in its own color only in dark, in light it has no glow.
+- Side-nav item (both themes, implemented): a solid current fill and an accent icon; the icon glows in the accent color only in dark, in light it has no glow.
 - Top-nav (both themes, implemented): one shape; the column of light only in dark.
     - **column:** dark only; accent light rising from the line and fading out at the top; stronger along the side edges, softer in the middle,
     - **current line:** fades to nothing at its ends and blends into the base line; blooms in its own color in dark; in light in a faint turquoise with a tighter, fainter layer of its own color,
@@ -69,7 +69,7 @@ Deferred: stays as it is for now.
 Reuses the existing patterns where they fit:
 
 - progress: the line with light rising from it, like the top-nav in Current,
-- snackbar icon: open; the side-nav item it was to follow has no glow in light,
+- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light in two layers, like the current line in the top-nav: a tight one in the variant's own color and a wider, fainter one in its source color (cyan, coral); neutral has only a faint ambient glow in dark, none in light,
 - invalid form field line: stays as it is, like Focus.
 
 ## 4. States
@@ -82,7 +82,7 @@ One commit per batch, in this order:
 
 1. Main action in light: the recipe from the appendix. Done.
 2. Current: top-nav column of light in dark, a plain line in light; side-nav icon glow only in dark. Done.
-3. Status in light: progress with the top-nav pattern, snackbar icon to be decided, checked live.
+3. Status in light: progress with the top-nav pattern, checked live (open); snackbar icon with a two-layer glow (done).
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
 6. Color preview: the hardcoded glow becomes a token (swatch and panel preview).

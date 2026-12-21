@@ -18,15 +18,19 @@
     --ids-icon-color: var(--ids-color-text-secondary);
     --ids-icon-weight: 300;
 
-    text-shadow: var(--ids-glow-icon);
+    text-shadow: var(--ids-glow-ambient-icon);
 }
 
 :host([data-variant='accent']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-accent);
+
+    text-shadow: var(--ids-glow-accent-icon);
 }
 
 :host([data-variant='danger']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-danger);
+
+    text-shadow: var(--ids-glow-danger-icon);
 }
 
 .ids-snackbar-panel-message {
