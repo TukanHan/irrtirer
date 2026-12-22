@@ -28,8 +28,8 @@
     --shadow-under-bar: inset 0 8px 16px -8px var(--ids-color-shadow-cast);
     --shadow-panel-cast: -8px 0 16px -8px var(--ids-color-shadow-cast);
 
-    --color-heading-start: oklch(0.42 0.14 260);
-    --color-heading-end: var(--ids-palette-blue-light-56);
+    --color-heading-start: var(--ids-palette-blue-light-56);
+    --color-heading-end: oklch(from var(--color-heading-start) calc(l - var(--ids-shift-gradient)) c h);
 
     --text-shadow-heading: 0 0 12px
         light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 25%, var(--ids-palette-white)) 14%, transparent));

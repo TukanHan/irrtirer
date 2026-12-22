@@ -47,7 +47,7 @@
     },
     "tool": {
         "nav": {
-            "project": "Projekt",
+            "project": "Zarządzanie projektem",
             "tileTrey": "Zasobnik kafelków",
             "sectors": "Wyznaczenie sektorów",
             "generation": "Układanie mozaiki"

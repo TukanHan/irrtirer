@@ -47,7 +47,7 @@
     },
     "tool": {
         "nav": {
-            "project": "Project",
+            "project": "Project management",
             "tileTrey": "Tile tray",
             "sectors": "Sector selection",
             "generation": "Mosaic ordering"
