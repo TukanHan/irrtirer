@@ -80,7 +80,7 @@ Reuses the existing patterns where they fit:
     - it brightens the line instead of turning white,
     - its length and motion follow the width of the whole element, never the value,
     - it accelerates, so a longer way takes longer, but less than proportionally,
-- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light no glow, a soft diagonal gradient instead, from a lighter shade of the variant's color to its text color; neutral has only a faint ambient glow in dark, none in light,
+- snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light no glow, a soft diagonal gradient instead, from a lighter shade of the variant's color to its text color; neutral has only a faint ambient glow in dark, none in light; in light the sheen of the focus ring passes over the icon of every variant, none under `prefers-reduced-motion`,
 - invalid form field line (implemented): the focus line in red, half as thick at rest and full on focus; color and thickness change smoothly.
 
 ## 4. States

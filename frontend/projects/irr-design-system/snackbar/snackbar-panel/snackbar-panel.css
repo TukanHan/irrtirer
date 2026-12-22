@@ -25,6 +25,13 @@
     text-shadow: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    :host-context([data-theme='light']) .ids-snackbar-panel-icon {
+        mask: linear-gradient(115deg, black 40%, rgb(from black r g b / calc(1 - var(--ids-opacity-sheen) / 2)) 50%, black 60%) 100% 0 / 400% 100%;
+        animation: ids-snackbar-panel-sheen var(--ids-duration-sheen) ease-in-out infinite;
+    }
+}
+
 :host([data-variant='accent']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-accent);
 }
@@ -42,4 +49,11 @@
 .ids-snackbar-panel-close {
     --ids-flat-button-size: 1.75rem;
     --ids-icon-weight: 300;
+}
+
+@keyframes ids-snackbar-panel-sheen {
+    40%,
+    to {
+        mask-position: 0 0;
+    }
 }
