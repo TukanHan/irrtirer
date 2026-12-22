@@ -177,8 +177,6 @@
     --ids-gradient-danger-fill: none;
     --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
     --ids-glow-ambient-icon: 0 0 8px oklch(from var(--ids-color-tint) l c h / 12%);
-    --ids-bloom-current-line: var(--ids-bloom-accent);
-    --ids-glow-current: light-dark(transparent, oklch(from var(--ids-color-accent-fill) l c h / 25%));
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -215,7 +213,6 @@
         radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-color-danger-fill) calc(l + 0.3) c h / 10%));
     --ids-glow-ambient: none;
     --ids-glow-ambient-icon: none;
-    --ids-bloom-current-line: none;
     --ids-glow-accent-icon: none;
     --ids-glow-danger-icon: none;
     --ids-gradient-icon: linear-gradient(135deg, oklch(from currentColor calc(l + var(--ids-shift-gradient)) c h) 10%, currentColor 70%);

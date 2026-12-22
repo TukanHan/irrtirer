@@ -5,10 +5,7 @@ ids-top-nav {
 
 .ids-top-nav {
     --ids-top-nav-line-width: var(--ids-light-line-width);
-    --ids-top-nav-line-radius: var(--ids-radius-none);
     --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 20%, transparent);
-    --ids-top-nav-current-fade: 25%;
-    --ids-top-nav-current-outer-color: transparent;
 
     position: relative;
     display: flex;
@@ -20,7 +17,6 @@ ids-top-nav {
         position: absolute;
         inset: auto 0 0;
         height: var(--ids-top-nav-line-width);
-        border-radius: var(--ids-top-nav-line-radius);
         background: linear-gradient(
             90deg,
             var(--ids-top-nav-line-end-color),
@@ -48,7 +44,7 @@ ids-top-nav {
         &::before {
             inset: 0 calc(-1 * var(--ids-space-sm));
             z-index: -1;
-            background: linear-gradient(to top, var(--ids-glow-current), 35%, transparent);
+            background: linear-gradient(to top, oklch(from var(--ids-color-accent-fill) l c h / 25%), 35%, transparent);
             mask-image: linear-gradient(90deg, transparent, black 16%, rgb(0 0 0 / 65%) 50%, black 84%, transparent);
             scale: 1 0;
             transform-origin: bottom;
@@ -57,29 +53,9 @@ ids-top-nav {
         &::after {
             inset: auto calc(-0.5 * var(--ids-space-sm)) 0;
             height: var(--ids-top-nav-line-width);
-            background: linear-gradient(
-                90deg,
-                var(--ids-top-nav-current-start-color, transparent),
-                var(--ids-color-indicator) var(--ids-top-nav-current-fade),
-                var(--ids-color-indicator-deep) calc(100% - var(--ids-top-nav-current-fade)),
-                var(--ids-top-nav-current-end-color, transparent)
-            );
-            filter: var(--ids-bloom-current-line);
+            background: linear-gradient(90deg, transparent, var(--ids-color-indicator) 25% 75%, transparent);
+            filter: var(--ids-bloom-accent);
             scale: 0 1;
-        }
-
-        &:first-child::after {
-            --ids-top-nav-current-start-color: var(--ids-top-nav-current-outer-color);
-
-            border-start-start-radius: var(--ids-top-nav-line-radius);
-            border-end-start-radius: var(--ids-top-nav-line-radius);
-        }
-
-        &:last-child::after {
-            --ids-top-nav-current-end-color: var(--ids-top-nav-current-outer-color);
-
-            border-start-end-radius: var(--ids-top-nav-line-radius);
-            border-end-end-radius: var(--ids-top-nav-line-radius);
         }
 
         &:has([aria-current])::before,
@@ -94,10 +70,43 @@ ids-top-nav {
 
 [data-theme='light'] .ids-top-nav {
     --ids-top-nav-line-width: calc(2 * var(--ids-light-line-width));
-    --ids-top-nav-line-radius: var(--ids-radius-full);
     --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 40%, transparent);
-    --ids-top-nav-current-fade: 15%;
     --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-color-indicator) 40%, transparent);
+
+    &::before {
+        border-radius: var(--ids-radius-full);
+    }
+
+    ids-flat-link {
+        &::before {
+            display: none;
+        }
+
+        &::after {
+            background: linear-gradient(
+                90deg,
+                var(--ids-top-nav-current-start-color, transparent),
+                oklch(from var(--ids-color-indicator) calc(l + var(--ids-shift-gradient) / 2) c h) 15%,
+                oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient) / 2) c h) 85%,
+                var(--ids-top-nav-current-end-color, transparent)
+            );
+            filter: none;
+        }
+
+        &:first-child::after {
+            --ids-top-nav-current-start-color: var(--ids-top-nav-current-outer-color);
+
+            border-start-start-radius: var(--ids-radius-full);
+            border-end-start-radius: var(--ids-radius-full);
+        }
+
+        &:last-child::after {
+            --ids-top-nav-current-end-color: var(--ids-top-nav-current-outer-color);
+
+            border-start-end-radius: var(--ids-radius-full);
+            border-end-end-radius: var(--ids-radius-full);
+        }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

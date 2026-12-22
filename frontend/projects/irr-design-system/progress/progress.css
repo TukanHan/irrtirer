@@ -22,10 +22,6 @@
 
 :host(:not([aria-valuenow])) {
     overflow-x: clip;
-
-    .ids-progress-bar {
-        opacity: 0.5;
-    }
 }
 
 :host-context([data-theme='light']) .ids-progress-bar {
@@ -37,6 +33,12 @@
     filter: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    :host(:not([aria-valuenow])) .ids-progress-bar {
+        opacity: 0.5;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .ids-progress-bar {
         transition: width var(--ids-duration-base) var(--ids-easing-standard);
@@ -44,7 +46,6 @@
 
     :host(:not([aria-valuenow])) .ids-progress-bar {
         width: 40%;
-        opacity: 1;
         animation: ids-progress-sweep var(--ids-progress-sweep-duration) ease-in-out infinite;
     }
 
