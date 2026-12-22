@@ -1,6 +1,6 @@
 # Visual
 
-How components look. Direction: quiet, crafted controls; light is a rare channel that carries meaning. Dark is the native theme.
+How components look. Direction: quiet, crafted controls; color stands out rarely and always says something. Dark is the native theme.
 
 ## archetype · MUST
 
@@ -13,7 +13,7 @@ An archetype says what a component is at heart and sets its character. What the 
 | Value control  | Sets a value directly                              | Small; the value is visible at a glance.                |
 | Group          | Holds elements of which one is current or selected | Quiet; only the current or selected element stands out. |
 | Floating layer | Appears over the content                           | Light and clearly above it.                             |
-| Status         | Tells what is happening                            | Passive; asks for attention with light.                 |
+| Status         | Tells what is happening                            | Passive; asks for attention.                            |
 
 **Check (review):** the component's look fits the character of the archetype its story names.
 
@@ -21,16 +21,15 @@ An archetype says what a component is at heart and sets its character. What the 
 
 Each visual channel has one meaning across the library. This is how the states of `states/state-model` look:
 
-| State                                       | Channel                                                                                                          |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `:hover`                                    | Neutral: overlay, brighter border or fill, or a round overlay around a small indicator; muted text may brighten. |
-| `:active`                                   | Slight shrink of the pressed shape or its content; an overlay inside it strengthens. The hover look stays.       |
-| `:focus-visible`                            | Accent light (`visual/focus-light`).                                                                             |
-| `current`, selected                         | Group indicator: a sliding accent line in horizontal groups, an accent-tinted fill in vertical ones.             |
-| `invalid`                                   | The light turns red: a faint red line at rest, full on focus.                                                    |
-| `open`                                      | Motion: the chevron rotates.                                                                                     |
-| `disabled`                                  | Fade (opacity).                                                                                                  |
-| Extraordinary (e.g. a long process running) | An arc of light travelling along the border; never an interaction state.                                         |
+| State               | Channel                                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `:hover`            | Neutral: overlay, brighter border or fill, or a round overlay around a small indicator; muted text may brighten. |
+| `:active`           | Slight shrink of the pressed shape or its content; an overlay inside it strengthens. The hover look stays.       |
+| `:focus-visible`    | Accent ring or line (`visual/focus`).                                                                            |
+| `current`, selected | Group indicator: a sliding accent line in horizontal groups, an accent-tinted fill in vertical ones.             |
+| `invalid`           | The focus line turns red: weaker at rest, full on focus.                                                         |
+| `open`              | Motion: the chevron rotates.                                                                                     |
+| `disabled`          | Fade (opacity).                                                                                                  |
 
 **Check (review):** state selectors change only their own channel; the `States` story (`docs/state-matrix`).
 
@@ -49,11 +48,11 @@ Size and weight show structure; the level shows importance at the same size.
 
 **Check (review):** neutral text and icon colors in component styles use one of these tokens.
 
-## focus-light · MUST
+## focus · MUST
 
-Focus is an accent light (red in the danger variant) that follows the element's shape: a ring around it or, when it has no shape at rest, on the edge of its hover surface. A field is lit by a line along its bottom instead.
+Focus is an accent outline (red in the danger variant) that follows the element's shape: a ring around it or, when it has no shape at rest, on the edge of its hover surface. A field gets a line along its bottom instead.
 
-The ring's look comes only from the focus-ring tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The ring fades in by opacity alone. The focus-ring recipe draws it; where the focused part cannot take the recipe's class, a sibling element placed after it does.
+The ring's look comes only from the focus-ring recipe and its tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The ring fades in by opacity alone. The focus-ring recipe draws it; where the focused part cannot take the recipe's class, a sibling element placed after it does.
 
 **Check (review):** focus styles of each component; keyboard walk-through in Storybook.
 
@@ -63,18 +62,38 @@ Interactive elements use `cursor: pointer`; disabled ones use `cursor: default`.
 
 **Check (review):** grep `cursor:`.
 
-## accent-budget · MUST
+## emphasis · MUST
 
-At rest, the accent appears only in:
+Color stands out from the neutral interface only to say something, and the more it matters, the stronger it gets:
 
-- the primary action (one per view),
-- the current or selected indicator,
-- checked or filled values,
-- the mark of a high-priority message
+1. **A value:** plain color.
+2. **What is current or most important:** color with depth.
+3. **What asks for attention (focus, the Status archetype):** the strongest, it may also move.
 
-Hover only strengthens it. Text is not accent-colored at rest. The danger color marks only errors and destructive actions. Content colors (e.g. canvas sectors) stay outside the UI palette.
+Everything else stays neutral. Red says only that something is wrong or destructive. How to do it in each theme: `visual/emphasis-dark`, `visual/emphasis-light`.
 
-**Check (review):** grep component styles for accent tokens outside these states.
+**Check (review):** grep component styles for accent and danger tokens; each use says one of the above.
+
+## emphasis-dark · MUST
+
+In the dark theme, color gets its depth from a glow.
+
+- The glow has the color of its element or a lighter, more saturated shade of it, never a darker one.
+- It is light, not a shadow: it does not lift the element.
+- It sits on a line, on an icon or text, or softly around a small shape (a framed button, a color sample).
+
+**Check (review):** grep component styles and shared recipes for `box-shadow`, `text-shadow` and `drop-shadow` with a colored blur; each one follows the points above.
+
+## emphasis-light · MUST
+
+In the light theme, color gets its depth from a soft gradient; there is no glow.
+
+- The gradient keeps one hue and changes only lightness; the element's own color stays in the middle.
+- A line that marks a place is darker in the center and lighter toward the ends. A line that shows a direction changes along its length. An icon and a focus ring change diagonally.
+- Lines are thicker than in the dark theme.
+- What asks for attention also gets a passing sheen: it brightens the color without turning it white.
+
+**Check (review):** the light theme blocks in component styles and shared recipes turn every glow off and follow the points above.
 
 ## accent-oklch · MUST
 
@@ -97,20 +116,14 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 
 **Check (review):** grep `border-radius` for tokens other than the pill, medium and small radius.
 
-## glow · MUST
-
-A glow is light, not a shadow: its color is its element's tone or a lighter, more saturated shade of it, never darker, and it does not lift the element. It sits on a line, on the text or icon itself, or, in the dark theme, as a faint resting glow around a framed action; never as a halo around any other box.
-
-**Check (review):** grep component styles and shared recipes for `box-shadow`, `text-shadow` and `drop-shadow` with a colored blur outside lines, text, icons and the framed button; each glow color derives from its element's tone (the tint for a neutral element), never from a darker shade.
-
 ## motion · MUST
 
-- Fades (color, overlay, light) are linear; movement (press, indicator, chevron, layers) decelerates. An element that leaves accelerates instead. No springiness or overshoot.
-- Light fades in and out, never jumps.
+- Fades (color, overlay, emphasis) are linear; movement (press, indicator, chevron, layers) decelerates. An element that leaves accelerates instead. No springiness or overshoot.
+- Emphasis fades in and out, never jumps.
 - What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
 - The group indicator moves only when the user switches items, not on first render or layout change.
 - A floating layer with an origin (trigger, screen edge) unrolls from it and leaves the same way, without scaling; one without an origin (modal dialog) grows from the center.
-- Looping motion (pulse, rotation, shimmer) is reserved for loading states and focus, and eases in and out.
+- Looping motion is reserved for focus and the Status archetype.
 
 **Check (review):** grep `transition` and `animation` for easings and durations outside motion tokens and for `infinite`; review transitions in Storybook.
 
@@ -122,6 +135,6 @@ Under `prefers-reduced-motion: reduce`, only opacity and lightness changes remai
 
 ## theme-translation · SHOULD
 
-The light theme translates the dark one rather than inverting it: light becomes solid color, each theme's values are chosen independently, and an effect may be replaced by a different one. The workspace stays dark in both themes.
+The light theme translates the dark one rather than inverting it: a glow becomes a gradient, each theme's values are chosen independently, and an effect may be replaced by a different one. The workspace stays dark in both themes.
 
 **Check (review):** compare both themes in the `States` stories.
