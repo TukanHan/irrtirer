@@ -61,11 +61,14 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 Deferred: stays as it is for now.
 
-### Status (light, accepted as direction; checked during implementation)
+### Status (light)
 
 Reuses the existing patterns where they fit:
 
-- progress: the line with light rising from it, like the top-nav in Current,
+- progress (implemented): no bloom; a soft gradient centered on the accent, lighter at the start and darker at the tip; while the value is known, a sheen regularly passes over the line:
+    - it brightens the line instead of turning white,
+    - its length and motion follow the width of the whole element, never the value,
+    - it accelerates, so a longer way takes longer, but less than proportionally,
 - snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light no glow, a soft diagonal gradient instead, from a lighter shade of the variant's color to its text color; neutral has only a faint ambient glow in dark, none in light,
 - invalid form field line: stays as it is, like Focus.
 
@@ -79,7 +82,7 @@ One commit per batch, in this order:
 
 1. Main action in light: a gradient on the fill instead of a glow. Done.
 2. Current: top-nav column of light in dark, a plain line in light; side-nav icon with a glow in dark, a gradient in light. Done.
-3. Status in light: progress with the top-nav pattern, checked live (open); snackbar icon with a gradient (done).
+3. Status in light: progress with a gradient and a sheen; snackbar icon with a gradient. Done.
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
 6. Color preview: the hardcoded glow becomes a token (swatch and panel preview).
@@ -98,3 +101,7 @@ Lives in `styles/ids-theme.css` (`--ids-color-light-line-track`, `--ids-glow-cur
 ### Current, side-nav item - implemented
 
 Lives in `styles/ids-theme.css` (`--ids-glow-current-icon`, `--ids-gradient-icon`) and `side-nav/side-nav-item/side-nav-item.css`; the code is the source of truth.
+
+### Status, progress - implemented
+
+Lives in `styles/ids-theme.css` (`--ids-gradient-accent-line`, `--ids-gradient-accent-sheen`) and `progress/progress.css`; the code is the source of truth.
