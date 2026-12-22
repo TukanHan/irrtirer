@@ -20,11 +20,11 @@ Each layer has its own name pattern:
 
 | Layer     | Pattern                                 | Examples                                    |
 | --------- | --------------------------------------- | ------------------------------------------- |
-| Primitive | `--ids-palette-<color>-<step>`          | `--ids-palette-gray-10`                     |
+| Primitive | `--ids-palette-<color>-<scale>-<step>`  | `--ids-palette-gray-dark-30`                |
 | Semantic  | `--ids-<category>-<role>[-<variant>]`   | `--ids-color-text-muted`, `--ids-radius-md` |
 | Component | `--ids-<component>[-<part>]-<property>` | `--ids-flat-button-content-color`           |
 
-A primitive's `<step>` is its OKLCH lightness × 100 (`oklch(0.62 …)` → `-62`), so a higher step is lighter. `--ids-palette-white` and `--ids-palette-black` stand outside the color scales and have no step.
+A primitive's `<scale>` is the theme it is made for (`light`, `dark`). Its `<step>` is its OKLCH lightness × 100 (`oklch(0.62 …)` → `-62`), so a higher step is lighter. `--ids-palette-white` and `--ids-palette-black` stand outside the color scales and have no step.
 
 **Check (review):** token names in the theme file and component styles against the patterns.
 
@@ -41,18 +41,15 @@ Every color comes from the palette:
 
 ## color-roles · MUST
 
-Each accent color (`accent`, `danger`) comes as a pair of semantic tokens:
+Each accent color (`accent`, `danger`) comes as three semantic tokens:
 
-| Token                     | Used for                                  |
-| ------------------------- | ----------------------------------------- |
-| `--ids-color-<name>`      | lines, rings, indicators, fills (`-fill`) |
-| `--ids-color-<name>-text` | text and icons in that color              |
+| Token                     | Used for                       |
+| ------------------------- | ------------------------------ |
+| `--ids-color-<name>`      | lines, rings, indicators       |
+| `--ids-color-<name>-fill` | backgrounds of filled controls |
+| `--ids-color-text-<name>` | text and icons in that color   |
 
-The text token derives from the base one with `oklch(from <base> L C h)`: hue from the base, lightness and chroma fixed per theme and shared by all accent colors, so it reaches 4.5:1 on the surfaces it is used on.
-
-A surface whose background would break that contrast redefines the `-text` tokens in its own scope, for all accent colors at once, in `ids-theme.css`. Components never pick a variant.
-
-**Check (review):** text and icon colors in component styles use `-text` tokens; lines, rings and fills use base tokens; `-text` values are set only in `ids-theme.css`, per theme or per surface scope.
+**Check (review):** text and icon colors in component styles use text tokens, filled backgrounds use `-fill`, lines, rings and indicators use base tokens.
 
 ## ids-prefix-only · MUST
 
@@ -74,15 +71,18 @@ The library publishes one self-contained theme file with the tokens of both them
 
 ## theme-ownership · MUST
 
-The library sets `color-scheme` (`light dark` on `:root`) and defines `[data-theme='light' | 'dark']`, which forces one scheme. The consumer sets only `data-theme` on `<html>`; without it, the system preference applies.
+Dark is the default theme. The library declares `color-scheme` in the theme file; the consumer only sets `data-theme='light' | 'dark'` on `<html>`.
 
-**Check (review):** `color-scheme` and the `data-theme` selectors are declared in the theme file.
+**Check (review):** `color-scheme` is declared only in the theme file and is `dark` on `:root`.
 
 ## theme-differences · MUST
 
-Color differences between themes are expressed with `light-dark()` in semantic tokens. Values `light-dark()` cannot express (e.g. shadow strength) are overridden by `[data-theme='light']` in the theme file. Component styles contain no theme-specific code.
+A theme difference lives where its meaning lives:
 
-**Check (review):** grep component styles for `data-theme` and `prefers-color-scheme`.
+- **A shared role with a different value** (color, multiplier, border, shadow, opacity) is a semantic token in the theme file: `light-dark()` for colors, an override in `[data-theme='light']` for everything else.
+- **A different effect or a component's own detail** (a gradient instead of a glow, a thicker line) is written in the component's stylesheet, or in a shared recipe when several components use it. Base styles describe the dark theme; one `[data-theme='light']` block translates them.
+
+**Check (review):** semantic tokens in the theme file have a meaning in both themes; `data-theme` blocks in component styles change only effects and the component's own details.
 
 ## public-tokens · MUST
 
