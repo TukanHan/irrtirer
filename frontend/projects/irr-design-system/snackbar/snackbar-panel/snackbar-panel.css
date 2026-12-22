@@ -18,24 +18,20 @@
     --ids-icon-color: var(--ids-color-text-secondary);
     --ids-icon-weight: 300;
 
-    text-shadow: var(--ids-glow-ambient-icon);
+    text-shadow: 0 0 8px oklch(from var(--ids-color-tint) l c h / 12%);
 }
 
-:host(:not([data-variant='neutral'])) .ids-snackbar-panel-icon {
-    background: var(--ids-gradient-icon) text;
-    -webkit-text-fill-color: var(--ids-color-icon-over-gradient);
+:host-context([data-theme='light']) .ids-snackbar-panel-icon {
+    text-shadow: none;
 }
 
 :host([data-variant='accent']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-accent);
-
-    text-shadow: var(--ids-glow-accent-icon);
 }
 
 :host([data-variant='danger']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-danger);
-
-    text-shadow: var(--ids-glow-danger-icon);
+    --ids-lit-icon-glow-color: var(--ids-color-danger);
 }
 
 .ids-snackbar-panel-message {

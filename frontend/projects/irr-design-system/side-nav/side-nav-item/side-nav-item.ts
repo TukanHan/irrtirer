@@ -23,10 +23,15 @@ import { IdsTooltip } from 'irr-design-system/tooltip';
             [idsTooltip]="label()"
             idsTooltipPosition="right"
         >
-            <ids-icon [name]="icon()" />
+            <ids-icon class="ids-lit-icon" [name]="icon()" />
         </a>
     `,
-    styleUrls: ['../../styles/shared/ids-item.css', '../../styles/shared/ids-focus-ring.css', './side-nav-item.css'],
+    styleUrls: [
+        '../../styles/shared/ids-item.css',
+        '../../styles/shared/ids-focus-ring.css',
+        '../../styles/shared/ids-lit-icon.css',
+        './side-nav-item.css',
+    ],
 })
 export class IdsSideNavItem {
     /** Router path the item navigates to. */

@@ -12,7 +12,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
 - [ ] `tokens/theme-differences`: move single-theme effects out of the theme file
     - [ ] framed-button: `--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-gradient-accent-fill`, `--ids-gradient-danger-fill`, `--ids-glow-ambient`
-    - [ ] lit icon, a shared recipe for side-nav-item and snackbar: `--ids-glow-accent-icon`, `--ids-glow-danger-icon`, `--ids-glow-current-icon`, `--ids-glow-ambient-icon`, `--ids-gradient-icon`, `--ids-color-icon-over-gradient`
     - [ ] form-field: `--ids-bloom-danger-rest`, `--ids-opacity-light-line-rest`
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma within a theme
 

@@ -166,17 +166,11 @@
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-danger-rest: none;
-    --ids-glow-accent-icon: 0 0 8px color-mix(in srgb, var(--ids-color-accent) 50%, transparent);
-    --ids-glow-danger-icon: 0 0 8px color-mix(in srgb, var(--ids-color-danger) 50%, transparent);
-    --ids-glow-current-icon: var(--ids-glow-accent-icon);
-    --ids-gradient-icon: none;
-    --ids-color-icon-over-gradient: currentColor;
     --ids-glow-accent-fill: 0 0 8px 4px oklch(from var(--ids-color-accent-fill) l c h / 10%);
     --ids-glow-danger-fill: 0 0 8px 4px oklch(from var(--ids-color-danger-fill) l c h / 10%);
     --ids-gradient-accent-fill: none;
     --ids-gradient-danger-fill: none;
     --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
-    --ids-glow-ambient-icon: 0 0 8px oklch(from var(--ids-color-tint) l c h / 12%);
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -212,11 +206,6 @@
         linear-gradient(to bottom right, transparent 60%, oklch(from var(--ids-color-danger-fill) calc(l - 0.3) c h / 15%)),
         radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-color-danger-fill) calc(l + 0.3) c h / 10%));
     --ids-glow-ambient: none;
-    --ids-glow-ambient-icon: none;
-    --ids-glow-accent-icon: none;
-    --ids-glow-danger-icon: none;
-    --ids-gradient-icon: linear-gradient(135deg, oklch(from currentColor calc(l + var(--ids-shift-gradient)) c h) 10%, currentColor 70%);
-    --ids-color-icon-over-gradient: transparent;
 
     --ids-theme-sign: -1;
 }

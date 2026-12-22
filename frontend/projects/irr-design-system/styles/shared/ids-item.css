@@ -8,9 +8,9 @@
     background-color: transparent;
     color: var(--ids-item-color, var(--ids-color-text-secondary));
     cursor: pointer;
-    transition-property: color, background-color, text-shadow, transform;
+    transition-property: color, background-color, transform;
     transition-duration: var(--ids-duration-base);
-    transition-timing-function: var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-standard);
+    transition-timing-function: var(--ids-easing-fade), var(--ids-easing-fade), var(--ids-easing-standard);
     /* Borderless form: the focus ring lies on the edge of the hover surface. */
     --ids-focus-ring-inset: 0;
 
@@ -36,7 +36,7 @@
 
     &:active:not(:disabled, [aria-disabled='true']) {
         transform: scale(var(--ids-press-scale));
-        transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
+        transition-duration: var(--ids-duration-base), var(--ids-duration-base), var(--ids-duration-press);
 
         &::before {
             opacity: var(--ids-tint-press);
@@ -46,7 +46,6 @@
     &[aria-current]:not(:disabled, [aria-disabled='true']) {
         background-color: var(--ids-item-current-fill, var(--ids-color-indicator-fill));
         color: var(--ids-item-current-color, var(--ids-color-text-strong));
-        text-shadow: var(--ids-item-current-text-shadow, none);
     }
 
     &:is(:disabled, [aria-disabled='true']) {
