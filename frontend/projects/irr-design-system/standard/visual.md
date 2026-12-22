@@ -26,7 +26,7 @@ Each visual channel has one meaning across the library. This is how the states o
 | `:hover`            | Neutral: overlay, brighter border or fill, or a round overlay around a small indicator; muted text may brighten. |
 | `:active`           | Slight shrink of the pressed shape or its content; an overlay inside it strengthens. The hover look stays.       |
 | `:focus-visible`    | Accent ring or line (`visual/focus`).                                                                            |
-| `current`, selected | Group indicator: a sliding accent line in horizontal groups, an accent-tinted fill in vertical ones.             |
+| `current`, selected | The accent marks it, e.g. with a line or a tinted fill; the rest of the group stays neutral.                     |
 | `invalid`           | The focus line turns red: weaker at rest, full on focus.                                                         |
 | `open`              | Motion: the chevron rotates.                                                                                     |
 | `disabled`          | Fade (opacity).                                                                                                  |
@@ -120,7 +120,7 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 
 - Fades (color, overlay, emphasis) are linear; movement (press, indicator, chevron, layers) decelerates. An element that leaves accelerates instead. No springiness or overshoot.
 - Emphasis fades in and out, never jumps.
-- What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
+- What has a direction may move (e.g. a chevron, a line under the current element); the rest fades.
 - The group indicator moves only when the user switches items, not on first render or layout change.
 - A floating layer with an origin (trigger, screen edge) unrolls from it and leaves the same way, without scaling; one without an origin (modal dialog) grows from the center.
 - Looping motion is reserved for focus and the Status archetype.
