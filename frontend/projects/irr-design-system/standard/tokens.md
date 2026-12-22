@@ -35,7 +35,7 @@ Every color comes from the palette:
 - An opaque base color (surface, track, text, control fill) is a primitive. When none fits, add a primitive; never mix palette colors into a new base.
 - A new gray step takes its scale's hue and a chroma that follows the scale's curve: between its neighbours' chroma, continuing their trend at the ends. The light and dark gray scales have separate curves.
 - A color that accompanies a base (border, hairline, highlight) derives from it by changing only lightness: `oklch(from <base> calc(l + var(--ids-theme-sign) * <shift>) c h)`.
-- Transparency (`color-mix(…, transparent)`, an alpha in `oklch()`) is only for layers over an unknown background: hover and press overlays, scrim, indicator fill, glows, shadows, and standalone dividers.
+- Transparency (`color-mix(…, transparent)`, an alpha in `oklch()`) is only for layers over an unknown background: hover and press overlays, scrim, indicator fill, fill gradients, glows, shadows, and standalone dividers.
 
 **Check (review):** the theme file and component styles for colors not built from primitives, `color-mix` of two opaque colors, and transparent bases or borders.
 

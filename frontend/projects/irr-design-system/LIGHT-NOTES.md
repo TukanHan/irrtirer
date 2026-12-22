@@ -39,18 +39,15 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 ## 3. Archetypes
 
-### Main action (light, accepted)
+### Main action (light, implemented)
 
-- Fill stays flat; all light sits behind the button.
-- Three layers:
-    - **edge mist:** tight soft light at the outline, lighter than the fill; gives the character. Either a sharp line or a clear mist, never in between (a half-blurred ring smears the shape),
-    - **halo:** soft, all around, in the fill's own hue, slightly stronger below,
-    - **source:** a light source from below, hidden mostly behind the button, peeking out below and a little above the middle; much lighter and more saturated than the fill, concentrated in the middle of the width, not fog.
-- Source colors are palette primitives sharing lightness and chroma, differing only in hue:
-    - accent: cyan,
-    - danger: a light coral (between pink and orange).
+- No light around the button; the fill itself carries a soft gradient in one hue.
+- Two layers over the fill:
+    - **bright edges:** radial, the plain fill in the middle, lighter towards the edges,
+    - **dark corner:** diagonal, the plain fill from the top left, darker towards the bottom right corner.
+- The layers overlap unevenly on purpose, for an organic, noise-like look.
+- On average the button keeps the color of its fill.
 - Accent and danger share the same strengths.
-- Quiet: tuned down in the app until it stops shouting; the layers stay subtle, the character comes from their mix, not their strength.
 
 ### Current
 
@@ -80,7 +77,7 @@ Deferred: light stays static across states for now.
 
 One commit per batch, in this order:
 
-1. Main action in light: the recipe from the appendix. Done.
+1. Main action in light: a gradient on the fill instead of a glow. Done.
 2. Current: top-nav column of light in dark, a plain line in light; side-nav icon with a glow in dark, a gradient in light. Done.
 3. Status in light: progress with the top-nav pattern, checked live (open); snackbar icon with a gradient (done).
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
@@ -92,7 +89,7 @@ One commit per batch, in this order:
 
 ### Main action, light theme - implemented
 
-Lives in `styles/ids-theme.css` (`--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-glow-*-source`, source colors `--ids-palette-cyan-light-85`, `--ids-palette-coral-light-85`) and `action/framed-button/framed-button.css`; the code is the source of truth.
+Lives in `styles/ids-theme.css` (`--ids-gradient-accent-fill`, `--ids-gradient-danger-fill`) and `action/framed-button/framed-button.css`; the code is the source of truth.
 
 ### Current, top-nav - implemented
 
