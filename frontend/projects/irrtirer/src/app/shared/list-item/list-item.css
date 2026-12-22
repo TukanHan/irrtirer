@@ -30,7 +30,9 @@
 }
 
 :host::after {
-    --edge-bar: linear-gradient(light-dark(var(--ids-color-indicator), transparent), light-dark(var(--ids-color-indicator-deep), transparent));
+    --edge-bar-side-color: light-dark(oklch(from var(--ids-color-indicator) calc(l + var(--ids-shift-gradient) / 4) c h), transparent);
+    --edge-bar-center-color: light-dark(oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient) / 4) c h), transparent);
+    --edge-bar: linear-gradient(var(--edge-bar-side-color), var(--edge-bar-center-color), var(--edge-bar-side-color));
     --edge-light: linear-gradient(transparent, var(--ids-color-indicator) 25% 75%, transparent);
     --frame-line: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l - 0.005) c h), transparent), transparent 40%);
     --light-spill: radial-gradient(

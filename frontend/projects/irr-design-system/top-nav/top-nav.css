@@ -72,6 +72,8 @@ ids-top-nav {
     --ids-top-nav-line-width: calc(2 * var(--ids-light-line-width));
     --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 40%, transparent);
     --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-color-indicator) 40%, transparent);
+    --ids-top-nav-current-side-color: oklch(from var(--ids-color-indicator) calc(l + var(--ids-shift-gradient) / 4) c h);
+    --ids-top-nav-current-center-color: oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient) / 4) c h);
 
     &::before {
         border-radius: var(--ids-radius-full);
@@ -86,8 +88,9 @@ ids-top-nav {
             background: linear-gradient(
                 90deg,
                 var(--ids-top-nav-current-start-color, transparent),
-                oklch(from var(--ids-color-indicator) calc(l + var(--ids-shift-gradient) / 2) c h) 15%,
-                oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient) / 2) c h) 85%,
+                var(--ids-top-nav-current-side-color) 10%,
+                var(--ids-top-nav-current-center-color),
+                var(--ids-top-nav-current-side-color) 90%,
                 var(--ids-top-nav-current-end-color, transparent)
             );
             filter: none;

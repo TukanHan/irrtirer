@@ -129,10 +129,6 @@
     --ids-focus-ring-width: 2px;
     --ids-focus-ring-offset: 2px;
     --ids-color-indicator: var(--ids-color-accent);
-    --ids-color-indicator-deep: light-dark(
-        oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient)) c h),
-        var(--ids-color-indicator)
-    );
     --ids-color-indicator-fill: color-mix(in srgb, var(--ids-color-indicator) 15%, transparent);
 
     /* Control state transitions: hover, focus, press */
