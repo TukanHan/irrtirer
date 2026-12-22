@@ -39,6 +39,15 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 ## 3. Archetypes
 
+### Lines (light)
+
+Elements without a surface, drawn as a line. The gradient follows what the line says:
+
+- **marks a place** (form field line, current line in top-nav): from the center to the sides, darker in the center, lighter at the sides, fading out at the ends; half of the normal lightness difference, because it is covered over half of the length,
+- **shows a direction** (progress): along the line, from one end to the other, with the full difference.
+
+The base color sits in the middle of the lightness range in both.
+
 ### Main action (light, implemented)
 
 - No light around the button; the fill itself carries a soft gradient in one hue.
@@ -59,7 +68,9 @@ App headings are decoration (theme-dependent, no meaning), outside the signal ro
 
 ### Focus
 
-Deferred: stays as it is for now.
+- Form field line (light, implemented): no bloom, twice as thick, a gradient from the center (see Lines).
+- Focus rings: deferred, they stay as they are for now.
+- Idea to check: focus pulses with light like the progress bar (its passing sheen). The standard reserves looping motion for extraordinary and loading states, so the rule would have to change; no loop under `prefers-reduced-motion`.
 
 ### Status (light)
 
@@ -70,7 +81,7 @@ Reuses the existing patterns where they fit:
     - its length and motion follow the width of the whole element, never the value,
     - it accelerates, so a longer way takes longer, but less than proportionally,
 - snackbar icon (both themes, implemented): accent and danger glow in the variant's own color in dark; in light no glow, a soft diagonal gradient instead, from a lighter shade of the variant's color to its text color; neutral has only a faint ambient glow in dark, none in light,
-- invalid form field line: stays as it is, like Focus.
+- invalid form field line (implemented): the focus line in red, half as thick at rest and full on focus; color and thickness change smoothly.
 
 ## 4. States
 

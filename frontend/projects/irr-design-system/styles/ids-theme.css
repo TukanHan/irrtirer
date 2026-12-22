@@ -28,7 +28,7 @@
     --ids-palette-blue-dark-75: oklch(0.75 0.25 260);
     --ids-palette-blue-dark-62: oklch(0.62 0.185 260);
     --ids-palette-blue-dark-54: oklch(0.54 0.16 260);
-    --ids-palette-red-light-66: oklch(0.66 0.163 27);
+    --ids-palette-red-light-68: oklch(0.68 0.18 27);
     --ids-palette-red-light-60: oklch(0.6 0.19 27);
     --ids-palette-red-light-56: oklch(0.56 0.205 27);
     --ids-palette-red-dark-75: oklch(0.75 0.25 27);
@@ -55,7 +55,7 @@
     --ids-color-accent-fill: light-dark(var(--ids-palette-blue-light-60), var(--ids-palette-blue-dark-54));
     --ids-color-accent: light-dark(var(--ids-palette-blue-light-68), var(--ids-palette-blue-dark-62));
     --ids-color-danger-fill: light-dark(var(--ids-palette-red-light-60), var(--ids-palette-red-dark-52));
-    --ids-color-danger: light-dark(var(--ids-palette-red-light-66), var(--ids-palette-red-dark-62));
+    --ids-color-danger: light-dark(var(--ids-palette-red-light-68), var(--ids-palette-red-dark-62));
     --ids-color-on-fill: var(--ids-palette-white);
 
     /* Text colors: neutral from strongest to faintest, then accent and danger */

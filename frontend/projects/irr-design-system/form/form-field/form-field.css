@@ -1,3 +1,9 @@
+@property --ids-form-field-line-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
 :host {
     display: block;
 
@@ -28,6 +34,9 @@
         transition: border-color var(--ids-duration-base) var(--ids-easing-fade);
 
         --ids-form-field-line-color: var(--ids-color-focus);
+        --ids-form-field-line-bloom: var(--ids-bloom-accent);
+        --ids-form-field-line-opacity-rest: 0.4;
+        --ids-form-field-line-scale-rest: 1;
 
         /* Light line along the bottom: focus, red when invalid. */
         &::after {
@@ -37,38 +46,40 @@
             bottom: calc(-1 * var(--ids-border-width));
             height: var(--ids-light-line-width);
             border-radius: var(--ids-light-line-width);
-            background: linear-gradient(90deg, transparent, var(--ids-form-field-line-color) 15%, var(--ids-form-field-line-color) 85%, transparent);
-            filter: var(--ids-bloom-accent);
+            background: linear-gradient(90deg, transparent, var(--ids-form-field-line-color) 15% 85%, transparent);
+            filter: var(--ids-form-field-line-bloom);
             /* Own compositing layer: at fractional display scaling the line is otherwise snapped unevenly. */
             will-change: transform;
             opacity: 0;
             pointer-events: none;
-            transition:
-                opacity var(--ids-duration-exit) var(--ids-easing-fade),
-                filter var(--ids-duration-exit) var(--ids-easing-fade);
+            transition: var(--ids-duration-exit) var(--ids-easing-fade);
+            transition-property: opacity, filter;
         }
 
         &:has(:is(input, textarea, select):hover:not(:disabled)) {
             border-color: oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-shift-border-hover)) c h);
         }
 
-        &:has(:is(input, textarea, select)[aria-invalid='true']:not(:disabled)) {
+        &:has([aria-invalid='true']:not(:disabled)) {
             --ids-form-field-line-color: var(--ids-color-danger);
+            --ids-form-field-line-bloom: none;
+
+            &::after {
+                opacity: var(--ids-form-field-line-opacity-rest);
+                scale: var(--ids-form-field-line-scale-rest);
+            }
         }
 
-        /* Kept at one nesting level: Angular adds its scoping attribute on every level, which would outrank the focus rule below. */
-        &:has(:is(input, textarea, select)[aria-invalid='true']:not(:disabled))::after {
-            opacity: 0.4;
-            filter: none;
+        &:has([aria-invalid='true']:is(:focus, [aria-expanded='true'])) {
+            --ids-form-field-line-bloom: var(--ids-bloom-danger);
         }
 
-        &:has(:is(input, textarea, select)[aria-invalid='true']:is(:focus, [aria-expanded='true']):not(:disabled))::after {
-            filter: var(--ids-bloom-danger);
-        }
-
-        &:has(:is(input, textarea, select):is(:focus, [aria-expanded='true']):not(:disabled))::after {
-            opacity: 1;
-            transition-duration: var(--ids-duration-base);
+        &:has(:is(input, textarea, select):is(:focus, [aria-expanded='true']):not(:disabled)) {
+            &::after {
+                opacity: 1;
+                scale: 1;
+                transition-duration: var(--ids-duration-base);
+            }
         }
 
         &:has(:is(input, textarea, select):disabled) {
@@ -92,9 +103,29 @@
     opacity: var(--ids-opacity-disabled);
 }
 
-:host-context([data-theme='light'])
-    .ids-form-field-frame:has(:is(input, textarea, select)[aria-invalid='true']:not(:focus, [aria-expanded='true'], :disabled))::after {
-    opacity: 1;
-    filter: drop-shadow(0 0 0.5px color-mix(in srgb, var(--ids-color-danger) 50%, transparent))
-        drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-danger) 20%, transparent));
+:host-context([data-theme='light']) .ids-form-field-frame {
+    --ids-form-field-line-opacity-rest: 1;
+    --ids-form-field-line-scale-rest: 1 0.5;
+
+    &::after {
+        --ids-form-field-line-side-color: oklch(from var(--ids-form-field-line-color) calc(l + var(--ids-shift-gradient) / 4) c h);
+        --ids-form-field-line-center-color: oklch(from var(--ids-form-field-line-color) calc(l - var(--ids-shift-gradient) / 4) c h);
+
+        height: calc(2 * var(--ids-light-line-width));
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--ids-form-field-line-side-color) 15%,
+            var(--ids-form-field-line-center-color),
+            var(--ids-form-field-line-side-color) 85%,
+            transparent
+        );
+        filter: none;
+        transform-origin: bottom;
+        transition-property: opacity, --ids-form-field-line-color, scale;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition-property: opacity, --ids-form-field-line-color;
+        }
+    }
 }
