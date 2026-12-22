@@ -1,4 +1,6 @@
 .ids-floating-layer {
+    --ids-color-text-danger: var(--ids-color-text-danger-floating);
+
     /* Room for the whole shadow outside the clip; the layer stays clipped at rest, so nothing jumps when unrolling ends. */
     --ids-floating-layer-shadow-room: -64px;
     --ids-floating-layer-reveal: inset(var(--ids-floating-layer-shadow-room));

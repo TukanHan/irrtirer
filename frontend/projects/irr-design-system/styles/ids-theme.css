@@ -65,6 +65,7 @@
     --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
     --ids-color-text-accent: light-dark(var(--ids-palette-blue-light-56), var(--ids-palette-blue-dark-75));
     --ids-color-text-danger: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-75));
+    --ids-color-text-danger-floating: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-73));
 
     /* Typeface */
     --ids-font-family: 'Geist', system-ui, sans-serif;
@@ -183,10 +184,6 @@
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
-}
-
-.ids-floating-layer {
-    --ids-color-text-danger: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-73));
 }
 
 [data-theme='dark'] {
