@@ -10,8 +10,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
-- [ ] `tokens/theme-differences`: move single-theme effects out of the theme file
-    - [ ] form-field: `--ids-bloom-danger-rest`, `--ids-opacity-light-line-rest`
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma within a theme
 
 ## Open: Accessibility
