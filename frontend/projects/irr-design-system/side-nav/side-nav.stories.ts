@@ -35,7 +35,7 @@ const meta: Meta<IdsSideNav> = {
     title: 'Design System/Side Nav',
     component: IdsSideNav,
     subcomponents: { IdsSideNavItem },
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:group'],
     decorators: [
         applicationConfig({
             providers: [provideRouter([{ path: '**', component: SideNavDestinationStory }], withHashLocation())],

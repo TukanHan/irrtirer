@@ -18,7 +18,7 @@ const meta: Meta<IdsAutocomplete> = {
     title: 'Design System/Autocomplete',
     component: IdsAutocomplete,
     subcomponents: { IdsOption },
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:field'],
     loaders: [async () => ({ injector: (await formsApp).injector })],
     decorators: [moduleMetadata({ imports: [FormField, IdsOption, IdsError] })],
     argTypes: {

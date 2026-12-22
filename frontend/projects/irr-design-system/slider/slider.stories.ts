@@ -21,7 +21,7 @@ const formsApp = createApplication();
 const meta: Meta<SliderStoryArgs> = {
     title: 'Design System/Slider',
     component: IdsSlider,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:value-control'],
     loaders: [async () => ({ injector: (await formsApp).injector })],
     decorators: [moduleMetadata({ imports: [FormField] })],
     argTypes: {

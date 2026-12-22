@@ -44,7 +44,7 @@ class StoryDialogOpener {
 const meta: Meta = {
     title: 'Design System/Dialog',
     subcomponents: { IdsDialogTitle, IdsDialogContent, IdsDialogActions },
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:floating-layer'],
     decorators: [moduleMetadata({ imports: [StoryDialogOpener] })],
 };
 

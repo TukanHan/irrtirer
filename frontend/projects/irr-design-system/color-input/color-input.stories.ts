@@ -12,7 +12,7 @@ const formsApp = createApplication();
 const meta: Meta<IdsColorInput> = {
     title: 'Design System/Color Input',
     component: IdsColorInput,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:field'],
     loaders: [async () => ({ injector: (await formsApp).injector })],
     decorators: [moduleMetadata({ imports: [FormField, IdsError] })],
     argTypes: {

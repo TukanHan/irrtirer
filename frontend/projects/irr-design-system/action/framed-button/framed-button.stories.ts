@@ -8,7 +8,7 @@ type IdsFramedButtonArgs = IdsFramedButton & { text: string; hostDisplay: 'flex'
 const meta: Meta<IdsFramedButtonArgs> = {
     title: 'Design System/Action/Framed Button',
     component: IdsFramedButton,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:action'],
     argTypes: {
         text: { description: 'Projected text.', control: 'text', table: { category: 'playground' } },
         hostDisplay: {

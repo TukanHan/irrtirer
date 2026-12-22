@@ -10,7 +10,7 @@ type TooltipStoryArgs = IdsTooltip & {
 const meta: Meta<TooltipStoryArgs> = {
     title: 'Design System/Tooltip',
     component: IdsTooltip,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:floating-layer'],
     decorators: [
         moduleMetadata({
             imports: [IdsFlatButton, IdsTooltip],

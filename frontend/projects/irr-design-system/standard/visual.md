@@ -2,21 +2,20 @@
 
 How components look. Direction: quiet, crafted controls; light is a rare channel that carries meaning. Dark is the native theme.
 
-## archetype-recipe · MUST
+## archetype · MUST
 
-Every component belongs to one archetype and takes its recipe; it gets no look of its own. A composite (e.g. combobox: field + floating layer + items) combines archetypes without a new recipe. Content primitives (icon) have no archetype and inherit their color.
+An archetype says what a component is at heart and sets its character. What the component contains does not count. Usually there is one; a second only when the component would be misdescribed without it. Plain content (an icon) has none.
 
-| Archetype      | Members                                              | Recipe                                                                                                                                                                                                                                                                                                                                                     |
-| -------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action         | framed button, borderless button (text or icon only) | Form (framed, borderless) and variant (neutral, accent, danger) are separate axes. Borderless is neutral only. Framed accent and danger are filled, without a border. In the dark theme framed actions rest in a faint glow of their tone, the neutral one barely visible; in the light theme accent and danger carry a soft gradient on the fill instead. |
-| Field          | text input, select, textarea                         | Field surface, label above.                                                                                                                                                                                                                                                                                                                                |
-| Value control  | checkbox, radio, switch, slider                      | Small indicator next to its label; the checked or filled part takes the accent fill.                                                                                                                                                                                                                                                                       |
-| Item in group  | nav items, menu items, options, tabs, list rows      | No border. In a group with a current or selected state, the others rest muted and the group indicator marks the current one; without such a state (menu), items rest at full text color.                                                                                                                                                                   |
-| Floating layer | menu, tooltip, hover card, dialog, snackbar          | Glass and a clear shadow; emerges from its trigger (snackbar: from its screen edge).                                                                                                                                                                                                                                                                       |
-| Display        | progress bar                                         | Passive, no interaction states. A neutral track; the accent line with bloom shows the value.                                                                                                                                                                                                                                                               |
-| Surface        | panel, card, toolbar                                 | One lightness step and a hairline.                                                                                                                                                                                                                                                                                                                         |
+| Archetype      | What it does                                       | Character                                               |
+| -------------- | -------------------------------------------------- | ------------------------------------------------------- |
+| Action         | Does something or leads somewhere                  | The more important, the more visible.                   |
+| Field          | Takes a value                                      | Calm; its content is the loudest part.                  |
+| Value control  | Sets a value directly                              | Small; the value is visible at a glance.                |
+| Group          | Holds elements of which one is current or selected | Quiet; only the current or selected element stands out. |
+| Floating layer | Appears over the content                           | Light and clearly above it.                             |
+| Status         | Tells what is happening                            | Passive; asks for attention with light.                 |
 
-**Check (review):** each component takes its archetype's recipe, included or through a composed component (`styles/shared-recipes`); no component-specific colors, borders or effects beyond the recipe's knobs.
+**Check (review):** the component's look fits the character of the archetype its story names.
 
 ## channel-meaning · MUST
 
@@ -39,12 +38,12 @@ Each visual channel has one meaning across the library. This is how the states o
 
 Neutral text and icons use one of four levels:
 
-| Token                        | Used for                                                                                     |
-| ---------------------------- | -------------------------------------------------------------------------------------------- |
-| `--ids-color-text-strong`    | headings; emphasis by state: hover, current, selected                                        |
-| `--ids-color-text`           | content, values                                                                              |
-| `--ids-color-text-secondary` | control labels, tooltips, shortcuts, icons beside text, items and borderless actions at rest |
-| `--ids-color-text-muted`     | placeholder                                                                                  |
+| Token                        | Used for                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| `--ids-color-text-strong`    | headings; the current or selected element of a group; a hovered action                           |
+| `--ids-color-text`           | content, values, choices in a list                                                               |
+| `--ids-color-text-secondary` | labels, tooltips, shortcuts, icons beside text; elements of a group and unframed actions at rest |
+| `--ids-color-text-muted`     | what should be noticed last: placeholder, a dialog's close button                                |
 
 Size and weight show structure; the level shows importance at the same size.
 
@@ -52,15 +51,11 @@ Size and weight show structure; the level shows importance at the same size.
 
 ## focus-light · MUST
 
-Focus is signalled by color: an accent light (red in the danger variant) on the element's outline. Its shape follows the archetype:
-
-- **Framed or filled form, value control:** a ring around the shape (value control: its indicator), offset from it.
-- **Borderless form (borderless action, item):** the same ring on the edge of the hover surface, drawn inside.
-- **Field:** a line along the bottom; the field border stays unchanged.
+Focus is an accent light (red in the danger variant) that follows the element's shape: a ring around it or, when it has no shape at rest, on the edge of its hover surface. A field is lit by a line along its bottom instead.
 
 The ring's look comes only from the focus-ring tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The ring fades in by opacity alone. The focus-ring recipe draws it; where the focused part cannot take the recipe's class, a sibling element placed after it does.
 
-**Check (review):** focus styles of each archetype's recipe; keyboard walk-through in Storybook.
+**Check (review):** focus styles of each component; keyboard walk-through in Storybook.
 
 ## cursor · MUST
 

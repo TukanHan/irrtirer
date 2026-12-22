@@ -20,7 +20,7 @@ const formsApp = createApplication();
 const meta: Meta<TextInputStoryArgs> = {
     title: 'Design System/Text Input',
     component: IdsTextInput,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:field'],
     loaders: [async () => ({ injector: (await formsApp).injector })],
     decorators: [
         moduleMetadata({

@@ -24,7 +24,7 @@ const meta: Meta<IdsMenuStoryArgs> = {
     title: 'Design System/Menu',
     component: IdsMenu,
     subcomponents: { IdsMenuTrigger, IdsMenuItem, IdsMenuRadioGroup, IdsMenuRadioItem, IdsMenuSeparator },
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:floating-layer'],
     decorators: [
         moduleMetadata({
             imports: [IdsFramedButton, IdsMenuTrigger, IdsMenuItem, IdsMenuRadioGroup, IdsMenuRadioItem, IdsMenuSeparator, IdsIcon],

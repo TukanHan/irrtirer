@@ -19,7 +19,7 @@ const formsApp = createApplication();
 const meta: Meta<NumberInputStoryArgs> = {
     title: 'Design System/Number Input',
     component: IdsNumberInput,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:field'],
     loaders: [async () => ({ injector: (await formsApp).injector })],
     decorators: [
         moduleMetadata({

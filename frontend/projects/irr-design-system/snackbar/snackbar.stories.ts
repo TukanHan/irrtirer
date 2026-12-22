@@ -53,7 +53,7 @@ function buildUsage({ message, variant, persistent }: SnackbarStoryArgs): string
 
 const meta: Meta<SnackbarStoryArgs> = {
     title: 'Design System/Snackbar',
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:floating-layer', 'archetype:status'],
     decorators: [moduleMetadata({ imports: [StorySnackbarOpener] })],
     argTypes: {
         message: {

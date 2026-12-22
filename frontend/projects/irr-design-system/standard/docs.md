@@ -26,6 +26,12 @@ The story title mirrors the entry point: `Design System/<Entry point>/<Component
 
 **Check (review):** `title:` against the file path.
 
+## story-archetype · MUST
+
+A story names the archetype of its component (`visual/archetype`) with a tag next to `autodocs`: `archetype:<name>`, in kebab-case (`archetype:floating-layer`). A component without an archetype gets no such tag.
+
+**Check (review):** `tags:` of every story against the table in `visual/archetype`.
+
 ## state-matrix · SHOULD
 
 A component with persistent states or look inputs (`states/look-attributes`) has an extra `States` story showing each of them under each interaction state (`states/state-model`). The layout is up to the component.

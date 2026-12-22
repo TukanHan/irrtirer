@@ -8,7 +8,7 @@ type ProgressStoryArgs = IdsProgress & { indeterminate: boolean; '--ids-progress
 const meta: Meta<ProgressStoryArgs> = {
     title: 'Design System/Progress',
     component: IdsProgress,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:status'],
     argTypes: {
         indeterminate: {
             description: 'Shows the bar without a `value`, for a task of unknown length.',

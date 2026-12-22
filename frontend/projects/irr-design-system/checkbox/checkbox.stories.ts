@@ -11,7 +11,7 @@ const formsApp = createApplication();
 const meta: Meta<IdsCheckbox> = {
     title: 'Design System/Checkbox',
     component: IdsCheckbox,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:value-control'],
     loaders: [async () => ({ injector: (await formsApp).injector })],
     decorators: [moduleMetadata({ imports: [FormField] })],
     argTypes: {

@@ -19,7 +19,7 @@ type IdsFlatButtonStoryArgs = IdsFlatButton & {
 const meta: Meta<IdsFlatButtonStoryArgs> = {
     title: 'Design System/Action/Flat Button',
     component: IdsFlatButton,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:action'],
     decorators: [
         moduleMetadata({
             imports: [IdsIcon],

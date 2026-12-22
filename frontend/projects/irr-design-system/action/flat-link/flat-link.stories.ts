@@ -33,7 +33,7 @@ class FlatLinkDestinationStory {
 const meta: Meta<IdsFlatLinkStoryArgs> = {
     title: 'Design System/Action/Flat Link',
     component: IdsFlatLink,
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:action'],
     decorators: [
         applicationConfig({
             providers: [provideRouter([{ path: '**', component: FlatLinkDestinationStory }], withHashLocation())],

@@ -26,7 +26,7 @@ const meta: Meta<IdsTopNav> = {
     title: 'Design System/Top Nav',
     component: IdsTopNav,
     subcomponents: { IdsFlatLink },
-    tags: ['autodocs'],
+    tags: ['autodocs', 'archetype:group'],
     decorators: [
         applicationConfig({
             providers: [
