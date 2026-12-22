@@ -58,7 +58,7 @@ Focus is signalled by color: an accent light (red in the danger variant) on the 
 - **Borderless form (borderless action, item):** the same ring on the edge of the hover surface, drawn inside.
 - **Field:** a line along the bottom; the field border stays unchanged.
 
-The ring's look comes only from the focus-ring tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The ring keeps its bloom and fades in by opacity alone. The focus-ring recipe draws it on any element that takes a class; where the focused part cannot take one, the component draws a ring element of its own from the same tokens.
+The ring's look comes only from the focus-ring tokens, and virtual focus (`aria-activedescendant`) looks exactly like `:focus-visible`. The ring fades in by opacity alone. The focus-ring recipe draws it; where the focused part cannot take the recipe's class, a sibling element placed after it does.
 
 **Check (review):** focus styles of each archetype's recipe; keyboard walk-through in Storybook.
 
@@ -115,7 +115,7 @@ A glow is light, not a shadow: its color is its element's tone or a lighter, mor
 - What has a direction moves (horizontal group indicator, chevron); a vertical group fill cross-fades.
 - The group indicator moves only when the user switches items, not on first render or layout change.
 - A floating layer with an origin (trigger, screen edge) unrolls from it and leaves the same way, without scaling; one without an origin (modal dialog) grows from the center.
-- Looping motion (pulse, rotation, shimmer) is reserved for extraordinary and loading states and eases in and out.
+- Looping motion (pulse, rotation, shimmer) is reserved for loading states and focus, and eases in and out.
 
 **Check (review):** grep `transition` and `animation` for easings and durations outside motion tokens and for `infinite`; review transitions in Storybook.
 

@@ -155,11 +155,14 @@
     --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
     --ids-opacity-floating: 0.85;
 
-    /* Light: light lines, blooms on lines and icons */
+    /* Light: light lines, blooms on lines and icons, sheen passing over a line or ring */
     --ids-light-line-width: 1px;
     --ids-color-light-line-track: light-dark(oklch(from var(--ids-color-tint) l c h / 12.5%), oklch(from var(--ids-color-indicator) l c h / 40%));
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
+    --ids-shift-sheen: 0.2;
+    --ids-opacity-sheen: 0.35;
+    --ids-duration-sheen: 2s;
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -177,12 +180,7 @@
         0 1px 3px color-mix(in srgb, var(--ids-color-shadow) calc(4% * var(--ids-shadow-strength)), transparent),
         0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
 
-    --ids-bloom-accent: drop-shadow(0 0 0.5px var(--ids-color-accent))
-        drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-accent) 52%, transparent))
-        drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-accent) 22%, transparent));
-    --ids-bloom-danger: drop-shadow(0 0 0.5px var(--ids-color-danger))
-        drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-danger) 52%, transparent))
-        drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-danger) 22%, transparent));
+    --ids-focus-ring-width: 3px;
 
     --ids-theme-sign: -1;
 }

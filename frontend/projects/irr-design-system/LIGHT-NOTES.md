@@ -69,8 +69,8 @@ The base color sits in the middle of the lightness range in both.
 ### Focus
 
 - Form field line (light, implemented): no bloom, twice as thick, a gradient from the center (see Lines).
-- Focus rings: deferred, they stay as they are for now.
-- Idea to check: focus pulses with light like the progress bar (its passing sheen). The standard reserves looping motion for extraordinary and loading states, so the rule would have to change; no loop under `prefers-reduced-motion`.
+- Focus rings (implemented): bloom only in dark; in light thicker, with a soft diagonal gradient centered on the accent, lighter at the top left, with the full lightness difference.
+- Focus ring sheen (light, implemented): the passing sheen of the progress bar, equally strong and frequent, diagonal; none under `prefers-reduced-motion`.
 
 ### Status (light)
 

@@ -27,6 +27,5 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Audit the gradients in light theme: the base color sits around the middle of a gradient, not at its edge
     - [ ] app headings: `--color-heading-end`
 - [ ] `visual/channel-meaning`: remove the extraordinary state and its arc of light, no component has it; allow showy effects on the existing states instead
-    - [ ] the looping motion rule in `standard/visual.md`: drop the extraordinary state there too
 - [ ] Color preview in light theme: separate the color from the background without a `currentColor` glow
 - [ ] Ambient glows in dark theme: decide which elements get one and how strong it is

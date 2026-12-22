@@ -1,6 +1,5 @@
 :host {
     --ids-progress-sweep-duration: 1.6s;
-    --ids-progress-sheen-duration: 2s;
     --ids-progress-sheen-distance: 3800px;
     --ids-progress-sheen-length: calc(16px + 12cqi);
     --ids-progress-sheen-easing: cubic-bezier(0.33, 0, 0.67, 0.33);
@@ -54,8 +53,13 @@
         display: block;
         width: var(--ids-progress-sheen-length);
         height: 100%;
-        background: linear-gradient(90deg, transparent, oklch(from var(--ids-color-accent) calc(l + 0.2) c h / 40%), transparent);
-        animation: ids-progress-sheen var(--ids-progress-sheen-duration) var(--ids-progress-sheen-easing) infinite;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            oklch(from var(--ids-color-accent) calc(l + var(--ids-shift-sheen)) c h / var(--ids-opacity-sheen)),
+            transparent
+        );
+        animation: ids-progress-sheen var(--ids-duration-sheen) var(--ids-progress-sheen-easing) infinite;
     }
 }
 

@@ -145,25 +145,14 @@
     }
 
     .ids-slider-focus-ring {
-        position: absolute;
-        box-sizing: border-box;
+        --ids-focus-ring-position: absolute;
         inset-block-start: 50%;
         inset-inline-start: calc(var(--ids-slider-thumb-size) / 2 + (100% - var(--ids-slider-thumb-size)) * var(--ids-slider-progress));
-        width: calc(var(--ids-slider-thumb-size) + 2 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width)));
-        height: calc(var(--ids-slider-thumb-size) + 2 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width)));
+        width: var(--ids-slider-thumb-size);
+        height: var(--ids-slider-thumb-size);
         translate: -50% -50%;
-        border: var(--ids-focus-ring-width) solid var(--ids-color-focus);
         border-radius: var(--ids-radius-full);
-        filter: var(--ids-bloom-accent);
-        will-change: transform;
-        opacity: 0;
         pointer-events: none;
-        transition: opacity var(--ids-duration-exit) var(--ids-easing-fade);
-    }
-
-    .ids-slider-body:has(.ids-slider-control:focus-visible:not(:disabled)) .ids-slider-focus-ring {
-        opacity: 1;
-        transition-duration: var(--ids-duration-base);
     }
 
     .ids-slider-ticks {

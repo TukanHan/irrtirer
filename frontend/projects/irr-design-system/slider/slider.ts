@@ -46,10 +46,15 @@ const NATIVE_MAX = 100;
                     }
                 </div>
             }
-            <span class="ids-slider-focus-ring" aria-hidden="true"></span>
+            <span class="ids-slider-focus-ring ids-focus-ring" aria-hidden="true"></span>
         </div>
     `,
-    styleUrls: ['../styles/shared/typography/ids-type-field-label.css', '../styles/shared/ids-hideable-label.css', './slider.css'],
+    styleUrls: [
+        '../styles/shared/typography/ids-type-field-label.css',
+        '../styles/shared/ids-hideable-label.css',
+        '../styles/shared/ids-focus-ring.css',
+        './slider.css',
+    ],
 })
 export class IdsSlider implements FormValueControl<number> {
     /** Emitted on blur. Marks the slider as touched when bound with `[formField]`. */
