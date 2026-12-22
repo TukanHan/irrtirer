@@ -31,6 +31,9 @@
     --color-heading-start: var(--ids-palette-blue-light-56);
     --color-heading-end: oklch(from var(--color-heading-start) calc(l - var(--ids-shift-gradient)) c h);
 
+    --color-hero-start: oklch(0.65 0.15 240);
+    --color-hero-end: oklch(0.65 0.19 280);
+
     --text-shadow-heading: 0 0 12px
         light-dark(transparent, color-mix(in srgb, color-mix(in srgb, var(--ids-color-accent) 25%, var(--ids-palette-white)) 14%, transparent));
 }

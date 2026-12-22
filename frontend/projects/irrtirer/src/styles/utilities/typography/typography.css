@@ -3,6 +3,27 @@
     text-shadow:
         0 0 1.5rem color-mix(in srgb, currentColor 25%, transparent),
         0 0 1rem color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
+
+    [data-theme='light'] & {
+        background: linear-gradient(90deg in oklch, var(--color-hero-start), var(--color-hero-end));
+        background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        mask: linear-gradient(115deg, black 42%, rgb(0 0 0 / 84%) 50%, black 58%) 100% 0 / 300% 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        [data-theme='light'] & {
+            animation: hero-sheen 5s ease-in-out infinite;
+        }
+    }
+}
+
+@keyframes hero-sheen {
+    60%,
+    to {
+        mask-position: 0 0;
+    }
 }
 
 @utility text-heading {
