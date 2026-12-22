@@ -4,6 +4,18 @@
     initial-value: transparent;
 }
 
+@property --ids-form-field-sheen-offset {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+@property --ids-form-field-sheen-opacity {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+}
+
 :host {
     display: block;
 
@@ -79,6 +91,7 @@
                 opacity: 1;
                 scale: 1;
                 transition-duration: var(--ids-duration-base);
+                animation: ids-form-field-sheen var(--ids-form-field-sheen-duration, 0s) ease-in-out infinite;
             }
         }
 
@@ -110,22 +123,48 @@
     &::after {
         --ids-form-field-line-side-color: oklch(from var(--ids-form-field-line-color) calc(l + var(--ids-shift-gradient) / 4) c h);
         --ids-form-field-line-center-color: oklch(from var(--ids-form-field-line-color) calc(l - var(--ids-shift-gradient) / 4) c h);
+        --ids-form-field-sheen-color: oklch(
+            from var(--ids-form-field-line-color) calc(l + var(--ids-shift-sheen)) c h / var(--ids-form-field-sheen-opacity)
+        );
+        --ids-form-field-sheen-stops:
+            transparent calc(30% + var(--ids-form-field-sheen-offset)),
+            var(--ids-form-field-sheen-color) calc(50% + var(--ids-form-field-sheen-offset)),
+            transparent calc(70% + var(--ids-form-field-sheen-offset));
 
         height: calc(2 * var(--ids-light-line-width));
-        background: linear-gradient(
-            90deg,
-            transparent,
-            var(--ids-form-field-line-side-color) 15%,
-            var(--ids-form-field-line-center-color),
-            var(--ids-form-field-line-side-color) 85%,
-            transparent
-        );
+        background:
+            linear-gradient(90deg, var(--ids-form-field-sheen-stops)), linear-gradient(270deg, var(--ids-form-field-sheen-stops)),
+            linear-gradient(
+                90deg,
+                var(--ids-form-field-line-side-color) 15%,
+                var(--ids-form-field-line-center-color),
+                var(--ids-form-field-line-side-color) 85%
+            );
+        mask: linear-gradient(90deg, transparent, black 15% 85%, transparent);
         filter: none;
         transform-origin: bottom;
-        transition-property: opacity, --ids-form-field-line-color, scale;
+        transition-property: opacity, --ids-form-field-line-color;
+    }
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            transition-property: opacity, --ids-form-field-line-color;
+@media (prefers-reduced-motion: no-preference) {
+    :host-context([data-theme='light']) .ids-form-field-frame {
+        --ids-form-field-sheen-duration: var(--ids-duration-sheen);
+
+        &::after {
+            transition-property: opacity, --ids-form-field-line-color, scale;
         }
+    }
+}
+
+@keyframes ids-form-field-sheen {
+    12% {
+        --ids-form-field-sheen-opacity: var(--ids-opacity-sheen);
+    }
+
+    40%,
+    to {
+        --ids-form-field-sheen-offset: 75%;
+        --ids-form-field-sheen-opacity: var(--ids-opacity-sheen);
     }
 }
