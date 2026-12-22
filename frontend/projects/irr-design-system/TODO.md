@@ -11,7 +11,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
 - [ ] `tokens/theme-differences`: move single-theme effects out of the theme file
-    - [ ] progress: `--ids-gradient-accent-line`, `--ids-gradient-accent-sheen`, `--ids-bloom-current-line` (shared with top-nav)
     - [ ] top-nav: `--ids-glow-current`, `--ids-bloom-current-line`
     - [ ] framed-button: `--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-gradient-accent-fill`, `--ids-gradient-danger-fill`, `--ids-glow-ambient`
     - [ ] lit icon, a shared recipe for side-nav-item and snackbar: `--ids-glow-accent-icon`, `--ids-glow-danger-icon`, `--ids-glow-current-icon`, `--ids-glow-ambient-icon`, `--ids-gradient-icon`, `--ids-color-icon-over-gradient`

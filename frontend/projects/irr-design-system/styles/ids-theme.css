@@ -175,8 +175,6 @@
     --ids-glow-danger-fill: 0 0 8px 4px oklch(from var(--ids-color-danger-fill) l c h / 10%);
     --ids-gradient-accent-fill: none;
     --ids-gradient-danger-fill: none;
-    --ids-gradient-accent-line: none;
-    --ids-gradient-accent-sheen: none;
     --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
     --ids-glow-ambient-icon: 0 0 8px oklch(from var(--ids-color-tint) l c h / 12%);
     --ids-bloom-current-line: var(--ids-bloom-accent);
@@ -215,13 +213,6 @@
     --ids-gradient-danger-fill:
         linear-gradient(to bottom right, transparent 60%, oklch(from var(--ids-color-danger-fill) calc(l - 0.3) c h / 15%)),
         radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-color-danger-fill) calc(l + 0.3) c h / 10%));
-    --ids-gradient-accent-line: linear-gradient(
-        90deg,
-        oklch(from var(--ids-color-accent) calc(l + var(--ids-shift-gradient) / 2) c h),
-        var(--ids-color-accent),
-        oklch(from var(--ids-color-accent) calc(l - var(--ids-shift-gradient) / 2) c h)
-    );
-    --ids-gradient-accent-sheen: linear-gradient(90deg, transparent, oklch(from var(--ids-color-accent) calc(l + 0.2) c h / 40%), transparent);
     --ids-glow-ambient: none;
     --ids-glow-ambient-icon: none;
     --ids-bloom-current-line: none;

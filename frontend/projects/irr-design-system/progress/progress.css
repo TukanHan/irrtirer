@@ -4,7 +4,6 @@
     --ids-progress-sheen-distance: 3800px;
     --ids-progress-sheen-length: calc(16px + 12cqi);
     --ids-progress-sheen-easing: cubic-bezier(0.33, 0, 0.67, 0.33);
-    --ids-progress-bloom-reach: 8px;
 
     display: block;
     container-type: inline-size;
@@ -16,37 +15,26 @@
         height: 100%;
         overflow: hidden;
         border-radius: inherit;
-        background: var(--ids-gradient-accent-line) var(--ids-color-accent);
-        filter: var(--ids-bloom-current-line);
+        background: var(--ids-color-accent);
+        filter: var(--ids-bloom-accent);
     }
 }
 
 :host(:not([aria-valuenow])) {
-    clip-path: inset(calc(var(--ids-progress-bloom-reach) * -1) 0);
+    overflow-x: clip;
 
     .ids-progress-bar {
         opacity: 0.5;
     }
 }
 
-@keyframes ids-progress-sweep {
-    from {
-        translate: -100% 0;
-    }
-
-    to {
-        translate: 250% 0;
-    }
-}
-
-@keyframes ids-progress-sheen {
-    from {
-        translate: -100% 0;
-    }
-
-    to {
-        translate: var(--ids-progress-sheen-distance) 0;
-    }
+:host-context([data-theme='light']) .ids-progress-bar {
+    background: linear-gradient(
+        90deg,
+        oklch(from var(--ids-color-accent) calc(l + var(--ids-shift-gradient) / 2) c h),
+        oklch(from var(--ids-color-accent) calc(l - var(--ids-shift-gradient) / 2) c h)
+    );
+    filter: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -54,18 +42,38 @@
         transition: width var(--ids-duration-base) var(--ids-easing-standard);
     }
 
-    :host([aria-valuenow]) .ids-progress-bar::after {
-        content: '';
-        display: block;
-        width: var(--ids-progress-sheen-length);
-        height: 100%;
-        background: var(--ids-gradient-accent-sheen);
-        animation: ids-progress-sheen var(--ids-progress-sheen-duration) var(--ids-progress-sheen-easing) infinite;
-    }
-
     :host(:not([aria-valuenow])) .ids-progress-bar {
         width: 40%;
         opacity: 1;
         animation: ids-progress-sweep var(--ids-progress-sweep-duration) ease-in-out infinite;
+    }
+
+    :host-context([data-theme='light'])[aria-valuenow] .ids-progress-bar::after {
+        content: '';
+        display: block;
+        width: var(--ids-progress-sheen-length);
+        height: 100%;
+        background: linear-gradient(90deg, transparent, oklch(from var(--ids-color-accent) calc(l + 0.2) c h / 40%), transparent);
+        animation: ids-progress-sheen var(--ids-progress-sheen-duration) var(--ids-progress-sheen-easing) infinite;
+    }
+}
+
+@keyframes ids-progress-sweep {
+    from {
+        translate: -100%;
+    }
+
+    to {
+        translate: 250%;
+    }
+}
+
+@keyframes ids-progress-sheen {
+    from {
+        translate: -100%;
+    }
+
+    to {
+        translate: var(--ids-progress-sheen-distance);
     }
 }
