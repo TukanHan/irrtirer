@@ -47,7 +47,7 @@
     },
     "tool": {
         "nav": {
-            "project": "Projekt",
+            "project": "Zarządzanie projektem",
             "tileTrey": "Zasobnik kafelków",
             "sectors": "Wyznaczenie sektorów",
             "generation": "Układanie mozaiki"
@@ -59,7 +59,7 @@
                 "saveProject": "Zapisz projekt",
                 "loadProject": "Wczytaj projekt",
                 "newProject": "Nowy projekt",
-                "exampleProjects": "Wybierz przykładowy projekt",
+                "loadExampleProject": "Wczytaj przykładowy projekt",
                 "rejectProject": "Odrzuć projekt",
                 "rejectProjectWarning": "Czy na pewno chcesz porzucić projekt? Jeśli nie masz zapisanego pliku, nie będzie można do niego wrócić.",
                 "enterValidName": "Wprowadź poprawną nazwę",
