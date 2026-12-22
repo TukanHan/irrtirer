@@ -106,7 +106,7 @@ Surface levels differ by lightness (in the dark theme, higher is lighter) and a 
 
 A glow is light, not a shadow: its color is its element's tone or a lighter, more saturated shade of it, never darker, and it does not lift the element. It sits on a line, on the text or icon itself, or, in the dark theme, as a faint resting glow around a framed action; never as a halo around any other box.
 
-**Check (review):** grep component styles for glow tokens (`--ids-glow-*`) and `box-shadow` with a colored spread outside lines, text, icons and the framed-action recipe; glow colors in the theme file derive from the element's tone, never from neutrals or darker shades.
+**Check (review):** grep component styles and shared recipes for `box-shadow`, `text-shadow` and `drop-shadow` with a colored blur outside lines, text, icons and the framed button; each glow color derives from its element's tone (the tint for a neutral element), never from a darker shade.
 
 ## motion · MUST
 

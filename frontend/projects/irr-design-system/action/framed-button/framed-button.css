@@ -5,35 +5,44 @@
     --ids-action-focus-ring-inset: calc(-1 * (var(--ids-focus-ring-offset) + var(--ids-focus-ring-width) + var(--ids-action-border-width)));
 }
 
-.ids-action {
-    box-shadow: var(--ids-action-glow);
-    background-image: var(--ids-action-gradient, none);
-    background-origin: border-box;
-}
-
 :host([data-variant='neutral']) {
     --ids-action-fill: var(--ids-color-surface-field);
     --ids-action-border-color: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-shift-border)) c h);
     --ids-action-border-color-hover: oklch(from var(--ids-action-fill) calc(l + var(--ids-theme-sign) * var(--ids-shift-border-hover)) c h);
-    --ids-action-glow: var(--ids-glow-ambient);
+
+    .ids-action {
+        box-shadow: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
+    }
 }
 
 :host([data-variant='accent']),
 :host([data-variant='danger']) {
     --ids-action-color: var(--ids-color-on-fill);
     --ids-action-color-hover: var(--ids-color-on-fill);
+
+    .ids-action {
+        box-shadow: 0 0 8px 4px oklch(from var(--ids-action-fill) l c h / 10%);
+    }
 }
 
 :host([data-variant='accent']) {
     --ids-action-fill: var(--ids-color-accent-fill);
-    --ids-action-glow: var(--ids-glow-accent-fill);
-    --ids-action-gradient: var(--ids-gradient-accent-fill);
 }
 
 :host([data-variant='danger']) {
     --ids-action-fill: var(--ids-color-danger-fill);
-    --ids-action-glow: var(--ids-glow-danger-fill);
-    --ids-action-gradient: var(--ids-gradient-danger-fill);
     --ids-focus-ring-color: var(--ids-color-danger);
     --ids-focus-ring-bloom: var(--ids-bloom-danger);
+}
+
+:host-context([data-theme='light']) .ids-action {
+    box-shadow: none;
+}
+
+:host-context([data-theme='light'])[data-variant='accent'] .ids-action,
+:host-context([data-theme='light'])[data-variant='danger'] .ids-action {
+    background-image:
+        linear-gradient(to bottom right, transparent 60%, oklch(from var(--ids-action-fill) calc(l - 0.3) c h / 15%)),
+        radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-action-fill) calc(l + 0.3) c h / 10%));
+    background-origin: border-box;
 }

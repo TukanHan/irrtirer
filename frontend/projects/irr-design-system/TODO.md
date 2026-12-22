@@ -11,7 +11,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
 - [ ] `tokens/theme-differences`: move single-theme effects out of the theme file
-    - [ ] framed-button: `--ids-glow-accent-fill`, `--ids-glow-danger-fill`, `--ids-gradient-accent-fill`, `--ids-gradient-danger-fill`, `--ids-glow-ambient`
     - [ ] form-field: `--ids-bloom-danger-rest`, `--ids-opacity-light-line-rest`
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma within a theme
 
@@ -32,3 +31,4 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
     - [ ] app `list-item` edge bar: `--ids-color-indicator-deep`
     - [ ] app headings: `--color-heading-end`
 - [ ] Color preview in light theme: separate the color from the background without a `currentColor` glow
+- [ ] Ambient glows in dark theme: decide which elements get one and how strong it is

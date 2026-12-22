@@ -159,18 +159,13 @@
     --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
     --ids-opacity-floating: 0.85;
 
-    /* Light: light lines, blooms on lines and icons, glows around filled controls */
+    /* Light: light lines, blooms on lines and icons */
     --ids-light-line-width: 1px;
     --ids-color-light-line-track: light-dark(oklch(from var(--ids-color-tint) l c h / 12.5%), oklch(from var(--ids-color-indicator) l c h / 40%));
     --ids-opacity-light-line-rest: 0.4;
     --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
     --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
     --ids-bloom-danger-rest: none;
-    --ids-glow-accent-fill: 0 0 8px 4px oklch(from var(--ids-color-accent-fill) l c h / 10%);
-    --ids-glow-danger-fill: 0 0 8px 4px oklch(from var(--ids-color-danger-fill) l c h / 10%);
-    --ids-gradient-accent-fill: none;
-    --ids-gradient-danger-fill: none;
-    --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2%);
 
     /* Theme multiplier (+1 dark, -1 light): sets the direction of derived lightness shifts, keeping them consistent across themes */
     --ids-theme-sign: 1;
@@ -197,15 +192,6 @@
         drop-shadow(0 0 5px color-mix(in srgb, var(--ids-color-danger) 22%, transparent));
     --ids-bloom-danger-rest: drop-shadow(0 0 0.5px color-mix(in srgb, var(--ids-color-danger) 50%, transparent))
         drop-shadow(0 0 2px color-mix(in srgb, var(--ids-color-danger) 20%, transparent));
-    --ids-glow-accent-fill: none;
-    --ids-glow-danger-fill: none;
-    --ids-gradient-accent-fill:
-        linear-gradient(to bottom right, transparent 60%, oklch(from var(--ids-color-accent-fill) calc(l - 0.3) c h / 15%)),
-        radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-color-accent-fill) calc(l + 0.3) c h / 10%));
-    --ids-gradient-danger-fill:
-        linear-gradient(to bottom right, transparent 60%, oklch(from var(--ids-color-danger-fill) calc(l - 0.3) c h / 15%)),
-        radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-color-danger-fill) calc(l + 0.3) c h / 10%));
-    --ids-glow-ambient: none;
 
     --ids-theme-sign: -1;
 }
