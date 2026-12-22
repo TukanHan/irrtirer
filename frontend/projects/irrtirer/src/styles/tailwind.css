@@ -14,7 +14,7 @@
     --color-bar: light-dark(var(--ids-palette-gray-light-99), var(--ids-palette-gray-dark-28));
     --color-line-bar: oklch(from var(--color-bar) calc(l - var(--ids-shift-hairline)) c h);
 
-    --color-panel: color-mix(in srgb, light-dark(var(--ids-palette-gray-light-99), var(--ids-palette-gray-dark-26)) 60%, transparent);
+    --color-panel: color-mix(in srgb, light-dark(var(--ids-palette-gray-light-99), var(--ids-palette-gray-dark-26)) 70%, transparent);
     --color-panel-line: oklch(from var(--color-panel) calc(l + var(--ids-theme-sign) * var(--ids-shift-border)) c h);
     --color-panel-card-line: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
 

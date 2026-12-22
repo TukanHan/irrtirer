@@ -1,5 +1,5 @@
 [data-theme] {
-    --sb-color-panel: color-mix(in srgb, rgb(from var(--color-panel) r g b / 1) 60%, var(--color-bg-noise-0));
+    --sb-color-panel: color-mix(in srgb, rgb(from var(--color-panel) r g b / 1) 70%, var(--color-bg-noise-0));
 }
 
 [data-theme] :is(.sb-show-main, .docs-story) {
