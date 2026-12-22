@@ -11,13 +11,9 @@
     }
 
     .ids-color-input-swatch {
-        flex-shrink: 0;
         box-sizing: border-box;
         width: 1.5rem;
         height: 1.5rem;
-        border-radius: var(--ids-radius-full);
-        background-color: currentColor;
-        box-shadow: 0 0 0.5rem color-mix(in srgb, currentColor 35%, transparent);
         cursor: pointer;
     }
 }

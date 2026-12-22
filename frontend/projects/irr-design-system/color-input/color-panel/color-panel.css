@@ -27,12 +27,8 @@
     }
 
     .ids-color-panel-preview {
-        flex-shrink: 0;
         width: var(--ids-size-control);
         height: var(--ids-size-control);
-        border-radius: var(--ids-radius-full);
-        background-color: currentColor;
-        box-shadow: 0 0 0.5rem color-mix(in srgb, currentColor 35%, transparent);
     }
 
     .ids-color-panel-hue {

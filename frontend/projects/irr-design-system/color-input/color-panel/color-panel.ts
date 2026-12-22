@@ -24,7 +24,7 @@ import { IDS_COLOR_INPUT_I18N } from '../color-input-i18n/color-input-i18n';
                 (valueChange)="pickHue($event)"
             />
             <div class="ids-color-panel-result">
-                <span class="ids-color-panel-preview" aria-hidden="true" [style.color]="hexColor()"></span>
+                <span class="ids-color-panel-preview ids-color-preview" aria-hidden="true" [style.color]="hexColor()"></span>
                 <ids-text-input
                     class="ids-color-panel-code"
                     hideLabel
@@ -35,7 +35,7 @@ import { IDS_COLOR_INPUT_I18N } from '../color-input-i18n/color-input-i18n';
             </div>
         </div>
     `,
-    styleUrl: './color-panel.css',
+    styleUrls: ['../../styles/shared/ids-color-preview.css', './color-panel.css'],
 })
 export class IdsColorPanel {
     /** The color as `#RRGGBB`. */

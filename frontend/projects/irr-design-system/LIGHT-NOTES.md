@@ -25,15 +25,15 @@ Temporary. Ends as a rule in `standard/` and a list of changes in `TODO.md`, the
 
 Roles are named by meaning; their look is settled on archetypes.
 
-| Role        | Says                              | When                 | Components                                                                                     |
-| ----------- | --------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------- |
-| Focus       | the keyboard is here              | interaction          | every focus ring (incl. autocomplete option), form field line on focus, slider focus ring      |
-| Current     | you are here                      | rest                 | top-nav indicator, side-nav item                                                               |
-| Main action | the most important button         | rest                 | framed button accent / danger                                                                  |
-| Status      | something is happening / is wrong | rest, while it lasts | progress, snackbar icon, invalid form field line                                               |
-| Ambient     | nothing, decoration               | rest, dark only      | framed button neutral, neutral snackbar icon, form field frame (new)                           |
-| Function    | outside the light system          | rest                 | color preview: separates the color from the background; own token instead of a hardcoded value |
-| None        | -                                 | -                    | checkbox, slider at rest, flat button, flat link, menu items                                   |
+| Role        | Says                              | When                 | Components                                                                                |
+| ----------- | --------------------------------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| Focus       | the keyboard is here              | interaction          | every focus ring (incl. autocomplete option), form field line on focus, slider focus ring |
+| Current     | you are here                      | rest                 | top-nav indicator, side-nav item                                                          |
+| Main action | the most important button         | rest                 | framed button accent / danger                                                             |
+| Status      | something is happening / is wrong | rest, while it lasts | progress, snackbar icon, invalid form field line                                          |
+| Ambient     | nothing, decoration               | rest, dark only      | framed button neutral, neutral snackbar icon, form field frame (new)                      |
+| Function    | outside the light system          | rest                 | color preview: separates the color from the background; own shared recipe                 |
+| None        | -                                 | -                    | checkbox, slider at rest, flat button, flat link, menu items                              |
 
 App headings are decoration (theme-dependent, no meaning), outside the signal roles.
 
@@ -96,7 +96,7 @@ One commit per batch, in this order:
 3. Status in light: progress with a gradient and a sheen; snackbar icon with a gradient. Done.
 4. Ambient as a token: the neutral framed button glow moves to a token, `none` in light. Done.
 5. Ambient on the form field frame (dark only), without touching the bottom line.
-6. Color preview: the hardcoded glow becomes a token (swatch and panel preview).
+6. Color preview: a shared recipe (swatch and panel preview); the glow only in dark, a neutral edge in light. Done.
 7. Wrap-up: remove unused tokens, add the light roles rule to `standard/`, move open items (focus, states) to `TODO.md`, delete this file.
 
 ## Appendix: recipes

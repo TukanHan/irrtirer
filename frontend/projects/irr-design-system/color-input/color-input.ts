@@ -56,7 +56,13 @@ const PANEL_MIN_WIDTH = '20rem';
                 class="ids-field-control ids-type-value ids-color-input-field"
                 [id]="identifier()"
             />
-            <span idsSuffix aria-hidden="true" class="ids-color-input-swatch" [style.color]="hexColor()" (click)="togglePanel()"></span>
+            <span
+                idsSuffix
+                aria-hidden="true"
+                class="ids-color-input-swatch ids-color-preview"
+                [style.color]="hexColor()"
+                (click)="togglePanel()"
+            ></span>
             <ng-content select="ids-error" ngProjectAs="ids-error" />
         </ids-form-field>
 
@@ -92,6 +98,7 @@ const PANEL_MIN_WIDTH = '20rem';
         '../styles/shared/typography/ids-type-value.css',
         '../styles/shared/ids-focus-ring.css',
         '../styles/shared/ids-floating-layer.css',
+        '../styles/shared/ids-color-preview.css',
         './color-input.css',
     ],
 })
