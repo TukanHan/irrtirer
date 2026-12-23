@@ -59,12 +59,14 @@
             height: var(--ids-slider-track-size);
             border-radius: var(--ids-radius-full);
             background: var(--ids-slider-track-layers);
+            box-shadow: var(--ids-glow-ambient);
         }
 
         &::-moz-range-track {
             height: var(--ids-slider-track-size);
             border-radius: var(--ids-radius-full);
             background: var(--ids-slider-track-layers);
+            box-shadow: var(--ids-glow-ambient);
         }
 
         &::-webkit-slider-thumb {
