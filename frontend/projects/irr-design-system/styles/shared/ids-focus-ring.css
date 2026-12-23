@@ -15,7 +15,7 @@
         border: var(--ids-focus-ring-width) solid;
         border-radius: var(--ids-focus-ring-radius, inherit);
         color: var(--ids-focus-ring-color, var(--ids-color-focus));
-        filter: var(--ids-focus-ring-glow, var(--ids-glow-accent));
+        filter: var(--ids-glow-line);
         opacity: 0;
         pointer-events: none;
         transition: opacity var(--ids-duration-exit) var(--ids-easing-fade);

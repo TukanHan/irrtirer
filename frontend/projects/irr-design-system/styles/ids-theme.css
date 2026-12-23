@@ -162,8 +162,7 @@
     --ids-glow-size-md: 8px;
     --ids-glow-size-lg: 12px;
     --ids-glow-size-xl: 24px;
-    --ids-glow-accent: drop-shadow(0 0 calc(var(--ids-glow-size-md) / 2) color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
-    --ids-glow-danger: drop-shadow(0 0 calc(var(--ids-glow-size-md) / 2) color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
+    --ids-glow-line: drop-shadow(0 0 calc(var(--ids-glow-size-md) / 2) color-mix(in srgb, currentColor 50%, transparent));
     --ids-glow-ambient: 0 0 var(--ids-glow-size-md) oklch(from var(--ids-color-tint) l c h / 2.5%);
     --ids-glow-ambient-large: 0 0 var(--ids-glow-size-md) oklch(from var(--ids-color-tint) l c h / 1.25%);
     --ids-shift-sheen: 0.2;

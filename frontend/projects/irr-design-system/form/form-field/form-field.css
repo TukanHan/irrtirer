@@ -47,7 +47,7 @@
         transition: border-color var(--ids-duration-base) var(--ids-easing-fade);
 
         --ids-form-field-line-color: var(--ids-color-focus);
-        --ids-form-field-line-glow: var(--ids-glow-accent);
+        --ids-form-field-line-glow: var(--ids-glow-line);
         --ids-form-field-line-opacity-rest: 0.4;
         --ids-form-field-line-scale-rest: 1;
 
@@ -59,7 +59,8 @@
             bottom: calc(-1 * var(--ids-border-width));
             height: var(--ids-emphasis-line-width);
             border-radius: var(--ids-emphasis-line-width);
-            background: linear-gradient(90deg, transparent, var(--ids-form-field-line-color) 15% 85%, transparent);
+            background: linear-gradient(90deg, transparent, currentColor 15% 85%, transparent);
+            color: var(--ids-form-field-line-color);
             filter: var(--ids-form-field-line-glow);
             /* Own compositing layer: at fractional display scaling the line is otherwise snapped unevenly. */
             will-change: transform;
@@ -84,7 +85,7 @@
         }
 
         &:has([aria-invalid='true']:is(:focus, [aria-expanded='true'])) {
-            --ids-form-field-line-glow: var(--ids-glow-danger);
+            --ids-form-field-line-glow: var(--ids-glow-line);
         }
 
         &:has(:is(input, textarea, select):is(:focus, [aria-expanded='true']):not(:disabled)) {

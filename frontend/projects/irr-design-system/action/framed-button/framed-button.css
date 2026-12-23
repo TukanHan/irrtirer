@@ -32,7 +32,6 @@
 :host([data-variant='danger']) {
     --ids-action-fill: var(--ids-color-danger-fill);
     --ids-focus-ring-color: var(--ids-color-danger);
-    --ids-focus-ring-glow: var(--ids-glow-danger);
 }
 
 :host-context([data-theme='light']) .ids-action {
