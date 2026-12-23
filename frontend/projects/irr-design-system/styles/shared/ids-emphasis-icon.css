@@ -9,29 +9,12 @@
 }
 
 :host-context([data-theme='light']) .ids-emphasis-icon:is([aria-current] *, [data-variant='accent'] *, [data-variant='danger'] *) {
-    --ids-emphasis-icon-gradient-start-color: color-mix(
-        in oklch,
-        var(--ids-emphasis-icon-start-color, var(--ids-color-text-accent-start)) var(--ids-gradient-range-medium),
-        currentColor
-    );
-    --ids-emphasis-icon-gradient-end-color: color-mix(
-        in oklch,
-        var(--ids-emphasis-icon-end-color, var(--ids-color-text-accent-end)) var(--ids-gradient-range-medium),
-        currentColor
-    );
-
-    background-image: linear-gradient(
-        135deg in oklch,
-        var(--ids-emphasis-icon-gradient-start-color),
-        currentColor,
-        var(--ids-emphasis-icon-gradient-end-color)
-    );
+    background-image: linear-gradient(135deg in oklch, var(--ids-emphasis-icon-gradient, var(--ids-gradient-text-accent)));
     background-clip: text;
     text-shadow: none;
     -webkit-text-fill-color: transparent;
 }
 
 :host-context([data-theme='light'])[data-variant='danger'] .ids-emphasis-icon {
-    --ids-emphasis-icon-start-color: var(--ids-color-text-danger-start);
-    --ids-emphasis-icon-end-color: var(--ids-color-text-danger-end);
+    --ids-emphasis-icon-gradient: var(--ids-gradient-text-danger);
 }

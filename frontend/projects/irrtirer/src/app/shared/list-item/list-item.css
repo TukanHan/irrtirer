@@ -56,9 +56,7 @@
 }
 
 :host-context([data-theme='light'])::after {
-    --edge-bar-side-color: color-mix(in oklch, var(--ids-color-accent-start) var(--ids-gradient-range-narrow), var(--ids-color-indicator));
-    --edge-bar-center-color: color-mix(in oklch, var(--ids-color-accent-end) var(--ids-gradient-range-narrow), var(--ids-color-indicator));
-    --edge-bar: linear-gradient(in oklch, var(--edge-bar-side-color), var(--edge-bar-center-color), var(--edge-bar-side-color));
+    --edge-bar: linear-gradient(in oklch, var(--ids-color-line-accent-side), var(--ids-color-line-accent-center), var(--ids-color-line-accent-side));
 }
 
 :host(.selected) {

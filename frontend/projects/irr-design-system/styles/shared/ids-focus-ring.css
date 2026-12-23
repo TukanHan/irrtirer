@@ -15,6 +15,7 @@
         border: var(--ids-focus-ring-width) solid;
         border-radius: var(--ids-focus-ring-radius, inherit);
         color: var(--ids-color-focus);
+        --ids-focus-ring-gradient: var(--ids-gradient-accent);
         filter: var(--ids-glow-line);
         opacity: 0;
         pointer-events: none;
@@ -33,13 +34,10 @@
 
 :host([data-variant='danger']) .ids-focus-ring::after {
     color: var(--ids-color-danger);
+    --ids-focus-ring-gradient: var(--ids-gradient-danger);
 }
 
 :host-context([data-theme='light']) .ids-focus-ring::after {
-    --ids-focus-ring-start-color: var(--ids-color-accent-start);
-    --ids-focus-ring-end-color: var(--ids-color-accent-end);
-    --ids-focus-ring-gradient-start-color: color-mix(in oklch, var(--ids-focus-ring-start-color) var(--ids-gradient-range-medium), currentColor);
-    --ids-focus-ring-gradient-end-color: color-mix(in oklch, var(--ids-focus-ring-end-color) var(--ids-gradient-range-medium), currentColor);
     --ids-focus-ring-sheen-color: oklch(from currentColor calc(l + var(--ids-shift-sheen)) c h / var(--ids-opacity-sheen));
 
     border-color: transparent;
@@ -51,17 +49,11 @@
                 transparent calc(var(--ids-focus-ring-sheen-position) + 30%)
             )
             border-box,
-        linear-gradient(135deg in oklch, var(--ids-focus-ring-gradient-start-color), currentColor, var(--ids-focus-ring-gradient-end-color))
-            border-box;
+        linear-gradient(135deg in oklch, var(--ids-focus-ring-gradient)) border-box;
     mask:
         linear-gradient(black 0 0) padding-box exclude,
         linear-gradient(black 0 0);
     filter: none;
-}
-
-:host-context([data-theme='light'])[data-variant='danger'] .ids-focus-ring::after {
-    --ids-focus-ring-start-color: var(--ids-color-danger-start);
-    --ids-focus-ring-end-color: var(--ids-color-danger-end);
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -47,19 +47,7 @@
 
 [data-theme='light'] {
     --bg-noise-strength: 0.5;
-
-    --gradient-hero: linear-gradient(
-        90deg in oklch,
-        color-mix(in oklch, var(--ids-color-accent-start) var(--ids-gradient-range-wide), var(--ids-color-accent)),
-        var(--ids-color-accent),
-        color-mix(in oklch, var(--ids-color-accent-end) var(--ids-gradient-range-wide), var(--ids-color-accent))
-    );
-    --gradient-heading: linear-gradient(
-        90deg in oklch,
-        color-mix(in oklch, var(--ids-color-text-accent-start) var(--ids-gradient-range-medium), var(--ids-color-text-accent)),
-        var(--ids-color-text-accent),
-        color-mix(in oklch, var(--ids-color-text-accent-end) var(--ids-gradient-range-medium), var(--ids-color-text-accent))
-    );
+    --gradient-hero: var(--ids-palette-azure-light-68), var(--ids-color-accent), var(--ids-palette-indigo-light-68);
 }
 
 .force {

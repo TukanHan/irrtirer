@@ -5,7 +5,7 @@
         0 0 var(--ids-glow-size-lg) color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
 
     [data-theme='light'] & {
-        background: var(--gradient-hero);
+        background: linear-gradient(90deg in oklch, var(--gradient-hero));
         background-clip: text;
         color: transparent;
         text-shadow: none;
@@ -34,7 +34,7 @@
 
     [data-theme='light'] & {
         width: fit-content;
-        background: var(--gradient-heading);
+        background: linear-gradient(90deg in oklch, var(--ids-gradient-text-accent));
         background-clip: text;
         color: transparent;
     }

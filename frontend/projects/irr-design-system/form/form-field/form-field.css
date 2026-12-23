@@ -4,13 +4,13 @@
     initial-value: transparent;
 }
 
-@property --ids-form-field-line-start-color {
+@property --ids-form-field-line-side-color {
     syntax: '<color>';
     inherits: true;
     initial-value: transparent;
 }
 
-@property --ids-form-field-line-end-color {
+@property --ids-form-field-line-center-color {
     syntax: '<color>';
     inherits: true;
     initial-value: transparent;
@@ -59,6 +59,8 @@
         transition: border-color var(--ids-duration-base) var(--ids-easing-fade);
 
         --ids-form-field-line-color: var(--ids-color-focus);
+        --ids-form-field-line-side-color: var(--ids-color-line-accent-side);
+        --ids-form-field-line-center-color: var(--ids-color-line-accent-center);
         --ids-form-field-line-glow: var(--ids-glow-line);
         --ids-form-field-line-opacity-rest: 0.4;
         --ids-form-field-line-scale-rest: 1;
@@ -88,6 +90,8 @@
 
         &:has([aria-invalid='true']:not(:disabled)) {
             --ids-form-field-line-color: var(--ids-color-danger);
+            --ids-form-field-line-side-color: var(--ids-color-line-danger-side);
+            --ids-form-field-line-center-color: var(--ids-color-line-danger-center);
             --ids-form-field-line-glow: none;
 
             &::after {
@@ -133,29 +137,6 @@
 :host-context([data-theme='light']) .ids-form-field-frame {
     --ids-form-field-line-opacity-rest: 1;
     --ids-form-field-line-scale-rest: 1 0.5;
-    --ids-form-field-line-start-color: color-mix(
-        in oklch,
-        var(--ids-color-accent-start) var(--ids-gradient-range-narrow),
-        var(--ids-form-field-line-color)
-    );
-    --ids-form-field-line-end-color: color-mix(
-        in oklch,
-        var(--ids-color-accent-end) var(--ids-gradient-range-narrow),
-        var(--ids-form-field-line-color)
-    );
-
-    &:has([aria-invalid='true']:not(:disabled)) {
-        --ids-form-field-line-start-color: color-mix(
-            in oklch,
-            var(--ids-color-danger-start) var(--ids-gradient-range-narrow),
-            var(--ids-form-field-line-color)
-        );
-        --ids-form-field-line-end-color: color-mix(
-            in oklch,
-            var(--ids-color-danger-end) var(--ids-gradient-range-narrow),
-            var(--ids-form-field-line-color)
-        );
-    }
 
     &::after {
         --ids-form-field-sheen-color: oklch(
@@ -171,14 +152,14 @@
             linear-gradient(90deg, var(--ids-form-field-sheen-stops)), linear-gradient(270deg, var(--ids-form-field-sheen-stops)),
             linear-gradient(
                 90deg in oklch,
-                var(--ids-form-field-line-start-color) 15%,
-                var(--ids-form-field-line-end-color),
-                var(--ids-form-field-line-start-color) 85%
+                var(--ids-form-field-line-side-color) 15%,
+                var(--ids-form-field-line-center-color),
+                var(--ids-form-field-line-side-color) 85%
             );
         mask: linear-gradient(90deg, transparent, black 15% 85%, transparent);
         filter: none;
         transform-origin: bottom;
-        transition-property: opacity, --ids-form-field-line-color, --ids-form-field-line-start-color, --ids-form-field-line-end-color;
+        transition-property: opacity, --ids-form-field-line-color, --ids-form-field-line-side-color, --ids-form-field-line-center-color;
     }
 }
 
@@ -187,7 +168,7 @@
         --ids-form-field-sheen-duration: var(--ids-duration-sheen);
 
         &::after {
-            transition-property: opacity, --ids-form-field-line-color, --ids-form-field-line-start-color, --ids-form-field-line-end-color, scale;
+            transition-property: opacity, --ids-form-field-line-color, --ids-form-field-line-side-color, --ids-form-field-line-center-color, scale;
         }
     }
 }

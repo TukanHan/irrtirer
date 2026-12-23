@@ -72,9 +72,7 @@ ids-top-nav {
 [data-theme='light'] .ids-top-nav {
     --ids-top-nav-line-width: calc(2 * var(--ids-emphasis-line-width));
     --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-emphasis-line-track) 40%, transparent);
-    --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-top-nav-current-side-color) 40%, transparent);
-    --ids-top-nav-current-side-color: color-mix(in oklch, var(--ids-color-accent-start) var(--ids-gradient-range-narrow), var(--ids-color-indicator));
-    --ids-top-nav-current-center-color: color-mix(in oklch, var(--ids-color-accent-end) var(--ids-gradient-range-narrow), var(--ids-color-indicator));
+    --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-color-line-accent-side) 40%, transparent);
 
     &::before {
         border-radius: var(--ids-radius-full);
@@ -90,9 +88,9 @@ ids-top-nav {
             background: linear-gradient(
                 90deg in oklch,
                 var(--ids-top-nav-current-start-color, transparent),
-                var(--ids-top-nav-current-side-color) 10%,
-                var(--ids-top-nav-current-center-color),
-                var(--ids-top-nav-current-side-color) 90%,
+                var(--ids-color-line-accent-side) 10%,
+                var(--ids-color-line-accent-center),
+                var(--ids-color-line-accent-side) 90%,
                 var(--ids-top-nav-current-end-color, transparent)
             );
             filter: none;

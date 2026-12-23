@@ -194,22 +194,37 @@
     --ids-glow-ambient: none;
     --ids-glow-ambient-large: none;
 
-    /* Emphasis gradients: how much of the way to its ends a gradient goes, then the ends of each accent and danger color */
-    --ids-gradient-range-wide: 100%;
+    /* Emphasis gradients: how much of the way to the neighboring hues they go, color stops, side and center of a line */
     --ids-gradient-range-medium: 50%;
     --ids-gradient-range-narrow: 25%;
-    --ids-color-accent-fill-start: var(--ids-palette-azure-light-60);
-    --ids-color-accent-fill-end: var(--ids-palette-indigo-light-60);
-    --ids-color-accent-start: var(--ids-palette-azure-light-68);
-    --ids-color-accent-end: var(--ids-palette-indigo-light-68);
-    --ids-color-danger-fill-start: var(--ids-palette-crimson-light-60);
-    --ids-color-danger-fill-end: var(--ids-palette-vermilion-light-60);
-    --ids-color-danger-start: var(--ids-palette-crimson-light-68);
-    --ids-color-danger-end: var(--ids-palette-vermilion-light-68);
-    --ids-color-text-accent-start: var(--ids-palette-azure-light-56);
-    --ids-color-text-accent-end: var(--ids-palette-indigo-light-56);
-    --ids-color-text-danger-start: var(--ids-palette-crimson-light-56);
-    --ids-color-text-danger-end: var(--ids-palette-vermilion-light-56);
+    --ids-gradient-accent:
+        color-mix(in oklch, var(--ids-palette-azure-light-68) var(--ids-gradient-range-medium), var(--ids-color-accent)), var(--ids-color-accent),
+        color-mix(in oklch, var(--ids-palette-indigo-light-68) var(--ids-gradient-range-medium), var(--ids-color-accent));
+    --ids-gradient-danger:
+        color-mix(in oklch, var(--ids-palette-crimson-light-68) var(--ids-gradient-range-medium), var(--ids-color-danger)), var(--ids-color-danger),
+        color-mix(in oklch, var(--ids-palette-vermilion-light-68) var(--ids-gradient-range-medium), var(--ids-color-danger));
+    --ids-gradient-text-accent:
+        color-mix(in oklch, var(--ids-palette-azure-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-accent)),
+        var(--ids-color-text-accent),
+        color-mix(in oklch, var(--ids-palette-indigo-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-accent));
+    --ids-gradient-text-danger:
+        color-mix(in oklch, var(--ids-palette-crimson-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-danger)),
+        var(--ids-color-text-danger),
+        color-mix(in oklch, var(--ids-palette-vermilion-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-danger));
+    --ids-gradient-accent-fill:
+        color-mix(in srgb, var(--ids-palette-azure-light-60) var(--ids-gradient-range-narrow), transparent), transparent,
+        color-mix(in srgb, var(--ids-palette-indigo-light-60) var(--ids-gradient-range-narrow), transparent);
+    --ids-gradient-danger-fill:
+        color-mix(in srgb, var(--ids-palette-crimson-light-60) var(--ids-gradient-range-narrow), transparent), transparent,
+        color-mix(in srgb, var(--ids-palette-vermilion-light-60) var(--ids-gradient-range-narrow), transparent);
+    --ids-color-line-accent-side: color-mix(in oklch, var(--ids-palette-azure-light-68) var(--ids-gradient-range-narrow), var(--ids-color-accent));
+    --ids-color-line-accent-center: color-mix(in oklch, var(--ids-palette-indigo-light-68) var(--ids-gradient-range-narrow), var(--ids-color-accent));
+    --ids-color-line-danger-side: color-mix(in oklch, var(--ids-palette-crimson-light-68) var(--ids-gradient-range-narrow), var(--ids-color-danger));
+    --ids-color-line-danger-center: color-mix(
+        in oklch,
+        var(--ids-palette-vermilion-light-68) var(--ids-gradient-range-narrow),
+        var(--ids-color-danger)
+    );
 
     --ids-focus-ring-width: 3px;
     --ids-focus-ring-offset: 1px;
