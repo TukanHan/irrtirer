@@ -93,7 +93,8 @@ In the light theme, a gradient is the counterpart of the glow. By default it run
 
 In every case:
 
-- The gradient keeps one hue and changes only lightness; the element's own color stays in the middle.
+- The gradient runs between the hues on both sides of the element's own color, at the same lightness.
+- The smaller the element, or the more the gradient would catch the eye, the narrower the range of hues.
 - Lines are thicker than in the dark theme.
 - What asks for attention also gets a passing sheen: it brightens the color without turning it white.
 
@@ -109,12 +110,6 @@ In the dark theme, a barely noticeable white glow builds the mood. It is not an 
 - It must never catch the eye. A larger element gives off more light, so its glow may be more transparent.
 
 **Check (review):** controls with a body and neutral variants in the dark theme, at normal size: the glow is felt rather than seen, and none stands out from the others.
-
-## accent-oklch · MUST
-
-Within a theme, all accent primitives share OKLCH lightness and chroma and differ only in hue. A new accent takes the theme's lightness and chroma and its own hue.
-
-**Check (review):** accent primitives in the theme file are written in `oklch()` with the same L and C per theme.
 
 ## depth · MUST
 

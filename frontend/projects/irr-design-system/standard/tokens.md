@@ -37,7 +37,7 @@ Every color comes from the palette:
 - A color that accompanies a base (border, hairline, highlight) derives from it by changing only lightness: `oklch(from <base> calc(l + var(--ids-theme-sign) * <shift>) c h)`.
 - Transparency (`color-mix(…, transparent)`, an alpha in `oklch()`) is only for layers over an unknown background: hover and press overlays, scrim, indicator fill, fill gradients, glows, shadows, and standalone dividers.
 
-**Check (review):** the theme file and component styles for colors not built from primitives, `color-mix` of two opaque colors, and transparent bases or borders.
+**Check (review):** the theme file and component styles for colors not built from primitives, base colors mixed from other colors, and transparent bases or borders.
 
 ## color-roles · MUST
 
@@ -82,7 +82,7 @@ A theme difference lives where its meaning lives:
 - **A shared role with a different value** (color, multiplier, border, shadow, opacity) is a semantic token in the theme file: `light-dark()` for colors, an override in `[data-theme='light']` for everything else.
 - **A different effect or a component's own detail** (a gradient instead of a glow, a thicker line) is written in the component's stylesheet, or in a shared recipe when several components use it. Base styles describe the dark theme; one `[data-theme='light']` block translates them.
 
-**Check (review):** semantic tokens in the theme file have a meaning in both themes; `data-theme` blocks in component styles change only effects and the component's own details.
+**Check (review):** `data-theme` blocks in component styles change only effects and the component's own details.
 
 ## public-tokens · MUST
 

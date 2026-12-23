@@ -10,7 +10,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
-- [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma in the dark theme
+- [ ] Rethink the color consistency of the accent and danger colors from scratch: is the same lightness and chroma in a theme still the right goal?
 - [ ] `tokens/color-roles`: sort out which accent and danger color the text and the lines use in each theme, and the gradients in the light theme
 
 ## Open: Visual
