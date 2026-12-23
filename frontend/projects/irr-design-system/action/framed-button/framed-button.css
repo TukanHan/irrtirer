@@ -21,7 +21,7 @@
     --ids-action-color-hover: var(--ids-color-on-fill);
 
     .ids-action {
-        box-shadow: 0 0 8px 4px oklch(from var(--ids-action-fill) l c h / 10%);
+        box-shadow: 0 0 var(--ids-glow-size-lg) oklch(from var(--ids-action-fill) l c h / 15%);
     }
 }
 

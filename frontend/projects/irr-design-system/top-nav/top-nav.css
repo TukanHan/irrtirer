@@ -23,7 +23,7 @@ ids-top-nav {
             var(--ids-color-light-line-track) 15% 85%,
             var(--ids-top-nav-line-end-color)
         );
-        filter: drop-shadow(0 0 2px var(--ids-color-light-line-track));
+        filter: drop-shadow(0 0 calc(var(--ids-glow-size-sm) / 2) var(--ids-color-light-line-track));
         pointer-events: none;
     }
 

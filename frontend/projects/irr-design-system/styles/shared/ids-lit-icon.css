@@ -5,7 +5,7 @@
 [aria-current] .ids-lit-icon,
 :host([data-variant='accent']) .ids-lit-icon,
 :host([data-variant='danger']) .ids-lit-icon {
-    text-shadow: 0 0 8px color-mix(in srgb, var(--ids-lit-icon-glow-color, var(--ids-color-accent)) 50%, transparent);
+    text-shadow: 0 0 var(--ids-glow-size-md) color-mix(in srgb, var(--ids-lit-icon-glow-color, var(--ids-color-accent)) 50%, transparent);
 }
 
 :host-context([data-theme='light']) [aria-current] .ids-lit-icon,

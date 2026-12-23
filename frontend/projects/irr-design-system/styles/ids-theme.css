@@ -157,10 +157,14 @@
     /* Light: light lines, blooms on lines and icons, sheen passing over a line or ring */
     --ids-light-line-width: 1px;
     --ids-color-light-line-track: light-dark(oklch(from var(--ids-color-tint) l c h / 15%), oklch(from var(--ids-color-indicator) l c h / 40%));
-    --ids-bloom-accent: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
-    --ids-bloom-danger: drop-shadow(0 0 4px color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
-    --ids-glow-ambient: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 2.5%);
-    --ids-glow-ambient-large: 0 0 6px 1px oklch(from var(--ids-color-tint) l c h / 1.25%);
+    --ids-glow-size-sm: 4px;
+    --ids-glow-size-md: 8px;
+    --ids-glow-size-lg: 12px;
+    --ids-glow-size-xl: 24px;
+    --ids-bloom-accent: drop-shadow(0 0 calc(var(--ids-glow-size-md) / 2) color-mix(in srgb, var(--ids-color-accent) 50%, transparent));
+    --ids-bloom-danger: drop-shadow(0 0 calc(var(--ids-glow-size-md) / 2) color-mix(in srgb, var(--ids-color-danger) 50%, transparent));
+    --ids-glow-ambient: 0 0 var(--ids-glow-size-md) oklch(from var(--ids-color-tint) l c h / 2.5%);
+    --ids-glow-ambient-large: 0 0 var(--ids-glow-size-md) oklch(from var(--ids-color-tint) l c h / 1.25%);
     --ids-shift-sheen: 0.2;
     --ids-opacity-sheen: 0.35;
     --ids-duration-sheen: 2s;

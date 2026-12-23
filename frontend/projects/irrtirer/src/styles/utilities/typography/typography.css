@@ -1,8 +1,8 @@
 @utility heading-hero {
     @apply text-[clamp(3rem,10vw,8rem)] font-extrabold uppercase text-fg-strong;
     text-shadow:
-        0 0 1.5rem color-mix(in srgb, currentColor 25%, transparent),
-        0 0 1rem color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
+        0 0 var(--ids-glow-size-xl) color-mix(in srgb, currentColor 25%, transparent),
+        0 0 var(--ids-glow-size-lg) color-mix(in srgb, var(--ids-color-accent) 20%, transparent);
 
     [data-theme='light'] & {
         background: linear-gradient(90deg in oklch, var(--color-hero-start), var(--color-hero-end));

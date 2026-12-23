@@ -2,7 +2,7 @@
     flex-shrink: 0;
     border-radius: var(--ids-radius-full);
     background-color: currentColor;
-    box-shadow: 0 0 0.5rem color-mix(in srgb, currentColor 35%, transparent);
+    box-shadow: 0 0 var(--ids-glow-size-md) color-mix(in srgb, currentColor 35%, transparent);
 }
 
 :host-context([data-theme='light']) .ids-color-preview {
