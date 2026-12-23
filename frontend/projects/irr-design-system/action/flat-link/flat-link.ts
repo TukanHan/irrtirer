@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 /**
- * Borderless link for a horizontal row of links, e.g. a toolbar. An internal link to the current page is underlined by a line of light.
+ * Borderless link for a horizontal row of links, e.g. a toolbar. An internal link to the current page is underlined.
  * Renders a native `<a>`.
  */
 @Component({

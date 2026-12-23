@@ -33,9 +33,9 @@
     --edge-bar-side-color: light-dark(oklch(from var(--ids-color-indicator) calc(l + var(--ids-shift-gradient) / 4) c h), transparent);
     --edge-bar-center-color: light-dark(oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient) / 4) c h), transparent);
     --edge-bar: linear-gradient(var(--edge-bar-side-color), var(--edge-bar-center-color), var(--edge-bar-side-color));
-    --edge-light: linear-gradient(transparent, var(--ids-color-indicator) 25% 75%, transparent);
+    --edge-line: linear-gradient(transparent, var(--ids-color-indicator) 25% 75%, transparent);
     --frame-line: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l - 0.005) c h), transparent), transparent 40%);
-    --light-spill: radial-gradient(
+    --glow: radial-gradient(
         ellipse 65% 130% at left,
         light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 15%, transparent)),
         light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 5%, transparent)) 45%,
@@ -49,10 +49,10 @@
     border-radius: inherit;
     background:
         var(--edge-bar) left / 4px 100% no-repeat,
-        var(--edge-light) left / 2px 100% no-repeat,
+        var(--edge-line) left / 2px 100% no-repeat,
         var(--frame-line) top / 100% 1px no-repeat,
         var(--frame-line) bottom / 100% 1px no-repeat,
-        var(--light-spill);
+        var(--glow);
     opacity: 0;
     transition: opacity var(--ids-duration-base) var(--ids-easing-fade);
 }

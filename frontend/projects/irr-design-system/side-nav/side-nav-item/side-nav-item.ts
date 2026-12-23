@@ -23,13 +23,13 @@ import { IdsTooltip } from 'irr-design-system/tooltip';
             [idsTooltip]="label()"
             idsTooltipPosition="right"
         >
-            <ids-icon class="ids-lit-icon" [name]="icon()" />
+            <ids-icon class="ids-emphasis-icon" [name]="icon()" />
         </a>
     `,
     styleUrls: [
         '../../styles/shared/ids-item.css',
         '../../styles/shared/ids-focus-ring.css',
-        '../../styles/shared/ids-lit-icon.css',
+        '../../styles/shared/ids-emphasis-icon.css',
         './side-nav-item.css',
     ],
 })

@@ -47,20 +47,20 @@
         transition: border-color var(--ids-duration-base) var(--ids-easing-fade);
 
         --ids-form-field-line-color: var(--ids-color-focus);
-        --ids-form-field-line-bloom: var(--ids-bloom-accent);
+        --ids-form-field-line-glow: var(--ids-glow-accent);
         --ids-form-field-line-opacity-rest: 0.4;
         --ids-form-field-line-scale-rest: 1;
 
-        /* Light line along the bottom: focus, red when invalid. */
+        /* Line along the bottom: focus, red when invalid. */
         &::after {
             content: '';
             position: absolute;
             inset-inline: var(--ids-space-md);
             bottom: calc(-1 * var(--ids-border-width));
-            height: var(--ids-light-line-width);
-            border-radius: var(--ids-light-line-width);
+            height: var(--ids-emphasis-line-width);
+            border-radius: var(--ids-emphasis-line-width);
             background: linear-gradient(90deg, transparent, var(--ids-form-field-line-color) 15% 85%, transparent);
-            filter: var(--ids-form-field-line-bloom);
+            filter: var(--ids-form-field-line-glow);
             /* Own compositing layer: at fractional display scaling the line is otherwise snapped unevenly. */
             will-change: transform;
             opacity: 0;
@@ -75,7 +75,7 @@
 
         &:has([aria-invalid='true']:not(:disabled)) {
             --ids-form-field-line-color: var(--ids-color-danger);
-            --ids-form-field-line-bloom: none;
+            --ids-form-field-line-glow: none;
 
             &::after {
                 opacity: var(--ids-form-field-line-opacity-rest);
@@ -84,7 +84,7 @@
         }
 
         &:has([aria-invalid='true']:is(:focus, [aria-expanded='true'])) {
-            --ids-form-field-line-bloom: var(--ids-bloom-danger);
+            --ids-form-field-line-glow: var(--ids-glow-danger);
         }
 
         &:has(:is(input, textarea, select):is(:focus, [aria-expanded='true']):not(:disabled)) {
@@ -132,7 +132,7 @@
             var(--ids-form-field-sheen-color) calc(50% + var(--ids-form-field-sheen-offset)),
             transparent calc(70% + var(--ids-form-field-sheen-offset));
 
-        height: calc(2 * var(--ids-light-line-width));
+        height: calc(2 * var(--ids-emphasis-line-width));
         background:
             linear-gradient(90deg, var(--ids-form-field-sheen-stops)), linear-gradient(270deg, var(--ids-form-field-sheen-stops)),
             linear-gradient(

@@ -38,7 +38,7 @@
 
 :host([data-variant='danger']) .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-danger);
-    --ids-lit-icon-glow-color: var(--ids-color-danger);
+    --ids-emphasis-icon-glow-color: var(--ids-color-danger);
 }
 
 .ids-snackbar-panel-message {

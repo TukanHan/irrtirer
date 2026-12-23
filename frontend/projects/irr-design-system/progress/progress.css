@@ -15,7 +15,7 @@
         overflow: hidden;
         border-radius: inherit;
         background: var(--ids-color-accent);
-        filter: var(--ids-bloom-accent);
+        filter: var(--ids-glow-accent);
     }
 }
 

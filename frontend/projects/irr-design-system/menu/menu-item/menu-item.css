@@ -9,5 +9,5 @@
     --ids-item-color-hover: var(--ids-color-text-danger);
     --ids-icon-color: currentColor;
     --ids-focus-ring-color: var(--ids-color-danger);
-    --ids-focus-ring-bloom: var(--ids-bloom-danger);
+    --ids-focus-ring-glow: var(--ids-glow-danger);
 }

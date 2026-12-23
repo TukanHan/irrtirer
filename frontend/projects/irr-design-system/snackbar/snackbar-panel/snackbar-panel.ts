@@ -37,7 +37,7 @@ function getCloseDelay(message: string): number {
     },
     template: `
         <div #layer class="ids-floating-layer ids-snackbar-panel ids-type-body" data-side="top" animate.enter="ids-floating-layer-enter">
-            <ids-icon class="ids-snackbar-panel-icon ids-lit-icon" [name]="icon()" />
+            <ids-icon class="ids-snackbar-panel-icon ids-emphasis-icon" [name]="icon()" />
             <span class="ids-snackbar-panel-message" [attr.role]="role()">{{ message() }}</span>
             <ids-flat-button class="ids-snackbar-panel-close" [ariaLabel]="i18n().close" (clicked)="closed.emit()">
                 <ids-icon name="close" />
@@ -46,7 +46,7 @@ function getCloseDelay(message: string): number {
     `,
     styleUrls: [
         '../../styles/shared/ids-floating-layer.css',
-        '../../styles/shared/ids-lit-icon.css',
+        '../../styles/shared/ids-emphasis-icon.css',
         '../../styles/shared/typography/ids-type-body.css',
         './snackbar-panel.css',
     ],

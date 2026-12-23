@@ -1,7 +1,7 @@
 import { Component, input, ViewEncapsulation } from '@angular/core';
 
 /**
- * Horizontal row of `ids-flat-link` links on a line of light; a glow grows above it under the current link.
+ * Horizontal row of `ids-flat-link` links on a line; a glow grows above it under the current link.
  * Renders a native `<nav>` landmark.
  */
 @Component({

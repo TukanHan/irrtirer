@@ -4,8 +4,8 @@ ids-top-nav {
 }
 
 .ids-top-nav {
-    --ids-top-nav-line-width: var(--ids-light-line-width);
-    --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 20%, transparent);
+    --ids-top-nav-line-width: var(--ids-emphasis-line-width);
+    --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-emphasis-line-track) 20%, transparent);
 
     position: relative;
     display: flex;
@@ -20,10 +20,10 @@ ids-top-nav {
         background: linear-gradient(
             90deg,
             var(--ids-top-nav-line-end-color),
-            var(--ids-color-light-line-track) 15% 85%,
+            var(--ids-color-emphasis-line-track) 15% 85%,
             var(--ids-top-nav-line-end-color)
         );
-        filter: drop-shadow(0 0 calc(var(--ids-glow-size-sm) / 2) var(--ids-color-light-line-track));
+        filter: drop-shadow(0 0 calc(var(--ids-glow-size-sm) / 2) var(--ids-color-emphasis-line-track));
         pointer-events: none;
     }
 
@@ -54,7 +54,7 @@ ids-top-nav {
             inset: auto calc(-0.5 * var(--ids-space-sm)) 0;
             height: var(--ids-top-nav-line-width);
             background: linear-gradient(90deg, transparent, var(--ids-color-indicator) 25% 75%, transparent);
-            filter: var(--ids-bloom-accent);
+            filter: var(--ids-glow-accent);
             scale: 0 1;
         }
 
@@ -69,8 +69,8 @@ ids-top-nav {
 }
 
 [data-theme='light'] .ids-top-nav {
-    --ids-top-nav-line-width: calc(2 * var(--ids-light-line-width));
-    --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-light-line-track) 40%, transparent);
+    --ids-top-nav-line-width: calc(2 * var(--ids-emphasis-line-width));
+    --ids-top-nav-line-end-color: color-mix(in srgb, var(--ids-color-emphasis-line-track) 40%, transparent);
     --ids-top-nav-current-outer-color: color-mix(in srgb, var(--ids-color-indicator) 40%, transparent);
     --ids-top-nav-current-side-color: oklch(from var(--ids-color-indicator) calc(l + var(--ids-shift-gradient) / 4) c h);
     --ids-top-nav-current-center-color: oklch(from var(--ids-color-indicator) calc(l - var(--ids-shift-gradient) / 4) c h);

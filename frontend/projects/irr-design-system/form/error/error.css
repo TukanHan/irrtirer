@@ -17,6 +17,6 @@
         flex-shrink: 0;
         border-radius: 50%;
         --ids-focus-ring-color: var(--ids-color-danger);
-        --ids-focus-ring-bloom: var(--ids-bloom-danger);
+        --ids-focus-ring-glow: var(--ids-glow-danger);
     }
 }
