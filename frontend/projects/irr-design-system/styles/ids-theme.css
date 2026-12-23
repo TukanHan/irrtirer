@@ -145,13 +145,14 @@
     --ids-easing-exit: cubic-bezier(0.4, 0, 1, 1);
 
     /* Depth: shadows cast by rails and floating elements, scrim behind modals */
-    --ids-color-shadow: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-black));
-    --ids-shadow-floating:
-        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) 15%, transparent),
-        0 8px 20px color-mix(in srgb, var(--ids-color-shadow) 15%, transparent);
-    --ids-color-shadow-cast: color-mix(in srgb, var(--ids-color-shadow) 2.5%, transparent);
+    --ids-color-shadow: light-dark(
+        color-mix(in srgb, var(--ids-palette-gray-light-20) 5%, transparent),
+        color-mix(in srgb, var(--ids-palette-black) 15%, transparent)
+    );
+    --ids-shadow-floating: 0 1px 2px var(--ids-color-shadow), 0 12px 24px var(--ids-color-shadow);
+    --ids-color-shadow-cast: oklch(from var(--ids-color-shadow) l c h / 5%);
     --ids-shadow-rail: 8px 0 16px -8px var(--ids-color-shadow-cast);
-    --ids-color-scrim: color-mix(in srgb, var(--ids-color-shadow) 25%, transparent);
+    --ids-color-scrim: oklch(from var(--ids-color-shadow) l c h / 25%);
     --ids-opacity-floating: 0.85;
 
     /* Light: light lines, blooms on lines and icons, sheen passing over a line or ring */
@@ -179,10 +180,6 @@
 
 [data-theme='light'] {
     color-scheme: light;
-
-    --ids-shadow-floating:
-        0 1px 3px color-mix(in srgb, var(--ids-color-shadow) 5%, transparent), 0 8px 20px color-mix(in srgb, var(--ids-color-shadow) 5%, transparent);
-    --ids-color-shadow-cast: color-mix(in srgb, var(--ids-color-shadow) 5%, transparent);
 
     --ids-glow-ambient: none;
     --ids-glow-ambient-large: none;

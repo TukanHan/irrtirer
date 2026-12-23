@@ -62,10 +62,10 @@ Values follow regular steps, never picked by eye. This holds for tokens and for 
 - An aspect without a scale reuses a value already used for a similar purpose; a new one keeps an even distance from its neighbours.
 - Things with a similar role use the same value. Once they also share a meaning, they move to a common token or recipe; equal numbers with different meanings stay separate.
 
-| Aspect                   | Steps                               |
-| ------------------------ | ----------------------------------- |
-| Opacity, lightness shift | 1.25%, 2.5%, 5%, 10%, then every 5% |
-| Spacing, radii, type     | the tokens of the theme file        |
+| Aspect                          | Steps                               |
+| ------------------------------- | ----------------------------------- |
+| Opacity, lightness shift        | 1.25%, 2.5%, 5%, 10%, then every 5% |
+| Spacing, radii, type, glow blur | the tokens of the theme file        |
 
 **Check (review):** new values are on their aspect's scale or match a similar element.
 
