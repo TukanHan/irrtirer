@@ -38,7 +38,7 @@ A component's default width follows its kind, set with `display` on `:host`:
 - **Actions and inline elements** (button, link, icon) take the width of their content: `inline-block`.
 - **Form controls, rows and containers** fill the available width: `block`.
 
-Every component with a template declares `display`; one that renders nothing in place (its content lives in an overlay) uses `none`. A component sets no fixed width of its own to fill or fit; the parent layout limits it.
+Every component with a template declares `display`; one that renders nothing in place (its content lives in a floating layer) uses `none`. A component sets no fixed width of its own to fill or fit; the parent layout limits it.
 
 **Check (review):** every component's styles, shared ones included, declare `display` on `:host`.
 

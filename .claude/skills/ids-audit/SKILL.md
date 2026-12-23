@@ -40,7 +40,7 @@ Audit only the components, entry points or groups the user named. If none were n
 
 ## Storybook audit
 
-Run and open stories as `projects/storybook-doc/AGENTS.md` describes. Check behavior through text, not screenshots: tab through the component, read where focus lands, open and close overlays (`Escape`, focus return), read roles and ARIA attributes from the accessibility tree. Don't judge the look from screenshots.
+Run and open stories as `projects/storybook-doc/AGENTS.md` describes. Check behavior through text, not screenshots: tab through the component, read where focus lands, open and close floating layers (`Escape`, focus return), read roles and ARIA attributes from the accessibility tree. Don't judge the look from screenshots.
 
 Read ARIA state also at the moment of the event (e.g. a `focusin` listener on `document`), not only after it settles: a reference to an element that is not rendered yet is invisible a moment later.
 
@@ -74,4 +74,4 @@ Per component, starting with a one-sentence verdict (e.g. "1 violation, 1 signif
 
 Keep compliant categories to one line. Write the report in the language of the conversation.
 
-After a static audit, if real gaps remain that Storybook could close (keyboard, focus, overlay behavior), end with one offer: which components, what to check, why. Make no offer when nothing needs it.
+After a static audit, if real gaps remain that Storybook could close (keyboard, focus, floating layer behavior), end with one offer: which components, what to check, why. Make no offer when nothing needs it.

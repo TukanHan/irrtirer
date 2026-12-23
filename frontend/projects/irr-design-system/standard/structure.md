@@ -40,7 +40,7 @@ Every symbol exported from a consumer-facing entry point starts with `Ids` (cons
 
 ## no-internal-exports · MUST
 
-Parts used only inside the library (e.g. an overlay panel, a counter) are not exported from a consumer-facing `public-api.ts`.
+Parts used only inside the library (e.g. a floating layer, a counter) are not exported from a consumer-facing `public-api.ts`.
 
 **Check (review):** each `public-api.ts`.
 

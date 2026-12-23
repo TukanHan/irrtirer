@@ -7,7 +7,7 @@ Target: WCAG level AA. Interaction patterns follow the WAI-ARIA Authoring Practi
 A component takes its roles and keyboard support from one source, named in its class JSDoc:
 
 - **Native element** (`<button>`, `<a>`, `<input>`, `<label>`, `<nav>`). `Renders a native <button>.`
-- **APG pattern**, implemented in full (roles, keyboard, focus management), for an overlay or several cooperating parts (menu, tooltip, tabs, dialog...). `Implements the [APG <Name> pattern](<url>).`
+- **APG pattern**, implemented in full (roles, keyboard, focus management), for a floating layer or several cooperating parts (menu, tooltip, tabs, dialog...). `Implements the [APG <Name> pattern](<url>).`
 - **ARIA role** on a generic element, for a passive component without keyboard or focus behavior (progressbar). `Implements the [ARIA <name> role](<url>).`
 - **Decorative** (no role, hidden with `aria-hidden`). `Hidden from assistive technology.`
 
@@ -27,7 +27,7 @@ Every interactive component has an accessible name, from `label` or `ariaLabel` 
 
 ## keyboard · MUST
 
-Everything operable with a pointer is operable with a keyboard. An overlay closes on `Escape` when focus is inside it or on its trigger. One that takes focus when it opens returns it to the element that opened it.
+Everything operable with a pointer is operable with a keyboard. A floating layer closes on `Escape` when focus is inside it or on its trigger. One that takes focus when it opens returns it to the element that opened it.
 
 **Check (review):** keyboard walk-through in Storybook.
 
