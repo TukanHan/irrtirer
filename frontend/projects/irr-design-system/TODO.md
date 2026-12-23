@@ -27,4 +27,3 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Value control indicator size: one line of its label (`1lh`)?
 - [ ] Audit the gradients in light theme: the base color sits around the middle of a gradient, not at its edge
     - [ ] app headings: `--color-heading-end`
-- [ ] Ambient glows in dark theme: decide which elements get one and how strong it is

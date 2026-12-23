@@ -95,6 +95,17 @@ In the light theme, color gets its depth from a soft gradient; there is no glow.
 
 **Check (review):** the light theme blocks in component styles and shared recipes turn every glow off and follow the points above.
 
+## ambient-glow · MUST
+
+In the dark theme, a barely noticeable white glow builds the mood. It is not an emphasis and says nothing.
+
+- Controls with a body have it, e.g. a framed button.
+- For symmetry, so does a neutral variant whose other variants glow, e.g. a snackbar icon.
+- It stays the same in every state and for every value; a variant with a glow of its own color does not have it.
+- It must never catch the eye. A larger element gives off more light, so its glow may be more transparent.
+
+**Check (review):** controls with a body and neutral variants in the dark theme, at normal size: the glow is felt rather than seen, and none stands out from the others.
+
 ## accent-oklch · MUST
 
 Within a theme, all accent primitives share OKLCH lightness and chroma and differ only in hue. A new accent takes the theme's lightness and chroma and its own hue.

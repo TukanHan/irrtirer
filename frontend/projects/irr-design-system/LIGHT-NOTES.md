@@ -4,7 +4,6 @@ Temporary: only what is left to do and what the standard does not say yet. The r
 
 ## To do
 
-- [ ] **Form field frame, dark theme:** add a faint ambient glow, without touching the tuned line along the bottom.
 - [ ] **Standard:** move the instructions below to `standard/visual.md`.
 
 ## Idea, not decided
@@ -18,10 +17,6 @@ Temporary: only what is left to do and what the standard does not say yet. The r
 - One emphasis per element at a time: a stronger one replaces a weaker one instead of stacking. A focus ring is a separate element and does not count.
 - Focus stays visible without relying on a glow.
 - Glow, gradient and sheen stay the same on hover and press.
-
-### Dark theme
-
-- **Ambient glow:** pure decoration, barely visible, the same for all elements of a kind. Only on elements with a body (framed buttons, form field frames) and on the neutral snackbar icon. It gives way to any emphasis.
 
 ### Light theme
 
