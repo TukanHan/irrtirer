@@ -64,6 +64,7 @@
         border-radius: var(--ids-radius-sm);
         background-color: var(--ids-color-surface-field);
         background-image: linear-gradient(var(--ids-checkbox-press-tint), var(--ids-checkbox-press-tint));
+        box-shadow: var(--ids-glow-ambient);
         outline: none;
         cursor: inherit;
         transition:
