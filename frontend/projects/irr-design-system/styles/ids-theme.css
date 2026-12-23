@@ -112,7 +112,7 @@
     --ids-shift-hairline: 0.025;
     --ids-shift-border: 0.05;
     --ids-shift-border-hover: 0.15;
-    --ids-shift-gradient: 0.12;
+    --ids-shift-gradient: 0.1;
 
     /* Interaction states: hover and press tint, press scale, disabled opacity */
     --ids-color-tint: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));

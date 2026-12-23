@@ -54,6 +54,21 @@ Colors, spacing, typography, radii and border widths in component styles come fr
 
 **Check (review):** grep component styles for hex, `rgb(`, `hsl(` and named colors, and for literal values in `padding`, `margin`, `gap`, `font-size`, `border-radius` and border widths.
 
+## value-steps · SHOULD
+
+Values follow regular steps, never picked by eye. This holds for tokens and for one-off values in component styles:
+
+- Take a step of the aspect's scale. When none looks right, reconsider the design before adding a step.
+- An aspect without a scale reuses a value already used for a similar purpose; a new one keeps an even distance from its neighbours.
+- Things with a similar role use the same value. Once they also share a meaning, they move to a common token or recipe; equal numbers with different meanings stay separate.
+
+| Aspect                   | Steps                               |
+| ------------------------ | ----------------------------------- |
+| Opacity, lightness shift | 1.25%, 2.5%, 5%, 10%, then every 5% |
+| Spacing, radii, type     | the tokens of the theme file        |
+
+**Check (review):** new values are on their aspect's scale or match a similar element.
+
 ## size-and-motion-tokens · SHOULD
 
 Sizes and motion values (durations, easings) in component styles come from tokens; those token sets grow as needed.
