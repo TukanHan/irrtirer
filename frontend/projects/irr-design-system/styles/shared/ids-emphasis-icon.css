@@ -5,7 +5,7 @@
 [aria-current] .ids-emphasis-icon,
 :host([data-variant='accent']) .ids-emphasis-icon,
 :host([data-variant='danger']) .ids-emphasis-icon {
-    text-shadow: 0 0 var(--ids-glow-size-md) color-mix(in srgb, var(--ids-emphasis-icon-glow-color, var(--ids-color-accent)) 50%, transparent);
+    text-shadow: 0 0 var(--ids-glow-size-md) color-mix(in srgb, currentColor 50%, transparent);
 }
 
 :host-context([data-theme='light']) [aria-current] .ids-emphasis-icon,

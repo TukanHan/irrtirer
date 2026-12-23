@@ -11,7 +11,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma in the dark theme
-- [ ] `visual/emphasis-dark`: sort out which accent and danger color the text, the lines and their glows or gradients use in each theme; in the dark theme the emphasis icon glow (`ids-emphasis-icon.css`, `snackbar-panel.css`) is darker than its icon, `currentColor` fixes it
+- [ ] `visual/emphasis-dark`: sort out which accent and danger color the text, the lines and their glows or gradients use in each theme
 
 ## Open: Accessibility
 
