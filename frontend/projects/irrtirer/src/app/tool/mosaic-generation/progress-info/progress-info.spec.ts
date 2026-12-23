@@ -48,6 +48,5 @@ describe('ProgressInfo', () => {
         expect(text()).toContain('tool.generation.progress.summary');
         expect(text()).not.toContain('%');
         expect(bar()).toBeNull();
-        expect(fixture.nativeElement.hasAttribute('data-done')).toBe(true);
     });
 });

@@ -30,8 +30,7 @@ import { InfoState } from './progress-info.interface';
         }
     `,
     host: {
-        class: 'grid gap-2 rounded-(--ids-radius-md) border border-panel-card-line px-3 py-2.5 data-done:border-(--ids-color-accent)/50',
-        '[attr.data-done]': "infoState().type === 'done' ? '' : null",
+        class: 'grid gap-2 rounded-(--ids-radius-md) border border-panel-card-line px-3 py-2.5',
     },
 })
 export class ProgressInfo {
