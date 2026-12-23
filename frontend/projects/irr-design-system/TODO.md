@@ -15,7 +15,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Visual
 
-- [ ] Progress bar in the light theme: reveal the gradient as the value grows instead of stretching it
 - [ ] Inspect the icon in `ids-error`: its weight looks too thin
 
 ## Open: Accessibility

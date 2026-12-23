@@ -32,6 +32,10 @@
     filter: none;
 }
 
+:host-context([data-theme='light'])[aria-valuenow] .ids-progress-bar {
+    background-size: 100cqi;
+}
+
 @media (prefers-reduced-motion: reduce) {
     :host(:not([aria-valuenow])) .ids-progress-bar {
         opacity: 0.5;
