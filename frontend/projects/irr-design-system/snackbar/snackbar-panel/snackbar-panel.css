@@ -18,7 +18,7 @@
     --ids-icon-color: var(--ids-color-text-secondary);
     --ids-icon-weight: 300;
 
-    text-shadow: 0 0 8px oklch(from var(--ids-color-tint) l c h / 12%);
+    text-shadow: 0 0 8px oklch(from var(--ids-color-tint) l c h / 10%);
 }
 
 :host-context([data-theme='light']) .ids-snackbar-panel-icon {

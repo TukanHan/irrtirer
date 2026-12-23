@@ -8,6 +8,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 ## Open: Tokens
 
+- [ ] Opacity scale: 1.25%, 2.5%, 5%, 10%, then every 5%; add it to the standard and move the values in the library and the app onto it
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma in the dark theme
