@@ -9,7 +9,7 @@
         background-clip: text;
         color: transparent;
         text-shadow: none;
-        mask: linear-gradient(115deg, black 42%, rgb(0 0 0 / 84%) 50%, black 58%) 100% 0 / 300% 100%;
+        mask: linear-gradient(115deg, black 42%, rgb(0 0 0 / 85%) 50%, black 58%) 100% 0 / 300% 100%;
     }
 
     @media (prefers-reduced-motion: no-preference) {

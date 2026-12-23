@@ -37,7 +37,7 @@
     --frame-line: linear-gradient(90deg, light-dark(oklch(from var(--color-surface-item) calc(l - 0.005) c h), transparent), transparent 40%);
     --light-spill: radial-gradient(
         ellipse 65% 130% at left,
-        light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 16%, transparent)),
+        light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 15%, transparent)),
         light-dark(transparent, color-mix(in srgb, var(--ids-color-indicator) 5%, transparent)) 45%,
         transparent
     );
