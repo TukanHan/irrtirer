@@ -13,6 +13,11 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma in the dark theme
 - [ ] `tokens/color-roles`: sort out which accent and danger color the text and the lines use in each theme, and the gradients in the light theme
 
+## Open: Visual
+
+- [ ] Progress bar in the light theme: reveal the gradient as the value grows instead of stretching it
+- [ ] Inspect the icon in `ids-error`: its weight looks too thin
+
 ## Open: Accessibility
 
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
@@ -25,6 +30,3 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Spacing language: one step of the spacing scale per relation (inside a control, between controls, between groups and sections)
 - [ ] Value control indicator size: one line of its label (`1lh`)?
-- [ ] Audit the gradients in light theme: the base color sits around the middle of a gradient, not at its edge
-    - [ ] app headings: `--color-heading-end`
-- [ ] Light theme gradient: neighboring hues around the blue of the dark theme instead of a lighter and a darker shade of one hue? Try it on one element first

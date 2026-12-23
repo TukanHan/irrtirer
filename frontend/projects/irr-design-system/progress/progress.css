@@ -25,11 +25,10 @@
 }
 
 :host-context([data-theme='light']) .ids-progress-bar {
-    background: linear-gradient(
-        90deg,
-        oklch(from var(--ids-color-accent) calc(l + var(--ids-shift-gradient) / 2) c h),
-        oklch(from var(--ids-color-accent) calc(l - var(--ids-shift-gradient) / 2) c h)
-    );
+    --ids-progress-start-color: color-mix(in oklch, var(--ids-color-accent-start) var(--ids-gradient-range-medium), var(--ids-color-accent));
+    --ids-progress-end-color: color-mix(in oklch, var(--ids-color-accent-end) var(--ids-gradient-range-medium), var(--ids-color-accent));
+
+    background: linear-gradient(90deg in oklch, var(--ids-progress-start-color), var(--ids-color-accent), var(--ids-progress-end-color));
     filter: none;
 }
 

@@ -37,6 +37,6 @@ A native control uses the native `disabled` attribute. An element without one (e
 
 ## look-attributes · MUST
 
-An input that changes the look (e.g. `variant`, `size`) is reflected as `data-<input>` on the host (`host: { '[attr.data-variant]': 'variant()' }`) and styled with `:host([data-<input>='<value>'])`. States use ARIA and pseudo-classes (`states/aria-state`), not these attributes.
+A component's look (e.g. `variant`, `size`) is a `data-<name>` attribute on the host, set from an input or constant. Component styles and shared recipes select it with `:host([data-<name>='<value>'])`. States use ARIA and pseudo-classes (`states/aria-state`) instead.
 
 **Check (review):** no modifier classes in templates; look selectors use `:host([data-*])`.

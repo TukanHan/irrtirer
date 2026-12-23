@@ -8,15 +8,30 @@
     text-shadow: 0 0 var(--ids-glow-size-md) color-mix(in srgb, currentColor 50%, transparent);
 }
 
-:host-context([data-theme='light']) [aria-current] .ids-emphasis-icon,
-:host-context([data-theme='light'])[data-variant='accent'] .ids-emphasis-icon,
-:host-context([data-theme='light'])[data-variant='danger'] .ids-emphasis-icon {
+:host-context([data-theme='light']) .ids-emphasis-icon:is([aria-current] *, [data-variant='accent'] *, [data-variant='danger'] *) {
+    --ids-emphasis-icon-gradient-start-color: color-mix(
+        in oklch,
+        var(--ids-emphasis-icon-start-color, var(--ids-color-text-accent-start)) var(--ids-gradient-range-medium),
+        currentColor
+    );
+    --ids-emphasis-icon-gradient-end-color: color-mix(
+        in oklch,
+        var(--ids-emphasis-icon-end-color, var(--ids-color-text-accent-end)) var(--ids-gradient-range-medium),
+        currentColor
+    );
+
     background-image: linear-gradient(
-        135deg,
-        oklch(from currentColor calc(l + var(--ids-shift-gradient) / 2) c h),
-        oklch(from currentColor calc(l - var(--ids-shift-gradient) / 2) c h)
+        135deg in oklch,
+        var(--ids-emphasis-icon-gradient-start-color),
+        currentColor,
+        var(--ids-emphasis-icon-gradient-end-color)
     );
     background-clip: text;
     text-shadow: none;
     -webkit-text-fill-color: transparent;
+}
+
+:host-context([data-theme='light'])[data-variant='danger'] .ids-emphasis-icon {
+    --ids-emphasis-icon-start-color: var(--ids-color-text-danger-start);
+    --ids-emphasis-icon-end-color: var(--ids-color-text-danger-end);
 }

@@ -16,6 +16,5 @@
         display: inline-flex;
         flex-shrink: 0;
         border-radius: 50%;
-        --ids-focus-ring-color: var(--ids-color-danger);
     }
 }

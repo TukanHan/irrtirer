@@ -28,6 +28,12 @@
     --ids-palette-blue-dark-75: oklch(0.75 0.25 260);
     --ids-palette-blue-dark-62: oklch(0.62 0.185 260);
     --ids-palette-blue-dark-54: oklch(0.54 0.16 260);
+    --ids-palette-azure-light-68: oklch(0.68 0.15 240);
+    --ids-palette-azure-light-60: oklch(0.6 0.135 240);
+    --ids-palette-azure-light-56: oklch(0.56 0.125 240);
+    --ids-palette-indigo-light-68: oklch(0.68 0.17 280);
+    --ids-palette-indigo-light-60: oklch(0.6 0.19 280);
+    --ids-palette-indigo-light-56: oklch(0.56 0.205 280);
     --ids-palette-red-light-68: oklch(0.68 0.18 27);
     --ids-palette-red-light-60: oklch(0.6 0.19 27);
     --ids-palette-red-light-56: oklch(0.56 0.205 27);
@@ -35,6 +41,12 @@
     --ids-palette-red-dark-73: oklch(0.73 0.165 27);
     --ids-palette-red-dark-62: oklch(0.62 0.185 27);
     --ids-palette-red-dark-52: oklch(0.52 0.15 27);
+    --ids-palette-crimson-light-68: oklch(0.68 0.18 17);
+    --ids-palette-crimson-light-60: oklch(0.6 0.19 17);
+    --ids-palette-crimson-light-56: oklch(0.56 0.205 17);
+    --ids-palette-vermilion-light-68: oklch(0.68 0.18 37);
+    --ids-palette-vermilion-light-60: oklch(0.6 0.19 37);
+    --ids-palette-vermilion-light-56: oklch(0.56 0.185 37);
 }
 
 /* Semantic tokens are declared on every theme container too, so tokens built from per-theme values recompute inside it. */
@@ -107,12 +119,11 @@
     --ids-radius-md: 8px;
     --ids-radius-full: 9999px;
 
-    /* Borders and gradients: width, hairline, border and gradient lightness shifts */
+    /* Borders: width, hairline and border lightness shifts */
     --ids-border-width: 1px;
     --ids-shift-hairline: 0.025;
     --ids-shift-border: 0.05;
     --ids-shift-border-hover: 0.15;
-    --ids-shift-gradient: 0.1;
 
     /* Interaction states: hover and press tint, press scale, disabled opacity */
     --ids-color-tint: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
@@ -182,6 +193,23 @@
 
     --ids-glow-ambient: none;
     --ids-glow-ambient-large: none;
+
+    /* Emphasis gradients: how much of the way to its ends a gradient goes, then the ends of each accent and danger color */
+    --ids-gradient-range-wide: 100%;
+    --ids-gradient-range-medium: 50%;
+    --ids-gradient-range-narrow: 25%;
+    --ids-color-accent-fill-start: var(--ids-palette-azure-light-60);
+    --ids-color-accent-fill-end: var(--ids-palette-indigo-light-60);
+    --ids-color-accent-start: var(--ids-palette-azure-light-68);
+    --ids-color-accent-end: var(--ids-palette-indigo-light-68);
+    --ids-color-danger-fill-start: var(--ids-palette-crimson-light-60);
+    --ids-color-danger-fill-end: var(--ids-palette-vermilion-light-60);
+    --ids-color-danger-start: var(--ids-palette-crimson-light-68);
+    --ids-color-danger-end: var(--ids-palette-vermilion-light-68);
+    --ids-color-text-accent-start: var(--ids-palette-azure-light-56);
+    --ids-color-text-accent-end: var(--ids-palette-indigo-light-56);
+    --ids-color-text-danger-start: var(--ids-palette-crimson-light-56);
+    --ids-color-text-danger-end: var(--ids-palette-vermilion-light-56);
 
     --ids-focus-ring-width: 3px;
     --ids-focus-ring-offset: 1px;

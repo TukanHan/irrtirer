@@ -18,7 +18,7 @@ import { IdsTooltip } from 'irr-design-system/tooltip';
         }
     `,
     styleUrls: ['../../styles/shared/typography/ids-type-caption.css', '../../styles/shared/ids-focus-ring.css', './error.css'],
-    host: { class: 'ids-type-caption' },
+    host: { class: 'ids-type-caption', 'data-variant': 'danger' },
 })
 export class IdsError {
     protected readonly truncated = signal(false);

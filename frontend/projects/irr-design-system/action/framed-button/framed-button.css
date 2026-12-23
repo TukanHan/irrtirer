@@ -31,17 +31,28 @@
 
 :host([data-variant='danger']) {
     --ids-action-fill: var(--ids-color-danger-fill);
-    --ids-focus-ring-color: var(--ids-color-danger);
+}
+
+:host-context([data-theme='light'])[data-variant='accent'] {
+    --ids-framed-button-start-color: var(--ids-color-accent-fill-start);
+    --ids-framed-button-end-color: var(--ids-color-accent-fill-end);
+}
+
+:host-context([data-theme='light'])[data-variant='danger'] {
+    --ids-framed-button-start-color: var(--ids-color-danger-fill-start);
+    --ids-framed-button-end-color: var(--ids-color-danger-fill-end);
 }
 
 :host-context([data-theme='light']) .ids-action {
     box-shadow: none;
 }
 
-:host-context([data-theme='light'])[data-variant='accent'] .ids-action,
-:host-context([data-theme='light'])[data-variant='danger'] .ids-action {
-    background-image:
-        linear-gradient(to bottom right, transparent 60%, oklch(from var(--ids-action-fill) calc(l - 0.3) c h / 15%)),
-        radial-gradient(farthest-side, transparent 40%, oklch(from var(--ids-action-fill) calc(l + 0.3) c h / 10%));
+:host-context([data-theme='light']):is([data-variant='accent'], [data-variant='danger']) .ids-action {
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--ids-framed-button-start-color) var(--ids-gradient-range-narrow), transparent),
+        transparent,
+        color-mix(in srgb, var(--ids-framed-button-end-color) var(--ids-gradient-range-narrow), transparent)
+    );
     background-origin: border-box;
 }
