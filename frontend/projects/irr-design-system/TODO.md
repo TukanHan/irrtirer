@@ -12,6 +12,7 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Gray scale: replace the ad-hoc steps with a regular grid (dense at both ends for surfaces, sparse in the middle for text), give each step a role, then map the semantic tokens onto it per theme
 - [ ] `tokens/theme-ownership`: set `color-scheme: dark` on `:root`
 - [ ] `visual/accent-oklch`: give the accent and danger primitives the same lightness and chroma in the dark theme
+- [ ] `visual/emphasis-dark`: sort out which accent and danger color the text, the lines and their glows or gradients use in each theme; in the dark theme the lit icon glow (`ids-lit-icon.css`, `snackbar-panel.css`) is darker than its icon, `currentColor` fixes it
 
 ## Open: Accessibility
 
@@ -27,3 +28,4 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Value control indicator size: one line of its label (`1lh`)?
 - [ ] Audit the gradients in light theme: the base color sits around the middle of a gradient, not at its edge
     - [ ] app headings: `--color-heading-end`
+- [ ] Light theme gradient: neighboring hues around the blue of the dark theme instead of a lighter and a darker shade of one hue? Try it on one element first

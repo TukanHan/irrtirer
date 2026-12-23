@@ -86,10 +86,14 @@ In the dark theme, color gets its depth from a glow.
 
 ## emphasis-light · MUST
 
-In the light theme, color gets its depth from a soft gradient; there is no glow.
+In the light theme, a gradient is the counterpart of the glow. By default it runs diagonally; where that does not work, it is adapted to the shape:
+
+- Text and a line that shows progress: from left to right.
+- A line that marks a place: from the center outward, so that neither side is favored.
+
+In every case:
 
 - The gradient keeps one hue and changes only lightness; the element's own color stays in the middle.
-- A line that marks a place is darker in the center and lighter toward the ends. A line that shows a direction changes along its length. An icon and a focus ring change diagonally.
 - Lines are thicker than in the dark theme.
 - What asks for attention also gets a passing sheen: it brightens the color without turning it white.
 
