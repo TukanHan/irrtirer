@@ -194,37 +194,17 @@
     --ids-glow-ambient: none;
     --ids-glow-ambient-large: none;
 
-    /* Emphasis gradients: how much of the way to the neighboring hues they go, color stops, side and center of a line */
-    --ids-gradient-range-medium: 50%;
-    --ids-gradient-range-narrow: 25%;
-    --ids-gradient-accent:
-        color-mix(in oklch, var(--ids-palette-azure-light-68) var(--ids-gradient-range-medium), var(--ids-color-accent)), var(--ids-color-accent),
-        color-mix(in oklch, var(--ids-palette-indigo-light-68) var(--ids-gradient-range-medium), var(--ids-color-accent));
-    --ids-gradient-danger:
-        color-mix(in oklch, var(--ids-palette-crimson-light-68) var(--ids-gradient-range-medium), var(--ids-color-danger)), var(--ids-color-danger),
-        color-mix(in oklch, var(--ids-palette-vermilion-light-68) var(--ids-gradient-range-medium), var(--ids-color-danger));
-    --ids-gradient-text-accent:
-        color-mix(in oklch, var(--ids-palette-azure-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-accent)),
-        var(--ids-color-text-accent),
-        color-mix(in oklch, var(--ids-palette-indigo-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-accent));
-    --ids-gradient-text-danger:
-        color-mix(in oklch, var(--ids-palette-crimson-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-danger)),
-        var(--ids-color-text-danger),
-        color-mix(in oklch, var(--ids-palette-vermilion-light-56) var(--ids-gradient-range-medium), var(--ids-color-text-danger));
-    --ids-gradient-accent-fill:
-        color-mix(in srgb, var(--ids-palette-azure-light-60) var(--ids-gradient-range-narrow), transparent), transparent,
-        color-mix(in srgb, var(--ids-palette-indigo-light-60) var(--ids-gradient-range-narrow), transparent);
-    --ids-gradient-danger-fill:
-        color-mix(in srgb, var(--ids-palette-crimson-light-60) var(--ids-gradient-range-narrow), transparent), transparent,
-        color-mix(in srgb, var(--ids-palette-vermilion-light-60) var(--ids-gradient-range-narrow), transparent);
-    --ids-color-line-accent-side: color-mix(in oklch, var(--ids-palette-azure-light-68) var(--ids-gradient-range-narrow), var(--ids-color-accent));
-    --ids-color-line-accent-center: color-mix(in oklch, var(--ids-palette-indigo-light-68) var(--ids-gradient-range-narrow), var(--ids-color-accent));
-    --ids-color-line-danger-side: color-mix(in oklch, var(--ids-palette-crimson-light-68) var(--ids-gradient-range-narrow), var(--ids-color-danger));
-    --ids-color-line-danger-center: color-mix(
-        in oklch,
-        var(--ids-palette-vermilion-light-68) var(--ids-gradient-range-narrow),
-        var(--ids-color-danger)
-    );
+    /* Emphasis gradients: color stops with the neighboring hues outside the element, side and center of a line */
+    --ids-gradient-accent: var(--ids-palette-azure-light-68) -50%, var(--ids-color-accent), var(--ids-palette-indigo-light-68) 150%;
+    --ids-gradient-danger: var(--ids-palette-crimson-light-68) -50%, var(--ids-color-danger), var(--ids-palette-vermilion-light-68) 150%;
+    --ids-gradient-text-accent: var(--ids-palette-azure-light-56) -50%, var(--ids-color-text-accent), var(--ids-palette-indigo-light-56) 150%;
+    --ids-gradient-text-danger: var(--ids-palette-crimson-light-56) -50%, var(--ids-color-text-danger), var(--ids-palette-vermilion-light-56) 150%;
+    --ids-gradient-accent-fill: var(--ids-palette-azure-light-60) -150%, transparent, var(--ids-palette-indigo-light-60) 250%;
+    --ids-gradient-danger-fill: var(--ids-palette-crimson-light-60) -150%, transparent, var(--ids-palette-vermilion-light-60) 250%;
+    --ids-color-line-accent-side: color-mix(in oklch, var(--ids-color-accent), var(--ids-palette-azure-light-68) 25%);
+    --ids-color-line-accent-center: color-mix(in oklch, var(--ids-color-accent), var(--ids-palette-indigo-light-68) 25%);
+    --ids-color-line-danger-side: color-mix(in oklch, var(--ids-color-danger), var(--ids-palette-crimson-light-68) 25%);
+    --ids-color-line-danger-center: color-mix(in oklch, var(--ids-color-danger), var(--ids-palette-vermilion-light-68) 25%);
 
     --ids-focus-ring-width: 3px;
     --ids-focus-ring-offset: 1px;
