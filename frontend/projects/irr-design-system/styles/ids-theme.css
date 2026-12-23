@@ -181,6 +181,7 @@
         0 8px 20px color-mix(in srgb, var(--ids-color-shadow) calc(6% * var(--ids-shadow-strength)), transparent);
 
     --ids-focus-ring-width: 3px;
+    --ids-focus-ring-offset: 1px;
 
     --ids-theme-sign: -1;
 }
