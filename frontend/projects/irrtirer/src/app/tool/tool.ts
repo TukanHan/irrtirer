@@ -49,7 +49,7 @@ import { ViewportSize } from './viewport-size/viewport-size';
                 <div class="relative flex flex-1">
                     <ac-active-canvas
                         #activeCanvas
-                        class="flex flex-1 [--ac-snapshot-background:var(--color-bg-noise-0)] [--ac-grid-color:var(--color-canvas-grid)]"
+                        class="flex flex-1 [--ac-snapshot-background:var(--color-canvas)] [--ac-grid-color:var(--color-canvas-grid)]"
                     />
                     @if (canvasActions().length) {
                         <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" />

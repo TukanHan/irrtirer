@@ -37,7 +37,7 @@ const preview: Preview = {
             options: {
                 panel: { name: 'Panel', value: 'var(--sb-color-panel)' },
                 surface: { name: 'Surface', value: 'var(--color-surface)' },
-                canvas: { name: 'Canvas', value: 'var(--color-bg-noise-0)' },
+                canvas: { name: 'Canvas', value: 'var(--color-canvas)' },
                 modal: { name: 'Modal', value: 'var(--ids-color-surface-modal)' },
             },
         },

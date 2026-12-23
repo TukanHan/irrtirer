@@ -24,7 +24,7 @@
     --color-divider: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-35));
     --color-divider-strong: light-dark(var(--ids-palette-gray-light-80), var(--ids-palette-gray-dark-50));
 
-    --color-canvas-grid: oklch(from var(--color-bg-noise-0) calc(l + var(--ids-theme-sign) * 0.075) c h);
+    --color-canvas-grid: oklch(from var(--color-canvas) calc(l + var(--ids-theme-sign) * 0.075) c h);
     --shadow-under-bar: inset 0 8px 16px -8px var(--ids-color-shadow-cast);
     --shadow-panel-cast: -8px 0 16px -8px var(--ids-color-shadow-cast);
 
@@ -33,20 +33,12 @@
 }
 
 :root {
-    --color-bg-noise-0: light-dark(oklch(from var(--ids-palette-gray-light-92) calc(l + 0.01) 0.014 h), var(--ids-palette-gray-dark-24));
-    --color-bg-noise-1: light-dark(var(--ids-palette-white), oklch(from var(--ids-palette-gray-dark-24) calc(l + 0.04) 0.075 h));
-    --color-bg-noise-2: light-dark(
-        oklch(from var(--ids-palette-gray-light-92) calc(l + 0.03) 0.03 h),
-        oklch(from var(--ids-palette-gray-dark-24) calc(l + 0.03) 0.035 h)
-    );
-}
-
-[data-theme='dark'] {
-    --bg-noise-strength: 0.15;
+    --color-canvas: light-dark(var(--ids-palette-gray-light-96), var(--ids-palette-gray-dark-24));
+    --color-canvas-tint-1: light-dark(var(--ids-palette-azure-light-68), var(--ids-palette-blue-dark-62));
+    --color-canvas-tint-2: light-dark(var(--ids-palette-indigo-light-68), var(--ids-palette-blue-dark-54));
 }
 
 [data-theme='light'] {
-    --bg-noise-strength: 0.5;
     --gradient-hero: var(--ids-palette-azure-light-68), var(--ids-color-accent), var(--ids-palette-indigo-light-68);
 }
 

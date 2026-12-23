@@ -1,11 +1,12 @@
 import { afterNextRender, Component, DestroyRef, effect, ElementRef, inject, viewChild } from '@angular/core';
+import { ThemeMode } from '../../core/models/user-preferences.interface';
 import { ThemeSwitcher } from '../../core/services/theme-switcher/theme-switcher';
 import fragmentShader from './noise-background.frag.glsl';
 import vertexShader from './noise-background.vert.glsl';
 
 const RESOLUTION_SCALE = 0.5;
-const NOISE_CELL_CSS_PX = 900;
-const NOISE_SEED = [4.6, 13.2];
+const NOISE_CELL_CSS_PX = 650;
+const TINT_STRENGTH: Record<ThemeMode, number> = { dark: 0.02, light: 0.03 };
 
 @Component({
     selector: 'app-noise-background',
@@ -107,14 +108,12 @@ export class NoiseBackground {
     private setUniforms(): void {
         const gl = this.gl!;
         const location = (name: string): WebGLUniformLocation => gl.getUniformLocation(this.program!, name)!;
-        const strength = Number(getComputedStyle(this.host.nativeElement).getPropertyValue('--bg-noise-strength'));
 
         gl.uniform1f(location('cellSize'), NOISE_CELL_CSS_PX * RESOLUTION_SCALE);
-        gl.uniform1f(location('strength'), strength);
-        gl.uniform2fv(location('seed'), NOISE_SEED);
-        gl.uniform3fv(location('color0'), this.readColor('--color-bg-noise-0'));
-        gl.uniform3fv(location('color1'), this.readColor('--color-bg-noise-1'));
-        gl.uniform3fv(location('color2'), this.readColor('--color-bg-noise-2'));
+        gl.uniform1f(location('tintStrength'), TINT_STRENGTH[this.themeSwitcher.theme()]);
+        gl.uniform3fv(location('baseColor'), this.readColor('--color-canvas'));
+        gl.uniform3fv(location('tintColor1'), this.readColor('--color-canvas-tint-1'));
+        gl.uniform3fv(location('tintColor2'), this.readColor('--color-canvas-tint-2'));
     }
 
     private readColor(token: string): number[] {
