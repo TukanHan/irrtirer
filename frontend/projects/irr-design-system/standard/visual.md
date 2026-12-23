@@ -29,6 +29,7 @@ Each visual channel has one meaning across the library. This is how the states o
 | `current`, selected | The accent marks it, e.g. with a line or a tinted fill; the rest of the group stays neutral.                     |
 | `invalid`           | The focus line turns red: weaker at rest, full on focus.                                                         |
 | `open`              | Motion: the chevron rotates.                                                                                     |
+| `readonly`          | What invites editing disappears: fill, thumb, step arrows, hover. The value stays at full strength, in neutral.  |
 | `disabled`          | Fade (opacity).                                                                                                  |
 
 **Check (review):** state selectors change only their own channel; the `States` story (`docs/state-matrix`).

@@ -7,6 +7,7 @@ What a consumer sees on a component: inputs, outputs and the contracts component
 The same concept uses the same name and type in every component:
 
 - `disabled: boolean`
+- `readonly: boolean` (form controls)
 - `label: string` - text the component renders itself (on the control or in its tooltip), also used as its accessible name
 - `hideLabel: boolean` - hides the rendered `label` visually; it stays the accessible name (form controls, where the label is a native `<label>`)
 - `ariaLabel: string` - accessible name only, when the visible content is projected and is not text (e.g. icon only)
@@ -49,7 +50,7 @@ An id the library needs (for `<label for>` or ARIA relations such as `aria-contr
 
 ## form-control-contract · MUST
 
-A form control implements the Signal Forms control interface that fits its value, exposes the value model it requires, `touch` (output) and the inputs `label` (required), `hideLabel`, `disabled`, and takes its id as `api/element-ids` says.
+A form control implements the Signal Forms control interface that fits its value, exposes the value model it requires, `touch` (output) and the inputs `label` (required), `hideLabel`, `disabled`, `readonly`, and takes its id as `api/element-ids` says.
 
 A text-entry field (text, number, autocomplete) also exposes `required`, `placeholder`, `invalid` and `touched`.
 

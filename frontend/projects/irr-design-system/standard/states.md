@@ -25,7 +25,7 @@ Every combination of a persistent and an interaction state is distinguishable: `
 
 ## aria-state · MUST
 
-When an ARIA attribute exists for a state (`aria-invalid`, `aria-current`, `aria-expanded`, `aria-disabled`), it is set on the element that carries the role (native input, link, button) and reflects what is shown on screen. Styles target that attribute (from a wrapper via `:has()`), with no parallel state class. The current state is never named `active`, which is reserved for `:active`.
+When an ARIA attribute exists for a state (`aria-invalid`, `aria-current`, `aria-expanded`, `aria-disabled`, `aria-readonly`), it is set on the element that carries the role (native input, link, button) and reflects what is shown on screen. Styles target that attribute (from a wrapper via `:has()`), with no parallel state class. The current state is never named `active`, which is reserved for `:active`.
 
 **Check (review):** grep state classes (`--invalid`, `--current`, `--open`, `active`) that have an ARIA counterpart.
 
@@ -34,6 +34,12 @@ When an ARIA attribute exists for a state (`aria-invalid`, `aria-current`, `aria
 A native control uses the native `disabled` attribute. An element without one (e.g. a link) uses `aria-disabled="true"` and `tabindex="-1"`, and styles target `[aria-disabled='true']`. A disabled element keeps its role and accessible name.
 
 **Check (review):** templates of disabled-capable components.
+
+## readonly-marker · MUST
+
+A read-only control has `aria-readonly="true"`, and styles target `[aria-readonly='true']`. A text field also uses the native `readonly` attribute; a control without one (checkbox, slider) blocks the change itself. The control stays focusable.
+
+**Check (review):** templates of form controls.
 
 ## look-attributes · MUST
 
