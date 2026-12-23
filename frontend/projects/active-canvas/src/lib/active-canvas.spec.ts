@@ -1,22 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render } from '@testing-library/angular';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ActiveCanvas } from './active-canvas';
 
 describe('ActiveCanvas', () => {
-    let component: ActiveCanvas;
-    let fixture: ComponentFixture<ActiveCanvas>;
+    afterEach(() => vi.restoreAllMocks());
 
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [ActiveCanvas],
-        }).compileComponents();
+    it('should create', async () => {
+        const { fixture } = await render(ActiveCanvas);
 
-        fixture = TestBed.createComponent(ActiveCanvas);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
+        expect(fixture.componentInstance).toBeTruthy();
     });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+    it('knows the canvas size right after rendering, before any resize is observed', async () => {
+        vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
+
+        const { fixture } = await render(ActiveCanvas);
+
+        expect(fixture.componentInstance.viewport().pxSize).toEqual({ width: 800, height: 600 });
     });
 });

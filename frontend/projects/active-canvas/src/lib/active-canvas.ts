@@ -1,4 +1,5 @@
 import {
+    afterNextRender,
     afterRenderEffect,
     ChangeDetectorRef,
     Component,
@@ -65,7 +66,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private readonly handleWheelMove: (event: WheelEvent) => void = this.onWheelMove.bind(this);
 
-    private readonly resizeObserver = new ResizeObserver(() => this.onResize());
+    private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
     private readonly cd = inject(ChangeDetectorRef);
 
@@ -75,6 +76,10 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.configureCanvas();
         this.redraw();
     });
+
+    constructor() {
+        afterNextRender(() => this.updateCanvasSize());
+    }
 
     public ngOnInit(): void {
         this.canvas().nativeElement.addEventListener('wheel', this.handleWheelMove);
@@ -161,7 +166,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.cd.markForCheck();
     }
 
-    private onResize(): void {
+    private updateCanvasSize(): void {
         const canvasRect: DOMRect = this.canvas().nativeElement.getBoundingClientRect();
         const newCanvasSize: Size = {
             height: canvasRect.height,
