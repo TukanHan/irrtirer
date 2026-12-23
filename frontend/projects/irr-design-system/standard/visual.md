@@ -78,7 +78,7 @@ Everything else stays neutral. Red says only that something is wrong or destruct
 
 In the dark theme, color gets its depth from a glow.
 
-- The glow has the color of its element or a lighter, more saturated shade of it, never a darker one.
+- The glow has the color of its element.
 - It is light, not a shadow: it does not lift the element.
 - It sits on a line, on an icon or text, or softly around a small shape (a framed button, a color sample).
 
