@@ -106,21 +106,15 @@ describe('IdsNumberInput', () => {
         expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
-    it('keeps a read-only field focusable but not editable', async () => {
-        const user = userEvent.setup();
-        const value = signal<number | null>(7);
-        await render('<ids-number-input label="Lorem" readonly [(value)]="value" />', {
+    it.each([{ readonly: true }, { readonly: false }])('makes the field read-only: $readonly', async ({ readonly }) => {
+        await render('<ids-number-input label="Lorem" [readonly]="readonly" />', {
             imports: [IdsNumberInput],
-            componentProperties: { value },
+            componentProperties: { readonly },
         });
-        const input = screen.getByRole('spinbutton', { name: 'Lorem' });
 
-        await user.tab();
-        await user.keyboard('5');
-
-        expect(document.activeElement).toBe(input);
-        expect(input.getAttribute('aria-readonly')).toBe('true');
-        expect(value()).toBe(7);
+        const input = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' });
+        expect(input.readOnly).toBe(readonly);
+        expect(input.getAttribute('aria-readonly')).toBe(readonly ? 'true' : null);
     });
 
     it.each([

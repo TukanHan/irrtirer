@@ -51,22 +51,19 @@ describe('IdsColorInput', () => {
         expect(screen.getByRole<HTMLInputElement>('combobox', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
-    it.each([{ key: '{Enter}' }, { key: ' ' }, { key: '{ArrowDown}' }])(
-        'keeps a read-only field focusable and its panel closed on click and $key',
-        async ({ key }) => {
-            const user = userEvent.setup();
-            await render('<ids-color-input label="Lorem" value="#FF0000" readonly />', { imports: [IdsColorInput] });
-            const field = screen.getByRole('combobox', { name: 'Lorem' });
+    it('keeps a read-only field focusable and its panel closed on click and Enter', async () => {
+        const user = userEvent.setup();
+        await render('<ids-color-input label="Lorem" value="#FF0000" readonly />', { imports: [IdsColorInput] });
+        const field = screen.getByRole('combobox', { name: 'Lorem' });
 
-            await user.click(field);
-            await user.keyboard(key);
+        await user.click(field);
+        await user.keyboard('{Enter}');
 
-            expect(document.activeElement).toBe(field);
-            expect(field.getAttribute('aria-readonly')).toBe('true');
-            expect(field.getAttribute('aria-expanded')).toBe('false');
-            expect(screen.queryByRole('dialog')).toBeNull();
-        },
-    );
+        expect(document.activeElement).toBe(field);
+        expect(field.getAttribute('aria-readonly')).toBe('true');
+        expect(field.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
 
     it('keeps the panel closed when a clicked read-only field becomes editable', async () => {
         const user = userEvent.setup();

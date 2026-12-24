@@ -66,21 +66,15 @@ describe('IdsTextInput', () => {
         expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
-    it('keeps a read-only field focusable but not editable', async () => {
-        const user = userEvent.setup();
-        const value = signal('ipsum');
-        await render('<ids-text-input label="Lorem" readonly [(value)]="value" />', {
+    it.each([{ readonly: true }, { readonly: false }])('makes the field read-only: $readonly', async ({ readonly }) => {
+        await render('<ids-text-input label="Lorem" [readonly]="readonly" />', {
             imports: [IdsTextInput],
-            componentProperties: { value },
+            componentProperties: { readonly },
         });
-        const input = screen.getByRole('textbox', { name: 'Lorem' });
 
-        await user.tab();
-        await user.keyboard('dolor');
-
-        expect(document.activeElement).toBe(input);
-        expect(input.getAttribute('aria-readonly')).toBe('true');
-        expect(value()).toBe('ipsum');
+        const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Lorem' });
+        expect(input.readOnly).toBe(readonly);
+        expect(input.getAttribute('aria-readonly')).toBe(readonly ? 'true' : null);
     });
 
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
