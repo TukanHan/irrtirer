@@ -15,11 +15,11 @@ import { TilesSetListElem } from './../tiles-set-list-elem/tiles-set-list-elem';
         <app-panel-header [title]="'tool.nav.tileTrey' | translate" [description]="'tool.tiles.menu.description' | translate" />
 
         <div class="flex flex-col gap-2.5">
-            <ids-framed-button disabled> {{ 'tool.tiles.menu.loadFromFile' | translate }} </ids-framed-button>
-            <ids-framed-button disabled> {{ 'tool.tiles.menu.createTile' | translate }} </ids-framed-button>
             <ids-framed-button variant="accent" (clicked)="navigateToRandomTiles()">
                 {{ 'tool.tiles.menu.randomTiles' | translate }}
             </ids-framed-button>
+            <ids-framed-button disabled> {{ 'tool.tiles.menu.loadFromFile' | translate }} </ids-framed-button>
+            <ids-framed-button disabled> {{ 'tool.tiles.menu.createTile' | translate }} </ids-framed-button>
         </div>
 
         <div class="flex flex-col gap-1.5 flex-1">

@@ -31,9 +31,11 @@ const DEFAULT_PROJECT_NAME: string = 'irrtirer_project';
                 <ids-framed-button (clicked)="navigateToProjectConfiguration()">
                     {{ 'tool.config.menu.projectSettings' | translate }}
                 </ids-framed-button>
-                <ids-framed-button variant="accent" (clicked)="saveProject()"> {{ 'tool.config.menu.saveProject' | translate }} </ids-framed-button>
+                <ids-framed-button (clicked)="saveProject()"> {{ 'tool.config.menu.saveProject' | translate }} </ids-framed-button>
             } @else {
-                <ids-framed-button (clicked)="navigateToProjectConfiguration()"> {{ 'tool.config.menu.newProject' | translate }} </ids-framed-button>
+                <ids-framed-button variant="accent" (clicked)="navigateToProjectConfiguration()">
+                    {{ 'tool.config.menu.newProject' | translate }}
+                </ids-framed-button>
                 <ids-framed-button (clicked)="loadExampleProject()"> {{ 'tool.config.menu.loadExampleProject' | translate }} </ids-framed-button>
             }
 

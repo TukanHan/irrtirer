@@ -12,3 +12,9 @@
 ## Empty states
 
 - An empty state is a short text with the `empty-state` typography class, centered in the free space below the last section (`m-auto`). Inside an expanded list item it is centered horizontally only.
+
+## Actions
+
+- `accent` marks the main action: the one the user opens the view for, which moves the work forward. A view has at most one, and none when it has no such action.
+- `danger` marks only a destructive action.
+- The main action comes first in a stacked menu.
