@@ -24,6 +24,10 @@
             opacity: var(--ids-opacity-disabled);
             cursor: default;
         }
+
+        &:has(.ids-checkbox-control[aria-readonly='true']) {
+            cursor: default;
+        }
     }
 
     .ids-checkbox-box {
@@ -47,7 +51,7 @@
         }
     }
 
-    .ids-checkbox-row:hover .ids-checkbox-box:has(.ids-checkbox-control:not(:disabled)) {
+    .ids-checkbox-row:hover .ids-checkbox-box:has(.ids-checkbox-control:not(:disabled, [aria-readonly='true'])) {
         --ids-checkbox-overlay-color: var(--ids-color-tint-hover);
     }
 
@@ -77,12 +81,18 @@
             background-color: var(--ids-color-accent-fill);
         }
 
-        &:active:not(:disabled) {
+        &[aria-readonly='true'] {
+            border-color: var(--ids-checkbox-border-color);
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        &:active:not(:disabled, [aria-readonly='true']) {
             --ids-checkbox-press-tint: var(--ids-color-tint-press);
         }
     }
 
-    .ids-checkbox-row:hover .ids-checkbox-control:not(:disabled, :checked) {
+    .ids-checkbox-row:hover .ids-checkbox-control:not(:disabled, [aria-readonly='true'], :checked) {
         --ids-checkbox-border-color: oklch(
             from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-checkbox-border-shift-hover)) c h
         );
@@ -106,6 +116,10 @@
             transform var(--ids-duration-press) var(--ids-easing-standard);
     }
 
+    .ids-checkbox-control[aria-readonly='true'] + .ids-checkbox-mark {
+        stroke: var(--ids-color-text);
+    }
+
     .ids-checkbox-control:checked + .ids-checkbox-mark {
         opacity: 1;
         transition-duration: var(--ids-duration-base), var(--ids-duration-press);
@@ -113,7 +127,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :host .ids-checkbox-control:active:not(:disabled) + .ids-checkbox-mark {
+    :host .ids-checkbox-control:active:not(:disabled, [aria-readonly='true']) + .ids-checkbox-mark {
         transform: scale(var(--ids-press-scale-mark));
     }
 }

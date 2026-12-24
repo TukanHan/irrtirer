@@ -1,5 +1,5 @@
 import { type Injector, signal } from '@angular/core';
-import { disabled, form, FormField } from '@angular/forms/signals';
+import { disabled, form, FormField, readonly } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { pseudoStates, StateMatrix } from 'storybook-doc/state-matrix';
@@ -29,12 +29,18 @@ export const Default: Story = {
         label: 'Label',
         hideLabel: false,
         disabled: false,
+        readonly: false,
     },
     render: (args, { loaded }) => {
         const model = signal({ enabled: Boolean(args.checked) });
-        const optionsForm = form(model, (path) => disabled(path.enabled, { when: () => !!args.disabled }), {
-            injector: loaded['injector'] as Injector,
-        });
+        const optionsForm = form(
+            model,
+            (path) => {
+                disabled(path.enabled, { when: () => !!args.disabled });
+                readonly(path.enabled, { when: () => !!args.readonly });
+            },
+            { injector: loaded['injector'] as Injector },
+        );
 
         return {
             props: { ...args, optionsForm },
@@ -61,12 +67,17 @@ export const States: Story = {
                 { name: 'unchecked', checked: false },
                 { name: 'checked', checked: true },
             ],
-            states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
+            states: ['rest', 'hover', 'focus-visible', 'active', 'read-only', 'disabled'],
         },
         template: `
             <sb-state-matrix [sections]="sections" [states]="states">
                 <ng-template let-section let-state="state">
-                    <ids-checkbox [label]="state" [checked]="section.checked" [disabled]="state === 'disabled'" />
+                    <ids-checkbox
+                        [label]="state"
+                        [checked]="section.checked"
+                        [readonly]="state === 'read-only'"
+                        [disabled]="state === 'disabled'"
+                    />
                 </ng-template>
             </sb-state-matrix>
         `,

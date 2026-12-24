@@ -20,6 +20,8 @@ import { IdentityGenerator, injectControlId } from 'irr-design-system/internal';
                     [id]="identifier()"
                     [checked]="checked()"
                     [disabled]="disabled()"
+                    [attr.aria-readonly]="readonly() ? 'true' : null"
+                    (click)="onClick($event)"
                     (change)="onChange($event)"
                     (blur)="touch.emit()"
                 />
@@ -53,7 +55,16 @@ export class IdsCheckbox implements FormCheckboxControl {
     /** Blocks interaction and dims the checkbox. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
 
+    /** Blocks changing the choice but keeps it readable and focusable. Set by the form when bound with `[formField]`. */
+    public readonly readonly = input<boolean>(false, { transform: booleanAttribute });
+
     protected readonly identifier = injectControlId((id) => `ids-checkbox-${id}`);
+
+    protected onClick(event: Event): void {
+        if (this.readonly()) {
+            event.preventDefault();
+        }
+    }
 
     protected onChange(event: Event): void {
         this.checked.set((event.target as HTMLInputElement).checked);

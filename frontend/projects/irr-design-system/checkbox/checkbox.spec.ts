@@ -77,6 +77,26 @@ describe('IdsCheckbox', () => {
         expect(screen.getByRole<HTMLInputElement>('checkbox', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
+    it.each([{ checked: true }, { checked: false }])('keeps a read-only checkbox focusable but not changeable: $checked', async ({ checked }) => {
+        const user = userEvent.setup();
+        const value = signal(checked);
+        await render('<ids-checkbox label="Lorem" readonly [(checked)]="value" />', {
+            imports: [IdsCheckbox],
+            componentProperties: { value },
+        });
+        const checkbox = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Lorem' });
+
+        await user.tab();
+        await user.keyboard(' ');
+        await user.click(checkbox);
+        await user.click(screen.getByText('Lorem'));
+
+        expect(document.activeElement).toBe(checkbox);
+        expect(checkbox.getAttribute('aria-readonly')).toBe('true');
+        expect(checkbox.checked).toBe(checked);
+        expect(value()).toBe(checked);
+    });
+
     it('uses the bound id for the checkbox and its label', async () => {
         await render('<ids-checkbox label="Lorem" id="ipsum" />', { imports: [IdsCheckbox] });
 
