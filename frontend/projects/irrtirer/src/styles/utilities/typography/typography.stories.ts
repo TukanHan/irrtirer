@@ -43,3 +43,10 @@ export const CaptionStrong: StoryObj = {
     }),
     parameters: { controls: { disable: true } },
 };
+
+export const EmptyState: StoryObj = {
+    render: () => ({
+        template: `<span class="empty-state">Lorem ipsum</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};

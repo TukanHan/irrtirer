@@ -26,11 +26,11 @@ import { TilesSetListElem } from './../tiles-set-list-elem/tiles-set-list-elem';
             @for (tilesSet of tilesSets(); track $index) {
                 <app-tiles-set-list-elem [tilesSet]="tilesSet" />
             } @empty {
-                <span class="m-auto text-fg-muted"> {{ 'tool.tiles.menu.noTiles' | translate }} </span>
+                <span class="m-auto empty-state"> {{ 'tool.tiles.menu.noTiles' | translate }} </span>
             }
         </div>
     `,
-    host: { class: 'flex flex-col gap-5 h-full' },
+    host: { class: 'flex flex-1 flex-col gap-5' },
 })
 export class TrayMenu {
     private readonly router = inject(Router);

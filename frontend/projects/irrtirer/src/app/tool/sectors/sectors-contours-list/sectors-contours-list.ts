@@ -76,7 +76,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
                 }
             </div>
         } @else {
-            <div class="no-sectors">{{ 'tool.sectors.contourList.noSectors' | translate }}</div>
+            <div class="m-auto empty-state">{{ 'tool.sectors.contourList.noSectors' | translate }}</div>
         }
     `,
     styleUrl: './sectors-contours-list.scss',

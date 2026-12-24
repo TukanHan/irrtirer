@@ -81,7 +81,7 @@ import { polygonValidator } from './polygon.validator';
                     }
                 </div>
             } @else {
-                <div class="no-vertices">{{ 'tool.sectors.sectorContour.addSectorVertices' | translate }}</div>
+                <div class="m-auto empty-state">{{ 'tool.sectors.sectorContour.addSectorVertices' | translate }}</div>
             }
         </div>
     `,

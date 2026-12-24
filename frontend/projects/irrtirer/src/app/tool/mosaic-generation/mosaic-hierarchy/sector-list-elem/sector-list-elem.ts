@@ -44,7 +44,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
                     </ng-template>
                 </app-paged-list>
             } @else {
-                <span class="empty mt-1.5">{{ 'tool.generation.sectorList.noTiles' | translate }}</span>
+                <span class="mx-auto mt-1.5 empty-state">{{ 'tool.generation.sectorList.noTiles' | translate }}</span>
             }
         </app-expandable-panel>
     `,

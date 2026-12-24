@@ -25,11 +25,11 @@ import { PanelHeader } from '../../../shared/panel-header/panel-header';
                 <ids-text-input readonly [value]="tile.id" [label]="'tool.tiles.details.tileId' | translate" />
                 <ids-color-input readonly [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
             } @else {
-                <div class="m-auto text-fg-muted">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
+                <div class="m-auto empty-state">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
             }
         </div>
     `,
-    host: { class: 'flex flex-col gap-5 h-full' },
+    host: { class: 'flex flex-1 flex-col gap-5' },
 })
 export class TileDetail implements OnInit {
     protected readonly tile = signal<TileModel | null>(null);

@@ -5,6 +5,7 @@ Remove an item once done.
 ## Open: Layout
 
 - [ ] Look into the appearance of the tile details view
+- [ ] Fix the missing 20px gap below a long list in the sector views (sector contour, sector list)
 
 ## Open: Mosaic generation
 

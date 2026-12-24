@@ -55,3 +55,7 @@
 @utility caption-strong {
     @apply text-xs font-medium text-fg-strong;
 }
+
+@utility empty-state {
+    @apply text-sm text-fg-muted;
+}
