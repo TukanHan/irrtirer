@@ -173,6 +173,7 @@
                 "sectorNamePlaceholder": "e.g. Frame",
                 "addSectorVertices": "Add sector vertices",
                 "sectorColor": "Sector color",
+                "vertices": "Vertices",
                 "nameRequired": "Sector must have a name.",
                 "nameAlreadyInUse": "Sector with this name exists, choose another.",
                 "tooFewVertices": "Sector must have at least 3 vertices.",
