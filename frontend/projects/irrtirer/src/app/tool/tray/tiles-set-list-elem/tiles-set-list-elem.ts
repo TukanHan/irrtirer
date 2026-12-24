@@ -35,7 +35,7 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
     template: `
         @let tilesSetValue = tilesSet();
         <app-list-item>
-            <span class="block-label">{{ tilesSetValue.name }}</span>
+            {{ tilesSetValue.name }}
             <ids-flat-button
                 actions
                 class="button-size-8 button-content-fg-muted"

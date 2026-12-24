@@ -37,8 +37,6 @@ export const Default: Story = {
         pageSize: 5,
     },
     render: (args) => {
-        const label = elem('span').withClass('block-label-sm').withContent('{{ item }}');
-
         const actionButton = elem('ids-flat-button')
             .withAttribute('actions')
             .withClass('button-size-8', 'button-content-fg-muted')
@@ -48,7 +46,7 @@ export const Default: Story = {
         const itemTemplate = elem('ng-template')
             .withAttribute('#element')
             .withAttribute('let-item')
-            .withContent(elem('app-list-item').withContent(label, actionButton));
+            .withContent(elem('app-list-item').withContent('{{ item }}', actionButton));
 
         return {
             props: { ...args, items: ITEMS.slice(0, args.itemCount) },

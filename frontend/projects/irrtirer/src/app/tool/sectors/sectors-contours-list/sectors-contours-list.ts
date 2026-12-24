@@ -45,7 +45,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
                 @for (sector of sectors(); track sector) {
                     <div cdkDrag (mousedown)="onSectorSelected(sector)">
                         <app-list-item [selected]="sector === selectedSector">
-                            <span class="block-label">{{ sector.name }}</span>
+                            {{ sector.name }}
 
                             <ids-flat-button
                                 actions

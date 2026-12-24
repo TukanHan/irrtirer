@@ -94,3 +94,7 @@
     display: flex;
     margin: -6px;
 }
+
+.actions:empty {
+    display: none;
+}

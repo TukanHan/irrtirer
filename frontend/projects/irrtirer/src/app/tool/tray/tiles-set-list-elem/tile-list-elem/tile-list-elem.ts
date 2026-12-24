@@ -12,7 +12,7 @@ import { ListItem } from '../../../../shared/list-item/list-item';
     imports: [IdsFlatButton, IdsMenu, IdsMenuItem, IdsMenuTrigger, TranslatePipe, IdsIcon, ListItem],
     template: `
         <app-list-item class="gap-3">
-            <span class="block-label-sm"> {{ tile().id }} </span>
+            {{ tile().id }}
             <ids-flat-button
                 actions
                 class="button-size-8 button-content-fg-muted"

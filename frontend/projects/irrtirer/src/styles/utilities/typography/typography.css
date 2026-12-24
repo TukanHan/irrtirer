@@ -36,12 +36,8 @@
     @apply text-base font-medium text-fg;
 }
 
-@utility block-label {
-    @apply text-sm font-sans text-fg truncate;
-}
-
-@utility block-label-sm {
-    @apply text-xs font-sans text-fg truncate;
+@utility item-label {
+    @apply text-sm text-fg;
 }
 
 @utility field-label {

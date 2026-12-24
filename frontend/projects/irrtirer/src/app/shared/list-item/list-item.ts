@@ -3,8 +3,8 @@ import { booleanAttribute, Component, inject, input } from '@angular/core';
 import { IdsIcon } from 'irr-design-system/icon';
 
 /**
- * A row of a list with the projected content. Content marked with the `actions` attribute goes to the actions slot on the right;
- * inside a `cdkDrag` the item also shows a drag handle.
+ * A row of a list with the projected text, cut with an ellipsis when it does not fit.
+ * Content marked with the `actions` attribute goes to the actions slot on the right; inside a `cdkDrag` the item also shows a drag handle.
  */
 @Component({
     selector: 'app-list-item',
@@ -13,7 +13,7 @@ import { IdsIcon } from 'irr-design-system/icon';
         @if (isDraggable) {
             <ids-icon class="drag-handle" name="drag_indicator" />
         }
-        <ng-content />
+        <span class="item-label truncate"><ng-content /></span>
         <div class="actions" (mousedown)="$event.stopPropagation()">
             <ng-content select="[actions]" />
         </div>

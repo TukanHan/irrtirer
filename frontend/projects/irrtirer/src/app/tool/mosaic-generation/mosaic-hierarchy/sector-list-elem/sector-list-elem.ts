@@ -14,7 +14,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
     imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, PagedList, ListItem],
     template: `
         <app-list-item>
-            <span class="block-label">{{ sector().schema.name }}</span>
+            {{ sector().schema.name }}
             <ids-flat-button
                 actions
                 class="visibility-icon button-size-8 button-content-fg-muted"
@@ -38,9 +38,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             @if (items && items.length) {
                 <app-paged-list class="mt-1.5" [items]="items">
                     <ng-template #element let-tile>
-                        <app-list-item>
-                            <span class="block-label-sm"> {{ tile.tileTransform.tileId }} </span>
-                        </app-list-item>
+                        <app-list-item>{{ tile.tileTransform.tileId }}</app-list-item>
                     </ng-template>
                 </app-paged-list>
             } @else {

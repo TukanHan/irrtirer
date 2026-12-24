@@ -69,7 +69,7 @@ import { polygonValidator } from './polygon.validator';
                         @for (vertex of form.vertices().value(); track vertex) {
                             <div cdkDrag (mousedown)="onBoxSelected(vertex)">
                                 <app-list-item [selected]="vertex === selectedVertex()">
-                                    <span class="block-label">{{ getVertexLabel(vertex) }}</span>
+                                    {{ getVertexLabel(vertex) }}
                                     <ids-flat-button
                                         actions
                                         class="button-size-8 button-content-fg-muted"
