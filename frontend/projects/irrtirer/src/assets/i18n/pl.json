@@ -173,6 +173,7 @@
                 "sectorNamePlaceholder": "np. Ramka",
                 "addSectorVertices": "Dodaj wierzchołki sektora",
                 "sectorColor": "Kolor sektora",
+                "vertices": "Wierzchołki",
                 "nameRequired": "Sektor musi mieć nazwę.",
                 "nameAlreadyInUse": "Sektor o tej nazwie istnieje, wybierz inną.",
                 "tooFewVertices": "Sektor musi mieć co najmniej 3 wierzchołki.",

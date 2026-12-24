@@ -30,6 +30,13 @@ export const BlockLabelSm: StoryObj = {
     parameters: { controls: { disable: true } },
 };
 
+export const FieldLabel: StoryObj = {
+    render: () => ({
+        template: `<span class="field-label">Lorem ipsum</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
 export const Caption: StoryObj = {
     render: () => ({
         template: `<span class="caption">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,

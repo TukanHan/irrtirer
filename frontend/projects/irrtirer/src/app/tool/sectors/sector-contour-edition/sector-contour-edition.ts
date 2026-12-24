@@ -63,22 +63,25 @@ import { polygonValidator } from './polygon.validator';
             <ids-color-input [label]="translate.instant('tool.sectors.sectorContour.sectorColor')" [formField]="form.color" />
 
             @if (form.vertices().value().length) {
-                <div cdkDropList class="vertices-list" (cdkDropListDropped)="dropVertexBox($event)">
-                    @for (vertex of form.vertices().value(); track vertex) {
-                        <div cdkDrag (mousedown)="onBoxSelected(vertex)">
-                            <app-list-item [selected]="vertex === selectedVertex()">
-                                <span class="block-label">{{ getVertexLabel(vertex) }}</span>
-                                <ids-flat-button
-                                    actions
-                                    class="button-size-8 button-content-fg-muted"
-                                    [ariaLabel]="'tool.sectors.sectorContour.removeVertex' | translate"
-                                    (clicked)="removeVertex(vertex)"
-                                >
-                                    <ids-icon class="icon-weight-400" name="close" />
-                                </ids-flat-button>
-                            </app-list-item>
-                        </div>
-                    }
+                <div class="flex flex-col gap-2">
+                    <span class="field-label">{{ 'tool.sectors.sectorContour.vertices' | translate }}</span>
+                    <div cdkDropList class="vertices-list" (cdkDropListDropped)="dropVertexBox($event)">
+                        @for (vertex of form.vertices().value(); track vertex) {
+                            <div cdkDrag (mousedown)="onBoxSelected(vertex)">
+                                <app-list-item [selected]="vertex === selectedVertex()">
+                                    <span class="block-label">{{ getVertexLabel(vertex) }}</span>
+                                    <ids-flat-button
+                                        actions
+                                        class="button-size-8 button-content-fg-muted"
+                                        [ariaLabel]="'tool.sectors.sectorContour.removeVertex' | translate"
+                                        (clicked)="removeVertex(vertex)"
+                                    >
+                                        <ids-icon class="icon-weight-400" name="close" />
+                                    </ids-flat-button>
+                                </app-list-item>
+                            </div>
+                        }
+                    </div>
                 </div>
             } @else {
                 <div class="m-auto empty-state">{{ 'tool.sectors.sectorContour.addSectorVertices' | translate }}</div>

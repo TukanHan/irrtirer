@@ -2,6 +2,7 @@
 
 @theme {
     --font-sans: 'Geist', system-ui, sans-serif;
+    --text-xs--letter-spacing: var(--ids-letter-spacing-sm);
 
     --color-fg-strong: var(--ids-color-text-strong);
     --color-fg: var(--ids-color-text);

@@ -5,7 +5,6 @@ Remove an item once done.
 ## Open: Layout
 
 - [ ] Look into the appearance of the tile details view
-- [ ] Add a label to the vertex list in the sector contour view
 
 ## Open: Mosaic generation
 

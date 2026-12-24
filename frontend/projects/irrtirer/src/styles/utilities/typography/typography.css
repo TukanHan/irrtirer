@@ -48,6 +48,10 @@
     @apply text-xs font-sans text-fg truncate;
 }
 
+@utility field-label {
+    @apply text-xs font-medium text-fg-secondary;
+}
+
 @utility caption {
     @apply text-xs text-fg-muted;
 }
