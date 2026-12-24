@@ -25,21 +25,28 @@ const DEFAULT_PROJECT_NAME: string = 'irrtirer_project';
     template: `
         @let isMosaicSet = !!mosaicConfig();
         <app-panel-header [title]="'tool.nav.project' | translate" [description]="'tool.config.menu.description' | translate" />
-        @if (isMosaicSet) {
-            <ids-framed-button (clicked)="navigateToProjectConfiguration()"> {{ 'tool.config.menu.projectSettings' | translate }} </ids-framed-button>
-            <ids-framed-button variant="accent" (clicked)="saveProject()"> {{ 'tool.config.menu.saveProject' | translate }} </ids-framed-button>
-        } @else {
-            <ids-framed-button (clicked)="navigateToProjectConfiguration()"> {{ 'tool.config.menu.newProject' | translate }} </ids-framed-button>
-            <ids-framed-button (clicked)="loadExampleProject()"> {{ 'tool.config.menu.loadExampleProject' | translate }} </ids-framed-button>
-        }
 
-        <ids-framed-button (clicked)="loadNewProject()"> {{ 'tool.config.menu.loadProject' | translate }} </ids-framed-button>
+        <div class="flex flex-col gap-2.5">
+            @if (isMosaicSet) {
+                <ids-framed-button (clicked)="navigateToProjectConfiguration()">
+                    {{ 'tool.config.menu.projectSettings' | translate }}
+                </ids-framed-button>
+                <ids-framed-button variant="accent" (clicked)="saveProject()"> {{ 'tool.config.menu.saveProject' | translate }} </ids-framed-button>
+            } @else {
+                <ids-framed-button (clicked)="navigateToProjectConfiguration()"> {{ 'tool.config.menu.newProject' | translate }} </ids-framed-button>
+                <ids-framed-button (clicked)="loadExampleProject()"> {{ 'tool.config.menu.loadExampleProject' | translate }} </ids-framed-button>
+            }
 
-        @if (isMosaicSet) {
-            <ids-framed-button variant="danger" (clicked)="rejectProject()"> {{ 'tool.config.menu.rejectProject' | translate }} </ids-framed-button>
-        }
+            <ids-framed-button (clicked)="loadNewProject()"> {{ 'tool.config.menu.loadProject' | translate }} </ids-framed-button>
+
+            @if (isMosaicSet) {
+                <ids-framed-button variant="danger" (clicked)="rejectProject()">
+                    {{ 'tool.config.menu.rejectProject' | translate }}
+                </ids-framed-button>
+            }
+        </div>
     `,
-    host: { class: 'flex flex-col gap-2.5' },
+    host: { class: 'flex flex-col gap-5' },
 })
 export class ConfigMenu {
     private readonly store = inject(Store);

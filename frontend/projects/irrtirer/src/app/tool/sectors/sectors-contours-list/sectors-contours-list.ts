@@ -34,13 +34,11 @@ import { SectorsEventBus } from '../sectors-event-bus';
         PanelHeader,
     ],
     template: `
-        <div class="actions gap-2.5">
-            <app-panel-header [title]="'tool.nav.sectors' | translate" [description]="'tool.sectors.contourList.description' | translate" />
+        <app-panel-header [title]="'tool.nav.sectors' | translate" [description]="'tool.sectors.contourList.description' | translate" />
 
-            <ids-framed-button variant="accent" (clicked)="navigateToNewSectorPanel()">
-                {{ 'tool.sectors.contourList.addSector' | translate }}
-            </ids-framed-button>
-        </div>
+        <ids-framed-button variant="accent" (clicked)="navigateToNewSectorPanel()">
+            {{ 'tool.sectors.contourList.addSector' | translate }}
+        </ids-framed-button>
 
         @if (sectors().length) {
             <div cdkDropList class="sectors-list" (cdkDropListDropped)="dropSectorBox($event)">

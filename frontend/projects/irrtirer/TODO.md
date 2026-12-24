@@ -4,7 +4,6 @@ Remove an item once done.
 
 ## Open: Layout
 
-- [ ] Fix the spacing between elements on the panel
 - [ ] Look into the appearance of the tile details view
 
 ## Open: Mosaic generation

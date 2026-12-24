@@ -40,16 +40,14 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
     selector: 'app-sector-property-editor',
     imports: [IdsFramedButton, IdsTooltip, ExtendedPanel, TranslatePipe, FormField, IdsNumberInput, IdsError, IdsSuffix, PanelHeader],
     template: `
-        <div class="flex flex-col gap-2.5">
-            <app-panel-header
-                [title]="'tool.sectors.sectorProperty.title' | translate"
-                [description]="'tool.sectors.sectorProperty.description' | translate"
-            />
+        <app-panel-header
+            [title]="'tool.sectors.sectorProperty.title' | translate"
+            [description]="'tool.sectors.sectorProperty.description' | translate"
+        />
 
-            <div class="flex flex-row gap-2.5">
-                <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
-                <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
-            </div>
+        <div class="flex flex-row gap-2.5">
+            <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
+            <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
         </div>
 
         <div class="sector-property-form">

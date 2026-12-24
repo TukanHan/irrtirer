@@ -13,13 +13,11 @@ import { PanelHeader } from '../../../shared/panel-header/panel-header';
     selector: 'app-tile-detail',
     imports: [TranslatePipe, IdsFramedButton, IdsColorInput, IdsTextInput, PanelHeader],
     template: `
-        <div class="flex flex-col gap-2.5">
-            <app-panel-header [title]="'tool.tiles.details.title' | translate" [description]="'tool.tiles.details.description' | translate" />
+        <app-panel-header [title]="'tool.tiles.details.title' | translate" [description]="'tool.tiles.details.description' | translate" />
 
-            <div class="flex flex-row gap-3">
-                <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
-                <ids-framed-button class="flex-1" variant="accent" disabled> {{ 'common.edit' | translate }} </ids-framed-button>
-            </div>
+        <div class="flex flex-row gap-2.5">
+            <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
+            <ids-framed-button class="flex-1" variant="accent" disabled> {{ 'common.edit' | translate }} </ids-framed-button>
         </div>
 
         <div class="flex flex-1 flex-col gap-4">

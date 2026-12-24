@@ -40,7 +40,7 @@ import { InfoState } from './progress-info/progress-info.interface';
 
         <app-mosaic-hierarchy />
     `,
-    host: { class: 'flex flex-col gap-3' },
+    host: { class: 'flex flex-col gap-5' },
 })
 export class MosaicGeneration implements OnInit, ToolView {
     private readonly canvasToolkit = inject(CanvasToolkit);

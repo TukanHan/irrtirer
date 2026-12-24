@@ -36,15 +36,13 @@ interface RandomTileSetModel {
     selector: 'app-random-tiles',
     imports: [TranslatePipe, IdsFramedButton, IdsAutocomplete, IdsOption, FormField, IdsNumberInput, IdsError, IdsSuffix, PanelHeader],
     template: `
-        <div class="flex flex-col gap-2.5">
-            <app-panel-header [title]="'tool.tiles.random.title' | translate" [description]="'tool.tiles.random.description' | translate" />
+        <app-panel-header [title]="'tool.tiles.random.title' | translate" [description]="'tool.tiles.random.description' | translate" />
 
-            <div class="actions">
-                <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
-                <ids-framed-button class="flex-1" variant="accent" (clicked)="trySaveTileSet()">
-                    {{ 'tool.tiles.random.randomTiles' | translate }}
-                </ids-framed-button>
-            </div>
+        <div class="actions">
+            <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
+            <ids-framed-button class="flex-1" variant="accent" (clicked)="trySaveTileSet()">
+                {{ 'tool.tiles.random.randomTiles' | translate }}
+            </ids-framed-button>
         </div>
 
         <form class="form">

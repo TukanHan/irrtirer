@@ -40,7 +40,7 @@ interface ProjectConfigForm {
             </ids-framed-button>
         </div>
 
-        <form class="flex flex-col gap-5" [formRoot]="form">
+        <form class="flex flex-col gap-4" [formRoot]="form">
             <input #imageUploader hidden type="file" (change)="onImageSelected($event)" accept=".jpg, .png, .jpeg, .gif, .bmp, .tif, .tiff|image/*" />
 
             <ids-framed-button

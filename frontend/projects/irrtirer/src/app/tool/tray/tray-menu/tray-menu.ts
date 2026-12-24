@@ -12,8 +12,9 @@ import { TilesSetListElem } from './../tiles-set-list-elem/tiles-set-list-elem';
     selector: 'app-tray-menu',
     imports: [IdsFramedButton, PanelHeader, TilesSetListElem, TranslatePipe],
     template: `
+        <app-panel-header [title]="'tool.nav.tileTrey' | translate" [description]="'tool.tiles.menu.description' | translate" />
+
         <div class="flex flex-col gap-2.5">
-            <app-panel-header [title]="'tool.nav.tileTrey' | translate" [description]="'tool.tiles.menu.description' | translate" />
             <ids-framed-button disabled> {{ 'tool.tiles.menu.loadFromFile' | translate }} </ids-framed-button>
             <ids-framed-button disabled> {{ 'tool.tiles.menu.createTile' | translate }} </ids-framed-button>
             <ids-framed-button variant="accent" (clicked)="navigateToRandomTiles()">

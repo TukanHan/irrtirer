@@ -39,16 +39,14 @@ import { polygonValidator } from './polygon.validator';
         PanelHeader,
     ],
     template: `
-        <div class="flex flex-col gap-2.5">
-            <app-panel-header
-                [title]="'tool.sectors.sectorContour.title' | translate"
-                [description]="'tool.sectors.sectorContour.description' | translate"
-            />
+        <app-panel-header
+            [title]="'tool.sectors.sectorContour.title' | translate"
+            [description]="'tool.sectors.sectorContour.description' | translate"
+        />
 
-            <div class="flex flex-row gap-2.5">
-                <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
-                <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
-            </div>
+        <div class="flex flex-row gap-2.5">
+            <ids-framed-button class="flex-1" (clicked)="cancel()"> {{ 'common.cancel' | translate }} </ids-framed-button>
+            <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
         </div>
 
         <div class="info">
