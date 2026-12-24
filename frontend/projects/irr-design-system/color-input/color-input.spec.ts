@@ -51,6 +51,38 @@ describe('IdsColorInput', () => {
         expect(screen.getByRole<HTMLInputElement>('combobox', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
+    it.each([{ key: '{Enter}' }, { key: ' ' }, { key: '{ArrowDown}' }])(
+        'keeps a read-only field focusable and its panel closed on click and $key',
+        async ({ key }) => {
+            const user = userEvent.setup();
+            await render('<ids-color-input label="Lorem" value="#FF0000" readonly />', { imports: [IdsColorInput] });
+            const field = screen.getByRole('combobox', { name: 'Lorem' });
+
+            await user.click(field);
+            await user.keyboard(key);
+
+            expect(document.activeElement).toBe(field);
+            expect(field.getAttribute('aria-readonly')).toBe('true');
+            expect(field.getAttribute('aria-expanded')).toBe('false');
+            expect(screen.queryByRole('dialog')).toBeNull();
+        },
+    );
+
+    it('keeps the panel closed when a clicked read-only field becomes editable', async () => {
+        const user = userEvent.setup();
+        const { rerender } = await render('<ids-color-input label="Lorem" [readonly]="readonly" />', {
+            imports: [IdsColorInput],
+            componentProperties: { readonly: true },
+        });
+        const field = screen.getByRole('combobox', { name: 'Lorem' });
+        await user.click(field);
+
+        await rerender({ componentProperties: { readonly: false }, partialUpdate: true });
+
+        expect(field.hasAttribute('aria-readonly')).toBe(false);
+        expect(field.getAttribute('aria-expanded')).toBe('false');
+    });
+
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
         await render('<ids-color-input label="Lorem" [required]="required" />', {
             imports: [IdsColorInput],
@@ -73,18 +105,19 @@ describe('IdsColorInput', () => {
     });
 
     it.each([
-        { invalid: false, touched: true, disabled: false, showsError: false },
-        { invalid: true, touched: false, disabled: false, showsError: false },
-        { invalid: true, touched: true, disabled: false, showsError: true },
-        { invalid: true, touched: true, disabled: true, showsError: false },
+        { invalid: false, touched: true, disabled: false, readonly: false, showsError: false },
+        { invalid: true, touched: false, disabled: false, readonly: false, showsError: false },
+        { invalid: true, touched: true, disabled: false, readonly: false, showsError: true },
+        { invalid: true, touched: true, disabled: true, readonly: false, showsError: false },
+        { invalid: true, touched: true, disabled: false, readonly: true, showsError: false },
     ])(
-        'shows the error: $showsError (invalid: $invalid, touched: $touched, disabled: $disabled)',
-        async ({ invalid, touched, disabled, showsError }) => {
+        'shows the error: $showsError (invalid: $invalid, touched: $touched, disabled: $disabled, readonly: $readonly)',
+        async ({ invalid, touched, disabled, readonly, showsError }) => {
             await render(
-                `<ids-color-input label="Lorem" [invalid]="invalid" [touched]="touched" [disabled]="disabled">
+                `<ids-color-input label="Lorem" [invalid]="invalid" [touched]="touched" [disabled]="disabled" [readonly]="readonly">
                     <ids-error>Dolor sit</ids-error>
                 </ids-color-input>`,
-                { imports: [IdsColorInput, IdsError], componentProperties: { invalid, touched, disabled } },
+                { imports: [IdsColorInput, IdsError], componentProperties: { invalid, touched, disabled, readonly } },
             );
 
             const field = screen.getByRole('combobox', { name: 'Lorem' });

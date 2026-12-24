@@ -8,6 +8,10 @@
         &:disabled {
             cursor: default;
         }
+
+        &[aria-readonly='true'] {
+            cursor: text;
+        }
     }
 
     .ids-color-input-swatch {
@@ -16,4 +20,8 @@
         height: 1.5rem;
         cursor: pointer;
     }
+}
+
+:host:has([aria-readonly='true']) .ids-color-input-swatch {
+    cursor: default;
 }

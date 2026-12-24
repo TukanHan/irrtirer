@@ -1,5 +1,5 @@
 import { type Injector, signal } from '@angular/core';
-import { disabled, form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormField, readonly, required } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { IdsError } from 'irr-design-system/form';
@@ -34,6 +34,7 @@ export const Default: Story = {
         hideLabel: false,
         placeholder: '#RRGGBB',
         disabled: false,
+        readonly: false,
         required: false,
     },
     render: (args, { loaded }) => {
@@ -43,6 +44,7 @@ export const Default: Story = {
             (path) => {
                 required(path.color, { message: 'Lorem ipsum dolor sit amet', when: () => !!args.required });
                 disabled(path.color, { when: () => !!args.disabled });
+                readonly(path.color, { when: () => !!args.readonly });
             },
             { injector: loaded['injector'] as Injector },
         );
@@ -76,6 +78,7 @@ export const States: Story = {
                 { name: 'valid', invalid: false, disabled: false },
                 { name: 'empty', invalid: false, disabled: false, empty: true },
                 { name: 'invalid', invalid: true, disabled: false },
+                { name: 'read-only', invalid: false, disabled: false, readonly: true },
                 { name: 'disabled', invalid: false, disabled: true },
             ],
             states: ['rest', 'hover', 'focus', 'active'],
@@ -90,6 +93,7 @@ export const States: Story = {
                         [invalid]="section.invalid"
                         [touched]="section.invalid"
                         [disabled]="section.disabled"
+                        [readonly]="section.readonly"
                     >
                         <ids-error>Lorem ipsum dolor sit amet</ids-error>
                     </ids-color-input>

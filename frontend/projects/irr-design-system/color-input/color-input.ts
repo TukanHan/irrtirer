@@ -41,6 +41,7 @@ const PANEL_MIN_WIDTH = '20rem';
                 (keydown)="onFieldKeydown($event)"
                 (blur)="touch.emit()"
                 [disabled]="disabled()"
+                [attr.aria-readonly]="readonly() ? 'true' : null"
                 [required]="required()"
                 [placeholder]="placeholder()"
                 [attr.aria-invalid]="showError() ? 'true' : null"
@@ -122,6 +123,9 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
     /** Blocks editing, keeps the panel closed and dims the field. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
 
+    /** Blocks editing and keeps the panel closed; the value stays readable, focusable and copyable. Set by the form when bound with `[formField]`. */
+    public readonly readonly = input<boolean>(false, { transform: booleanAttribute });
+
     /** Marks the label with an asterisk. Set by the form when bound with `[formField]`. */
     public readonly required = input<boolean>(false, { transform: booleanAttribute });
 
@@ -136,7 +140,7 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
 
     protected readonly hexColor = computed(() => normalizeHex(this.value()));
 
-    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled());
+    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled() && !this.readonly());
 
     protected readonly identifier = injectControlId((id) => `ids-color-input-${id}`);
 
@@ -165,7 +169,7 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
 
     private readonly openState = signal<boolean>(false);
 
-    protected readonly isOpen = computed(() => this.openState() && !this.disabled());
+    protected readonly isOpen = computed(() => this.openState() && !this.disabled() && !this.readonly());
 
     private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 
@@ -190,6 +194,10 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
     }
 
     private openPanel(): void {
+        if (this.readonly()) {
+            return;
+        }
+
         this.fieldWidth.set(this.overlayAnchor().nativeElement.offsetWidth);
         this.openState.set(true);
     }
