@@ -1,5 +1,5 @@
 import { computed, type Injector, signal } from '@angular/core';
-import { disabled, form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormField, readonly, required } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
@@ -39,6 +39,7 @@ export const Default: Story = {
         hideLabel: false,
         placeholder: 'Dolor sit amet',
         disabled: false,
+        readonly: false,
         required: false,
     },
     render: (args, { loaded }) => {
@@ -48,6 +49,7 @@ export const Default: Story = {
             (path) => {
                 required(path.name, { message: 'Lorem ipsum dolor sit amet', when: () => !!args.required });
                 disabled(path.name, { when: () => !!args.disabled });
+                readonly(path.name, { when: () => !!args.readonly });
             },
             { injector: loaded['injector'] as Injector },
         );
@@ -58,7 +60,7 @@ export const Default: Story = {
 
         return {
             props: { ...args, nameForm, filteredNames },
-            // `disabled` and `required` come from the form, so they are not bound on the element.
+            // `disabled`, `readonly` and `required` come from the form, so they are not bound on the element.
             template: elem('ids-autocomplete')
                 .withBinding('formField', 'nameForm.name')
                 .withOutput('valueChange')
@@ -95,6 +97,7 @@ export const States: Story = {
                 { name: 'valid', invalid: false, disabled: false },
                 { name: 'empty', invalid: false, disabled: false, empty: true },
                 { name: 'invalid', invalid: true, disabled: false },
+                { name: 'read-only', invalid: false, disabled: false, readonly: true },
                 { name: 'disabled', invalid: false, disabled: true },
             ],
             states: ['rest', 'hover', 'focus'],
@@ -109,6 +112,7 @@ export const States: Story = {
                         [invalid]="section.invalid"
                         [touched]="section.invalid"
                         [disabled]="section.disabled"
+                        [readonly]="section.readonly"
                     >
                         <ids-error>Lorem ipsum dolor sit amet</ids-error>
                     </ids-autocomplete>

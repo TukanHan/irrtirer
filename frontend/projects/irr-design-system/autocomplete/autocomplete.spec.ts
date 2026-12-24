@@ -179,6 +179,46 @@ describe('IdsAutocomplete', () => {
         expect(screen.getByRole<HTMLInputElement>('combobox', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
+    it('keeps a read-only field focusable but not editable', async () => {
+        const user = userEvent.setup();
+        const value = signal('ipsum');
+        await render(`<ids-autocomplete label="Lorem" readonly [(value)]="value">${options}</ids-autocomplete>`, {
+            imports,
+            componentProperties: { value },
+        });
+        const combobox = await focusCombobox(user);
+
+        await user.keyboard('dolor{Escape}');
+
+        expect(document.activeElement).toBe(combobox);
+        expect(combobox.getAttribute('aria-readonly')).toBe('true');
+        expect(value()).toBe('ipsum');
+    });
+
+    it('keeps the list of a read-only field closed on click and ArrowDown', async () => {
+        const user = userEvent.setup();
+        await render(`<ids-autocomplete label="Lorem" readonly>${options}</ids-autocomplete>`, { imports });
+        const combobox = screen.getByRole('combobox', { name: 'Lorem' });
+
+        await user.click(combobox);
+        await user.keyboard('{ArrowDown}');
+
+        expect(combobox.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.queryByRole('listbox')).toBeNull();
+    });
+
+    it('hides the error of a read-only field', async () => {
+        await render(
+            `<ids-autocomplete label="Lorem" invalid touched readonly>
+                <ids-error>Dolor sit</ids-error>
+            </ids-autocomplete>`,
+            { imports },
+        );
+
+        expect(screen.getByRole('combobox', { name: 'Lorem' }).hasAttribute('aria-invalid')).toBe(false);
+        expect(screen.queryByText('Dolor sit')).toBeNull();
+    });
+
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
         await render('<ids-autocomplete label="Lorem" [required]="required" />', {
             imports,

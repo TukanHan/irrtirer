@@ -39,6 +39,8 @@ import { IDS_OPTION_PARENT, OptionParent } from './option/option-parent';
                 (keydown)="onKeydown($event)"
                 (blur)="onBlur()"
                 [disabled]="disabled()"
+                [readonly]="readonly()"
+                [attr.aria-readonly]="readonly() ? 'true' : null"
                 [required]="required()"
                 [placeholder]="placeholder()"
                 role="combobox"
@@ -105,6 +107,9 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
     /** Blocks editing, keeps the list closed and dims the field. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
 
+    /** Blocks editing and keeps the list closed; the value stays readable, focusable and copyable. Set by the form when bound with `[formField]`. */
+    public readonly readonly = input<boolean>(false, { transform: booleanAttribute });
+
     /** Marks the label with an asterisk. Set by the form when bound with `[formField]`. */
     public readonly required = input<boolean>(false, { transform: booleanAttribute });
 
@@ -117,7 +122,7 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
     /** Allows `invalid` to show the error state. Set by the form when bound with `[formField]`. */
     public readonly touched = input<boolean>(false, { transform: booleanAttribute });
 
-    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled());
+    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled() && !this.readonly());
 
     protected readonly identifier = injectControlId((id) => `ids-autocomplete-${id}`);
 
@@ -140,7 +145,7 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
 
     private readonly openState = signal<boolean>(false);
 
-    protected readonly isOpen = computed(() => this.openState() && this.options().length > 0 && !this.disabled());
+    protected readonly isOpen = computed(() => this.openState() && this.options().length > 0 && !this.disabled() && !this.readonly());
 
     private readonly activeState = signal<IdsOption | null>(null);
 
@@ -188,6 +193,10 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
     }
 
     protected onKeydown(event: KeyboardEvent): void {
+        if (this.readonly()) {
+            return;
+        }
+
         switch (event.key) {
             case 'ArrowDown':
                 if (event.altKey) {
