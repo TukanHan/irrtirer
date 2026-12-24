@@ -5,7 +5,7 @@ Remove an item once done.
 ## Open: Layout
 
 - [ ] Look into the appearance of the tile details view
-- [ ] Fix the missing 20px gap below a long list in the sector views (sector contour, sector list)
+- [ ] Add a label to the vertex list in the sector contour view
 
 ## Open: Mosaic generation
 
@@ -14,3 +14,4 @@ Remove an item once done.
 ## Open: Onboarding
 
 - [ ] On the first visit to the editor, show a dialog with example projects to explore
+- [ ] Consider a tutorial-like approach to the whole app that also shows off what is possible to achieve (reference: Crusader Kings III)
