@@ -21,6 +21,8 @@ import { formFieldErrorsId, IdentityGenerator, IDS_OVERLAY_ANCHOR_HOST, injectCo
                 (input)="value.set($any($event.target).value)"
                 (blur)="touch.emit()"
                 [disabled]="disabled()"
+                [readonly]="readonly()"
+                [attr.aria-readonly]="readonly() ? 'true' : null"
                 [required]="required()"
                 [placeholder]="placeholder()"
                 [attr.aria-invalid]="showError() ? 'true' : null"
@@ -51,6 +53,9 @@ export class IdsTextInput implements FormValueControl<string>, OverlayAnchorHost
     /** Blocks editing and dims the field. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
 
+    /** Blocks editing but keeps the value readable, focusable and copyable. Set by the form when bound with `[formField]`. */
+    public readonly readonly = input<boolean>(false, { transform: booleanAttribute });
+
     /** Marks the label with an asterisk. Set by the form when bound with `[formField]`. */
     public readonly required = input<boolean>(false, { transform: booleanAttribute });
 
@@ -63,7 +68,7 @@ export class IdsTextInput implements FormValueControl<string>, OverlayAnchorHost
     /** Allows `invalid` to show the error state. Set by the form when bound with `[formField]`. */
     public readonly touched = input<boolean>(false, { transform: booleanAttribute });
 
-    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled());
+    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled() && !this.readonly());
 
     protected readonly identifier = injectControlId((id) => `ids-text-input-${id}`);
 

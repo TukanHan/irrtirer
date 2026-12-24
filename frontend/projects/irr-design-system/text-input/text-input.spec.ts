@@ -66,6 +66,23 @@ describe('IdsTextInput', () => {
         expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
+    it('keeps a read-only field focusable but not editable', async () => {
+        const user = userEvent.setup();
+        const value = signal('ipsum');
+        await render('<ids-text-input label="Lorem" readonly [(value)]="value" />', {
+            imports: [IdsTextInput],
+            componentProperties: { value },
+        });
+        const input = screen.getByRole('textbox', { name: 'Lorem' });
+
+        await user.tab();
+        await user.keyboard('dolor');
+
+        expect(document.activeElement).toBe(input);
+        expect(input.getAttribute('aria-readonly')).toBe('true');
+        expect(value()).toBe('ipsum');
+    });
+
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
         await render('<ids-text-input label="Lorem" [required]="required" />', {
             imports: [IdsTextInput],
@@ -93,18 +110,19 @@ describe('IdsTextInput', () => {
     });
 
     it.each([
-        { invalid: false, touched: true, disabled: false, showsError: false },
-        { invalid: true, touched: false, disabled: false, showsError: false },
-        { invalid: true, touched: true, disabled: false, showsError: true },
-        { invalid: true, touched: true, disabled: true, showsError: false },
+        { invalid: false, touched: true, disabled: false, readonly: false, showsError: false },
+        { invalid: true, touched: false, disabled: false, readonly: false, showsError: false },
+        { invalid: true, touched: true, disabled: false, readonly: false, showsError: true },
+        { invalid: true, touched: true, disabled: true, readonly: false, showsError: false },
+        { invalid: true, touched: true, disabled: false, readonly: true, showsError: false },
     ])(
-        'shows the error: $showsError (invalid: $invalid, touched: $touched, disabled: $disabled)',
-        async ({ invalid, touched, disabled, showsError }) => {
+        'shows the error: $showsError (invalid: $invalid, touched: $touched, disabled: $disabled, readonly: $readonly)',
+        async ({ invalid, touched, disabled, readonly, showsError }) => {
             await render(
-                `<ids-text-input label="Lorem" [invalid]="invalid" [touched]="touched" [disabled]="disabled">
+                `<ids-text-input label="Lorem" [invalid]="invalid" [touched]="touched" [disabled]="disabled" [readonly]="readonly">
                     <ids-error>Dolor sit</ids-error>
                 </ids-text-input>`,
-                { imports: [IdsTextInput, IdsError], componentProperties: { invalid, touched, disabled } },
+                { imports: [IdsTextInput, IdsError], componentProperties: { invalid, touched, disabled, readonly } },
             );
 
             const input = screen.getByRole('textbox', { name: 'Lorem' });
