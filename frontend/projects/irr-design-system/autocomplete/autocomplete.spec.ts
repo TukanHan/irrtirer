@@ -207,6 +207,41 @@ describe('IdsAutocomplete', () => {
         expect(screen.queryByRole('listbox')).toBeNull();
     });
 
+    it('keeps the list closed when a clicked read-only field becomes editable', async () => {
+        const user = userEvent.setup();
+        const { rerender } = await render(`<ids-autocomplete label="Lorem" [readonly]="readonly">${options}</ids-autocomplete>`, {
+            imports,
+            componentProperties: { readonly: true },
+        });
+        const combobox = screen.getByRole('combobox', { name: 'Lorem' });
+        await user.click(combobox);
+
+        await rerender({ componentProperties: { readonly: false }, partialUpdate: true });
+
+        expect(combobox.hasAttribute('aria-readonly')).toBe(false);
+        expect(combobox.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('does not reopen the list or restore the active option after the field was read-only for a while', async () => {
+        const user = userEvent.setup();
+        const { rerender } = await render(`<ids-autocomplete label="Lorem" [readonly]="readonly">${options}</ids-autocomplete>`, {
+            imports,
+            componentProperties: { readonly: false },
+        });
+        const combobox = await focusCombobox(user);
+        await user.keyboard('{ArrowDown}');
+
+        await rerender({ componentProperties: { readonly: true }, partialUpdate: true });
+        await rerender({ componentProperties: { readonly: false }, partialUpdate: true });
+
+        expect(combobox.getAttribute('aria-expanded')).toBe('false');
+
+        await user.click(combobox);
+
+        expect(combobox.getAttribute('aria-expanded')).toBe('true');
+        expect(activeOptionName(combobox)).toBeNull();
+    });
+
     it('hides the error of a read-only field', async () => {
         await render(
             `<ids-autocomplete label="Lorem" invalid touched readonly>

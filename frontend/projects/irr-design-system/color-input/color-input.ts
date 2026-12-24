@@ -1,6 +1,6 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { CdkConnectedOverlay, ConnectedOverlayPositionChange, ConnectedPosition } from '@angular/cdk/overlay';
-import { booleanAttribute, Component, computed, ElementRef, inject, input, model, output, signal, viewChild } from '@angular/core';
+import { booleanAttribute, Component, computed, ElementRef, inject, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { IdsFormField } from 'irr-design-system/form';
 import {
@@ -167,9 +167,11 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
 
     protected readonly panelMinWidth = computed(() => `max(${PANEL_MIN_WIDTH}, ${this.fieldWidth()}px)`);
 
-    private readonly openState = signal<boolean>(false);
+    private readonly editable = computed(() => !this.disabled() && !this.readonly());
 
-    protected readonly isOpen = computed(() => this.openState() && !this.disabled() && !this.readonly());
+    private readonly openState = linkedSignal<boolean, boolean>({ source: this.editable, computation: () => false });
+
+    protected readonly isOpen = computed(() => this.openState() && this.editable());
 
     private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 

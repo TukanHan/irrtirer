@@ -83,6 +83,22 @@ describe('IdsColorInput', () => {
         expect(field.getAttribute('aria-expanded')).toBe('false');
     });
 
+    it.each([{ state: 'readonly' }, { state: 'disabled' }])('does not reopen the panel after the field was $state for a while', async ({ state }) => {
+        const user = userEvent.setup();
+        const { rerender } = await render('<ids-color-input label="Lorem" [readonly]="readonly" [disabled]="disabled" />', {
+            imports: [IdsColorInput],
+            componentProperties: { readonly: false, disabled: false },
+        });
+        const field = screen.getByRole('combobox', { name: 'Lorem' });
+        await user.click(field);
+        expect(field.getAttribute('aria-expanded')).toBe('true');
+
+        await rerender({ componentProperties: { [state]: true }, partialUpdate: true });
+        await rerender({ componentProperties: { [state]: false }, partialUpdate: true });
+
+        expect(field.getAttribute('aria-expanded')).toBe('false');
+    });
+
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
         await render('<ids-color-input label="Lorem" [required]="required" />', {
             imports: [IdsColorInput],

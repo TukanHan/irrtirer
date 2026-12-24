@@ -1,5 +1,5 @@
 import { CdkConnectedOverlay, ConnectedOverlayPositionChange, ConnectedPosition, ViewportMargin } from '@angular/cdk/overlay';
-import { booleanAttribute, Component, computed, contentChildren, inject, input, model, output, signal, viewChild } from '@angular/core';
+import { booleanAttribute, Component, computed, contentChildren, inject, input, linkedSignal, model, output, signal, viewChild } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { IdsFormField } from 'irr-design-system/form';
 import {
@@ -143,11 +143,13 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
 
     private readonly options = contentChildren(IdsOption, { descendants: true });
 
-    private readonly openState = signal<boolean>(false);
+    private readonly editable = computed(() => !this.disabled() && !this.readonly());
 
-    protected readonly isOpen = computed(() => this.openState() && this.options().length > 0 && !this.disabled() && !this.readonly());
+    private readonly openState = linkedSignal<boolean, boolean>({ source: this.editable, computation: () => false });
 
-    private readonly activeState = signal<IdsOption | null>(null);
+    protected readonly isOpen = computed(() => this.openState() && this.options().length > 0 && this.editable());
+
+    private readonly activeState = linkedSignal<boolean, IdsOption | null>({ source: this.editable, computation: () => null });
 
     /** @internal */
     public readonly activeOption = computed(() => {
