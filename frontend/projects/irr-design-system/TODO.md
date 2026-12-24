@@ -13,10 +13,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 - [ ] Rethink the color consistency of the accent and danger colors from scratch: is the same lightness and chroma in a theme still the right goal?
 - [ ] `tokens/color-roles`: sort out which accent and danger color the text and the lines use in each theme, and the gradients in the light theme
 
-## Open: Visual
-
-- [ ] Inspect the icon in `ids-error`: its weight looks too thin
-
 ## Open: Accessibility
 
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook

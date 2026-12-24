@@ -119,7 +119,7 @@ export const States: Story = {
                         [disabled]="section.disabled"
                         [readonly]="section.readonly"
                     >
-                        <ids-error>Lorem ipsum dolor sit amet</ids-error>
+                        <ids-error>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam</ids-error>
                     </ids-text-input>
                 </ng-template>
             </sb-state-matrix>
