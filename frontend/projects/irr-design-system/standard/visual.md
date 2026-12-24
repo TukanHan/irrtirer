@@ -59,7 +59,7 @@ The ring's look comes only from the focus-ring recipe and its tokens, and virtua
 
 ## cursor · MUST
 
-Interactive elements use `cursor: pointer`; disabled ones use `cursor: default`.
+Interactive elements use `cursor: pointer`; disabled and read-only ones use `cursor: default`. A field whose text can be selected uses `cursor: text`, also when read-only.
 
 **Check (review):** grep `cursor:`.
 

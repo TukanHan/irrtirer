@@ -23,7 +23,7 @@ const COLOR_WHEN_EMPTY = '#FFFFFF';
 const PANEL_MIN_WIDTH = '20rem';
 
 /**
- * Read-only field showing a hex color code with a label and error messages; clicking it, or pressing Enter, Space or ArrowDown, opens a panel for picking the color.
+ * Field showing a hex color code with a label and error messages; clicking it, or pressing Enter, Space or ArrowDown, opens a panel for picking the color.
  * Bind it to Signal Forms with `[formField]`.
  * Renders a native `<input>` that opens a non-modal dialog.
  */
