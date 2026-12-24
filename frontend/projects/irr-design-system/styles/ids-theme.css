@@ -10,6 +10,7 @@
     --ids-palette-gray-light-80: oklch(0.8 0.016 260);
     --ids-palette-gray-light-60: oklch(0.6 0.022 260);
     --ids-palette-gray-light-45: oklch(0.45 0.026 260);
+    --ids-palette-gray-light-35: oklch(0.35 0.027 260);
     --ids-palette-gray-light-20: oklch(0.2 0.03 260);
     --ids-palette-gray-dark-90: oklch(0.9 0.006 260);
     --ids-palette-gray-dark-70: oklch(0.7 0.008 260);
@@ -126,7 +127,7 @@
     --ids-shift-border-hover: 0.15;
 
     /* Interaction states: hover and press tint, press scale, disabled opacity */
-    --ids-color-tint: light-dark(var(--ids-palette-gray-light-20), var(--ids-palette-white));
+    --ids-color-tint: light-dark(var(--ids-palette-gray-light-35), var(--ids-palette-white));
     --ids-tint-hover: 0.05;
     --ids-tint-press: 0.1;
     --ids-color-tint-hover: color-mix(in srgb, var(--ids-color-tint) calc(var(--ids-tint-hover) * 100%), transparent);
