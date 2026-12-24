@@ -87,6 +87,7 @@
         &:has([aria-readonly='true']) {
             background-color: transparent;
             box-shadow: none;
+            color: var(--ids-color-text-secondary);
         }
 
         &:has(:is(input, textarea, select):hover:not(:disabled, [aria-readonly='true'])) {

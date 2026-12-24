@@ -4,13 +4,14 @@ import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsColorInput } from 'irr-design-system/color-input';
+import { IdsTextInput } from 'irr-design-system/text-input';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
 
 @Component({
     selector: 'app-tile-detail',
-    imports: [TranslatePipe, IdsFramedButton, IdsColorInput, PanelHeader],
+    imports: [TranslatePipe, IdsFramedButton, IdsColorInput, IdsTextInput, PanelHeader],
     template: `
         <div class="flex flex-col gap-2.5">
             <app-panel-header [title]="'tool.tiles.details.title' | translate" [description]="'tool.tiles.details.description' | translate" />
@@ -21,20 +22,16 @@ import { PanelHeader } from '../../../shared/panel-header/panel-header';
             </div>
         </div>
 
-        <div class="flex flex-1 flex-col gap-2">
+        <div class="flex flex-1 flex-col gap-4">
             @if (tile(); as tile) {
-                <div class="p-0.5 text-fg-muted">
-                    <div class="font-medium">{{ 'tool.tiles.details.tileId' | translate }}:</div>
-                    <div class="text-xs truncate">{{ tile.id }}</div>
-                </div>
-
-                <ids-color-input [disabled]="true" [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
+                <ids-text-input readonly [value]="tile.id" [label]="'tool.tiles.details.tileId' | translate" />
+                <ids-color-input readonly [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
             } @else {
                 <div class="m-auto text-fg-muted">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
             }
         </div>
     `,
-    host: { class: 'flex flex-col gap-3 h-full' },
+    host: { class: 'flex flex-col gap-5 h-full' },
 })
 export class TileDetail implements OnInit {
     protected readonly tile = signal<TileModel | null>(null);

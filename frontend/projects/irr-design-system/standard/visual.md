@@ -29,7 +29,7 @@ Each visual channel has one meaning across the library. This is how the states o
 | `current`, selected | The accent marks it, e.g. with a line or a tinted fill; the rest of the group stays neutral.                     |
 | `invalid`           | The focus line turns red: weaker at rest, full on focus.                                                         |
 | `open`              | Motion: the chevron rotates.                                                                                     |
-| `readonly`          | What invites editing disappears: fill, step arrows, hover. The value stays at full strength, in neutral.         |
+| `readonly`          | What invites editing disappears: fill, step arrows, hover. The value is neutral; text in a field is secondary.   |
 | `disabled`          | Fade (opacity).                                                                                                  |
 
 **Check (review):** state selectors change only their own channel; the `States` story (`docs/state-matrix`).
@@ -38,12 +38,12 @@ Each visual channel has one meaning across the library. This is how the states o
 
 Neutral text and icons use one of four levels:
 
-| Token                        | Used for                                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| `--ids-color-text-strong`    | headings; the current or selected element of a group; a hovered action                           |
-| `--ids-color-text`           | content, values, choices in a list                                                               |
-| `--ids-color-text-secondary` | labels, tooltips, shortcuts, icons beside text; elements of a group and unframed actions at rest |
-| `--ids-color-text-muted`     | what should be noticed last: placeholder, a dialog's close button                                |
+| Token                        | Used for                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--ids-color-text-strong`    | headings; the current or selected element of a group; a hovered action                                                          |
+| `--ids-color-text`           | content, values, choices in a list                                                                                              |
+| `--ids-color-text-secondary` | labels, tooltips, shortcuts, icons beside text, the text of a read-only field; elements of a group and unframed actions at rest |
+| `--ids-color-text-muted`     | what should be noticed last: placeholder, a dialog's close button                                                               |
 
 Size and weight show structure; the level shows importance at the same size.
 

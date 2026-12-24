@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { disabled, FieldState, form, FormField, max, min, required } from '@angular/forms/signals';
+import { FieldState, form, FormField, FormRoot, max, min, readonly, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -24,7 +24,7 @@ interface ProjectConfigForm {
 
 @Component({
     selector: 'app-config-project',
-    imports: [TranslatePipe, IdsFramedButton, IdsNumberInput, IdsError, IdsSuffix, FormField, PanelHeader],
+    imports: [TranslatePipe, IdsFramedButton, IdsNumberInput, IdsError, IdsSuffix, FormField, FormRoot, PanelHeader],
     template: `
         <app-panel-header [title]="'tool.config.menu.projectSettings' | translate" [description]="'tool.config.project.description' | translate" />
 
@@ -40,7 +40,7 @@ interface ProjectConfigForm {
             </ids-framed-button>
         </div>
 
-        <form class="flex flex-col gap-5">
+        <form class="flex flex-col gap-5" [formRoot]="form">
             <input #imageUploader hidden type="file" (change)="onImageSelected($event)" accept=".jpg, .png, .jpeg, .gif, .bmp, .tif, .tiff|image/*" />
 
             <ids-framed-button
@@ -92,7 +92,7 @@ export class ConfigProject {
         required(schemaPath.mosaicWidth);
         min(schemaPath.mosaicWidth, MIN_WIDTH);
         max(schemaPath.mosaicWidth, MAX_WIDTH);
-        disabled(schemaPath.mosaicWidth, { when: () => this.isReadOnlyMode() });
+        readonly(schemaPath.mosaicWidth, { when: () => this.isReadOnlyMode() });
 
         required(schemaPath.mosaicImage);
     });
