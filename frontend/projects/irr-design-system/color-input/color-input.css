@@ -3,25 +3,15 @@
 
     .ids-color-input-field {
         caret-color: transparent;
-        cursor: pointer;
-
-        &:disabled {
-            cursor: default;
-        }
-
-        &[aria-readonly='true'] {
-            cursor: text;
-        }
     }
 
     .ids-color-input-swatch {
         box-sizing: border-box;
         width: 1.5rem;
         height: 1.5rem;
-        cursor: pointer;
     }
 }
 
-:host:has([aria-readonly='true']) .ids-color-input-swatch {
-    cursor: default;
+:host:not(:has([aria-readonly='true'])) :is(.ids-color-input-field, .ids-color-input-swatch) {
+    cursor: pointer;
 }
