@@ -122,7 +122,9 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
     /** Allows `invalid` to show the error state. Set by the form when bound with `[formField]`. */
     public readonly touched = input<boolean>(false, { transform: booleanAttribute });
 
-    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled() && !this.readonly());
+    private readonly editable = computed(() => !this.disabled() && !this.readonly());
+
+    protected readonly showError = computed(() => this.invalid() && this.touched() && this.editable());
 
     protected readonly identifier = injectControlId((id) => `ids-autocomplete-${id}`);
 
@@ -143,18 +145,16 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
 
     private readonly options = contentChildren(IdsOption, { descendants: true });
 
-    private readonly editable = computed(() => !this.disabled() && !this.readonly());
-
     private readonly openState = linkedSignal<boolean, boolean>({ source: this.editable, computation: () => false });
 
     protected readonly isOpen = computed(() => this.openState() && this.options().length > 0 && this.editable());
 
-    private readonly activeState = linkedSignal<boolean, IdsOption | null>({ source: this.editable, computation: () => null });
+    private readonly activeState = linkedSignal<boolean, IdsOption | null>({ source: this.isOpen, computation: () => null });
 
     /** @internal */
     public readonly activeOption = computed(() => {
         const active = this.activeState();
-        return active && this.isOpen() && this.enabledOptions().includes(active) ? active : null;
+        return active && this.enabledOptions().includes(active) ? active : null;
     });
 
     private readonly enabledOptions = computed(() => this.options().filter((option) => !option.disabled()));
@@ -180,7 +180,6 @@ export class IdsAutocomplete implements FormValueControl<string>, OverlayAnchorH
 
     private close(): void {
         this.openState.set(false);
-        this.activeState.set(null);
     }
 
     protected onInput(event: Event): void {

@@ -140,7 +140,9 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
 
     protected readonly hexColor = computed(() => normalizeHex(this.value()));
 
-    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled() && !this.readonly());
+    private readonly editable = computed(() => !this.disabled() && !this.readonly());
+
+    protected readonly showError = computed(() => this.invalid() && this.touched() && this.editable());
 
     protected readonly identifier = injectControlId((id) => `ids-color-input-${id}`);
 
@@ -166,8 +168,6 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
     private readonly fieldWidth = signal<number>(0);
 
     protected readonly panelMinWidth = computed(() => `max(${PANEL_MIN_WIDTH}, ${this.fieldWidth()}px)`);
-
-    private readonly editable = computed(() => !this.disabled() && !this.readonly());
 
     private readonly openState = linkedSignal<boolean, boolean>({ source: this.editable, computation: () => false });
 
@@ -196,10 +196,6 @@ export class IdsColorInput implements FormValueControl<string>, OverlayAnchorHos
     }
 
     private openPanel(): void {
-        if (this.readonly()) {
-            return;
-        }
-
         this.fieldWidth.set(this.overlayAnchor().nativeElement.offsetWidth);
         this.openState.set(true);
     }

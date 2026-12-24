@@ -21,10 +21,6 @@ Known deviations from the standard (`standard/`), grouped by rule. Remove an ite
 
 - [ ] Consider a keyboard support table per control (key → behavior), e.g. in the class JSDoc or docs page, so it can be checked against the spec and in Storybook
 
-## Open: Controls
-
-- [ ] Add a read-only state to the controls, next to disabled
-
 ## Design decisions to make (UX sessions)
 
 - [ ] Spacing language: one step of the spacing scale per relation (inside a control, between controls, between groups and sections)
