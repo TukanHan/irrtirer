@@ -12,6 +12,10 @@
     }
 }
 
+@utility brand {
+    @apply text-xl font-medium tracking-wide text-fg-strong;
+}
+
 @utility panel-title {
     @apply text-lg font-medium;
 

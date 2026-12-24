@@ -16,6 +16,13 @@ export const HeadingHero: StoryObj = {
     parameters: { controls: { disable: true } },
 };
 
+export const Brand: StoryObj = {
+    render: () => ({
+        template: `<span class="brand">Lorem ipsum</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
 export const PanelTitle: StoryObj = {
     render: () => ({
         template: `<span class="panel-title">Lorem ipsum</span>`,

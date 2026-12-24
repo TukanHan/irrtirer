@@ -37,7 +37,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
         IdsTooltip,
     ],
     template: `
-        <span class="mr-8 text-xl font-medium tracking-wide text-fg-strong">{{ 'title' | translate }}</span>
+        <span class="brand mr-8">{{ 'title' | translate }}</span>
 
         <ids-top-nav [ariaLabel]="'toolbar.navigation' | translate">
             <ids-flat-link link="/tool"> {{ 'toolbar.editor' | translate }} </ids-flat-link>
@@ -84,7 +84,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
             >
                 @for (language of languages; track language.code) {
                     <ids-menu-radio-item [value]="language.code">
-                        <span class="w-6 text-xs font-medium text-fg-secondary uppercase" aria-hidden="true">{{ language.code }}</span>
+                        <span class="caption w-6" aria-hidden="true">{{ language.code | uppercase }}</span>
                         <span [lang]="language.code">{{ language.name }}</span>
                     </ids-menu-radio-item>
                 }
