@@ -65,6 +65,24 @@ describe('IdsSlider', () => {
         expect(screen.getByRole<HTMLInputElement>('slider', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
+    it('keeps a read-only slider focusable but not changeable', async () => {
+        const user = userEvent.setup();
+        const value = signal(10);
+        await render('<ids-slider label="Lorem" readonly [(value)]="value" />', {
+            imports: [IdsSlider],
+            componentProperties: { value },
+        });
+        const slider = screen.getByRole<HTMLInputElement>('slider', { name: 'Lorem' });
+
+        await user.tab();
+        fireEvent.input(slider, { target: { value: '15' } });
+
+        expect(document.activeElement).toBe(slider);
+        expect(slider.getAttribute('aria-readonly')).toBe('true');
+        expect(slider.value).toBe('10');
+        expect(value()).toBe(10);
+    });
+
     it.each([{ showValue: true }, { showValue: false }])('shows the value next to the label: $showValue', async ({ showValue }) => {
         await render('<ids-slider label="Lorem" [value]="42" [showValue]="showValue" />', {
             imports: [IdsSlider],

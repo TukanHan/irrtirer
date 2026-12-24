@@ -1,5 +1,5 @@
 import { type Injector, signal } from '@angular/core';
-import { disabled, form, FormField, max, min } from '@angular/forms/signals';
+import { disabled, form, FormField, max, min, readonly } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { cssPropertyArgTypes } from 'storybook-doc/css-properties';
@@ -80,6 +80,7 @@ export const Default: Story = {
         max: 100,
         step: undefined,
         disabled: false,
+        readonly: false,
         '--ids-slider-track-background': '',
         '--ids-slider-fill-color': '',
         '--ids-slider-thumb-color': '',
@@ -99,6 +100,7 @@ export const Default: Story = {
                     max(path.density, args.max);
                 }
                 disabled(path.density, { when: () => !!args.disabled });
+                readonly(path.density, { when: () => !!args.readonly });
             },
             { injector: loaded['injector'] as Injector },
         );
@@ -134,12 +136,12 @@ export const States: Story = {
     render: () => ({
         props: {
             sections: [{ name: 'default' }],
-            states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
+            states: ['rest', 'hover', 'focus-visible', 'active', 'read-only', 'disabled'],
         },
         template: `
             <sb-state-matrix [sections]="sections" [states]="states">
                 <ng-template let-state="state">
-                    <ids-slider [label]="state" [value]="60" showValue [disabled]="state === 'disabled'" />
+                    <ids-slider [label]="state" [value]="60" showValue [readonly]="state === 'read-only'" [disabled]="state === 'disabled'" />
                 </ng-template>
             </sb-state-matrix>
         `,

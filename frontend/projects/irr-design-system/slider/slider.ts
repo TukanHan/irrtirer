@@ -31,6 +31,7 @@ const NATIVE_MAX = 100;
                 [step]="step() ?? 'any'"
                 [value]="value()"
                 [disabled]="disabled()"
+                [attr.aria-readonly]="readonly() ? 'true' : null"
                 (input)="onInput($event)"
                 (blur)="touch.emit()"
             />
@@ -72,6 +73,9 @@ export class IdsSlider implements FormValueControl<number> {
     /** Blocks interaction and dims the slider. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
 
+    /** Blocks changing the value but keeps it readable and focusable. Set by the form when bound with `[formField]`. */
+    public readonly readonly = input<boolean>(false, { transform: booleanAttribute });
+
     /** Value at the start of the track; `0` when not set. Set by the form when bound with `[formField]`. */
     public readonly min = input<number | undefined>();
 
@@ -107,6 +111,12 @@ export class IdsSlider implements FormValueControl<number> {
     protected readonly currentTick = computed(() => Math.round((this.value() - this.range().min) / (this.step() ?? 0)));
 
     protected onInput(event: Event): void {
-        this.value.set((event.target as HTMLInputElement).valueAsNumber);
+        const slider = event.target as HTMLInputElement;
+        if (this.readonly()) {
+            slider.valueAsNumber = this.value();
+            return;
+        }
+
+        this.value.set(slider.valueAsNumber);
     }
 }
