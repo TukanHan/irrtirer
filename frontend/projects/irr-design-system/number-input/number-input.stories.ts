@@ -1,5 +1,5 @@
 import { type Injector, signal } from '@angular/core';
-import { disabled, form, FormField, max, min, required } from '@angular/forms/signals';
+import { disabled, form, FormField, max, min, readonly, required } from '@angular/forms/signals';
 import { createApplication } from '@angular/platform-browser';
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
 import { IdsError, IdsPrefix, IdsSuffix } from 'irr-design-system/form';
@@ -53,6 +53,7 @@ export const Default: Story = {
         min: 0,
         max: 30,
         disabled: false,
+        readonly: false,
         required: false,
     },
     render: (args, { loaded }) => {
@@ -68,13 +69,14 @@ export const Default: Story = {
                     max(path.temperature, args.max, { message: `Value must be at most ${args.max}` });
                 }
                 disabled(path.temperature, { when: () => !!args.disabled });
+                readonly(path.temperature, { when: () => !!args.readonly });
             },
             { injector: loaded['injector'] as Injector },
         );
 
         return {
             props: { ...args, temperatureForm },
-            // `disabled` and `required` come from the form, so they are not bound on the element.
+            // `disabled`, `readonly` and `required` come from the form, so they are not bound on the element.
             template: elem('ids-number-input')
                 .withBinding('formField', 'temperatureForm.temperature')
                 .withOutput('valueChange')
@@ -107,6 +109,7 @@ export const States: Story = {
                 { name: 'valid', invalid: false, disabled: false },
                 { name: 'empty', invalid: false, disabled: false, empty: true },
                 { name: 'invalid', invalid: true, disabled: false },
+                { name: 'read-only', invalid: false, disabled: false, readonly: true },
                 { name: 'disabled', invalid: false, disabled: true },
             ],
             states: ['rest', 'hover', 'focus'],
@@ -121,6 +124,7 @@ export const States: Story = {
                         [invalid]="section.invalid"
                         [touched]="section.invalid"
                         [disabled]="section.disabled"
+                        [readonly]="section.readonly"
                     >
                         <ids-error>Lorem ipsum dolor sit amet</ids-error>
                     </ids-number-input>

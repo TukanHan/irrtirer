@@ -25,6 +25,8 @@ type StepDirection = 1 | -1;
             (input)="onInput($event)"
             (blur)="touch.emit()"
             [disabled]="disabled()"
+            [readonly]="readonly()"
+            [attr.aria-readonly]="readonly() ? 'true' : null"
             [required]="required()"
             [placeholder]="placeholder()"
             [attr.min]="min()"
@@ -38,30 +40,32 @@ type StepDirection = 1 | -1;
             [id]="identifier()"
         />
         <ng-content select="[idsSuffix]" ngProjectAs="[idsSuffix]" />
-        <span idsSuffix class="ids-number-input-stepper">
-            <button
-                type="button"
-                class="ids-number-input-step"
-                tabindex="-1"
-                aria-hidden="true"
-                [disabled]="disabled() || atMax()"
-                (mousedown)="$event.preventDefault()"
-                (click)="stepBy(1)"
-            >
-                <ids-icon name="keyboard_arrow_up" />
-            </button>
-            <button
-                type="button"
-                class="ids-number-input-step"
-                tabindex="-1"
-                aria-hidden="true"
-                [disabled]="disabled() || atMin()"
-                (mousedown)="$event.preventDefault()"
-                (click)="stepBy(-1)"
-            >
-                <ids-icon name="keyboard_arrow_down" />
-            </button>
-        </span>
+        @if (!readonly()) {
+            <span idsSuffix class="ids-number-input-stepper">
+                <button
+                    type="button"
+                    class="ids-number-input-step"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    [disabled]="disabled() || atMax()"
+                    (mousedown)="$event.preventDefault()"
+                    (click)="stepBy(1)"
+                >
+                    <ids-icon name="keyboard_arrow_up" />
+                </button>
+                <button
+                    type="button"
+                    class="ids-number-input-step"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    [disabled]="disabled() || atMin()"
+                    (mousedown)="$event.preventDefault()"
+                    (click)="stepBy(-1)"
+                >
+                    <ids-icon name="keyboard_arrow_down" />
+                </button>
+            </span>
+        }
         <ng-content select="ids-error" ngProjectAs="ids-error" />
     </ids-form-field>`,
     styleUrls: ['../styles/shared/ids-field-control.css', '../styles/shared/typography/ids-type-value.css', './number-input.css'],
@@ -81,6 +85,9 @@ export class IdsNumberInput implements FormValueControl<number | null>, OverlayA
 
     /** Blocks editing and dims the field. Set by the form when bound with `[formField]`. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
+
+    /** Blocks editing but keeps the value readable, focusable and copyable. Set by the form when bound with `[formField]`. */
+    public readonly readonly = input<boolean>(false, { transform: booleanAttribute });
 
     /** Marks the label with an asterisk. Set by the form when bound with `[formField]`. */
     public readonly required = input<boolean>(false, { transform: booleanAttribute });
@@ -103,7 +110,7 @@ export class IdsNumberInput implements FormValueControl<number | null>, OverlayA
     /** Amount one arrow or arrow key press changes the value by. */
     public readonly step = input<number, unknown>(1, { transform: numberAttribute });
 
-    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled());
+    protected readonly showError = computed(() => this.invalid() && this.touched() && !this.disabled() && !this.readonly());
 
     protected readonly identifier = injectControlId((id) => `ids-number-input-${id}`);
 

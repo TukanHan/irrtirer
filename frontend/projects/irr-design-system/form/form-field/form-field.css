@@ -84,7 +84,12 @@
             transition-property: opacity, filter;
         }
 
-        &:has(:is(input, textarea, select):hover:not(:disabled)) {
+        &:has([aria-readonly='true']) {
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        &:has(:is(input, textarea, select):hover:not(:disabled, [aria-readonly='true'])) {
             border-color: oklch(from var(--ids-color-surface-field) calc(l + var(--ids-theme-sign) * var(--ids-shift-border-hover)) c h);
         }
 

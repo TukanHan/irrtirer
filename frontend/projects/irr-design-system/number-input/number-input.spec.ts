@@ -106,6 +106,35 @@ describe('IdsNumberInput', () => {
         expect(screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Lorem' }).disabled).toBe(disabled);
     });
 
+    it('keeps a read-only field focusable but not editable', async () => {
+        const user = userEvent.setup();
+        const value = signal<number | null>(7);
+        await render('<ids-number-input label="Lorem" readonly [(value)]="value" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { value },
+        });
+        const input = screen.getByRole('spinbutton', { name: 'Lorem' });
+
+        await user.tab();
+        await user.keyboard('5');
+
+        expect(document.activeElement).toBe(input);
+        expect(input.getAttribute('aria-readonly')).toBe('true');
+        expect(value()).toBe(7);
+    });
+
+    it.each([
+        { readonly: true, arrows: 0 },
+        { readonly: false, arrows: 2 },
+    ])('shows $arrows arrows (readonly: $readonly)', async ({ readonly, arrows }) => {
+        await render('<ids-number-input label="Lorem" [readonly]="readonly" />', {
+            imports: [IdsNumberInput],
+            componentProperties: { readonly },
+        });
+
+        expect(screen.queryAllByRole('button', { hidden: true })).toHaveLength(arrows);
+    });
+
     it.each([{ required: true }, { required: false }])('marks the field as required: $required', async ({ required }) => {
         await render('<ids-number-input label="Lorem" [required]="required" />', {
             imports: [IdsNumberInput],
@@ -133,18 +162,19 @@ describe('IdsNumberInput', () => {
     });
 
     it.each([
-        { invalid: false, touched: true, disabled: false, showsError: false },
-        { invalid: true, touched: false, disabled: false, showsError: false },
-        { invalid: true, touched: true, disabled: false, showsError: true },
-        { invalid: true, touched: true, disabled: true, showsError: false },
+        { invalid: false, touched: true, disabled: false, readonly: false, showsError: false },
+        { invalid: true, touched: false, disabled: false, readonly: false, showsError: false },
+        { invalid: true, touched: true, disabled: false, readonly: false, showsError: true },
+        { invalid: true, touched: true, disabled: true, readonly: false, showsError: false },
+        { invalid: true, touched: true, disabled: false, readonly: true, showsError: false },
     ])(
-        'shows the error: $showsError (invalid: $invalid, touched: $touched, disabled: $disabled)',
-        async ({ invalid, touched, disabled, showsError }) => {
+        'shows the error: $showsError (invalid: $invalid, touched: $touched, disabled: $disabled, readonly: $readonly)',
+        async ({ invalid, touched, disabled, readonly, showsError }) => {
             await render(
-                `<ids-number-input label="Lorem" [invalid]="invalid" [touched]="touched" [disabled]="disabled">
+                `<ids-number-input label="Lorem" [invalid]="invalid" [touched]="touched" [disabled]="disabled" [readonly]="readonly">
                     <ids-error>Dolor sit</ids-error>
                 </ids-number-input>`,
-                { imports: [IdsNumberInput, IdsError], componentProperties: { invalid, touched, disabled } },
+                { imports: [IdsNumberInput, IdsError], componentProperties: { invalid, touched, disabled, readonly } },
             );
 
             const input = screen.getByRole('spinbutton', { name: 'Lorem' });
