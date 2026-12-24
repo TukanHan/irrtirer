@@ -9,24 +9,12 @@
         background-clip: text;
         color: transparent;
         text-shadow: none;
-        mask: linear-gradient(115deg, black 42%, rgb(0 0 0 / 85%) 50%, black 58%) 100% 0 / 300% 100%;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        [data-theme='light'] & {
-            animation: hero-sheen 5s ease-in-out infinite;
-        }
     }
 }
 
-@keyframes hero-sheen {
-    60%,
-    to {
-        mask-position: 0 0;
-    }
-}
+@utility panel-title {
+    @apply text-lg font-medium;
 
-@utility text-heading {
     [data-theme='dark'] & {
         color: var(--color-fg-strong);
         text-shadow: var(--text-shadow-heading);
@@ -38,6 +26,10 @@
         background-clip: text;
         color: transparent;
     }
+}
+
+@utility group-title {
+    @apply text-base font-medium text-fg;
 }
 
 @utility block-label {
@@ -58,6 +50,10 @@
 
 @utility caption-strong {
     @apply text-xs font-medium text-fg-strong;
+}
+
+@utility readout {
+    @apply text-sm text-fg-muted;
 }
 
 @utility empty-state {

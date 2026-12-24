@@ -8,7 +8,7 @@ import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-
     imports: [IdsIcon, IdsFlatButton, ExpandablePanel],
     template: `
         <div class="label">
-            <span class="label-content">{{ label() }}</span>
+            <h3 class="group-title">{{ label() }}</h3>
             <ids-flat-button class="toggle-button button-size-8" [ariaLabel]="label()" [expanded]="isOpen()" (clicked)="toggle()">
                 <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
             </ids-flat-button>

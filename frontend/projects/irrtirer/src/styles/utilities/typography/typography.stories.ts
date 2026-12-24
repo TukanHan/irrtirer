@@ -16,6 +16,20 @@ export const HeadingHero: StoryObj = {
     parameters: { controls: { disable: true } },
 };
 
+export const PanelTitle: StoryObj = {
+    render: () => ({
+        template: `<span class="panel-title">Lorem ipsum</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
+export const GroupTitle: StoryObj = {
+    render: () => ({
+        template: `<span class="group-title">Lorem ipsum</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
 export const BlockLabel: StoryObj = {
     render: () => ({
         template: `<span class="block-label">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
@@ -47,6 +61,13 @@ export const Caption: StoryObj = {
 export const CaptionStrong: StoryObj = {
     render: () => ({
         template: `<span class="caption-strong">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span>`,
+    }),
+    parameters: { controls: { disable: true } },
+};
+
+export const Readout: StoryObj = {
+    render: () => ({
+        template: `<span class="readout">1.23 x 4.56</span>`,
     }),
     parameters: { controls: { disable: true } },
 };
