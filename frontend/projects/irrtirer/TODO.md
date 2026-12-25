@@ -13,10 +13,7 @@ Remove an item once done.
 
 ## Open: Mosaic generation
 
-- [ ] Do not discard the result after the generation; remember the arrangement it produced
-- [ ] Decide what happens when the user switches tabs during the generation:
-    - a dialog to choose between stopping with the sectors left to accept and running to the end with everything, or
-    - generation in the background with the result kept in a store: the user can move around the app, but the parameters are locked until it ends, because changing them would break the arrangement
+- [ ] Show a notice when the project parameters changed since the last generation
 
 ## Open: Onboarding
 

@@ -1,12 +1,15 @@
 import { Service } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { InitMosaicGenerationRequestModel, SectorTriangulationMeshPartsModel } from '../../core/models/api/api.models';
-import { Size } from '../../core/models/math/size.interface';
-import { SectorSchema } from '../../core/models/mosaic-project.model';
+import { MosaicConfig, SectorSchema } from '../../core/models/mosaic-project.model';
+import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-object';
+import { TriangulatedContourObject } from '../../shared/canvas-objects/triangulated-contour-object';
 import { GeneratedSectorModel, GeneratedTileModel } from './mosaic-generation.interface';
 import { GenerationProgress, GenerationSummary } from './progress-info/progress-info.interface';
 
-@Service({ autoProvided: false })
+const SECTORS_BASE_ORDER: number = 10;
+
+@Service()
 export class MosaicGenerationState {
     private readonly sectorsInfo = new Map<string, GeneratedSectorModel>();
 
@@ -14,10 +17,10 @@ export class MosaicGenerationState {
 
     public readonly sectors$: Observable<GeneratedSectorModel[]> = this.sectorsSub.asObservable();
 
-    public buildInitMosaicRequest(base64Image: string, mosaicSize: Size, sectorsSchemas: SectorSchema[]): InitMosaicGenerationRequestModel {
+    public buildInitMosaicRequest(config: MosaicConfig, sectorsSchemas: SectorSchema[]): InitMosaicGenerationRequestModel {
         return {
-            base64Image: base64Image,
-            mosaicWidth: mosaicSize.width,
+            base64Image: config.base64Image,
+            mosaicWidth: config.mosaicWidth,
             sectorsGenerationParams: sectorsSchemas.map((sector) => ({
                 id: sector.id,
                 tileMargin: sector.properties.tilesMargin,
@@ -35,20 +38,26 @@ export class MosaicGenerationState {
     }
 
     public initGeneratedSectorsData(sectorsSchemas: SectorSchema[]): void {
-        for (const sectorSchema of sectorsSchemas) {
-            this.sectorsInfo.set(sectorSchema.id, new GeneratedSectorModel(sectorSchema));
-        }
+        this.sectorsInfo.clear();
 
-        this.sectorsSub.next(Array.from(this.sectorsInfo.values()));
+        sectorsSchemas.forEach((schema, index) => {
+            const contour = new ClosedContourObject([...schema.vertices], schema.color, SECTORS_BASE_ORDER + index);
+            this.sectorsInfo.set(schema.id, new GeneratedSectorModel(schema, [contour]));
+        });
+
+        this.sectorsSub.next(this.getSectors());
     }
 
-    public fillSectorsGenerationInfo(sectorsTriangulations: SectorTriangulationMeshPartsModel[]): void {
-        for (const sectorTriangulation of sectorsTriangulations) {
-            const generatedSector = this.sectorsInfo.get(sectorTriangulation.sectorId)!;
-            generatedSector.countOfSections = sectorTriangulation.parts.flatMap((x) => x.triangles).length;
-        }
+    public setSectorsMeshes(sectorsMeshes: SectorTriangulationMeshPartsModel[]): void {
+        sectorsMeshes.forEach(({ sectorId, parts }, index) => {
+            const sector = this.getSectorById(sectorId);
+            sector.countOfSections = parts.flatMap((part) => part.triangles).length;
+            sector.visualObjects = parts.map(
+                (part) => new TriangulatedContourObject(part.triangles, part.contour, sector.schema.color, SECTORS_BASE_ORDER + index),
+            );
+        });
 
-        this.sectorsSub.next(Array.from(this.sectorsInfo.values()));
+        this.sectorsSub.next(this.getSectors());
     }
 
     public addSectionTilesObjects(sectorId: string, sectionTiles: GeneratedTileModel[]): void {
@@ -56,8 +65,8 @@ export class MosaicGenerationState {
         sector.addSection({ tiles: sectionTiles });
     }
 
-    public clearGeneratedTiles(): void {
-        this.getSectors().forEach((sector) => sector.clearSections());
+    public hasTiles(): boolean {
+        return this.getGenerationSummary().tileCount > 0;
     }
 
     public getGenerationProgress(currentSectorId: string): GenerationProgress {

@@ -61,7 +61,7 @@ export class SectorListElem {
 
     protected readonly items$ = computed<Observable<GeneratedTileModel[]>>(() => this.sector().tiles$);
 
-    protected readonly areTilesVisible = signal<boolean>(true);
+    protected readonly areTilesVisible = computed(() => this.sector().areTilesVisible());
 
     protected readonly translate = inject(TranslateService);
 
@@ -70,7 +70,6 @@ export class SectorListElem {
     }
 
     protected toggleTilesVisibility(): void {
-        this.areTilesVisible.update((value) => !value);
-        this.sector().setTilesVisibility(this.areTilesVisible());
+        this.sector().setTilesVisibility(!this.areTilesVisible());
     }
 }

@@ -1,17 +1,21 @@
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { provideMockStore } from '@ngrx/store/testing';
+import { provideStore } from '@ngrx/store';
 import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
-import { of, Subject } from 'rxjs';
+import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
+import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hub.stub';
 import { faceSector } from '../../../test-data/sector.data';
 import { tileMock, tilesSetMock } from '../../../test-data/tiles-set.data';
-import { SectionGenerationResult, SectorTriangulationMeshPartsModel } from '../../core/models/api/api.models';
+import { SectionGenerationResult } from '../../core/models/api/api.models';
 import { Vector } from '../../core/models/math/vector.model';
+import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
+import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
 import { MosaicGeneration } from './mosaic-generation';
@@ -21,7 +25,7 @@ const initialState = {
     mosaicProject: {
         sectors: [faceSector],
         tilesSets: [{ ...tilesSetMock, tiles: [tileMock] }],
-        config: {},
+        config: { base64Image: '', mosaicWidth: 100 },
     },
 };
 
@@ -30,21 +34,14 @@ const generatedSection: SectionGenerationResult = {
     tilesTransforms: [{ tileId: tileMock.id, position: Vector.zero, angle: 0 }],
 };
 
-class HubStub {
-    public readonly sectionsMeshReceived$ = new Subject<SectorTriangulationMeshPartsModel[]>();
-    public readonly sectionGenerated$ = new Subject<SectionGenerationResult>();
-    public readonly generationFinished$ = new Subject<void>();
-    public readonly generationAbortedWithError$ = new Subject<void>();
-    public readonly restartConnection = vi.fn(() => Promise.resolve());
-    public readonly stopConnection = vi.fn(() => Promise.resolve());
-    public readonly initMosaicTriangulation = vi.fn(() => Promise.resolve());
-    public readonly startLongRunningTask = vi.fn(() => Promise.resolve());
-}
+@Component({ template: '' })
+class OtherView {}
 
 describe('MosaicGeneration', () => {
     const user = userEvent.setup();
-    let hub: HubStub;
+    let hub: MosaicGenerationHubStub;
     let isConfirmed: boolean;
+    let navigate: (path: string) => Promise<boolean>;
 
     const findButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', { name });
 
@@ -54,22 +51,26 @@ describe('MosaicGeneration', () => {
     };
 
     beforeEach(async () => {
-        hub = new HubStub();
+        vi.mocked(activeCanvas.addCanvasObject).mockClear();
+        hub = new MosaicGenerationHubStub();
         isConfirmed = true;
         vi.spyOn(CanvasToolkit, 'createImageObject').mockResolvedValue(imageObjectMock);
 
-        await render('<router-outlet (activate)="onActivate($event)" />', {
+        ({ navigate } = await render('<router-outlet (activate)="onActivate($event)" />', {
             imports: [RouterOutlet],
-            routes: [{ path: '', component: MosaicGeneration }],
-            componentProperties: { onActivate: (view: ToolView) => view.sectionEntered(activeCanvas, true) },
+            routes: [
+                { path: '', component: MosaicGeneration },
+                { path: 'other', component: OtherView },
+            ],
+            componentProperties: { onActivate: (view: ToolView | OtherView) => 'sectionEntered' in view && view.sectionEntered(activeCanvas, true) },
             providers: [
-                provideMockStore({ initialState }),
+                provideStore({ mosaicProject: mosaicProjectReducer }, { initialState }),
                 provideTranslateService({}),
                 { provide: CanvasToolkit, useValue: {} },
                 { provide: MosaicGenerationHub, useValue: hub },
                 { provide: IdsDialog, useValue: { open: () => ({ closed: of(isConfirmed) }) } },
             ],
-        });
+        }));
     });
 
     it('does not start the generation on its own', async () => {
@@ -116,6 +117,20 @@ describe('MosaicGeneration', () => {
         await user.click(await findButton('tool.generation.generateAgain'));
 
         expect(hub.restartConnection).toHaveBeenCalledTimes(starts);
+    });
+
+    it('goes on in the background and shows the result after coming back', async () => {
+        await startGeneration();
+
+        await navigate('other');
+        hub.sectionGenerated$.next(generatedSection);
+        hub.generationFinished$.next();
+        await navigate('');
+
+        expect(hub.stopConnection).not.toHaveBeenCalled();
+        expect(await screen.findByText('tool.generation.progress.done')).toBeTruthy();
+        expect(await findButton('tool.generation.generateAgain')).toBeTruthy();
+        await vi.waitFor(() => expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(TileObject)));
     });
 
     it('reports a server error and ends the generation', async () => {

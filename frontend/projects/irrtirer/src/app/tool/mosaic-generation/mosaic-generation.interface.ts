@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { CanvasObject } from 'active-canvas';
 import { SectorSchema, TileModel } from '../../core/models/mosaic-project.model';
@@ -5,29 +6,25 @@ import { TileObject } from '../../shared/canvas-objects/tile-object';
 
 export class GeneratedSectorModel {
     public schema: SectorSchema;
-    public visualObjects: CanvasObject[] = [];
+    public visualObjects: CanvasObject[];
     public countOfSections!: number;
     public sections: GeneratedSectionModel[] = [];
 
     private readonly tilesSub = new BehaviorSubject<GeneratedTileModel[]>([]);
     public readonly tiles$: Observable<GeneratedTileModel[]> = this.tilesSub.asObservable();
 
-    private areTilesVisible: boolean = true;
+    private readonly tilesVisibility = signal<boolean>(true);
+    public readonly areTilesVisible = this.tilesVisibility.asReadonly();
 
-    constructor(schema: SectorSchema) {
+    constructor(schema: SectorSchema, visualObjects: CanvasObject[] = []) {
         this.schema = schema;
+        this.visualObjects = visualObjects;
     }
 
     public addSection(generatedSection: GeneratedSectionModel): void {
         this.sections.push(generatedSection);
-        generatedSection.tiles.forEach((tile) => tile.tileObject.setVisibility(this.areTilesVisible));
+        generatedSection.tiles.forEach((tile) => tile.tileObject.setVisibility(this.areTilesVisible()));
         this.tilesSub.next(this.sections.flatMap((section) => section.tiles));
-    }
-
-    public clearSections(): void {
-        this.tilesSub.value.forEach((tile) => tile.tileObject.removeObject());
-        this.sections = [];
-        this.tilesSub.next([]);
     }
 
     public setSectorMeshVisibility(isVisible: boolean): void {
@@ -36,16 +33,11 @@ export class GeneratedSectorModel {
         }
     }
 
-    public setSectorVisualObjects(visualObjects: CanvasObject[]): void {
-        this.visualObjects.forEach((visualObject) => visualObject.removeObject());
-        this.visualObjects = visualObjects;
-    }
-
     public setTilesVisibility(areTilesVisible: boolean): void {
-        this.areTilesVisible = areTilesVisible;
+        this.tilesVisibility.set(areTilesVisible);
         const tiles: GeneratedTileModel[] = this.tilesSub.value;
         if (tiles.length) {
-            tiles.forEach((tile) => tile.tileObject.setVisibility(this.areTilesVisible));
+            tiles.forEach((tile) => tile.tileObject.setVisibility(areTilesVisible));
             tiles[0].tileObject.parentCanvas?.redraw();
         }
     }

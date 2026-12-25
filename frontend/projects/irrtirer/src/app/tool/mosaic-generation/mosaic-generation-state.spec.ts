@@ -9,9 +9,6 @@ describe('MosaicGenerationState', () => {
     let service: MosaicGenerationState;
 
     beforeEach(() => {
-        TestBed.configureTestingModule({
-            providers: [MosaicGenerationState],
-        });
         service = TestBed.inject(MosaicGenerationState);
     });
 
