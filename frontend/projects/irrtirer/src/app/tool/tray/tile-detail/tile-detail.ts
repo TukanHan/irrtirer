@@ -1,29 +1,31 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsColorInput } from 'irr-design-system/color-input';
 import { IdsTextInput } from 'irr-design-system/text-input';
+import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
+import { SizeDisplayPipe } from '../../../core/pipes/size-display.pipe';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
 
 @Component({
     selector: 'app-tile-detail',
-    imports: [TranslatePipe, IdsFramedButton, IdsColorInput, IdsTextInput, PanelHeader],
+    imports: [TranslatePipe, IdsFramedButton, IdsColorInput, IdsTextInput, PanelHeader, SizeDisplayPipe],
     template: `
         <app-panel-header [title]="'tool.tiles.details.title' | translate" [description]="'tool.tiles.details.description' | translate" />
 
         <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
-            <ids-framed-button class="flex-1" variant="accent" disabled> {{ 'common.edit' | translate }} </ids-framed-button>
         </div>
 
         <div class="flex flex-1 flex-col gap-4">
             @if (tile(); as tile) {
                 <ids-text-input readonly [value]="tile.id" [label]="'tool.tiles.details.tileId' | translate" />
                 <ids-color-input readonly [value]="tile.color" [label]="translate.instant('tool.tiles.details.tileColor')" />
+                <ids-text-input readonly [value]="size() | sizeDisplay" [label]="'tool.tiles.details.tileSize' | translate" />
             } @else {
                 <div class="m-auto empty-state">{{ 'tool.tiles.details.tileNoExist' | translate }}</div>
             }
@@ -33,6 +35,11 @@ import { PanelHeader } from '../../../shared/panel-header/panel-header';
 })
 export class TileDetail implements OnInit {
     protected readonly tile = signal<TileModel | null>(null);
+
+    protected readonly size = computed(() => {
+        const tile = this.tile();
+        return tile && PolygonHelper.calculateBounds(tile.vertices);
+    });
 
     private readonly route = inject(ActivatedRoute);
 

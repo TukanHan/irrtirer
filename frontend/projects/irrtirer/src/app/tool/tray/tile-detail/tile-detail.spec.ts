@@ -1,26 +1,40 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import { describe, expect, it } from 'vitest';
+import { Vector } from '../../../core/models/math/vector.model';
+import { TilesSet } from '../../../core/models/mosaic-project.model';
+import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileDetail } from './tile-detail';
 
+const tilesSet: TilesSet = {
+    id: 'set-1',
+    name: 'Lorem',
+    source: 'generated',
+    tiles: [{ id: 'tile-1', color: '#336699', vertices: [new Vector(-1, -0.5), new Vector(2.25, -0.5), new Vector(0, 1)] }],
+};
+
+async function renderTileDetail(tileId: string): Promise<void> {
+    await render('<router-outlet />', {
+        imports: [RouterOutlet],
+        routes: [{ path: ':id', component: TileDetail }],
+        initialRoute: tileId,
+        providers: [provideMockStore({ selectors: [{ selector: selectTilesSets, value: [tilesSet] }] }), provideTranslateService({})],
+    });
+}
+
 describe('TileDetail', () => {
-    let component: TileDetail;
-    let fixture: ComponentFixture<TileDetail>;
+    it('shows the width and height of the tile', async () => {
+        await renderTileDetail('tile-1');
 
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [TileDetail],
-            providers: [provideRouter([]), provideMockStore(), provideTranslateService({})],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(TileDetail);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
+        const size = await screen.findByLabelText<HTMLInputElement>('tool.tiles.details.tileSize');
+        expect(size.value).toBe('3.25 x 1.50 cm');
     });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+    it('shows a message when the tile does not exist', async () => {
+        await renderTileDetail('unknown');
+
+        expect(await screen.findByText('tool.tiles.details.tileNoExist')).toBeTruthy();
     });
 });

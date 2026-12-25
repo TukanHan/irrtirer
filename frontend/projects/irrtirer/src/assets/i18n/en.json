@@ -5,7 +5,6 @@
         "save": "Save",
         "confirm": "Confirm",
         "return": "Return",
-        "edit": "Edit",
         "details": "Details",
         "no": "No",
         "yes": "Yes",
@@ -112,6 +111,7 @@
                 "description": "Preview of the selected tile's properties.",
                 "tileId": "Tile Id",
                 "tileColor": "Tile color",
+                "tileSize": "Dimensions",
                 "tileNoExist": "Tile does not exist"
             }
         },

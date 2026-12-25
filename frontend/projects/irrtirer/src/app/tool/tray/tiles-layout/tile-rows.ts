@@ -1,3 +1,4 @@
+import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
 import { Rect } from '../../../core/models/math/rect.interface';
 import { Vector } from '../../../core/models/math/vector.model';
 import { TileModel } from '../../../core/models/mosaic-project.model';
@@ -31,7 +32,7 @@ export interface PlacedTile {
 }
 
 export function measureTiles(tiles: TileModel[]): MeasuredTile[] {
-    return tiles.map((tile) => ({ tile, bounds: getBounds(tile.vertices) })).sort((a, b) => b.bounds.height - a.bounds.height);
+    return tiles.map((tile) => ({ tile, bounds: PolygonHelper.calculateBounds(tile.vertices) })).sort((a, b) => b.bounds.height - a.bounds.height);
 }
 
 /** Expects tiles sorted from the highest, as returned by `measureTiles`. */
@@ -95,13 +96,4 @@ function withGap(size: number): number {
 
 function sumHeights(rows: TileRow[]): number {
     return rows.reduce((sum, row) => sum + row.height, 0);
-}
-
-function getBounds(vertices: Vector[]): Rect {
-    const xs = vertices.map((vertex) => vertex.x);
-    const ys = vertices.map((vertex) => vertex.y);
-    const x = Math.min(...xs);
-    const y = Math.min(...ys);
-
-    return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
 }
