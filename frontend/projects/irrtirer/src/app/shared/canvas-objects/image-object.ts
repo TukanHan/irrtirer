@@ -1,31 +1,21 @@
-import { BaseCanvasObject, CanvasObject, IVector, Size, UnitConverter, Vector, Viewport } from 'active-canvas';
+import { CanvasObject, IVector, Size, TransformedObject } from 'active-canvas';
 
-export class ImageObject extends BaseCanvasObject implements CanvasObject {
+export class ImageObject extends TransformedObject implements CanvasObject {
     constructor(
         private readonly image: HTMLImageElement,
-        private readonly position: IVector,
+        position: IVector,
         public readonly size: Size,
         private readonly order: number = 0,
     ) {
-        super();
+        super(position);
     }
 
     public getOrder(): number {
         return this.order;
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
-        const viewCmWidth = UnitConverter.pxToCm(viewport.pxSize.width) * viewport.zoom;
-        const viewCmHeight = UnitConverter.pxToCm(viewport.pxSize.height) * viewport.zoom;
-
-        const imageCanvasSize: Size = {
-            width: (this.size.width / viewCmWidth) * viewport.pxSize.width,
-            height: (this.size.height / viewCmHeight) * viewport.pxSize.height,
-        };
-
-        const position = viewport.getViewportPosition(this.position);
-        const centeredPosition: IVector = new Vector(position.x - imageCanvasSize.width / 2, position.y - imageCanvasSize.height / 2);
-
-        ctx.drawImage(this.image, centeredPosition.x, centeredPosition.y, imageCanvasSize.width, imageCanvasSize.height);
+    protected drawShape(ctx: CanvasRenderingContext2D): void {
+        const { width, height } = this.size;
+        ctx.drawImage(this.image, -width / 2, -height / 2, width, height);
     }
 }

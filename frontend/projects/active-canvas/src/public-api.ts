@@ -18,3 +18,4 @@ export * from './lib/utils/unit-converter';
 //Canvas Objects
 export * from './lib/canvas-objects/canvas-object.interface';
 export * from './lib/canvas-objects/base-canvas-object.model';
+export * from './lib/canvas-objects/transformed-object.model';

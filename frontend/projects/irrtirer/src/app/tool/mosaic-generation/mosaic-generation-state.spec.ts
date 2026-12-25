@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { Vector } from 'active-canvas';
 import { faceSector } from '../../../test-data/sector.data';
 import { tileMock } from '../../../test-data/tiles-set.data';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
@@ -11,7 +12,10 @@ const skySector = { ...faceSector, id: 'sky-sector', name: 'Niebo' };
 describe('MosaicGenerationState', () => {
     let state: MosaicGenerationState;
 
-    const createTile = (): GeneratedTileModel => ({ tileObject: new TileObject(tileMock.vertices, tileMock.color), tile: tileMock });
+    const createTile = (): GeneratedTileModel => ({
+        tileObject: new TileObject(tileMock.vertices, tileMock.color, Vector.zero),
+        tile: tileMock,
+    });
 
     beforeEach(() => {
         state = TestBed.inject(MosaicGenerationState);

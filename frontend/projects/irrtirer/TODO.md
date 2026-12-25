@@ -10,6 +10,10 @@ Remove an item once done.
 
 - [ ] Clean up `src/styles/tailwind.css`
 
+## Open: Code
+
+- [ ] Use `rotatePointAroundPoint` in `TileGenerator` instead of its own rotation
+
 ## Open: Onboarding
 
 - [ ] On the first visit to the editor, show a dialog with example projects to explore

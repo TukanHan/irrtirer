@@ -3,7 +3,6 @@ import { ScannedActionsSubject, Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { filter, Observable, Subject } from 'rxjs';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
-import { transformPolygon } from '../../core/helpers/polygon/trigonometry-helper';
 import {
     InitMosaicGenerationRequestModel,
     SectionGenerationResult,
@@ -125,9 +124,9 @@ export class MosaicGenerator {
 
     private createGeneratedTile(tileTransform: TileTransformResult): GeneratedTileModel {
         const tile = this.availableTiles().find((availableTile) => availableTile.id === tileTransform.tileId)!;
-        const vertices = transformPolygon(tile.vertices, tileTransform.position, tileTransform.angle);
+        const tileObject = new TileObject(tile.vertices, tile.color, tileTransform.position, tileTransform.angle);
 
-        return { tileObject: new TileObject(vertices, tile.color), tile };
+        return { tileObject, tile };
     }
 
     private endGeneration(type: 'done' | 'stopped'): void {

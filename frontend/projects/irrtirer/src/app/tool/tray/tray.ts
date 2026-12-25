@@ -4,7 +4,6 @@ import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { IActiveCanvas } from 'active-canvas';
-import { transformPolygon } from '../../core/helpers/polygon/trigonometry-helper';
 import { TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
@@ -69,7 +68,6 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private drawTile({ tile, position }: PlacedTile): void {
-        const worldVertices = transformPolygon(tile.vertices, position);
-        this.activeCanvas.addCanvasObject(new TileObject(worldVertices, tile.color));
+        this.activeCanvas.addCanvasObject(new TileObject(tile.vertices, tile.color, position));
     }
 }

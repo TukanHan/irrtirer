@@ -1,26 +1,29 @@
-import { BaseCanvasObject, CanvasObject, IVector, Viewport } from 'active-canvas';
+import { CanvasObject, IVector, TransformedObject } from 'active-canvas';
 
-export class TileObject extends BaseCanvasObject implements CanvasObject {
+export class TileObject extends TransformedObject implements CanvasObject {
+    private readonly shape: Path2D;
+
     constructor(
-        private readonly vertices: IVector[],
+        vertices: IVector[],
         private readonly hexColor: string,
+        position: IVector,
+        rotation: number = 0,
     ) {
-        super();
+        super(position, rotation);
+        this.shape = TileObject.createShape(vertices);
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
-        ctx.beginPath();
-        let point: IVector = viewport.getViewportPosition(this.vertices[0]);
-        ctx.moveTo(point.x, point.y);
-        for (let i = 1; i < this.vertices.length; ++i) {
-            point = viewport.getViewportPosition(this.vertices[i]);
-            ctx.lineTo(point.x, point.y);
-        }
+    private static createShape(vertices: IVector[]): Path2D {
+        const shape = new Path2D();
+        vertices.forEach(({ x, y }) => shape.lineTo(x, y));
+        shape.closePath();
 
-        ctx.closePath();
+        return shape;
+    }
 
+    protected drawShape(ctx: CanvasRenderingContext2D): void {
         ctx.fillStyle = this.hexColor;
-        ctx.fill();
+        ctx.fill(this.shape);
     }
 
     public getOrder(): number {

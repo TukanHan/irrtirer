@@ -9,12 +9,3 @@ export function rotatePointAroundPoint(point: Vector, center: Vector, angle: num
 
     return new Vector(x, y);
 }
-
-export function transformPolygon(polygon: Vector[], position: Vector, angle: number = 0, scale: number = 1): Vector[] {
-    return polygon.map((vertex: Vector) => {
-        const rotated: Vector = rotatePointAroundPoint(vertex, Vector.zero, angle);
-        const scaled: Vector = Vector.multiply(rotated, scale);
-
-        return Vector.add(scaled, position);
-    });
-}

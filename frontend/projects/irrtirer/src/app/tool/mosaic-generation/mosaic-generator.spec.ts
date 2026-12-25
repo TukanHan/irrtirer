@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideStore, Store } from '@ngrx/store';
 import { provideTranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { Vector } from 'active-canvas';
 import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hub.stub';
 import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-generation.data';
 import { faceSector } from '../../../test-data/sector.data';
@@ -42,6 +43,17 @@ describe('MosaicGenerator', () => {
         hub.sectionGenerated$.next(singleTileSection);
 
         expect(state.getGenerationSummary().tileCount).toBe(1);
+    });
+
+    it('places a tile with the position and angle received from the server', () => {
+        const tileTransform = { ...singleTileSection.tilesTransforms[0], position: new Vector(3, -4), angle: 30 };
+        generator.start();
+
+        hub.sectionGenerated$.next({ ...singleTileSection, tilesTransforms: [tileTransform] });
+
+        const [{ tileObject }] = state.sectors()[0].tiles();
+        expect(tileObject.position).toEqual({ x: 3, y: -4 });
+        expect(tileObject.rotation).toBe(30);
     });
 
     it('loads the current sectors when there is no arrangement', () => {
