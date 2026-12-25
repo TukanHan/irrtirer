@@ -9,7 +9,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 ## Open: Rendering
 
-- [ ] Add many objects at once with a single sort
 - [ ] Skip objects outside the viewport
 - [ ] Sharp image on HiDPI screens
 

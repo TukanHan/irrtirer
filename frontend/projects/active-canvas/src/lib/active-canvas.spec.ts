@@ -10,8 +10,12 @@ import { Viewport } from './models/canvas/viewport.model';
 class TestObject extends CanvasObject {
     public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
 
+    constructor(private readonly order: number = 0) {
+        super();
+    }
+
     public getOrder(): number {
-        return 0;
+        return this.order;
     }
 }
 
@@ -154,6 +158,51 @@ describe('ActiveCanvas', () => {
         vi.advanceTimersToNextFrame();
 
         expect(object.drawObject).toHaveBeenCalledTimes(2);
+    });
+
+    describe('draw order', () => {
+        async function renderWithUnorderedObjects(): Promise<{ activeCanvas: ActiveCanvas; drawn: string[] }> {
+            const { fixture } = await render(ActiveCanvas);
+            const activeCanvas = fixture.componentInstance;
+            const drawn: string[] = [];
+
+            const addObject = (name: string, order: number): void => {
+                const object = new TestObject(order);
+                object.drawObject.mockImplementation(() => drawn.push(name));
+                activeCanvas.addCanvasObject(object);
+            };
+            addObject('top', 2);
+            addObject('first middle', 1);
+            addObject('bottom', 0);
+            addObject('second middle', 1);
+
+            return { activeCanvas, drawn };
+        }
+
+        const expectedOrder = ['bottom', 'first middle', 'second middle', 'top'];
+
+        it('follows the order of objects and, when equal, the order of adding', async () => {
+            const { drawn } = await renderWithUnorderedObjects();
+
+            vi.advanceTimersToNextFrame();
+
+            expect(drawn).toEqual(expectedOrder);
+        });
+
+        it('is the same in an image saved before the next frame', async () => {
+            vi.stubGlobal(
+                'OffscreenCanvas',
+                class {
+                    public readonly getContext = (): CanvasRenderingContext2D => document.createElement('canvas').getContext('2d')!;
+                    public readonly convertToBlob = async (): Promise<Blob> => new Blob();
+                },
+            );
+            const { activeCanvas, drawn } = await renderWithUnorderedObjects();
+
+            await activeCanvas.saveAsImage();
+
+            expect(drawn).toEqual(expectedOrder);
+        });
     });
 
     it('draws again when a redraw is requested after the previous frame', async () => {

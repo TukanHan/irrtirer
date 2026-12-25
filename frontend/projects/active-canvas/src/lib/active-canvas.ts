@@ -59,6 +59,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private canvasObjects: CanvasObject[] = [];
 
+    private isOrderOutdated: boolean = false;
+
     private readonly handleMouseUp: () => void = this.onMouseUp.bind(this);
 
     private readonly handleMouseMove: (event: MouseEvent) => void = this.onMouseMove.bind(this);
@@ -196,7 +198,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     public addCanvasObject(addedObject: CanvasObject): void {
         addedObject.removeObject();
         this.canvasObjects.push(addedObject);
-        this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
+        this.isOrderOutdated = true;
         addedObject.setParent(this);
         this.redraw();
     }
@@ -208,7 +210,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
         removedObject.setParent(null);
         this.canvasObjects = this.canvasObjects.filter((canvasObj) => canvasObj !== removedObject);
-        this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
         this.redraw();
     }
 
@@ -270,6 +271,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     private drawObjects(canvasContext: CanvasRenderingContext, viewport: Viewport): void {
+        this.sortObjectsWhenOutdated();
+
         if (this.gridObject) {
             this.gridObject.gridBaseColor = this.readHostColor('--ac-grid-color');
         }
@@ -278,6 +281,13 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             if (object.getVisibility()) {
                 object.drawObject(canvasContext, viewport);
             }
+        }
+    }
+
+    private sortObjectsWhenOutdated(): void {
+        if (this.isOrderOutdated) {
+            this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
+            this.isOrderOutdated = false;
         }
     }
 
