@@ -38,6 +38,7 @@
     --ids-palette-red-light-68: oklch(0.68 0.18 27);
     --ids-palette-red-light-60: oklch(0.6 0.19 27);
     --ids-palette-red-light-56: oklch(0.56 0.225 27);
+    --ids-palette-red-light-55: oklch(0.55 0.18 27);
     --ids-palette-red-dark-75: oklch(0.75 0.25 27);
     --ids-palette-red-dark-73: oklch(0.73 0.165 27);
     --ids-palette-red-dark-62: oklch(0.62 0.185 27);
@@ -78,7 +79,7 @@
     --ids-color-text-muted: light-dark(var(--ids-palette-gray-light-60), var(--ids-palette-gray-dark-60));
     --ids-color-text-accent: light-dark(var(--ids-palette-blue-light-56), var(--ids-palette-blue-dark-75));
     --ids-color-text-danger: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-75));
-    --ids-color-text-danger-floating: light-dark(var(--ids-palette-red-light-56), var(--ids-palette-red-dark-73));
+    --ids-color-text-danger-floating: light-dark(var(--ids-palette-red-light-55), var(--ids-palette-red-dark-73));
 
     /* Typeface */
     --ids-font-family: 'Geist', system-ui, sans-serif;

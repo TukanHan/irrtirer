@@ -1,6 +1,8 @@
 import { booleanAttribute, Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-design-system/internal';
 
+export type IdsFlatButtonVariant = 'neutral' | 'danger';
+
 /**
  * Borderless pill button whose surface shows only on hover. Fits icon-only actions and actions inside other controls.
  * Renders a native `<button>`.
@@ -8,6 +10,7 @@ import { Clickable, IDS_NATIVE_CONTROL_HOST, NativeControlHost } from 'irr-desig
 @Component({
     selector: 'ids-flat-button',
     providers: [{ provide: IDS_NATIVE_CONTROL_HOST, useExisting: IdsFlatButton }],
+    host: { '[attr.data-variant]': 'variant()' },
     template: `
         <button
             #control
@@ -35,6 +38,9 @@ export class IdsFlatButton implements Clickable, NativeControlHost {
 
     /** Blocks the button and dims it. */
     public readonly disabled = input<boolean>(false, { transform: booleanAttribute });
+
+    /** Tone: `danger` for a destructive action. */
+    public readonly variant = input<IdsFlatButtonVariant>('neutral');
 
     /** Native `type` of the inner button; `submit` and `reset` act on the enclosing form. */
     public readonly type = input<'button' | 'submit' | 'reset'>('button');

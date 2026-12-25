@@ -49,7 +49,7 @@ const meta: Meta<IdsFlatButtonStoryArgs> = {
         clicked: { control: false },
         ...cssPropertyArgTypes({
             '--ids-flat-button-content-color': {
-                description: 'Color of the content (text, icon) at rest.',
+                description: 'Color of the content (text, icon) at rest; the danger text color by default in the `danger` variant.',
                 syntax: '<color>',
                 defaultValue: 'var(--ids-color-text-secondary)',
             },
@@ -82,6 +82,7 @@ export const Default: Story = {
         text: 'Lorem',
         ariaLabel: 'Lorem ipsum',
         disabled: false,
+        variant: 'neutral',
         type: 'button',
         expanded: undefined,
         pressed: undefined,
@@ -98,6 +99,7 @@ export const Default: Story = {
             .withStyle('--ids-flat-button-radius', args['--ids-flat-button-radius'])
             .withStyle('--ids-flat-button-size', args['--ids-flat-button-size'])
             .withInput('ariaLabel', args.ariaLabel, '')
+            .withInput('variant', args.variant, 'neutral')
             .withInput('type', args.type, 'button')
             .withInput('disabled', args.disabled)
             .when(args.expanded !== undefined, (builder) => builder.withBinding('expanded', String(args.expanded)))
@@ -116,13 +118,17 @@ export const States: Story = {
     },
     render: () => ({
         props: {
-            sections: [{ name: 'icon' }, { name: 'text' }, { name: 'icon & text' }],
+            sections: [{ name: 'icon' }, { name: 'text' }, { name: 'icon & text' }, { name: 'danger' }],
             states: ['rest', 'hover', 'focus-visible', 'active', 'disabled'],
         },
         template: `
             <sb-state-matrix [sections]="sections" [states]="states" layout="flow">
                 <ng-template let-section let-state="state">
-                    <ids-flat-button [ariaLabel]="section.name === 'icon' ? state : ''" [disabled]="state === 'disabled'">
+                    <ids-flat-button
+                        [variant]="section.name === 'danger' ? 'danger' : 'neutral'"
+                        [ariaLabel]="section.name === 'icon' ? state : ''"
+                        [disabled]="state === 'disabled'"
+                    >
                         @if (section.name !== 'text') {
                             <ids-icon name="edit" />
                         }

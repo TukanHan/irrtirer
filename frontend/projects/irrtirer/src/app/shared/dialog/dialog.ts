@@ -4,7 +4,7 @@ import { IdsFlatButton } from 'irr-design-system/action';
 import { IDS_DIALOG_DATA, IdsDialogActions, IdsDialogContent, IdsDialogRef, IdsDialogTitle } from 'irr-design-system/dialog';
 import { DialogData } from './dialog-data.interface';
 
-/** Yes/no confirmation dialog opened with `IdsDialog`; configured with `DialogData`. Closes with `true` on confirm and without a result on cancel. */
+/** Yes/no confirmation of a destructive action, opened with `IdsDialog`; configured with `DialogData`. Closes with `true` on confirm and without a result on cancel. */
 @Component({
     selector: 'app-dialog',
     imports: [IdsDialogTitle, IdsDialogContent, IdsDialogActions, IdsFlatButton],
@@ -14,7 +14,7 @@ import { DialogData } from './dialog-data.interface';
         <ids-dialog-content>{{ data.message }}</ids-dialog-content>
         <ids-dialog-actions>
             <ids-flat-button (clicked)="cancel()">{{ noLabel }}</ids-flat-button>
-            <ids-flat-button (clicked)="confirm()">{{ yesLabel }}</ids-flat-button>
+            <ids-flat-button variant="danger" (clicked)="confirm()">{{ yesLabel }}</ids-flat-button>
         </ids-dialog-actions>
     `,
 })

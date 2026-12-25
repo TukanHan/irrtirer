@@ -2,10 +2,6 @@
 
 Remove an item once done.
 
-## Open: Layout
-
-- [ ] In yes / no dialogs, show the destructive option in red
-
 ## Open: Styles
 
 - [ ] Clean up `src/styles/tailwind.css`

@@ -100,4 +100,17 @@ describe('IdsFlatButton', () => {
 
         expect(screen.getByRole('button').getAttribute('aria-pressed')).toBe(String(pressed));
     });
+
+    // Variants are purely visual - the host's data-variant attribute is the only observable effect in the DOM.
+    it('defaults to the neutral variant', async () => {
+        await render('<ids-flat-button>Lorem ipsum</ids-flat-button>', { imports: [IdsFlatButton] });
+
+        expect(screen.getByRole('button').parentElement?.dataset['variant']).toBe('neutral');
+    });
+
+    it('applies the danger variant', async () => {
+        await render('<ids-flat-button variant="danger">Lorem ipsum</ids-flat-button>', { imports: [IdsFlatButton] });
+
+        expect(screen.getByRole('button').parentElement?.dataset['variant']).toBe('danger');
+    });
 });

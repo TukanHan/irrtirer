@@ -9,3 +9,8 @@
     --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-secondary));
     --ids-icon-container-margin-inline: calc(-1 * var(--ids-space-xs));
 }
+
+:host([data-variant='danger']) {
+    --ids-action-color: var(--ids-flat-button-content-color, var(--ids-color-text-danger));
+    --ids-action-color-hover: var(--ids-color-text-danger);
+}
