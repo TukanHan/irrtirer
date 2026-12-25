@@ -6,5 +6,6 @@ export interface ToolViewInitSetting {
 }
 
 export interface ToolView {
+    /** The canvas still shows the previous view. Remove its objects once this view is ready to draw its own. */
     sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting;
 }

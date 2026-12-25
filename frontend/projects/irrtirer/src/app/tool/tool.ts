@@ -111,6 +111,5 @@ export class Tool {
 
     protected onDeactivate(): void {
         this.canvasActions.set([]);
-        this.activeCanvas().removeObjects();
     }
 }

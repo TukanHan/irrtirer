@@ -1,28 +1,69 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render } from '@testing-library/angular';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
+import { imageObjectMock } from '../../../test-data/image-object.data';
+import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { CanvasToolkit } from '../canvas-toolkit';
+import { ToolView } from '../tool-view.interface';
 import { Configuration } from './configuration';
 
+@Component({ template: '' })
+class OtherView {}
+
+const initialState = {
+    mosaicProject: { config: { base64Image: '', mosaicWidth: 100 } },
+};
+
 describe('Configuration', () => {
-    let component: Configuration;
-    let fixture: ComponentFixture<Configuration>;
+    let finishImageLoading: () => Promise<void>;
+    let navigate: (path: string) => Promise<boolean>;
 
     beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [Configuration],
-            providers: [provideMockStore(), provideTranslateService({}), { provide: CanvasToolkit, useValue: {} }],
-        }).compileComponents();
+        vi.clearAllMocks();
+        let resolveImage: (imageObject: ImageObject) => void;
+        const image = new Promise<ImageObject>((resolve) => (resolveImage = resolve));
+        vi.spyOn(CanvasToolkit, 'createImageObject').mockReturnValue(image);
 
-        fixture = TestBed.createComponent(Configuration);
-        component = fixture.componentInstance;
-        component.sectionEntered(activeCanvas, true);
-        fixture.detectChanges();
+        const view = await render('<router-outlet (activate)="onActivate($event)" />', {
+            imports: [RouterOutlet],
+            routes: [
+                { path: '', component: Configuration, children: [{ path: '', component: OtherView }] },
+                { path: 'other', component: OtherView },
+            ],
+            componentProperties: { onActivate: (view: ToolView | OtherView) => 'sectionEntered' in view && view.sectionEntered(activeCanvas, true) },
+            providers: [provideMockStore({ initialState }), provideTranslateService({}), { provide: CanvasToolkit, useValue: {} }],
+        });
+        await view.fixture.whenStable();
+
+        navigate = view.navigate;
+        finishImageLoading = async () => {
+            resolveImage(imageObjectMock);
+            await view.fixture.whenStable();
+        };
     });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+    it('leaves the previous view on the canvas until the image is loaded', () => {
+        expect(CanvasToolkit.createImageObject).toHaveBeenCalled();
+        expect(activeCanvas.removeObjects).not.toHaveBeenCalled();
+        expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
+    });
+
+    it('replaces the previous view once the image is loaded', async () => {
+        await finishImageLoading();
+
+        expect(activeCanvas.removeObjects).toHaveBeenCalledOnce();
+        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(imageObjectMock);
+    });
+
+    it('does not touch the canvas when it was left before the image loaded', async () => {
+        await navigate('other');
+        await finishImageLoading();
+
+        expect(activeCanvas.removeObjects).not.toHaveBeenCalled();
+        expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
     });
 });

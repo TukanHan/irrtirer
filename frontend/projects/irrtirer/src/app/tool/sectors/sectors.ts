@@ -43,7 +43,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
     private visualElements: CanvasObject[] = [];
 
-    private imageObject!: ImageObject;
+    private imageObject?: ImageObject;
 
     protected readonly canvasActions: CanvasAction[] = [
         {
@@ -97,6 +97,10 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     }
 
     private redrawSectors(): void {
+        if (!this.imageObject) {
+            return;
+        }
+
         this.visualElements.forEach((visualElem) => visualElem.removeObject());
         this.visualElements = this.prepareSectorsContours();
 
@@ -149,21 +153,30 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {
         this.activeCanvas = activeCanvas;
 
-        const mosaicConfig = this.store.selectSignal(selectMosaicConfig)()!;
-        queueMicrotask(async () => {
-            this.imageObject = await CanvasToolkit.createImageObject(mosaicConfig);
-            this.activeCanvas.addCanvasObject(this.imageObject);
-
-            if (shouldFocusOnObject) {
-                this.focusOnImage();
-            }
-        });
+        this.drawScene(shouldFocusOnObject);
 
         return { canvasActions: this.canvasActions };
     }
 
+    private async drawScene(shouldFocusOnObject: boolean): Promise<void> {
+        const mosaicConfig = this.store.selectSignal(selectMosaicConfig)()!;
+        const imageObject = await CanvasToolkit.createImageObject(mosaicConfig);
+        if (this.destroyRef.destroyed) {
+            return;
+        }
+
+        this.imageObject = imageObject;
+        this.activeCanvas.removeObjects();
+        this.activeCanvas.addCanvasObject(imageObject);
+        this.redrawSectors();
+
+        if (shouldFocusOnObject) {
+            this.focusOnImage();
+        }
+    }
+
     private focusOnImage(): void {
-        const zoom = CanvasToolkit.calculateZoomForImage(this.imageObject.size, this.activeCanvas.viewport());
+        const zoom = CanvasToolkit.calculateZoomForImage(this.imageObject!.size, this.activeCanvas.viewport());
         this.activeCanvas.setViewport(zoom, Vector.zero);
     }
 }

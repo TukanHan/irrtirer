@@ -64,7 +64,11 @@ export class Configuration implements ToolView {
 
     private async drawImage(mosaicConfig: MosaicConfig | null, focusOn: boolean): Promise<void> {
         const imageObject = mosaicConfig ? await CanvasToolkit.createImageObject(mosaicConfig) : null;
-        this.imageObject()?.removeObject();
+        if (this.destroyRef.destroyed) {
+            return;
+        }
+
+        this.activeCanvas.removeObjects();
         this.imageObject.set(imageObject);
 
         if (imageObject) {
