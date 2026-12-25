@@ -7,9 +7,9 @@ import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-
     selector: 'app-extended-panel',
     imports: [IdsIcon, IdsFlatButton, ExpandablePanel],
     template: `
-        <div class="label">
+        <div class="flex items-center">
             <h3 class="group-title">{{ label() }}</h3>
-            <ids-flat-button class="toggle-button button-size-8" [ariaLabel]="label()" [expanded]="isOpen()" (clicked)="toggle()">
+            <ids-flat-button class="ml-auto button-size-8" [ariaLabel]="label()" [expanded]="isOpen()" (clicked)="toggle()">
                 <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
             </ids-flat-button>
         </div>
@@ -17,7 +17,6 @@ import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-
             <ng-content />
         </app-expandable-panel>
     `,
-    styleUrl: './extended-panel.scss',
 })
 export class ExtendedPanel implements OnInit {
     public readonly label = input.required<string>();
