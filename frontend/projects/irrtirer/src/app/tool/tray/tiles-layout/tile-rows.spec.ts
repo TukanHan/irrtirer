@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findOverlapping } from '../../../../test-data/find-overlapping';
 import { Rect } from '../../../core/models/math/rect.interface';
 import { Vector } from '../../../core/models/math/vector.model';
 import { TileModel } from '../../../core/models/mosaic-project.model';
@@ -24,12 +25,6 @@ function createTiles(count: number, size: number): TileModel[] {
 function getPlacedBounds({ tile, position }: PlacedTile): Rect {
     const [topLeft, , bottomRight] = tile.vertices.map((vertex) => vertex.add(position));
     return { x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
-}
-
-function areOverlapping(a: Rect, b: Rect): boolean {
-    const overlapX = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
-    const overlapY = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
-    return overlapX > PRECISION && overlapY > PRECISION;
 }
 
 function isInside(inner: Rect, outer: Rect): boolean {
@@ -79,15 +74,15 @@ describe('tile rows', () => {
             { name: 'mixed sizes', tiles: mixedSizes },
             { name: 'a few large and many small', tiles: [...createTiles(5, 30), ...createTiles(100, 2)] },
             { name: 'a single tile', tiles: createTiles(1, 10) },
+            { name: 'a tile almost as wide as the frame', tiles: [createTile('wide', 55, 10)] },
         ])('keeps tiles apart and inside the frame for $name', ({ tiles }) => {
             const rows = groupTilesInRows(measureTiles(tiles), 60);
             const frame: Rect = { x: -30, y: 15, width: 60, height: getRowsHeight(rows) };
 
             const placed = placeRows(rows, frame).map(getPlacedBounds);
 
-            const overlapping = placed.filter((a, index) => placed.slice(index + 1).some((b) => areOverlapping(a, b)));
             expect(placed).toHaveLength(tiles.length);
-            expect(overlapping).toEqual([]);
+            expect(findOverlapping(placed)).toEqual([]);
             expect(placed.every((bounds) => isInside(bounds, frame))).toBe(true);
         });
 

@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { findOverlapping } from '../../../../test-data/find-overlapping';
 import { Rect } from '../../../core/models/math/rect.interface';
 import { Vector } from '../../../core/models/math/vector.model';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-sets-layout';
-
-const PRECISION = 1e-6;
 
 function createSet(name: string, tilesCount: number, tileSize: number): TilesSet {
     const vertices = [new Vector(0, 0), new Vector(tileSize, 0), new Vector(tileSize, tileSize), new Vector(0, tileSize)];
@@ -19,12 +18,6 @@ function createSets(count: number): TilesSet[] {
 
 function getOccupiedSpace({ frame, caption }: PlacedTilesSet): Rect {
     return { ...frame, height: frame.height + caption.height };
-}
-
-function areOverlapping(a: Rect, b: Rect): boolean {
-    const overlapX = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
-    const overlapY = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
-    return overlapX > PRECISION && overlapY > PRECISION;
 }
 
 function areTilesInsideFrame({ frame, tiles }: PlacedTilesSet): boolean {
@@ -43,11 +36,9 @@ describe('layoutTilesSets', () => {
     ])('keeps sets apart and tiles inside their frames for $name', ({ sets }) => {
         const placedSets = layoutTilesSets(sets);
 
-        const spaces = placedSets.map(getOccupiedSpace);
-        const overlapping = spaces.filter((a, index) => spaces.slice(index + 1).some((b) => areOverlapping(a, b)));
         expect(placedSets.map(({ tilesSet }) => tilesSet)).toEqual(sets);
         expect(placedSets.map(({ tiles }) => tiles.length)).toEqual(sets.map(({ tiles }) => tiles.length));
-        expect(overlapping).toEqual([]);
+        expect(findOverlapping(placedSets.map(getOccupiedSpace))).toEqual([]);
         expect(placedSets.every(areTilesInsideFrame)).toBe(true);
     });
 

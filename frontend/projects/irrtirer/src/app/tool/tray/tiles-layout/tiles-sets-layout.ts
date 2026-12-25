@@ -50,7 +50,7 @@ export function layoutTilesSets(tilesSets: TilesSet[]): PlacedTilesSet[] {
     const spacing = getSpacing(sets.length);
     const { cells, scale } = findSmallestLayout(sets, spacing);
 
-    return sets.map((set, index) => placeSet(set, scaleRect(cells[index], scale), scaleSpacing(spacing, scale)));
+    return sets.map((set, index) => placeSet(set, cells[index], spacing, scale));
 }
 
 /** Repeatedly takes space away from the sets that have too much of it and keeps the best split found. */
@@ -76,11 +76,11 @@ function findSmallestLayout(sets: MeasuredSet[], spacing: Spacing): { cells: Rec
 }
 
 function getWeightCorrection(setScale: number, layoutScale: number): number {
-    if (setScale === layoutScale) {
-        return 1;
+    if (layoutScale === Infinity) {
+        return setScale === Infinity ? 1 : SHRINK_WHEN_OTHER_SET_HAS_NO_SPACE;
     }
 
-    return layoutScale === Infinity ? SHRINK_WHEN_OTHER_SET_HAS_NO_SPACE : setScale / layoutScale;
+    return setScale / layoutScale;
 }
 
 /** Finds how many times the area has to be enlarged to hold all tiles of the set. */
@@ -114,10 +114,10 @@ function fitsInArea(set: MeasuredSet, area: Rect): boolean {
     return set.maxTileWidth <= area.width && getRowsHeight(groupTilesInRows(set.tiles, area.width)) <= area.height;
 }
 
-function placeSet({ tilesSet, tiles }: MeasuredSet, cell: Rect, spacing: Spacing): PlacedTilesSet {
-    const frame = getFrame(cell, spacing);
-    const caption: Rect = { x: frame.x, y: frame.y + frame.height, width: frame.width, height: spacing.caption };
-    const tilesArea = getTilesArea(cell, spacing);
+function placeSet({ tilesSet, tiles }: MeasuredSet, cell: Rect, spacing: Spacing, scale: number): PlacedTilesSet {
+    const frame = scaleRect(getFrame(cell, spacing), scale);
+    const caption: Rect = { x: frame.x, y: frame.y + frame.height, width: frame.width, height: spacing.caption * scale };
+    const tilesArea = scaleRect(getTilesArea(cell, spacing), scale);
     const rows = groupTilesInRows(tiles, tilesArea.width);
 
     return { tilesSet, frame, caption, tiles: placeRows(rows, tilesArea) };

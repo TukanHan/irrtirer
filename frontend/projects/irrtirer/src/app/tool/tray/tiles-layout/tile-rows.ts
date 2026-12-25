@@ -37,22 +37,20 @@ export function measureTiles(tiles: TileModel[]): MeasuredTile[] {
 /** Expects tiles sorted from the highest, as returned by `measureTiles`. */
 export function groupTilesInRows(tiles: MeasuredTile[], width: number): TileRow[] {
     const rows: TileRow[] = [];
-    let row: TileRow | null = null;
+    let row: TileRow | undefined;
 
     for (const tile of tiles) {
         const { width: tileWidth, height: tileHeight } = tile.bounds;
 
-        const hasSpace = row !== null && withGap(row.tilesWidth + tileWidth) <= width;
-        const hasSimilarHeight = row !== null && tileHeight >= row.height * MIN_HEIGHT_RATIO_IN_ROW;
+        if (row) {
+            row.isFull = withGap(row.tilesWidth + tileWidth) > width;
+            const hasSimilarHeight = tileHeight >= row.height * MIN_HEIGHT_RATIO_IN_ROW;
 
-        if (row !== null && hasSpace && hasSimilarHeight) {
-            row.tiles.push(tile);
-            row.tilesWidth += tileWidth;
-            continue;
-        }
-
-        if (row !== null) {
-            row.isFull = !hasSpace;
+            if (!row.isFull && hasSimilarHeight) {
+                row.tiles.push(tile);
+                row.tilesWidth += tileWidth;
+                continue;
+            }
         }
 
         row = { tiles: [tile], tilesWidth: tileWidth, height: tileHeight, isFull: false };
@@ -79,7 +77,7 @@ export function placeRows(rows: TileRow[], frame: Rect): PlacedTile[] {
 }
 
 function placeRow(row: TileRow, frame: Rect): PlacedTile[] {
-    const occupiedWidth = row.isFull ? frame.width : withGap(row.tilesWidth);
+    const occupiedWidth = row.isFull ? frame.width : Math.min(withGap(row.tilesWidth), frame.width);
     const tileGap = (occupiedWidth - row.tilesWidth) / row.tiles.length;
     const centerY = frame.y + frame.height / 2;
     let x = frame.x + tileGap / 2;
