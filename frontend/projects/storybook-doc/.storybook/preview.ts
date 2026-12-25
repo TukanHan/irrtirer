@@ -7,6 +7,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import { applicationConfig, Preview } from '@storybook/angular';
 import { provideIdsLanguage } from '../../irrtirer/src/app/core/i18n/provide-ids-language';
 import docJson from '../documentation.json';
+import { DocsPage } from '../src/docs-page/public-api';
 import { StorybookLanguageSync } from './storybook-language-sync';
 import '../../irrtirer/src/styles.css';
 import './canvas.css';
@@ -30,6 +31,7 @@ const preview: Preview = {
             },
         },
         docs: {
+            page: DocsPage,
             codePanel: true,
             toc: { headingSelector: 'h2, h3' },
         },
