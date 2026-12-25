@@ -11,10 +11,7 @@ import { IdsDialog } from 'irr-design-system/dialog';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hub.stub';
-import { faceSector } from '../../../test-data/sector.data';
-import { tileMock, tilesSetMock } from '../../../test-data/tiles-set.data';
-import { SectionGenerationResult } from '../../core/models/api/api.models';
-import { Vector } from '../../core/models/math/vector.model';
+import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-generation.data';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
@@ -22,19 +19,6 @@ import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
 import { MosaicGeneration } from './mosaic-generation';
 import { MosaicGenerationHub } from './mosaic-generation-hub';
-
-const initialState = {
-    mosaicProject: {
-        sectors: [faceSector],
-        tilesSets: [{ ...tilesSetMock, tiles: [tileMock] }],
-        config: { base64Image: '', mosaicWidth: 100 },
-    },
-};
-
-const generatedSection: SectionGenerationResult = {
-    sectorId: faceSector.id,
-    tilesTransforms: [{ tileId: tileMock.id, position: Vector.zero, angle: 0 }],
-};
 
 @Component({ template: '' })
 class OtherView {}
@@ -66,7 +50,7 @@ describe('MosaicGeneration', () => {
             ],
             componentProperties: { onActivate: (view: ToolView | OtherView) => 'sectionEntered' in view && view.sectionEntered(activeCanvas, true) },
             providers: [
-                provideStore({ mosaicProject: mosaicProjectReducer }, { initialState }),
+                provideStore({ mosaicProject: mosaicProjectReducer }, { initialState: { mosaicProject: singleTileProject } }),
                 provideTranslateService({}),
                 { provide: CanvasToolkit, useValue: {} },
                 { provide: MosaicGenerationHub, useValue: hub },
@@ -89,7 +73,7 @@ describe('MosaicGeneration', () => {
 
     it('keeps the generated tiles after a stop', async () => {
         await startGeneration();
-        hub.sectionGenerated$.next(generatedSection);
+        hub.sectionGenerated$.next(singleTileSection);
 
         await user.click(await findButton('tool.generation.stop'));
 
@@ -113,7 +97,7 @@ describe('MosaicGeneration', () => {
     ])('has started $starts times when generating again is confirmed: $confirmed', async ({ confirmed, starts }) => {
         isConfirmed = confirmed;
         await startGeneration();
-        hub.sectionGenerated$.next(generatedSection);
+        hub.sectionGenerated$.next(singleTileSection);
         hub.generationFinished$.next();
 
         await user.click(await findButton('tool.generation.generateAgain'));
@@ -125,7 +109,7 @@ describe('MosaicGeneration', () => {
         await startGeneration();
 
         await navigate('other');
-        hub.sectionGenerated$.next(generatedSection);
+        hub.sectionGenerated$.next(singleTileSection);
         hub.generationFinished$.next();
         await navigate('');
 

@@ -3,21 +3,13 @@ import { provideStore, Store } from '@ngrx/store';
 import { provideTranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hub.stub';
+import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-generation.data';
 import { faceSector } from '../../../test-data/sector.data';
-import { tileMock, tilesSetMock } from '../../../test-data/tiles-set.data';
-import { Vector } from '../../core/models/math/vector.model';
-import { MosaicProjectModel } from '../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
 import { MosaicGenerationHub } from './mosaic-generation-hub';
 import { MosaicGenerationState } from './mosaic-generation-state';
 import { MosaicGenerator } from './mosaic-generator';
-
-const project: MosaicProjectModel = {
-    config: { base64Image: '', mosaicWidth: 100 },
-    tilesSets: [{ ...tilesSetMock, tiles: [tileMock] }],
-    sectors: [faceSector],
-};
 
 const otherSector = { ...faceSector, id: 'other-sector' };
 
@@ -27,19 +19,13 @@ describe('MosaicGenerator', () => {
     let state: MosaicGenerationState;
     let store: Store;
 
-    const receiveTile = (): void =>
-        hub.sectionGenerated$.next({
-            sectorId: faceSector.id,
-            tilesTransforms: [{ tileId: tileMock.id, position: Vector.zero, angle: 0 }],
-        });
-
-    const sectorsIds = (): string[] => state.getSectors().map((sector) => sector.schema.id);
+    const sectorsIds = (): string[] => state.sectors().map((sector) => sector.schema.id);
 
     beforeEach(() => {
         hub = new MosaicGenerationHubStub();
         TestBed.configureTestingModule({
             providers: [
-                provideStore({ mosaicProject: mosaicProjectReducer }, { initialState: { mosaicProject: project } }),
+                provideStore({ mosaicProject: mosaicProjectReducer }, { initialState: { mosaicProject: singleTileProject } }),
                 provideTranslateService({}),
                 { provide: MosaicGenerationHub, useValue: hub },
             ],
@@ -51,9 +37,9 @@ describe('MosaicGenerator', () => {
 
     it('keeps placing the tiles it started with when they are removed from the project', () => {
         generator.start();
-        store.dispatch(MosaicProjectActions.tilesSetRemoved({ removedTilesSet: project.tilesSets[0] }));
+        store.dispatch(MosaicProjectActions.tilesSetRemoved({ removedTilesSet: singleTileProject.tilesSets[0] }));
 
-        receiveTile();
+        hub.sectionGenerated$.next(singleTileSection);
 
         expect(state.getGenerationSummary().tileCount).toBe(1);
     });
@@ -68,7 +54,7 @@ describe('MosaicGenerator', () => {
 
     it('keeps the generated arrangement when the sectors change', () => {
         generator.start();
-        receiveTile();
+        hub.sectionGenerated$.next(singleTileSection);
         hub.generationFinished$.next();
         store.dispatch(MosaicProjectActions.sectorModified({ modifiedSector: otherSector }));
 
@@ -99,11 +85,14 @@ describe('MosaicGenerator', () => {
     });
 
     it.each([
-        { change: 'another project is opened', action: MosaicProjectActions.projectCreated({ project: { ...project, sectors: [otherSector] } }) },
+        {
+            change: 'another project is opened',
+            action: MosaicProjectActions.projectCreated({ project: { ...singleTileProject, sectors: [otherSector] } }),
+        },
         { change: 'the project is rejected', action: MosaicProjectActions.projectCanceled() },
     ])('stops and discards the arrangement when $change', ({ action }) => {
         generator.start();
-        receiveTile();
+        hub.sectionGenerated$.next(singleTileSection);
 
         store.dispatch(action);
 

@@ -1,82 +1,71 @@
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { faceSector } from '../../../test-data/sector.data';
+import { tileMock } from '../../../test-data/tiles-set.data';
+import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { MosaicGenerationState } from './mosaic-generation-state';
 import { GeneratedTileModel } from './mosaic-generation.interface';
 
+const skySector = { ...faceSector, id: 'sky-sector', name: 'Niebo' };
+
 describe('MosaicGenerationState', () => {
-    let service: MosaicGenerationState;
+    let state: MosaicGenerationState;
+
+    const createTile = (): GeneratedTileModel => ({ tileObject: new TileObject(tileMock.vertices, tileMock.color), tile: tileMock });
 
     beforeEach(() => {
-        service = TestBed.inject(MosaicGenerationState);
-    });
-
-    it('should be created', () => {
-        expect(service).toBeTruthy();
-    });
-
-    it('should give the sectors to a subscriber that comes after they were set', async () => {
-        service.initGeneratedSectorsData([faceSector]);
-
-        const sectors = await firstValueFrom(service.sectors$);
-
-        expect(sectors.map((sector) => sector.schema)).toEqual([faceSector]);
+        state = TestBed.inject(MosaicGenerationState);
+        state.initGeneratedSectorsData([faceSector, skySector]);
     });
 
     describe('getGenerationProgress', () => {
-        const secondSector = { ...faceSector, id: 'second-sector', name: 'Niebo' };
-
         beforeEach(() => {
-            service.initGeneratedSectorsData([faceSector, secondSector]);
-            service.getSectorById(faceSector.id).countOfSections = 3;
-            service.getSectorById(secondSector.id).countOfSections = 1;
-        });
-
-        it('should count generated sections of all sectors', () => {
-            service.addSectionTilesObjects(faceSector.id, []);
-
-            const progress = service.getGenerationProgress(faceSector.id);
-
-            expect(progress.fraction).toBe(0.25);
+            const [face, sky] = state.sectors();
+            face.sectionCount = 3;
+            sky.sectionCount = 1;
         });
 
         it('should number sectors in generation order, from the last one', () => {
-            service.addSectionTilesObjects(secondSector.id, []);
+            state.addSectionTiles(skySector.id, []);
 
-            const progress = service.getGenerationProgress(secondSector.id);
+            const progress = state.getGenerationProgress(skySector.id);
 
             expect(progress).toEqual({ type: 'progress', sectorName: 'Niebo', sectorNumber: 1, sectorCount: 2, fraction: 0.25 });
         });
 
-        it('should number the first sector last', () => {
-            service.addSectionTilesObjects(secondSector.id, []);
-            service.addSectionTilesObjects(faceSector.id, []);
+        it('should count generated sections of all sectors', () => {
+            state.addSectionTiles(skySector.id, []);
+            state.addSectionTiles(faceSector.id, []);
 
-            const progress = service.getGenerationProgress(faceSector.id);
+            const progress = state.getGenerationProgress(faceSector.id);
 
-            expect(progress.sectorNumber).toBe(2);
+            expect(progress).toEqual({ type: 'progress', sectorName: 'Twarz', sectorNumber: 2, sectorCount: 2, fraction: 0.5 });
         });
     });
 
     describe('getGenerationSummary', () => {
-        const tilesOf = (count: number): GeneratedTileModel[] => Array.from({ length: count }, () => ({}) as GeneratedTileModel);
-
         it('should count tiles of all sectors', () => {
-            const secondSector = { ...faceSector, id: 'second-sector', name: 'Niebo' };
-            service.initGeneratedSectorsData([faceSector, secondSector]);
-            service.getSectorById(faceSector.id).sections.push({ tiles: tilesOf(2) }, { tiles: tilesOf(1) });
-            service.getSectorById(secondSector.id).sections.push({ tiles: tilesOf(1) });
+            state.addSectionTiles(faceSector.id, [createTile(), createTile()]);
+            state.addSectionTiles(faceSector.id, [createTile()]);
+            state.addSectionTiles(skySector.id, [createTile()]);
 
-            expect(service.getGenerationSummary()).toEqual({ tileCount: 4, sectorCount: 2 });
+            expect(state.getGenerationSummary()).toEqual({ tileCount: 4, sectorCount: 2 });
         });
 
         it('should count only the sectors with generated sections', () => {
-            const secondSector = { ...faceSector, id: 'second-sector', name: 'Niebo' };
-            service.initGeneratedSectorsData([faceSector, secondSector]);
-            service.getSectorById(secondSector.id).sections.push({ tiles: tilesOf(2) });
+            state.addSectionTiles(skySector.id, [createTile()]);
 
-            expect(service.getGenerationSummary()).toEqual({ tileCount: 2, sectorCount: 1 });
+            expect(state.getGenerationSummary()).toEqual({ tileCount: 1, sectorCount: 1 });
         });
+    });
+
+    it('should keep the tiles of a sector hidden when new ones arrive', () => {
+        const [face] = state.sectors();
+        const tile = createTile();
+        face.setTilesVisibility(false);
+
+        state.addSectionTiles(faceSector.id, [tile]);
+
+        expect(tile.tileObject.getVisibility()).toBe(false);
     });
 });

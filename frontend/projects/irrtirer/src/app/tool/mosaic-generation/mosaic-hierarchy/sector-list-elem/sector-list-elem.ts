@@ -1,18 +1,17 @@
-import { AsyncPipe, SlicePipe } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { SlicePipe } from '@angular/common';
+import { Component, computed, input, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../../shared/list-item/list-item';
 import { PagedList } from '../../../../shared/paged-list/paged-list';
 import { TileThumbnail } from '../../../../shared/tile-thumbnail/tile-thumbnail';
-import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generation.interface';
+import { GeneratedSectorModel } from '../../mosaic-generation.interface';
 
 @Component({
     selector: 'app-sector-list-elem',
-    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, PagedList, ListItem, SlicePipe, TileThumbnail],
+    imports: [IdsIcon, IdsFlatButton, ExpandablePanel, TranslatePipe, PagedList, ListItem, SlicePipe, TileThumbnail],
     template: `
         <app-list-item class="pl-6!">
             <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector().schema.color"></span>
@@ -36,9 +35,9 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             </ids-flat-button>
         </app-list-item>
         <app-expandable-panel class="gap-1.5" [isOpen]="isOpen()">
-            @let items = items$() | async;
-            @if (items && items.length) {
-                <app-paged-list class="mt-1.5" [items]="items">
+            @let tiles = sector().tiles();
+            @if (tiles.length) {
+                <app-paged-list class="mt-1.5" [items]="tiles">
                     <ng-template #element let-generatedTile>
                         <app-list-item class="py-2! pl-6!">
                             <span class="flex items-center gap-3">
@@ -59,11 +58,7 @@ export class SectorListElem {
 
     protected readonly isOpen = signal<boolean>(false);
 
-    protected readonly items$ = computed<Observable<GeneratedTileModel[]>>(() => this.sector().tiles$);
-
     protected readonly areTilesVisible = computed(() => this.sector().areTilesVisible());
-
-    protected readonly translate = inject(TranslateService);
 
     protected toggleTilesList(): void {
         this.isOpen.update((value) => !value);

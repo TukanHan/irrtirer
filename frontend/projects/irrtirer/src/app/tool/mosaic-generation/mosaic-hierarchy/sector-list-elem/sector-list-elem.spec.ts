@@ -13,7 +13,7 @@ describe('SectorListElem', () => {
         const user = userEvent.setup();
         const sector = new GeneratedSectorModel(faceSector);
         const tileObject = new TileObject(tileMock.vertices, tileMock.color);
-        sector.addSection({ tiles: [{ tileObject, tile: tileMock }] });
+        sector.addSectionTiles([{ tileObject, tile: tileMock }]);
         await render('<app-sector-list-elem [sector]="sector" />', {
             imports: [SectorListElem],
             providers: [provideTranslateService({})],

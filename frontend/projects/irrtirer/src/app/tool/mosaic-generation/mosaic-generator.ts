@@ -8,10 +8,9 @@ import {
     InitMosaicGenerationRequestModel,
     SectionGenerationResult,
     SectorTriangulationMeshPartsModel,
-    TileRequestModel,
     TileTransformResult,
 } from '../../core/models/api/api.models';
-import { MosaicProjectModel, TileModel } from '../../core/models/mosaic-project.model';
+import { MosaicProjectModel } from '../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { selectMosaicProject, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
@@ -47,6 +46,8 @@ export class MosaicGenerator {
 
     private readonly project = this.store.selectSignal(selectMosaicProject);
 
+    private readonly projectSectors = this.store.selectSignal(selectSectors);
+
     private readonly generatedProject = signal<MosaicProjectModel | null>(null);
 
     public readonly isOutdated = computed(() => {
@@ -58,7 +59,7 @@ export class MosaicGenerator {
 
     public readonly tilesAdded$: Observable<GeneratedTileModel[]> = this.tilesAddedSub.asObservable();
 
-    private availableTiles: TileModel[] = [];
+    private readonly availableTiles = computed(() => this.generatedProject()?.tilesSets.flatMap((tilesSet) => tilesSet.tiles) ?? []);
 
     constructor() {
         this.hub.sectionsMeshReceived$.subscribe((sectorsMeshes) => this.startTilesPlacement(sectorsMeshes));
@@ -71,12 +72,10 @@ export class MosaicGenerator {
 
     public start(): void {
         const project = this.project();
-        const { config, sectors, tilesSets } = project;
-        const request = this.state.buildInitMosaicRequest(config, sectors);
+        const request = this.state.buildInitMosaicRequest(project.config, project.sectors);
 
         this.generatedProject.set(project);
-        this.availableTiles = tilesSets.flatMap((tilesSet) => tilesSet.tiles);
-        this.state.initGeneratedSectorsData(sectors);
+        this.state.initGeneratedSectorsData(project.sectors);
         this.progressState.set({ type: 'init' });
 
         this.hub
@@ -104,7 +103,7 @@ export class MosaicGenerator {
     private resetToProjectSectors(): void {
         this.progressState.set(null);
         this.generatedProject.set(null);
-        this.state.initGeneratedSectorsData(this.store.selectSignal(selectSectors)());
+        this.state.initGeneratedSectorsData(this.projectSectors());
     }
 
     private initTriangulation(request: InitMosaicGenerationRequestModel): void {
@@ -113,26 +112,19 @@ export class MosaicGenerator {
 
     private startTilesPlacement(sectorsMeshes: SectorTriangulationMeshPartsModel[]): void {
         this.state.setSectorsMeshes(sectorsMeshes);
-
-        const tiles: TileRequestModel[] = this.availableTiles.map((tile) => ({
-            color: tile.color,
-            id: tile.id,
-            vertices: tile.vertices,
-        }));
-
-        this.hub.startLongRunningTask(tiles).catch(() => this.fail('tool.generation.message.errorOnStartingMosaicGeneration'));
+        this.hub.startLongRunningTask(this.availableTiles()).catch(() => this.fail('tool.generation.message.errorOnStartingMosaicGeneration'));
     }
 
     private addSection(section: SectionGenerationResult): void {
         const tiles = section.tilesTransforms.map((tileTransform) => this.createGeneratedTile(tileTransform));
 
-        this.state.addSectionTilesObjects(section.sectorId, tiles);
+        this.state.addSectionTiles(section.sectorId, tiles);
         this.progressState.set(this.state.getGenerationProgress(section.sectorId));
         this.tilesAddedSub.next(tiles);
     }
 
     private createGeneratedTile(tileTransform: TileTransformResult): GeneratedTileModel {
-        const tile = this.availableTiles.find((availableTile) => availableTile.id === tileTransform.tileId)!;
+        const tile = this.availableTiles().find((availableTile) => availableTile.id === tileTransform.tileId)!;
         const vertices = transformPolygon(tile.vertices, tileTransform.position, tileTransform.angle);
 
         return { tileObject: new TileObject(vertices, tile.color), tile };

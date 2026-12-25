@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
-import { Observable, Subject } from 'rxjs';
+import { fromEventPattern, Observable, tap } from 'rxjs';
 import { BackendAddress } from '../../core/constants/api';
 import {
     InitMosaicGenerationRequestModel,
@@ -11,56 +11,22 @@ import {
 
 @Service()
 export class MosaicGenerationHub {
-    private readonly hubConnection: signalR.HubConnection;
+    private readonly hubConnection = new signalR.HubConnectionBuilder()
+        .withUrl(`${BackendAddress}/process-hub`, {
+            skipNegotiation: true,
+            transport: signalR.HttpTransportType.WebSockets,
+        })
+        .build();
 
-    private readonly sectionsMeshReceivedSub = new Subject<SectorTriangulationMeshPartsModel[]>();
+    public readonly sectionsMeshReceived$ = this.receive<SectorTriangulationMeshPartsModel[]>('ReceiveMosaicSectorsMesh').pipe(
+        tap((sectionsMesh) => sectionsMesh.forEach((sectionMesh) => SectorTriangulationMeshPartsModel.restore(sectionMesh))),
+    );
 
-    public readonly sectionsMeshReceived$: Observable<SectorTriangulationMeshPartsModel[]> = this.sectionsMeshReceivedSub.asObservable();
+    public readonly sectionGenerated$ = this.receive<SectionGenerationResult>('ReceiveMosaicSectionTiles');
 
-    private readonly sectionGeneratedSub = new Subject<SectionGenerationResult>();
+    public readonly generationFinished$ = this.receive<void>('ReceiveFinishNotification');
 
-    public readonly sectionGenerated$: Observable<SectionGenerationResult> = this.sectionGeneratedSub.asObservable();
-
-    private readonly generationFinishedSub = new Subject<void>();
-
-    public readonly generationFinished$: Observable<void> = this.generationFinishedSub.asObservable();
-
-    private readonly generationAbortedWithErrorSub = new Subject<void>();
-
-    public readonly generationAbortedWithError$: Observable<void> = this.generationAbortedWithErrorSub.asObservable();
-
-    constructor() {
-        this.hubConnection = new signalR.HubConnectionBuilder()
-            .withUrl(`${BackendAddress}/process-hub`, {
-                skipNegotiation: true,
-                transport: signalR.HttpTransportType.WebSockets,
-            })
-            .build();
-
-        this.subscribeOnSectionGenerated();
-        this.subscribeOnFinishGeneration();
-        this.subscribeOnSectionsMeshReceived();
-        this.subscribeOnAbortGenerationInErrorCase();
-    }
-
-    private subscribeOnSectionGenerated(): void {
-        this.hubConnection.on('ReceiveMosaicSectionTiles', (sectorTiles: SectionGenerationResult) => this.sectionGeneratedSub.next(sectorTiles));
-    }
-
-    private subscribeOnFinishGeneration(): void {
-        this.hubConnection.on('ReceiveFinishNotification', () => this.generationFinishedSub.next());
-    }
-
-    private subscribeOnAbortGenerationInErrorCase(): void {
-        this.hubConnection.on('AbortGenerationInErrorCase', () => this.generationAbortedWithErrorSub.next());
-    }
-
-    private subscribeOnSectionsMeshReceived(): void {
-        this.hubConnection.on('ReceiveMosaicSectorsMesh', (sectionsMesh: SectorTriangulationMeshPartsModel[]) => {
-            sectionsMesh.forEach((sectionMesh) => SectorTriangulationMeshPartsModel.restore(sectionMesh));
-            this.sectionsMeshReceivedSub.next(sectionsMesh);
-        });
-    }
+    public readonly generationAbortedWithError$ = this.receive<void>('AbortGenerationInErrorCase');
 
     public startLongRunningTask(tiles: TileRequestModel[]): Promise<void> {
         return this.hubConnection.invoke('StartMosaicGeneration', tiles);
@@ -77,5 +43,12 @@ export class MosaicGenerationHub {
 
     public stopConnection(): Promise<void> {
         return this.hubConnection.stop();
+    }
+
+    private receive<T>(methodName: string): Observable<T> {
+        return fromEventPattern<T>(
+            (handler) => this.hubConnection.on(methodName, handler),
+            (handler) => this.hubConnection.off(methodName, handler),
+        );
     }
 }

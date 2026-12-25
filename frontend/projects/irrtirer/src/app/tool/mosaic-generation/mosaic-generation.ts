@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IActiveCanvas } from 'active-canvas';
@@ -46,13 +46,13 @@ import { ProgressInfo } from './progress-info/progress-info';
 export class MosaicGeneration implements ToolView {
     private readonly canvasToolkit = inject(CanvasToolkit);
 
-    protected readonly isImageVisible = signal<boolean>(false);
+    private readonly isImageVisible = signal<boolean>(false);
 
-    protected readonly isMeshVisible = signal<boolean>(true);
+    private readonly isMeshVisible = signal<boolean>(true);
 
     private imageObject?: ImageObject;
 
-    protected readonly canvasActions: CanvasAction[] = [
+    private readonly canvasActions: CanvasAction[] = [
         {
             iconName: 'crop',
             visibility: signal('enabled'),
@@ -88,7 +88,7 @@ export class MosaicGeneration implements ToolView {
 
     private readonly store = inject(Store);
 
-    protected readonly translate = inject(TranslateService);
+    private readonly translate = inject(TranslateService);
 
     private readonly destroyRef = inject(DestroyRef);
 
@@ -97,6 +97,8 @@ export class MosaicGeneration implements ToolView {
     protected readonly generator = inject(MosaicGenerator);
 
     private readonly generationState = inject(MosaicGenerationState);
+
+    private readonly sectors$ = toObservable(this.generationState.sectors);
 
     private async onCanvasReady(shouldFocusOnObject: boolean): Promise<void> {
         const mosaicConfig = this.store.selectSignal(selectMosaicConfig)()!;
@@ -111,7 +113,7 @@ export class MosaicGeneration implements ToolView {
             this.focusOnImage();
         }
 
-        this.generationState.sectors$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sectors) => this.drawScene(sectors));
+        this.sectors$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sectors) => this.drawScene(sectors));
         this.generator.tilesAdded$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tiles) => this.drawAddedTiles(tiles));
     }
 
@@ -122,7 +124,7 @@ export class MosaicGeneration implements ToolView {
         for (const sector of sectors) {
             sector.setSectorMeshVisibility(this.isMeshVisible());
             sector.visualObjects.forEach((visualObject) => this.activeCanvas.addCanvasObject(visualObject));
-            sector.sections.forEach((section) => this.addTilesToCanvas(section.tiles));
+            this.addTilesToCanvas(sector.tiles());
         }
 
         this.activeCanvas.redraw();
@@ -161,14 +163,14 @@ export class MosaicGeneration implements ToolView {
             });
     }
 
-    protected toggleMeshVisibility(): void {
+    private toggleMeshVisibility(): void {
         const isVisible = !this.isMeshVisible();
-        this.generationState.getSectors().forEach((sector) => sector.setSectorMeshVisibility(isVisible));
+        this.generationState.sectors().forEach((sector) => sector.setSectorMeshVisibility(isVisible));
         this.activeCanvas.redraw();
         this.isMeshVisible.set(isVisible);
     }
 
-    protected toggleImageVisibility(): void {
+    private toggleImageVisibility(): void {
         const isVisible = !this.isImageVisible();
         this.imageObject!.setVisibility(isVisible);
         this.activeCanvas.redraw();
