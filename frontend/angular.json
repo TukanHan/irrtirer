@@ -7,7 +7,7 @@
             "projectType": "application",
             "schematics": {
                 "@schematics/angular:component": {
-                    "style": "scss"
+                    "style": "css"
                 }
             },
             "i18n": {
@@ -29,7 +29,7 @@
                         "browser": "projects/irrtirer/src/main.ts",
                         "polyfills": [],
                         "tsConfig": "projects/irrtirer/tsconfig.app.json",
-                        "inlineStyleLanguage": "scss",
+                        "inlineStyleLanguage": "css",
                         "assets": ["projects/irrtirer/src/assets"],
                         "styles": ["projects/irrtirer/src/styles.css"],
                         "scripts": [],
