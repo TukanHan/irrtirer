@@ -79,6 +79,26 @@ describe('MosaicGenerator', () => {
     });
 
     it.each([
+        { change: 'saved without changes', modifiedSector: { ...faceSector, properties: { ...faceSector.properties } }, isOutdated: false },
+        { change: 'changed', modifiedSector: { ...faceSector, properties: { ...faceSector.properties, tilesMargin: 0.5 } }, isOutdated: true },
+    ])('is outdated: $isOutdated when a sector is $change after the start', ({ modifiedSector, isOutdated }) => {
+        generator.start();
+
+        store.dispatch(MosaicProjectActions.sectorModified({ modifiedSector }));
+
+        expect(generator.isOutdated()).toBe(isOutdated);
+    });
+
+    it('is up to date again after another start', () => {
+        generator.start();
+        store.dispatch(MosaicProjectActions.mosaicWidthChanged({ width: 200 }));
+
+        generator.start();
+
+        expect(generator.isOutdated()).toBe(false);
+    });
+
+    it.each([
         { change: 'another project is opened', action: MosaicProjectActions.projectCreated({ project: { ...project, sectors: [otherSector] } }) },
         { change: 'the project is rejected', action: MosaicProjectActions.projectCanceled() },
     ])('stops and discards the arrangement when $change', ({ action }) => {

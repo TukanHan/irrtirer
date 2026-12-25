@@ -11,9 +11,9 @@ import {
     TileRequestModel,
     TileTransformResult,
 } from '../../core/models/api/api.models';
-import { TileModel } from '../../core/models/mosaic-project.model';
+import { MosaicProjectModel, TileModel } from '../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
-import { selectMosaicConfig, selectSectors, selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
+import { selectMosaicProject, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { MosaicGenerationHub } from './mosaic-generation-hub';
 import { MosaicGenerationState } from './mosaic-generation-state';
@@ -45,6 +45,15 @@ export class MosaicGenerator {
         return type === 'init' || type === 'progress';
     });
 
+    private readonly project = this.store.selectSignal(selectMosaicProject);
+
+    private readonly generatedProject = signal<MosaicProjectModel | null>(null);
+
+    public readonly isOutdated = computed(() => {
+        const generatedProject = this.generatedProject();
+        return generatedProject !== null && JSON.stringify(generatedProject) !== JSON.stringify(this.project());
+    });
+
     private readonly tilesAddedSub = new Subject<GeneratedTileModel[]>();
 
     public readonly tilesAdded$: Observable<GeneratedTileModel[]> = this.tilesAddedSub.asObservable();
@@ -61,11 +70,11 @@ export class MosaicGenerator {
     }
 
     public start(): void {
-        const config = this.store.selectSignal(selectMosaicConfig)()!;
-        const sectors = this.store.selectSignal(selectSectors)();
-        const tilesSets = this.store.selectSignal(selectTilesSets)();
+        const project = this.project();
+        const { config, sectors, tilesSets } = project;
         const request = this.state.buildInitMosaicRequest(config, sectors);
 
+        this.generatedProject.set(project);
         this.availableTiles = tilesSets.flatMap((tilesSet) => tilesSet.tiles);
         this.state.initGeneratedSectorsData(sectors);
         this.progressState.set({ type: 'init' });
@@ -94,6 +103,7 @@ export class MosaicGenerator {
 
     private resetToProjectSectors(): void {
         this.progressState.set(null);
+        this.generatedProject.set(null);
         this.state.initGeneratedSectorsData(this.store.selectSignal(selectSectors)());
     }
 

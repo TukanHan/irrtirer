@@ -199,7 +199,8 @@
                 "sector": "Sektor {{current}} z {{total}}",
                 "done": "Mozaika wygenerowana",
                 "stopped": "Generowanie zatrzymane",
-                "summary": "Kafelki: {{tiles}} · Sektory: {{sectors}}"
+                "summary": "Kafelki: {{tiles}} · Sektory: {{sectors}}",
+                "outdated": "Układ nie uwzględnia ostatnich zmian w projekcie."
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "Wystąpił błąd na etapie generowania siatki sektorów.",

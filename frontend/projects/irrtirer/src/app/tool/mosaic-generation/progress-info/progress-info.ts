@@ -35,6 +35,9 @@ const LABEL_KEYS: Record<InfoStateType, string> = {
                 </div>
             }
         }
+        @if (isOutdated()) {
+            <span class="border-t border-panel-card-line pt-2 caption">{{ 'tool.generation.progress.outdated' | translate }}</span>
+        }
     `,
     host: {
         class: 'grid gap-2 rounded-(--ids-radius-md) border border-panel-card-line px-3 py-2.5',
@@ -42,6 +45,8 @@ const LABEL_KEYS: Record<InfoStateType, string> = {
 })
 export class ProgressInfo {
     public readonly infoState = input.required<InfoState>();
+
+    public readonly isOutdated = input<boolean>(false);
 
     protected readonly labelKey = computed(() => LABEL_KEYS[this.infoState().type]);
 

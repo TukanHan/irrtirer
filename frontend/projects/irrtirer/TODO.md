@@ -11,10 +11,6 @@ Remove an item once done.
 
 - [ ] Clean up `src/styles/tailwind.css`
 
-## Open: Mosaic generation
-
-- [ ] Show a notice when the project parameters changed since the last generation
-
 ## Open: Onboarding
 
 - [ ] On the first visit to the editor, show a dialog with example projects to explore

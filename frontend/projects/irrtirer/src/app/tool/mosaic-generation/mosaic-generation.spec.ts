@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { RouterOutlet } from '@angular/router';
-import { provideStore } from '@ngrx/store';
+import { provideStore, Store } from '@ngrx/store';
 import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
@@ -14,6 +15,7 @@ import { faceSector } from '../../../test-data/sector.data';
 import { tileMock, tilesSetMock } from '../../../test-data/tiles-set.data';
 import { SectionGenerationResult } from '../../core/models/api/api.models';
 import { Vector } from '../../core/models/math/vector.model';
+import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { CanvasToolkit } from '../canvas-toolkit';
@@ -131,6 +133,15 @@ describe('MosaicGeneration', () => {
         expect(await screen.findByText('tool.generation.progress.done')).toBeTruthy();
         expect(await findButton('tool.generation.generateAgain')).toBeTruthy();
         await vi.waitFor(() => expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(TileObject)));
+    });
+
+    it('tells that the project changed since the generation', async () => {
+        await startGeneration();
+        expect(screen.queryByText('tool.generation.progress.outdated')).toBeNull();
+
+        TestBed.inject(Store).dispatch(MosaicProjectActions.mosaicWidthChanged({ width: 200 }));
+
+        expect(await screen.findByText('tool.generation.progress.outdated')).toBeTruthy();
     });
 
     it('reports a server error and ends the generation', async () => {

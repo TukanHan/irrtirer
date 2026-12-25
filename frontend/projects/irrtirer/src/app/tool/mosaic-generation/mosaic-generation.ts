@@ -36,7 +36,7 @@ import { ProgressInfo } from './progress-info/progress-info';
 
         @let progress = generator.progress();
         @if (progress) {
-            <app-progress-info [infoState]="progress" />
+            <app-progress-info [infoState]="progress" [isOutdated]="generator.isOutdated()" />
         }
 
         <app-mosaic-hierarchy />

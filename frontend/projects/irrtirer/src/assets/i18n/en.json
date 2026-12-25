@@ -199,7 +199,8 @@
                 "sector": "Sector {{current}} of {{total}}",
                 "done": "Mosaic generated",
                 "stopped": "Generation stopped",
-                "summary": "Tiles: {{tiles}} · Sectors: {{sectors}}"
+                "summary": "Tiles: {{tiles}} · Sectors: {{sectors}}",
+                "outdated": "The arrangement does not include the latest project changes."
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "There was an error on generating sector mesh.",
