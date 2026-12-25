@@ -2,6 +2,10 @@
 
 Remove an item once done.
 
+## Open: Bugs
+
+- [ ] Leaving the sectors or configuration view before its image loads can draw that image in the next view
+
 ## Open: Styles
 
 - [ ] Clean up `src/styles/tailwind.css`
