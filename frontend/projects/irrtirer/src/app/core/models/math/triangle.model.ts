@@ -1,4 +1,4 @@
-import { Vector } from './vector.model';
+import { Vector } from 'active-canvas';
 
 export class Triangle {
     public readonly a: Vector = Vector.zero;
@@ -11,6 +11,5 @@ export class Triangle {
 
     public static restore(obj: Triangle): void {
         Object.setPrototypeOf(obj, Triangle.prototype);
-        obj.getVertices().forEach((vertex) => Vector.restore(vertex));
     }
 }

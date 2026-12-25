@@ -1,6 +1,4 @@
 import { Action, ActionReducer } from '@ngrx/store';
-import { Vector } from '../models/math/vector.model';
-import { MosaicProjectModel, TilesSet } from '../models/mosaic-project.model';
 
 const stateLocalStorageKey = 'state';
 
@@ -26,7 +24,6 @@ export function storageMetaReducer<S, A extends Action = Action>(reducer: Action
             onInit = false;
 
             const savedState = getSavedState(stateLocalStorageKey);
-            restoreStateModelObjects(savedState as { mosaicProject: MosaicProjectModel });
 
             return { ...nextState, ...savedState };
         }
@@ -35,12 +32,4 @@ export function storageMetaReducer<S, A extends Action = Action>(reducer: Action
 
         return nextState;
     };
-}
-
-function restoreStateModelObjects(state: { mosaicProject: MosaicProjectModel | null } | undefined): void {
-    state?.mosaicProject?.tilesSets.forEach((tilesSet: TilesSet) => {
-        tilesSet.tiles.forEach((tile) => {
-            tile.vertices.forEach((vector) => Vector.restore(vector));
-        });
-    });
 }

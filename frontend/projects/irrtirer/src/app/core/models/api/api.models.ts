@@ -1,5 +1,5 @@
+import { Vector } from 'active-canvas';
 import { Triangle } from '../math/triangle.model';
-import { Vector } from '../math/vector.model';
 import { EvaluationParams } from './evaluation-params.interface';
 import { PopulationParams } from './population-params.interface';
 
@@ -18,7 +18,6 @@ export class SectorTriangulationMeshModel {
 
     public static restore(obj: SectorTriangulationMeshModel): void {
         obj.triangles.forEach((triangle) => Triangle.restore(triangle));
-        obj.contour.forEach((vertex) => Vector.restore(vertex));
     }
 }
 
@@ -53,20 +52,10 @@ export interface TileRequestModel {
 export class SectionGenerationResult {
     public readonly sectorId!: string;
     public readonly tilesTransforms!: TileTransformResult[];
-
-    public static restore(obj: SectionGenerationResult): void {
-        Object.setPrototypeOf(obj, SectionGenerationResult);
-        obj.tilesTransforms.forEach((tileTransform) => TileTransformResult.restore(tileTransform));
-    }
 }
 
 export class TileTransformResult {
     public readonly tileId!: string;
     public readonly position!: Vector;
     public readonly angle!: number;
-
-    public static restore(obj: TileTransformResult): void {
-        Object.setPrototypeOf(obj, TileTransformResult);
-        Vector.restore(obj.position);
-    }
 }
