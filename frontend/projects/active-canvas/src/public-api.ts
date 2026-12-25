@@ -12,9 +12,6 @@ export * from './lib/models/math/vector.interface';
 export * from './lib/models/math/vector.model';
 export * from './lib/models/math/size.interface';
 
-//Helpers
-export * from './lib/utils/unit-converter';
-
 //Canvas Objects
 export * from './lib/canvas-objects/canvas-object.interface';
 export * from './lib/canvas-objects/base-canvas-object.model';
