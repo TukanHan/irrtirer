@@ -4,7 +4,6 @@ Remove an item once done.
 
 ## Open: Layout
 
-- [ ] Make the expanded tile lists easier to read: tile rows blend with the set and sector rows, and an indent alone does not help much
 - [ ] In yes / no dialogs, show the destructive option in red
 
 ## Open: Styles

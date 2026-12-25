@@ -14,6 +14,8 @@ Setup: xUnit v3, one test project per library (`Irrtirer.Generator.Tests`, `Irrt
 
 ## Bug fixes
 
+- **Should** - `ProcessHub`: stop the generation when the client disconnects; now it runs to the end, because the generator is removed from `Resources` before it starts.
+- **Should** - `ProcessHub`: send `AbortGenerationInErrorCase` when `InitMosaicTriangulation` fails; now the error is only logged and the client keeps waiting.
 - **Should** - `ProcessHub`: async lambdas on events swallow exceptions.
 - **Should** - `ProcessHub`: error logs lose stack traces.
 - **Should** - Nullable warnings: possible null references in models and events.
