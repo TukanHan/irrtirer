@@ -7,7 +7,7 @@ import { splitFrame } from './treemap';
 const UNIT_FRAME: Rect = { x: -0.5, y: -0.3, width: 1, height: 0.6 };
 
 /** Spacing in the unit frame, reduced when there are more sets than `MAX_SETS_WITH_FULL_SPACING`. */
-const FULL_SPACING: Spacing = { margin: 0.0075, padding: 0.0135, caption: 0.022 };
+const FULL_SPACING: Spacing = { margin: 0.0075, padding: 0.0135, caption: 0.03 };
 const MAX_SETS_WITH_FULL_SPACING = 12;
 
 const BALANCING_STEPS = 40;

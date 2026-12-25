@@ -58,7 +58,7 @@ describe('tile rows', () => {
         });
 
         it('starts a new row when the next tile does not fit', () => {
-            expect(getRowIds(createTiles(5, 10), 25)).toEqual([['10-0', '10-1'], ['10-2', '10-3'], ['10-4']]);
+            expect(getRowIds(createTiles(5, 10), 30)).toEqual([['10-0', '10-1'], ['10-2', '10-3'], ['10-4']]);
         });
 
         it('starts a new row when the next tile is much lower than the row', () => {
@@ -99,7 +99,7 @@ describe('tile rows', () => {
 
             expect(placed[0].x).toBeCloseTo(2.5);
             expect(placed[1].x).toBeCloseTo(17.5);
-            expect(placed[4].x).toBeCloseTo(0.9);
+            expect(placed[4].x).toBeCloseTo(2);
         });
 
         it('spreads rows evenly over a higher frame', () => {

@@ -2,7 +2,7 @@ import { Rect } from '../../../core/models/math/rect.interface';
 import { Vector } from '../../../core/models/math/vector.model';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
-const GAP_RATIO = 0.18;
+const GAP_RATIO = 0.4;
 const MIN_HEIGHT_RATIO_IN_ROW = 0.5;
 
 /** Tile with the size it takes up in the layout. */

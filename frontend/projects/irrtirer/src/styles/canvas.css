@@ -1,0 +1,23 @@
+@property --color-canvas-frame {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-caption {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-caption-muted {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+:root {
+    --color-canvas-frame: oklch(from var(--color-canvas) calc(l + var(--ids-theme-sign) * 0.12) c h);
+    --color-canvas-caption: var(--ids-color-text-secondary);
+    --color-canvas-caption-muted: var(--ids-color-text-muted);
+}

@@ -8,10 +8,11 @@ import { transformPolygon } from '../../core/helpers/polygon/trigonometry-helper
 import { TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { TilesSetFrameObject } from '../../shared/canvas-objects/tiles-set-frame-object';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { PlacedTile } from './tiles-layout/tile-rows';
-import { layoutTilesSets } from './tiles-layout/tiles-sets-layout';
+import { layoutTilesSets, PlacedTilesSet } from './tiles-layout/tiles-sets-layout';
 
 @Component({
     selector: 'app-tray',
@@ -55,11 +56,16 @@ export class Tray implements ToolView, AfterViewInit {
     private drawTilesSets(tilesSets: TilesSet[]): void {
         this.activeCanvas.removeObjects();
 
-        for (const { tiles } of layoutTilesSets(tilesSets)) {
-            tiles.forEach((placedTile) => this.drawTile(placedTile));
+        for (const placedTilesSet of layoutTilesSets(tilesSets)) {
+            this.drawFrame(placedTilesSet);
+            placedTilesSet.tiles.forEach((placedTile) => this.drawTile(placedTile));
         }
 
         this.activeCanvas.redraw();
+    }
+
+    private drawFrame({ tilesSet, frame, caption }: PlacedTilesSet): void {
+        this.activeCanvas.addCanvasObject(new TilesSetFrameObject(tilesSet.name, tilesSet.tiles.length, frame, caption));
     }
 
     private drawTile({ tile, position }: PlacedTile): void {

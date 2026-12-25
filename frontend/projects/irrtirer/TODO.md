@@ -9,9 +9,9 @@ Remove an item once done.
 - [ ] Make the expanded tile lists easier to read: tile rows blend with the set and sector rows, and an indent alone does not help much
 - [ ] In yes / no dialogs, show the destructive option in red
 
-## Open: Tray
+## Open: Styles
 
-- [ ] Redesign how tiles are arranged in the tray: a more algorithmic layout in which tiles do not overlap
+- [ ] Clean up `src/styles/tailwind.css`
 
 ## Open: Mosaic generation
 
