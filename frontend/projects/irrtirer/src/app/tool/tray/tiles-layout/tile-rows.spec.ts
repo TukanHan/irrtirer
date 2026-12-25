@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { Vector } from 'active-canvas';
 import { findOverlapping } from '../../../../test-data/find-overlapping';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { Vector } from '../../../core/models/math/vector.model';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { getRowsHeight, groupTilesInRows, measureTiles, PlacedTile, placeRows } from './tile-rows';
 
@@ -23,7 +23,7 @@ function createTiles(count: number, size: number): TileModel[] {
 }
 
 function getPlacedBounds({ tile, position }: PlacedTile): Rect {
-    const [topLeft, , bottomRight] = tile.vertices.map((vertex) => vertex.add(position));
+    const [topLeft, , bottomRight] = tile.vertices.map((vertex) => Vector.add(vertex, position));
     return { x: topLeft.x, y: topLeft.y, width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y };
 }
 

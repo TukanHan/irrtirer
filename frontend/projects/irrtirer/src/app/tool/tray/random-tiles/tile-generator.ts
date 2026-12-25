@@ -1,8 +1,8 @@
 import Color, { ColorInstance } from 'color';
+import { Vector } from 'active-canvas';
 import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
 import { RandomHelper } from '../../../core/helpers/random-helper';
 import { Range } from '../../../core/models/math/range.interface';
-import { Vector } from '../../../core/models/math/vector.model';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
 export class TileGenerator {
@@ -53,7 +53,7 @@ export class TileGenerator {
         const radians: number = (angle * Math.PI) / 180;
         const directionVector = new Vector(Math.sin(radians), Math.cos(radians));
 
-        return directionVector.multiply(radius);
+        return Vector.multiply(directionVector, radius);
     }
 
     private randomColor(): ColorInstance {
@@ -68,7 +68,7 @@ export class TileGenerator {
     }
 
     private normalizeVertices(vertices: Vector[], centroid: Vector): Vector[] {
-        return vertices.map((vertex) => this.roundVertexCoords(vertex.sub(centroid)));
+        return vertices.map((vertex) => this.roundVertexCoords(Vector.sub(vertex, centroid)));
     }
 
     private roundVertexCoords(vertex: Vector): Vector {

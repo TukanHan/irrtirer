@@ -1,4 +1,4 @@
-import { Vector } from '../app/core/models/math/vector.model';
+import { Vector } from 'active-canvas';
 import { SectorSchema } from '../app/core/models/mosaic-project.model';
 
 export const faceSector: SectorSchema = {

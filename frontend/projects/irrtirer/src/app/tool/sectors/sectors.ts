@@ -3,9 +3,8 @@ import { outputToObservable, takeUntilDestroyed, toSignal } from '@angular/core/
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs';
-import { IActiveCanvas, CanvasObject } from 'active-canvas';
+import { IActiveCanvas, CanvasObject, Vector } from 'active-canvas';
 import { ArrayHelpers } from '../../core/helpers/array-helpers';
-import { Vector } from '../../core/models/math/vector.model';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-object';

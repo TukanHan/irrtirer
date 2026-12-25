@@ -1,7 +1,6 @@
-import { BaseCanvasObject, CanvasObject, IVector, Viewport } from 'active-canvas';
+import { BaseCanvasObject, CanvasObject, IVector, Vector, Viewport } from 'active-canvas';
 import { Line } from '../../core/models/math/line.model';
 import { Triangle } from '../../core/models/math/triangle.model';
-import { Vector } from '../../core/models/math/vector.model';
 
 export class TriangulatedContourObject extends BaseCanvasObject implements CanvasObject {
     private readonly outerContour: Vector[];
@@ -99,7 +98,9 @@ export class TriangulatedContourObject extends BaseCanvasObject implements Canva
             for (let i = 0; i < 3; ++i) {
                 const currentVertex = triangleVertices[i];
                 const vertices =
-                    previousVertex.sqrMagnitude() < currentVertex.sqrMagnitude() ? [previousVertex, currentVertex] : [currentVertex, previousVertex];
+                    Vector.sqrMagnitude(previousVertex) < Vector.sqrMagnitude(currentVertex)
+                        ? [previousVertex, currentVertex]
+                        : [currentVertex, previousVertex];
 
                 const line = new Line(vertices[0], vertices[1]);
                 const lineHash: number = line.hash();

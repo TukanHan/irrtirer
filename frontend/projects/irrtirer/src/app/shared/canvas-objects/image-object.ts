@@ -1,5 +1,4 @@
-import { BaseCanvasObject, CanvasObject, IVector, Size, UnitConverter, Viewport } from 'active-canvas';
-import { Vector } from '../../core/models/math/vector.model';
+import { BaseCanvasObject, CanvasObject, IVector, Size, UnitConverter, Vector, Viewport } from 'active-canvas';
 
 export class ImageObject extends BaseCanvasObject implements CanvasObject {
     constructor(

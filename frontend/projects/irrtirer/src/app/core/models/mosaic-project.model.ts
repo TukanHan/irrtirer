@@ -1,4 +1,4 @@
-import { Vector } from './math/vector.model';
+import { Vector } from 'active-canvas';
 
 export interface MosaicProjectModel {
     config: MosaicConfig;

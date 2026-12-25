@@ -1,5 +1,5 @@
 import { hash } from 'hash-it';
-import { Vector } from './vector.model';
+import { Vector } from 'active-canvas';
 
 export class Line {
     public start: Vector;

@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { describe, expect, it } from 'vitest';
-import { Vector } from '../../../core/models/math/vector.model';
+import { Vector } from 'active-canvas';
 import { polygonValidationFunc } from './polygon.validator';
 
 describe('PolygonValidator', () => {

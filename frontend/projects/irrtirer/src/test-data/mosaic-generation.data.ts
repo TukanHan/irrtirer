@@ -1,5 +1,5 @@
+import { Vector } from 'active-canvas';
 import { SectionGenerationResult } from '../app/core/models/api/api.models';
-import { Vector } from '../app/core/models/math/vector.model';
 import { MosaicProjectModel } from '../app/core/models/mosaic-project.model';
 import { faceSector } from './sector.data';
 import { tileMock, tilesSetMock } from './tiles-set.data';

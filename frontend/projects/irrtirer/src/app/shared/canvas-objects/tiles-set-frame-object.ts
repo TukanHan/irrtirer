@@ -1,7 +1,6 @@
-import { BaseCanvasObject, CanvasObject, Viewport } from 'active-canvas';
+import { BaseCanvasObject, CanvasObject, Vector, Viewport } from 'active-canvas';
 import { truncateText } from '../../core/helpers/text-helper';
 import { Rect } from '../../core/models/math/rect.interface';
-import { Vector } from '../../core/models/math/vector.model';
 
 const LINE_THICKNESS = 1.5;
 const NAME_FONT_WEIGHT = 400;

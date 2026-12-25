@@ -3,7 +3,7 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { describe, expect, it } from 'vitest';
-import { Vector } from '../../../core/models/math/vector.model';
+import { Vector } from 'active-canvas';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileDetail } from './tile-detail';

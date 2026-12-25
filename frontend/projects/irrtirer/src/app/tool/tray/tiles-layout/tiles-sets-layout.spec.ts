@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { Vector } from 'active-canvas';
 import { findOverlapping } from '../../../../test-data/find-overlapping';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { Vector } from '../../../core/models/math/vector.model';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-sets-layout';
 
@@ -22,7 +22,7 @@ function getOccupiedSpace({ frame, caption }: PlacedTilesSet): Rect {
 
 function areTilesInsideFrame({ frame, tiles }: PlacedTilesSet): boolean {
     return tiles
-        .flatMap(({ tile, position }) => tile.vertices.map((vertex) => vertex.add(position)))
+        .flatMap(({ tile, position }) => tile.vertices.map((vertex) => Vector.add(vertex, position)))
         .every(({ x, y }) => x > frame.x && x < frame.x + frame.width && y > frame.y && y < frame.y + frame.height);
 }
 

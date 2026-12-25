@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Viewport } from 'active-canvas';
-import { Vector } from '../../core/models/math/vector.model';
+import { Vector, Viewport } from 'active-canvas';
 import { TilesSetFrameObject } from './tiles-set-frame-object';
 
 const CHARACTER_WIDTH = 10;

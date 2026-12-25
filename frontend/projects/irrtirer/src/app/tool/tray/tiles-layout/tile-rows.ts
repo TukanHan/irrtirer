@@ -1,6 +1,6 @@
+import { Vector } from 'active-canvas';
 import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { Vector } from '../../../core/models/math/vector.model';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
 const GAP_RATIO = 0.4;
