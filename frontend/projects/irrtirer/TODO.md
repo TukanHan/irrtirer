@@ -4,7 +4,6 @@ Remove an item once done.
 
 ## Open: Layout
 
-- [ ] In the tile lists (tray and mosaic generation), show a thumbnail with the shape and color of the tile and the first 8 characters of its ID instead of the full ID
 - [ ] Make the expanded tile lists easier to read: tile rows blend with the set and sector rows, and an indent alone does not help much
 - [ ] In yes / no dialogs, show the destructive option in red
 

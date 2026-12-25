@@ -1,30 +1,27 @@
-import { inputBinding } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import { userEvent } from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
 import { faceSector } from '../../../../../test-data/sector.data';
+import { tileMock } from '../../../../../test-data/tiles-set.data';
+import { TileObject } from '../../../../shared/canvas-objects/tile-object';
 import { GeneratedSectorModel } from '../../mosaic-generation.interface';
 import { SectorListElem } from './sector-list-elem';
 
 describe('SectorListElem', () => {
-    let component: SectorListElem;
-    let fixture: ComponentFixture<SectorListElem>;
-
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
+    it('lists the generated tiles by the first 8 characters of their id', async () => {
+        const user = userEvent.setup();
+        const sector = new GeneratedSectorModel(faceSector);
+        const tileObject = new TileObject(tileMock.vertices, tileMock.color);
+        sector.addSection({ tiles: [{ tileObject, tile: tileMock }] });
+        await render('<app-sector-list-elem [sector]="sector" />', {
             imports: [SectorListElem],
             providers: [provideTranslateService({})],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(SectorListElem, {
-            bindings: [inputBinding('sector', () => new GeneratedSectorModel(faceSector))],
+            componentProperties: { sector },
         });
 
-        component = fixture.componentInstance;
-        fixture.detectChanges();
-    });
+        await user.click(screen.getByRole('button', { name: faceSector.name }));
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+        expect(await screen.findByText('f7dbbcf0')).toBeTruthy();
     });
 });

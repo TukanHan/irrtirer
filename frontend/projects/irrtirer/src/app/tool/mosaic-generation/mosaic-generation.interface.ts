@@ -1,7 +1,6 @@
 import { BehaviorSubject, Observable } from 'rxjs';
 import { CanvasObject } from 'active-canvas';
-import { TileTransformResult } from '../../core/models/api/api.models';
-import { SectorSchema } from '../../core/models/mosaic-project.model';
+import { SectorSchema, TileModel } from '../../core/models/mosaic-project.model';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 
 export class GeneratedSectorModel {
@@ -52,5 +51,5 @@ export interface GeneratedSectionModel {
 
 export interface GeneratedTileModel {
     tileObject: TileObject;
-    tileTransform: TileTransformResult;
+    tile: TileModel;
 }

@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, SlicePipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -7,11 +7,12 @@ import { IdsIcon } from 'irr-design-system/icon';
 import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../../shared/list-item/list-item';
 import { PagedList } from '../../../../shared/paged-list/paged-list';
+import { TileThumbnail } from '../../../../shared/tile-thumbnail/tile-thumbnail';
 import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generation.interface';
 
 @Component({
     selector: 'app-sector-list-elem',
-    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, PagedList, ListItem],
+    imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, PagedList, ListItem, SlicePipe, TileThumbnail],
     template: `
         <app-list-item>
             <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector().schema.color"></span>
@@ -38,8 +39,13 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             @let items = items$() | async;
             @if (items && items.length) {
                 <app-paged-list class="mt-1.5" [items]="items">
-                    <ng-template #element let-tile>
-                        <app-list-item>{{ tile.tileTransform.tileId }}</app-list-item>
+                    <ng-template #element let-generatedTile>
+                        <app-list-item class="py-2!">
+                            <span class="flex items-center gap-3">
+                                <app-tile-thumbnail [tile]="generatedTile.tile" />
+                                {{ generatedTile.tile.id | slice: 0 : 8 }}
+                            </span>
+                        </app-list-item>
                     </ng-template>
                 </app-paged-list>
             } @else {

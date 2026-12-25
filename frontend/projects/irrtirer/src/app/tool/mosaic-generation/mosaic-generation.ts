@@ -155,7 +155,7 @@ export class MosaicGeneration implements OnInit, ToolView {
                 const worldTileVertices: Vector[] = transformPolygon(tile.vertices, tileTransform.position, tileTransform.angle);
                 const tileObject: TileObject = new TileObject(worldTileVertices, tile.color);
                 this.activeCanvas.addCanvasObject(tileObject);
-                sectionTileObjects.push({ tileObject, tileTransform });
+                sectionTileObjects.push({ tileObject, tile });
             }
 
             this.generationState.addSectionTilesObjects(sectionGenerationResult.sectorId, sectionTileObjects);

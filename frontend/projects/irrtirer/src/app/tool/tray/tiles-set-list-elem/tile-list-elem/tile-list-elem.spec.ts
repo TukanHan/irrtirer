@@ -1,29 +1,17 @@
-import { inputBinding } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import { describe, expect, it } from 'vitest';
 import { tileMock } from '../../../../../test-data/tiles-set.data';
 import { TileListElem } from './tile-list-elem';
 
 describe('TileListElem', () => {
-    let component: TileListElem;
-    let fixture: ComponentFixture<TileListElem>;
-
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
+    it('shows only the first 8 characters of the tile id', async () => {
+        await render('<app-tile-list-elem [tile]="tile" />', {
             imports: [TileListElem],
             providers: [provideTranslateService({})],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(TileListElem, {
-            bindings: [inputBinding('tile', () => tileMock)],
+            componentProperties: { tile: tileMock },
         });
 
-        component = fixture.componentInstance;
-        fixture.detectChanges();
-    });
-
-    it('should create', () => {
-        expect(component).toBeTruthy();
+        expect(screen.getByText('f7dbbcf0')).toBeTruthy();
     });
 });

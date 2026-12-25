@@ -1,3 +1,4 @@
+import { SlicePipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -6,13 +7,17 @@ import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuItem, IdsMenuTrigger } from 'irr-design-system/menu';
 import { TileModel } from '../../../../core/models/mosaic-project.model';
 import { ListItem } from '../../../../shared/list-item/list-item';
+import { TileThumbnail } from '../../../../shared/tile-thumbnail/tile-thumbnail';
 
 @Component({
     selector: 'app-tile-list-elem',
-    imports: [IdsFlatButton, IdsMenu, IdsMenuItem, IdsMenuTrigger, TranslatePipe, IdsIcon, ListItem],
+    imports: [IdsFlatButton, IdsMenu, IdsMenuItem, IdsMenuTrigger, TranslatePipe, IdsIcon, ListItem, SlicePipe, TileThumbnail],
     template: `
-        <app-list-item class="gap-3">
-            {{ tile().id }}
+        <app-list-item class="gap-3 py-2!">
+            <span class="flex items-center gap-3">
+                <app-tile-thumbnail [tile]="tile()" />
+                {{ tile().id | slice: 0 : 8 }}
+            </span>
             <ids-flat-button
                 actions
                 class="button-size-8 button-content-fg-muted"
