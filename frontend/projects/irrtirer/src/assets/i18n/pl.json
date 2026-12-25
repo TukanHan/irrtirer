@@ -86,6 +86,7 @@
                 "description": "Kafelki, z których powstanie mozaika. Dodaj własne lub wylosuj.",
                 "removeTilesSet": "Usuń zestaw kafelków",
                 "removeTilesSetQuery": "Czy na pewno chcesz usunąć zestaw kafelków {{name}}?",
+                "tilesCount": "Kafelki: {{count}}",
                 "noTiles": "Brak kafelków",
                 "loadFromFile": "Wczytaj z pliku",
                 "createTile": "Kreator kafelków",

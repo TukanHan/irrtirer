@@ -36,6 +36,7 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
         @let tilesSetValue = tilesSet();
         <app-list-item>
             {{ tilesSetValue.name }}
+            <span class="block caption">{{ 'tool.tiles.menu.tilesCount' | translate: { count: tilesSetValue.tiles.length } }}</span>
             <ids-flat-button
                 actions
                 class="button-size-8 button-content-fg-muted"

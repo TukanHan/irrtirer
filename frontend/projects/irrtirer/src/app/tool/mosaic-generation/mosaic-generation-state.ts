@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { InitMosaicGenerationRequestModel, SectorTriangulationMeshPartsModel } from '../../core/models/api/api.models';
 import { Size } from '../../core/models/math/size.interface';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
@@ -10,7 +10,7 @@ import { GenerationProgress, GenerationSummary } from './progress-info/progress-
 export class MosaicGenerationState {
     private readonly sectorsInfo = new Map<string, GeneratedSectorModel>();
 
-    private readonly sectorsSub = new Subject<GeneratedSectorModel[]>();
+    private readonly sectorsSub = new BehaviorSubject<GeneratedSectorModel[]>([]);
 
     public readonly sectors$: Observable<GeneratedSectorModel[]> = this.sectorsSub.asObservable();
 

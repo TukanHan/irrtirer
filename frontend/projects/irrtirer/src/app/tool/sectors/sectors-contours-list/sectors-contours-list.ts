@@ -46,6 +46,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
                 @for (sector of sectors(); track sector) {
                     <div cdkDrag (mousedown)="onSectorSelected(sector)">
                         <app-list-item [selected]="sector === selectedSector">
+                            <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector.color"></span>
                             {{ sector.name }}
 
                             <ids-flat-button

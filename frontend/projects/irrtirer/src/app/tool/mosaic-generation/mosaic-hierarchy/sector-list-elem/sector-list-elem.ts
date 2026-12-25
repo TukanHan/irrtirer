@@ -14,6 +14,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
     imports: [IdsIcon, IdsFlatButton, AsyncPipe, ExpandablePanel, TranslatePipe, PagedList, ListItem],
     template: `
         <app-list-item>
+            <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector().schema.color"></span>
             {{ sector().schema.name }}
             <ids-flat-button
                 actions

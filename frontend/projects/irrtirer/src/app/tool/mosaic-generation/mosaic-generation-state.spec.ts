@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { faceSector } from '../../../test-data/sector.data';
 import { MosaicGenerationState } from './mosaic-generation-state';
@@ -16,6 +17,14 @@ describe('MosaicGenerationState', () => {
 
     it('should be created', () => {
         expect(service).toBeTruthy();
+    });
+
+    it('should give the sectors to a subscriber that comes after they were set', async () => {
+        service.initGeneratedSectorsData([faceSector]);
+
+        const sectors = await firstValueFrom(service.sectors$);
+
+        expect(sectors.map((sector) => sector.schema)).toEqual([faceSector]);
     });
 
     describe('getGenerationProgress', () => {

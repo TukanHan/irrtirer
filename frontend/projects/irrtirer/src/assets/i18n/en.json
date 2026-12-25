@@ -86,6 +86,7 @@
                 "description": "The tiles your mosaic is built from. Add your own or generate some.",
                 "removeTilesSet": "Remove tiles set",
                 "removeTilesSetQuery": "Are you sure you want to remove the tiles set {{name}}?",
+                "tilesCount": "Tiles: {{count}}",
                 "noTiles": "No tiles",
                 "loadFromFile": "Load from file",
                 "createTile": "Tile creator",
