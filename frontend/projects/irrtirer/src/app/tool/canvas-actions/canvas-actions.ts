@@ -13,11 +13,11 @@ import { CanvasAction } from './canvas-action.interface';
         <app-floating-bar>
             @for (action of actions(); track action.iconName) {
                 <ids-flat-button
-                    class="action"
+                    class="button-size-8"
                     [hidden]="action.visibility() === 'hidden'"
                     [disabled]="action.visibility() === 'disabled'"
                     [pressed]="action.pressed?.()"
-                    [class.active]="action.visibility() === 'enabled' && action.pressed?.() !== false"
+                    [class]="action.visibility() === 'enabled' && action.pressed?.() !== false ? 'button-content-fg' : 'button-content-fg-muted'"
                     (clicked)="action.onClick()"
                     [ariaLabel]="translate.instant(action.tooltipKey)"
                     [idsTooltip]="translate.instant(action.tooltipKey)"
@@ -28,7 +28,6 @@ import { CanvasAction } from './canvas-action.interface';
             }
         </app-floating-bar>
     `,
-    styleUrl: './canvas-actions.scss',
 })
 export class CanvasActions {
     public readonly actions = input.required<CanvasAction[]>();

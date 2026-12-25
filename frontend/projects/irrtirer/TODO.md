@@ -21,10 +21,6 @@ Remove an item once done.
     - a dialog to choose between stopping with the sectors left to accept and running to the end with everything, or
     - generation in the background with the result kept in a store: the user can move around the app, but the parameters are locked until it ends, because changing them would break the arrangement
 
-## Open: Styles
-
-- [ ] Rewrite the remaining SCSS files to Tailwind or plain CSS
-
 ## Open: Onboarding
 
 - [ ] On the first visit to the editor, show a dialog with example projects to explore

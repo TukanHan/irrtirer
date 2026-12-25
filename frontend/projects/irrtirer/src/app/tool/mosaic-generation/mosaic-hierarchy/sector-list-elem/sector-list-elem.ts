@@ -33,7 +33,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
                 <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
             </ids-flat-button>
         </app-list-item>
-        <app-expandable-panel class="panel" [isOpen]="isOpen()">
+        <app-expandable-panel class="gap-1.5" [isOpen]="isOpen()">
             @let items = items$() | async;
             @if (items && items.length) {
                 <app-paged-list class="mt-1.5" [items]="items">
@@ -46,7 +46,6 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             }
         </app-expandable-panel>
     `,
-    styleUrl: './sector-list-elem.scss',
 })
 export class SectorListElem {
     public readonly sector = input.required<GeneratedSectorModel>();

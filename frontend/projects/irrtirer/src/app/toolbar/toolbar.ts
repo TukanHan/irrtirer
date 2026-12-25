@@ -22,7 +22,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
 
 @Component({
     selector: 'app-toolbar',
-    host: { class: 'overflow-hidden border-b border-line-bar bg-bar' },
+    host: { class: 'z-1 flex h-13.75 w-full items-center overflow-hidden border-b px-6 border-line-bar bg-bar' },
     imports: [
         UpperCasePipe,
         IdsIcon,
@@ -48,7 +48,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
 
         @for (externalLink of externalLinks; track externalLink.link) {
             <ids-flat-link [link]="externalLink.link" linkType="external" [idsTooltip]="compact() ? (externalLink.label | translate) : ''">
-                <ids-icon class="brand-icon" [svg]="externalLink.icon" />
+                <ids-icon class="[--ids-icon-size:1rem]" [svg]="externalLink.icon" />
                 <span [class.sr-only]="compact()">{{ externalLink.label | translate }}</span>
             </ids-flat-link>
         }
@@ -91,7 +91,6 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
             </ids-menu-radio-group>
         </ids-menu>
     `,
-    styleUrl: './toolbar.scss',
 })
 export class Toolbar implements OnInit {
     private readonly translate = inject(TranslateService);
