@@ -5,7 +5,6 @@
         "save": "Save",
         "confirm": "Confirm",
         "return": "Return",
-        "edit": "Edit",
         "details": "Details",
         "no": "No",
         "yes": "Yes",
@@ -86,6 +85,7 @@
                 "description": "The tiles your mosaic is built from. Add your own or generate some.",
                 "removeTilesSet": "Remove tiles set",
                 "removeTilesSetQuery": "Are you sure you want to remove the tiles set {{name}}?",
+                "tilesCount": "Tiles: {{count}}",
                 "noTiles": "No tiles",
                 "loadFromFile": "Load from file",
                 "createTile": "Tile creator",
@@ -111,6 +111,7 @@
                 "description": "Preview of the selected tile's properties.",
                 "tileId": "Tile Id",
                 "tileColor": "Tile color",
+                "tileSize": "Dimensions",
                 "tileNoExist": "Tile does not exist"
             }
         },
@@ -183,6 +184,10 @@
         },
         "generation": {
             "description": "Tiles are placed sector by sector. You can show or hide them.",
+            "generate": "Generate",
+            "stop": "Stop",
+            "generateAgain": "Generate again",
+            "generateAgainWarning": "The current tile arrangement will be replaced with a new one and cannot be restored. Are you sure you want to generate the mosaic again?",
             "sectorList": {
                 "noTiles": "There are no tiles",
                 "showTiles": "Show tiles",
@@ -193,12 +198,15 @@
                 "meshGeneration": "Generating sector mesh…",
                 "sector": "Sector {{current}} of {{total}}",
                 "done": "Mosaic generated",
-                "summary": "Tiles: {{tiles}} · Sectors: {{sectors}}"
+                "stopped": "Generation stopped",
+                "summary": "Tiles: {{tiles}} · Sectors: {{sectors}}",
+                "outdated": "The arrangement does not include the latest project changes."
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "There was an error on generating sector mesh.",
                 "errorOnServerConnection": "There was an error on connecting to server.",
-                "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic."
+                "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic.",
+                "errorOnMosaicGeneration": "There was an error while generating the mosaic."
             }
         },
         "snapshotDialog": {

@@ -5,7 +5,6 @@
         "save": "Zapisz",
         "return": "Wróć",
         "confirm": "Potwierdź",
-        "edit": "Edytuj",
         "details": "Szczegóły",
         "no": "Nie",
         "yes": "Tak",
@@ -86,6 +85,7 @@
                 "description": "Kafelki, z których powstanie mozaika. Dodaj własne lub wylosuj.",
                 "removeTilesSet": "Usuń zestaw kafelków",
                 "removeTilesSetQuery": "Czy na pewno chcesz usunąć zestaw kafelków {{name}}?",
+                "tilesCount": "Kafelki: {{count}}",
                 "noTiles": "Brak kafelków",
                 "loadFromFile": "Wczytaj z pliku",
                 "createTile": "Kreator kafelków",
@@ -111,6 +111,7 @@
                 "description": "Podgląd właściwości wybranego kafelka.",
                 "tileId": "Id kafelka",
                 "tileColor": "Kolor kafelka",
+                "tileSize": "Wymiary",
                 "tileNoExist": "Kafelek nie istnieje"
             }
         },
@@ -183,6 +184,10 @@
         },
         "generation": {
             "description": "Kafelki są układane sektor po sektorze. Możesz je pokazywać i ukrywać.",
+            "generate": "Generuj",
+            "stop": "Zatrzymaj",
+            "generateAgain": "Generuj ponownie",
+            "generateAgainWarning": "Obecny układ kafelków zostanie zastąpiony nowym i nie będzie można do niego wrócić. Czy na pewno chcesz wygenerować mozaikę ponownie?",
             "sectorList": {
                 "noTiles": "Nie ma kafelków",
                 "showTiles": "Pokaż kafelki",
@@ -193,12 +198,15 @@
                 "meshGeneration": "Generowanie siatki sektorów…",
                 "sector": "Sektor {{current}} z {{total}}",
                 "done": "Mozaika wygenerowana",
-                "summary": "Kafelki: {{tiles}} · Sektory: {{sectors}}"
+                "stopped": "Generowanie zatrzymane",
+                "summary": "Kafelki: {{tiles}} · Sektory: {{sectors}}",
+                "outdated": "Układ nie uwzględnia ostatnich zmian w projekcie."
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "Wystąpił błąd na etapie generowania siatki sektorów.",
                 "errorOnServerConnection": "Wystąpił błąd na etapie połączenia z serwerem.",
-                "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania."
+                "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania.",
+                "errorOnMosaicGeneration": "Wystąpił błąd w trakcie generowania mozaiki."
             }
         },
         "snapshotDialog": {
