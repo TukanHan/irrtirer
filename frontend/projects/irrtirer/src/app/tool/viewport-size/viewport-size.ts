@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Size } from '../../core/models/math/size.interface';
+import { Size } from 'active-canvas';
 import { SizeDisplayPipe } from '../../core/pipes/size-display.pipe';
 import { FloatingBar } from '../../shared/floating-bar/floating-bar';
 
