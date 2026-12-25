@@ -24,6 +24,7 @@ import { polygonValidator } from './polygon.validator';
 
 @Component({
     selector: 'app-sector-contour-edition',
+    host: { class: 'flex flex-1 flex-col gap-5' },
     imports: [
         IdsFramedButton,
         IdsFlatButton,
@@ -49,7 +50,7 @@ import { polygonValidator } from './polygon.validator';
             <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
         </div>
 
-        <div class="info">
+        <div class="flex flex-1 flex-col gap-4">
             <ids-text-input
                 [formField]="form.name"
                 [label]="'tool.sectors.sectorContour.sectorName' | translate"
@@ -65,7 +66,7 @@ import { polygonValidator } from './polygon.validator';
             @if (form.vertices().value().length) {
                 <div class="flex flex-col gap-2">
                     <span class="field-label">{{ 'tool.sectors.sectorContour.vertices' | translate }}</span>
-                    <div cdkDropList class="vertices-list" (cdkDropListDropped)="dropVertexBox($event)">
+                    <div cdkDropList class="flex flex-col gap-1.5" (cdkDropListDropped)="dropVertexBox($event)">
                         @for (vertex of form.vertices().value(); track vertex) {
                             <div cdkDrag (mousedown)="onBoxSelected(vertex)">
                                 <app-list-item [selected]="vertex === selectedVertex()">
@@ -88,7 +89,6 @@ import { polygonValidator } from './polygon.validator';
             }
         </div>
     `,
-    styleUrl: './sector-contour-edition.scss',
 })
 export class SectorContourEdition implements OnInit {
     protected readonly selectedVertex = signal<Vector | null>(null);

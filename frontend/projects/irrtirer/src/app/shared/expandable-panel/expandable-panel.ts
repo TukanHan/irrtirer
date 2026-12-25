@@ -4,7 +4,7 @@ import { Component, computed, ElementRef, input, viewChild } from '@angular/core
 @Component({
     selector: 'app-expandable-panel',
     template: `<div #content class="content"><ng-content /></div>`,
-    styleUrl: 'expandable-panel.scss',
+    styleUrl: 'expandable-panel.css',
     host: {
         '[class.open]': 'isOpen()',
         '[attr.inert]': 'isOpen() ? null : ""',

@@ -34,18 +34,19 @@ interface RandomTileSetModel {
 
 @Component({
     selector: 'app-random-tiles',
+    host: { class: 'flex flex-col gap-5' },
     imports: [TranslatePipe, IdsFramedButton, IdsAutocomplete, IdsOption, FormField, IdsNumberInput, IdsError, IdsSuffix, PanelHeader],
     template: `
         <app-panel-header [title]="'tool.tiles.random.title' | translate" [description]="'tool.tiles.random.description' | translate" />
 
-        <div class="actions">
+        <div class="flex flex-row gap-2.5">
             <ids-framed-button class="flex-1" (clicked)="navigateToMenu()"> {{ 'common.return' | translate }} </ids-framed-button>
             <ids-framed-button class="flex-1" variant="accent" (clicked)="trySaveTileSet()">
                 {{ 'tool.tiles.random.randomTiles' | translate }}
             </ids-framed-button>
         </div>
 
-        <form class="form">
+        <form class="flex flex-col gap-4">
             <ids-autocomplete [formField]="form.name" [label]="'tool.tiles.random.seriesName' | translate">
                 @for (option of existingSeriesNames(); track option) {
                     <ids-option [value]="option" [disabled]="immutableSeriesNames().includes(option)">{{ option }}</ids-option>
@@ -76,7 +77,6 @@ interface RandomTileSetModel {
             </ids-number-input>
         </form>
     `,
-    styleUrl: './random-tiles.scss',
 })
 export class RandomTiles implements OnInit {
     private readonly router = inject(Router);

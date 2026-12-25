@@ -29,7 +29,7 @@ import { UnitConverter } from './utils/unit-converter';
 @Component({
     selector: 'ac-active-canvas',
     template: `<canvas #canvas></canvas>`,
-    styleUrl: 'active-canvas.scss',
+    styleUrl: 'active-canvas.css',
 })
 export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     public readonly clicked = output<IVector>();

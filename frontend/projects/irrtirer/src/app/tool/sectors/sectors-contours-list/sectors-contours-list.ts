@@ -19,6 +19,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
 
 @Component({
     selector: 'app-sectors-contours-list',
+    host: { class: 'flex flex-1 flex-col gap-5' },
     imports: [
         IdsFramedButton,
         IdsMenuTrigger,
@@ -41,7 +42,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
         </ids-framed-button>
 
         @if (sectors().length) {
-            <div cdkDropList class="sectors-list" (cdkDropListDropped)="dropSectorBox($event)">
+            <div cdkDropList class="flex flex-col gap-1.5" (cdkDropListDropped)="dropSectorBox($event)">
                 @for (sector of sectors(); track sector) {
                     <div cdkDrag (mousedown)="onSectorSelected(sector)">
                         <app-list-item [selected]="sector === selectedSector">
@@ -79,7 +80,6 @@ import { SectorsEventBus } from '../sectors-event-bus';
             <div class="m-auto empty-state">{{ 'tool.sectors.contourList.noSectors' | translate }}</div>
         }
     `,
-    styleUrl: './sectors-contours-list.scss',
 })
 export class SectorsContoursList {
     private readonly store = inject(Store);

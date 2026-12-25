@@ -4,7 +4,7 @@ import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild }
 @Component({
     selector: 'app-floating-bar',
     template: `<div #content class="content"><ng-content /></div>`,
-    styleUrl: './floating-bar.scss',
+    styleUrl: './floating-bar.css',
 })
 export class FloatingBar {
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

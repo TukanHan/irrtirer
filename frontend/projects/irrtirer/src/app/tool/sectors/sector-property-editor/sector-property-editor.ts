@@ -38,6 +38,7 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
 
 @Component({
     selector: 'app-sector-property-editor',
+    host: { class: 'flex flex-col gap-5' },
     imports: [IdsFramedButton, IdsTooltip, ExtendedPanel, TranslatePipe, FormField, IdsNumberInput, IdsError, IdsSuffix, PanelHeader],
     template: `
         <app-panel-header
@@ -50,9 +51,9 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
             <ids-framed-button class="flex-1" variant="accent" (clicked)="save()"> {{ 'common.confirm' | translate }} </ids-framed-button>
         </div>
 
-        <div class="sector-property-form">
+        <div class="flex flex-col gap-5">
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.sectorsSize')">
-                <div class="form-group">
+                <div class="mt-3 flex flex-col gap-4">
                     <ids-number-input
                         [formField]="form.sectionMaxArea"
                         [label]="'tool.sectors.sectorProperty.maxArea' | translate"
@@ -80,7 +81,7 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
             </app-extended-panel>
 
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.tilesLimitations')">
-                <div class="form-group">
+                <div class="mt-3 flex flex-col gap-4">
                     <ids-number-input
                         [formField]="form.minTileRadius"
                         [label]="'tool.sectors.sectorProperty.minRadius' | translate"
@@ -121,7 +122,7 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
             </app-extended-panel>
 
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.populationParams')" [shouldBeOpen]="false">
-                <div class="form-group">
+                <div class="mt-3 flex flex-col gap-4">
                     <ids-number-input
                         [formField]="form.populationParams.initialPopulationSize"
                         [label]="'tool.sectors.sectorProperty.initialPopulationSize' | translate"
@@ -186,7 +187,7 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
             </app-extended-panel>
 
             <app-extended-panel [label]="translate.instant('tool.sectors.sectorProperty.evaluationParams')" [shouldBeOpen]="false">
-                <div class="form-group">
+                <div class="mt-3 flex flex-col gap-4">
                     <ids-number-input
                         [formField]="form.evaluationParams.singleSectionPopulation"
                         [label]="'tool.sectors.sectorProperty.singleSectionPopulation' | translate"
@@ -246,7 +247,6 @@ function applyCount(path: SchemaPath<number>, minValue: number, minErrorKind: st
             </app-extended-panel>
         </div>
     `,
-    styleUrl: './sector-property-editor.scss',
 })
 export class SectorPropertyEditor implements OnInit {
     private sector!: SectorSchema;
