@@ -184,6 +184,10 @@
         },
         "generation": {
             "description": "Kafelki są układane sektor po sektorze. Możesz je pokazywać i ukrywać.",
+            "generate": "Generuj",
+            "stop": "Zatrzymaj",
+            "generateAgain": "Generuj ponownie",
+            "generateAgainWarning": "Obecny układ kafelków zostanie zastąpiony nowym i nie będzie można do niego wrócić. Czy na pewno chcesz wygenerować mozaikę ponownie?",
             "sectorList": {
                 "noTiles": "Nie ma kafelków",
                 "showTiles": "Pokaż kafelki",
@@ -194,12 +198,14 @@
                 "meshGeneration": "Generowanie siatki sektorów…",
                 "sector": "Sektor {{current}} z {{total}}",
                 "done": "Mozaika wygenerowana",
+                "stopped": "Generowanie zatrzymane",
                 "summary": "Kafelki: {{tiles}} · Sektory: {{sectors}}"
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "Wystąpił błąd na etapie generowania siatki sektorów.",
                 "errorOnServerConnection": "Wystąpił błąd na etapie połączenia z serwerem.",
-                "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania."
+                "errorOnStartingMosaicGeneration": "Wystąpił błąd na etapie rozpoczęcia generowania.",
+                "errorOnMosaicGeneration": "Wystąpił błąd w trakcie generowania mozaiki."
             }
         },
         "snapshotDialog": {

@@ -11,9 +11,14 @@ export interface MeshGenerationProgress {
 }
 
 export interface GenerationSummary {
-    type: 'done';
     tileCount: number;
     sectorCount: number;
 }
 
-export type InfoState = GenerationProgress | MeshGenerationProgress | GenerationSummary;
+export interface GenerationEnd extends GenerationSummary {
+    type: 'done' | 'stopped';
+}
+
+export type InfoState = GenerationProgress | MeshGenerationProgress | GenerationEnd;
+
+export type InfoStateType = InfoState['type'];

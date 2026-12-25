@@ -1,15 +1,22 @@
 import { Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsProgress } from 'irr-design-system/progress';
-import { InfoState } from './progress-info.interface';
+import { InfoState, InfoStateType } from './progress-info.interface';
+
+const LABEL_KEYS: Record<InfoStateType, string> = {
+    init: 'tool.generation.progress.meshGeneration',
+    progress: 'tool.generation.progress.generating',
+    done: 'tool.generation.progress.done',
+    stopped: 'tool.generation.progress.stopped',
+};
 
 @Component({
     selector: 'app-progress-info',
     imports: [IdsProgress, TranslatePipe],
     template: `
         @let info = infoState();
-        @if (info.type === 'done') {
-            <span class="caption-strong">{{ 'tool.generation.progress.done' | translate }}</span>
+        @if (info.type === 'done' || info.type === 'stopped') {
+            <span class="caption-strong">{{ labelKey() | translate }}</span>
             <span class="caption">{{ 'tool.generation.progress.summary' | translate: { tiles: info.tileCount, sectors: info.sectorCount } }}</span>
         } @else {
             <div class="flex justify-between">
@@ -36,9 +43,7 @@ import { InfoState } from './progress-info.interface';
 export class ProgressInfo {
     public readonly infoState = input.required<InfoState>();
 
-    protected readonly labelKey = computed(() =>
-        this.infoState().type === 'progress' ? 'tool.generation.progress.generating' : 'tool.generation.progress.meshGeneration',
-    );
+    protected readonly labelKey = computed(() => LABEL_KEYS[this.infoState().type]);
 
     protected readonly fraction = computed(() => {
         const info = this.infoState();

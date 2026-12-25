@@ -1,13 +1,14 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { IActiveCanvas, CanvasObject } from 'active-canvas';
+import { IdsFramedButton } from 'irr-design-system/action';
+import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { transformPolygon } from '../../core/helpers/polygon/trigonometry-helper';
 import { SectorTriangulationMeshModel, SectorTriangulationMeshPartsModel, TileRequestModel } from '../../core/models/api/api.models';
-import { Size } from '../../core/models/math/size.interface';
 import { Vector } from '../../core/models/math/vector.model';
 import { SectorSchema, TileModel } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors, selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
@@ -15,6 +16,8 @@ import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-
 import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { TriangulatedContourObject } from '../../shared/canvas-objects/triangulated-contour-object';
+import { Dialog } from '../../shared/dialog/dialog';
+import { DialogData } from '../../shared/dialog/dialog-data.interface';
 import { PanelHeader } from '../../shared/panel-header/panel-header';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
@@ -28,10 +31,18 @@ import { InfoState } from './progress-info/progress-info.interface';
 
 @Component({
     selector: 'app-mosaic-generation',
-    imports: [MosaicHierarchy, PanelHeader, ProgressInfo, TranslatePipe],
+    imports: [IdsFramedButton, MosaicHierarchy, PanelHeader, ProgressInfo, TranslatePipe],
     providers: [MosaicGenerationState],
     template: `
         <app-panel-header [title]="'tool.nav.generation' | translate" [description]="'tool.generation.description' | translate" />
+
+        @if (isGenerating()) {
+            <ids-framed-button (clicked)="stopGeneration()">{{ 'tool.generation.stop' | translate }}</ids-framed-button>
+        } @else {
+            <ids-framed-button variant="accent" [disabled]="!isCanvasReady()" (clicked)="requestGeneration()">
+                {{ (progressState() ? 'tool.generation.generateAgain' : 'tool.generation.generate') | translate }}
+            </ids-framed-button>
+        }
 
         @let progress = progressState();
         @if (progress) {
@@ -52,6 +63,13 @@ export class MosaicGeneration implements OnInit, ToolView {
     private readonly showMesh$ = new BehaviorSubject<boolean>(true);
 
     protected readonly progressState = signal<InfoState | null>(null);
+
+    protected readonly isGenerating = computed(() => {
+        const type = this.progressState()?.type;
+        return type === 'init' || type === 'progress';
+    });
+
+    protected readonly isCanvasReady = signal<boolean>(false);
 
     private imageObject?: ImageObject;
 
@@ -99,6 +117,8 @@ export class MosaicGeneration implements OnInit, ToolView {
 
     private readonly snackbar = inject(IdsSnackbar);
 
+    private readonly dialog = inject(IdsDialog);
+
     private readonly generationHub = inject(MosaicGenerationHub);
 
     private readonly generationState = inject(MosaicGenerationState);
@@ -107,8 +127,9 @@ export class MosaicGeneration implements OnInit, ToolView {
         this.subscribeOnGenerationProgress();
         this.subscribeOnSectorsMeshReceived();
         this.subscribeOnMeshGenerationFinished();
+        this.subscribeOnGenerationAborted();
         this.subscribeOnMeshVisibilityChange();
-        this.destroyRef.onDestroy(() => this.generationHub.stopConnection());
+        this.destroyRef.onDestroy(() => this.stopGeneration());
     }
 
     private async onCanvasReady(shouldFocusOnObject: boolean): Promise<void> {
@@ -124,26 +145,59 @@ export class MosaicGeneration implements OnInit, ToolView {
         this.activeCanvas.redraw();
 
         this.initSectors();
-        this.initGeneration(mosaicConfig.base64Image, this.imageObject.size);
+        this.isCanvasReady.set(true);
     }
 
-    private initGeneration(base64Image: string, imageSize: Size): void {
+    protected requestGeneration(): void {
+        const hasTiles = this.generationState.getGenerationSummary().tileCount > 0;
+        if (hasTiles) {
+            this.confirmAndGenerateAgain();
+        } else {
+            this.startGeneration();
+        }
+    }
+
+    private confirmAndGenerateAgain(): void {
+        const dialogData: DialogData = {
+            title: this.translate.instant('tool.generation.generateAgain'),
+            message: this.translate.instant('tool.generation.generateAgainWarning'),
+        };
+
+        this.dialog
+            .open<boolean, DialogData>(Dialog, { data: dialogData })
+            .closed.pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((result) => {
+                if (result) {
+                    this.startGeneration();
+                }
+            });
+    }
+
+    protected stopGeneration(): void {
+        this.progressState.set({ type: 'stopped', ...this.generationState.getGenerationSummary() });
+        this.generationHub.stopConnection();
+    }
+
+    private startGeneration(): void {
+        this.generationState.clearGeneratedTiles();
+        this.activeCanvas.redraw();
+        this.availableTiles = this.getAvailableTiles();
+        this.progressState.set({ type: 'init' });
+
         this.generationHub
-            .startConnection()
-            .then(() => {
-                const sectorsSchemas: SectorSchema[] = this.store.selectSignal(selectSectors)();
+            .restartConnection()
+            .then(() => this.initTriangulation())
+            .catch(() => this.failGeneration('tool.generation.message.errorOnServerConnection'));
+    }
 
-                const initMosaicGenerationRequest = this.generationState.buildInitMosaicRequest(base64Image, imageSize, sectorsSchemas);
+    private initTriangulation(): void {
+        const { base64Image } = this.store.selectSignal(selectMosaicConfig)()!;
+        const sectorsSchemas: SectorSchema[] = this.store.selectSignal(selectSectors)();
+        const initMosaicGenerationRequest = this.generationState.buildInitMosaicRequest(base64Image, this.imageObject!.size, sectorsSchemas);
 
-                this.availableTiles = this.getAvailableTiles();
-
-                this.progressState.set({ type: 'init' });
-
-                this.generationHub
-                    .initMosaicTriangulation(initMosaicGenerationRequest)
-                    .catch(() => this.setError(this.translate.instant('tool.generation.message.errorOnSectorsMeshGeneration')));
-            })
-            .catch(() => this.setError(this.translate.instant('tool.generation.message.errorOnServerConnection')));
+        this.generationHub
+            .initMosaicTriangulation(initMosaicGenerationRequest)
+            .catch(() => this.failGeneration('tool.generation.message.errorOnSectorsMeshGeneration'));
     }
 
     private subscribeOnGenerationProgress(): void {
@@ -181,14 +235,20 @@ export class MosaicGeneration implements OnInit, ToolView {
 
                 this.generationHub
                     .startLongRunningTask(tiles)
-                    .catch(() => this.showError(this.translate.instant('tool.generation.message.errorOnStartingMosaicGeneration')));
+                    .catch(() => this.failGeneration('tool.generation.message.errorOnStartingMosaicGeneration'));
             });
     }
 
     private subscribeOnMeshGenerationFinished(): void {
         this.generationHub.generationFinished$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-            this.progressState.set(this.generationState.getGenerationSummary());
+            this.progressState.set({ type: 'done', ...this.generationState.getGenerationSummary() });
         });
+    }
+
+    private subscribeOnGenerationAborted(): void {
+        this.generationHub.generationAbortedWithError$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(() => this.failGeneration('tool.generation.message.errorOnMosaicGeneration'));
     }
 
     private subscribeOnMeshVisibilityChange(): void {
@@ -214,6 +274,7 @@ export class MosaicGeneration implements OnInit, ToolView {
             }
 
             sectorInfo.setSectorVisualObjects(sectorPartsCanvasObjects);
+            sectorInfo.setSectorMeshVisibility(this.isMeshVisible());
         }
 
         this.activeCanvas.redraw();
@@ -262,13 +323,13 @@ export class MosaicGeneration implements OnInit, ToolView {
         this.isImageVisible.set(isVisible);
     }
 
-    private setError(message: string): void {
-        this.progressState.set(null);
-        this.showError(message);
-    }
+    private failGeneration(messageKey: string): void {
+        if (!this.isGenerating()) {
+            return;
+        }
 
-    private showError(message: string): void {
-        this.snackbar.open(message, { variant: 'danger' });
+        this.stopGeneration();
+        this.snackbar.open(this.translate.instant(messageKey), { variant: 'danger' });
     }
 
     public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {

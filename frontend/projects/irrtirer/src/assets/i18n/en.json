@@ -184,6 +184,10 @@
         },
         "generation": {
             "description": "Tiles are placed sector by sector. You can show or hide them.",
+            "generate": "Generate",
+            "stop": "Stop",
+            "generateAgain": "Generate again",
+            "generateAgainWarning": "The current tile arrangement will be replaced with a new one and cannot be restored. Are you sure you want to generate the mosaic again?",
             "sectorList": {
                 "noTiles": "There are no tiles",
                 "showTiles": "Show tiles",
@@ -194,12 +198,14 @@
                 "meshGeneration": "Generating sector mesh…",
                 "sector": "Sector {{current}} of {{total}}",
                 "done": "Mosaic generated",
+                "stopped": "Generation stopped",
                 "summary": "Tiles: {{tiles}} · Sectors: {{sectors}}"
             },
             "message": {
                 "errorOnSectorsMeshGeneration": "There was an error on generating sector mesh.",
                 "errorOnServerConnection": "There was an error on connecting to server.",
-                "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic."
+                "errorOnStartingMosaicGeneration": "There was an error on starting generating mosaic.",
+                "errorOnMosaicGeneration": "There was an error while generating the mosaic."
             }
         },
         "snapshotDialog": {

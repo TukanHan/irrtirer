@@ -13,7 +13,6 @@ Remove an item once done.
 
 ## Open: Mosaic generation
 
-- [ ] Do not start the generation automatically when the view opens; add a "Generate" button that starts it
 - [ ] Do not discard the result after the generation; remember the arrangement it produced
 - [ ] Decide what happens when the user switches tabs during the generation:
     - a dialog to choose between stopping with the sectors left to accept and running to the end with everything, or

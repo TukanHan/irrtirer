@@ -56,6 +56,10 @@ export class MosaicGenerationState {
         sector.addSection({ tiles: sectionTiles });
     }
 
+    public clearGeneratedTiles(): void {
+        this.getSectors().forEach((sector) => sector.clearSections());
+    }
+
     public getGenerationProgress(currentSectorId: string): GenerationProgress {
         const sectors = this.getSectors();
         const currentSector = this.getSectorById(currentSectorId);
@@ -73,10 +77,10 @@ export class MosaicGenerationState {
     }
 
     public getGenerationSummary(): GenerationSummary {
-        const sectors = this.getSectors();
+        const sectors = this.getSectors().filter((sector) => sector.sections.length > 0);
         const tileCount = sectors.flatMap((sector) => sector.sections).reduce((sum, section) => sum + section.tiles.length, 0);
 
-        return { type: 'done', tileCount, sectorCount: sectors.length };
+        return { tileCount, sectorCount: sectors.length };
     }
 
     public getSectorById(sectorId: string): GeneratedSectorModel {

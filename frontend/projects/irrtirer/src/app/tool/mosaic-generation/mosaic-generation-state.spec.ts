@@ -71,7 +71,15 @@ describe('MosaicGenerationState', () => {
             service.getSectorById(faceSector.id).sections.push({ tiles: tilesOf(2) }, { tiles: tilesOf(1) });
             service.getSectorById(secondSector.id).sections.push({ tiles: tilesOf(1) });
 
-            expect(service.getGenerationSummary()).toEqual({ type: 'done', tileCount: 4, sectorCount: 2 });
+            expect(service.getGenerationSummary()).toEqual({ tileCount: 4, sectorCount: 2 });
+        });
+
+        it('should count only the sectors with generated sections', () => {
+            const secondSector = { ...faceSector, id: 'second-sector', name: 'Niebo' };
+            service.initGeneratedSectorsData([faceSector, secondSector]);
+            service.getSectorById(secondSector.id).sections.push({ tiles: tilesOf(2) });
+
+            expect(service.getGenerationSummary()).toEqual({ tileCount: 2, sectorCount: 1 });
         });
     });
 });

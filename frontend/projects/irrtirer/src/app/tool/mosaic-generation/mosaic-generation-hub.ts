@@ -29,8 +29,6 @@ export class MosaicGenerationHub {
 
     public readonly generationAbortedWithError$: Observable<void> = this.generationAbortedWithErrorSub.asObservable();
 
-    private isClosed: boolean = false;
-
     constructor() {
         this.hubConnection = new signalR.HubConnectionBuilder()
             .withUrl(`${BackendAddress}/process-hub`, {
@@ -65,27 +63,19 @@ export class MosaicGenerationHub {
     }
 
     public startLongRunningTask(tiles: TileRequestModel[]): Promise<void> {
-        return this.hubConnection.invoke('StartMosaicGeneration', tiles).catch((error) => {
-            if (!this.isClosed) {
-                throw error;
-            }
-        });
+        return this.hubConnection.invoke('StartMosaicGeneration', tiles);
     }
 
     public initMosaicTriangulation(initMosaicGenerationRequest: InitMosaicGenerationRequestModel): Promise<void> {
-        return this.hubConnection.invoke('InitMosaicTriangulation', initMosaicGenerationRequest).catch((error) => {
-            if (!this.isClosed) {
-                throw error;
-            }
-        });
+        return this.hubConnection.invoke('InitMosaicTriangulation', initMosaicGenerationRequest);
     }
 
-    public startConnection(): Promise<void> {
-        return this.hubConnection.start();
+    public async restartConnection(): Promise<void> {
+        await this.hubConnection.stop();
+        await this.hubConnection.start();
     }
 
     public stopConnection(): Promise<void> {
-        this.isClosed = true;
         return this.hubConnection.stop();
     }
 }

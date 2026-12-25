@@ -24,6 +24,12 @@ export class GeneratedSectorModel {
         this.tilesSub.next(this.sections.flatMap((section) => section.tiles));
     }
 
+    public clearSections(): void {
+        this.tilesSub.value.forEach((tile) => tile.tileObject.removeObject());
+        this.sections = [];
+        this.tilesSub.next([]);
+    }
+
     public setSectorMeshVisibility(isVisible: boolean): void {
         for (const visualObject of this.visualObjects) {
             visualObject.setVisibility(isVisible);
