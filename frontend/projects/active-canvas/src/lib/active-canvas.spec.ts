@@ -1,9 +1,59 @@
-import { render } from '@testing-library/angular';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ComponentFixture } from '@angular/core/testing';
+import { fireEvent, render } from '@testing-library/angular';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ActiveCanvas } from './active-canvas';
+import { BaseCanvasObject } from './canvas-objects/base-canvas-object.model';
+import { Viewport } from './models/canvas/viewport.model';
+
+class TestObject extends BaseCanvasObject {
+    public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext2D, viewport: Viewport) => void>();
+
+    public getOrder(): number {
+        return 0;
+    }
+}
+
+interface RenderedCanvas {
+    fixture: ComponentFixture<ActiveCanvas>;
+    activeCanvas: ActiveCanvas;
+    object: TestObject;
+    canvas: HTMLCanvasElement;
+}
 
 describe('ActiveCanvas', () => {
-    afterEach(() => vi.restoreAllMocks());
+    let triggerResize: () => void;
+
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                public readonly observe = vi.fn();
+                public readonly unobserve = vi.fn();
+
+                constructor(callback: () => void) {
+                    triggerResize = callback;
+                }
+            },
+        );
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+        vi.restoreAllMocks();
+    });
+
+    async function renderWithObject(): Promise<RenderedCanvas> {
+        const { fixture, container } = await render(ActiveCanvas);
+        const activeCanvas = fixture.componentInstance;
+        const object = new TestObject();
+        activeCanvas.addCanvasObject(object);
+        vi.advanceTimersToNextFrame();
+        object.drawObject.mockClear();
+
+        return { fixture, activeCanvas, object, canvas: container.querySelector('canvas')! };
+    }
 
     it('should create', async () => {
         const { fixture } = await render(ActiveCanvas);
@@ -17,5 +67,87 @@ describe('ActiveCanvas', () => {
         const { fixture } = await render(ActiveCanvas);
 
         expect(fixture.componentInstance.viewport().pxSize).toEqual({ width: 800, height: 600 });
+    });
+
+    it('draws many changes made in one frame once, with the latest viewport', async () => {
+        const { activeCanvas, object } = await renderWithObject();
+
+        for (const zoom of [2, 3, 4]) {
+            activeCanvas.setViewport(zoom);
+        }
+        expect(object.drawObject).not.toHaveBeenCalled();
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledExactlyOnceWith(expect.anything(), activeCanvas.viewport());
+    });
+
+    it.each<{ change: string; apply: (activeCanvas: ActiveCanvas, object: TestObject) => void }>([
+        { change: 'the viewport is set', apply: (activeCanvas) => activeCanvas.setViewport(2) },
+        { change: 'an object is added', apply: (activeCanvas) => activeCanvas.addCanvasObject(new TestObject()) },
+        { change: 'an object is removed', apply: (_, object) => object.removeObject() },
+        { change: 'all objects are removed', apply: (activeCanvas) => activeCanvas.removeObjects() },
+        { change: 'an object is hidden', apply: (_, object) => object.setVisibility(false) },
+    ])('draws once when $change', async ({ apply }) => {
+        const { activeCanvas, object, canvas } = await renderWithObject();
+        const clearRect = vi.spyOn(canvas.getContext('2d')!, 'clearRect').mockClear();
+
+        apply(activeCanvas, object);
+        vi.advanceTimersToNextFrame();
+
+        expect(clearRect).toHaveBeenCalledOnce();
+    });
+
+    it('draws again when a redraw is requested after the previous frame', async () => {
+        const { activeCanvas, object } = await renderWithObject();
+
+        activeCanvas.redraw();
+        vi.advanceTimersToNextFrame();
+        activeCanvas.redraw();
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledTimes(2);
+    });
+
+    it('draws once per wheel move', async () => {
+        const { fixture, object, canvas } = await renderWithObject();
+
+        fireEvent.wheel(canvas, { deltaY: 100 });
+        vi.advanceTimersToNextFrame();
+        await fixture.whenStable();
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledOnce();
+    });
+
+    it('redraws when the options change', async () => {
+        const { fixture, activeCanvas, object } = await renderWithObject();
+
+        activeCanvas.options.set({ showGrid: false });
+        await fixture.whenStable();
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledOnce();
+    });
+
+    it('draws immediately on resize and drops the pending frame', async () => {
+        const { activeCanvas, object } = await renderWithObject();
+
+        activeCanvas.redraw();
+        triggerResize();
+        expect(object.drawObject).toHaveBeenCalledOnce();
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledOnce();
+    });
+
+    it('does not draw after it is destroyed', async () => {
+        const { fixture, activeCanvas, object } = await renderWithObject();
+
+        activeCanvas.redraw();
+        fixture.destroy();
+        activeCanvas.redraw();
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).not.toHaveBeenCalled();
     });
 });

@@ -4,6 +4,7 @@ import {
     ChangeDetectorRef,
     Component,
     computed,
+    DestroyRef,
     ElementRef,
     inject,
     model,
@@ -68,7 +69,11 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
+    private pendingFrameId: number | null = null;
+
     private readonly cd = inject(ChangeDetectorRef);
+
+    private readonly destroyRef = inject(DestroyRef);
 
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -109,6 +114,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         window.removeEventListener('mousemove', this.handleMouseMove);
         window.removeEventListener('mouseup', this.handleMouseUp);
         this.resizeObserver.unobserve(this.canvas().nativeElement);
+        this.cancelPendingFrame();
     }
 
     private onWheelMove(event: WheelEvent): void {
@@ -178,51 +184,56 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
         const viewport = this._viewport();
         this._viewport.set(new Viewport(viewport.position, viewport.zoom, newCanvasSize));
+        this.draw();
+    }
+
+    public setViewport(zoom: number | null = null, position: IVector | null = null): void {
+        const viewport = this._viewport();
+        this._viewport.set(new Viewport(position ?? viewport.position, zoom ?? viewport.zoom, viewport.pxSize));
         this.redraw();
     }
 
-    public setViewport(zoom: number | null = null, position: IVector | null = null, redraw: boolean = false): void {
-        const viewport = this._viewport();
-        this._viewport.set(new Viewport(position ?? viewport.position, zoom ?? viewport.zoom, viewport.pxSize));
-
-        if (redraw) {
-            this.redraw();
-        }
-    }
-
-    public addCanvasObject(addedObject: CanvasObject, redraw: boolean = false): void {
+    public addCanvasObject(addedObject: CanvasObject): void {
         this.canvasObjects.push(addedObject);
         this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
         addedObject.setParent(this);
-
-        if (redraw) {
-            this.redraw();
-        }
+        this.redraw();
     }
 
     public removeObject(removedObject: CanvasObject): void {
         this.canvasObjects = this.canvasObjects.filter((canvasObj) => canvasObj !== removedObject);
         this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
+        this.redraw();
     }
 
-    public removeObjects(redraw: boolean = false): void {
+    public removeObjects(): void {
         this.canvasObjects = this.canvasObjects.filter((object) => object === this.gridObject);
-        if (redraw) {
-            this.redraw();
-        }
+        this.redraw();
     }
 
     public redraw(): void {
-        const canvasContext = this.ctx();
-        const viewport = this._viewport();
-        if (this.gridObject) {
-            this.gridObject.gridBaseColor = this.readHostColor('--ac-grid-color');
+        if (this.destroyRef.destroyed || this.pendingFrameId !== null) {
+            return;
         }
 
-        canvasContext.clearRect(0, 0, viewport.pxSize.width, viewport.pxSize.height);
-        ActiveCanvas.drawObjects(canvasContext, this.canvasObjects, viewport);
-
+        this.pendingFrameId = requestAnimationFrame(() => this.draw());
         this.cd.markForCheck();
+    }
+
+    private draw(): void {
+        this.cancelPendingFrame();
+
+        const canvasContext = this.ctx();
+        const viewport = this._viewport();
+        canvasContext.clearRect(0, 0, viewport.pxSize.width, viewport.pxSize.height);
+        this.drawObjects(canvasContext, viewport);
+    }
+
+    private cancelPendingFrame(): void {
+        if (this.pendingFrameId !== null) {
+            cancelAnimationFrame(this.pendingFrameId);
+            this.pendingFrameId = null;
+        }
     }
 
     public saveAsImage(options?: CanvasToImageOptions): Promise<Blob> {
@@ -240,7 +251,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
         const backgroundColor = options?.transparentBackground ? 'transparent' : this.readHostColor('--ac-snapshot-background');
         ActiveCanvas.drawBackground(canvasContext, pxSize, backgroundColor);
-        ActiveCanvas.drawObjects(canvasContext, this.canvasObjects, snapshotViewport);
+        this.drawObjects(canvasContext, snapshotViewport);
 
         return offscreenCanvas.convertToBlob({ type: 'image/png' });
     }
@@ -249,17 +260,21 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         return getComputedStyle(this.host.nativeElement).getPropertyValue(propertyName);
     }
 
-    private static drawBackground(canvasContext: CanvasRenderingContext, pxSize: Size, backgroundColor: string): void {
-        canvasContext.clearRect(0, 0, pxSize.width, pxSize.height);
-        canvasContext.fillStyle = backgroundColor;
-        canvasContext.fillRect(0, 0, pxSize.width, pxSize.height);
-    }
+    private drawObjects(canvasContext: CanvasRenderingContext, viewport: Viewport): void {
+        if (this.gridObject) {
+            this.gridObject.gridBaseColor = this.readHostColor('--ac-grid-color');
+        }
 
-    private static drawObjects(canvasContext: CanvasRenderingContext, canvasObjects: CanvasObject[], viewport: Viewport): void {
-        for (const object of canvasObjects) {
+        for (const object of this.canvasObjects) {
             if (object.getVisibility()) {
                 object.drawObject(canvasContext, viewport);
             }
         }
+    }
+
+    private static drawBackground(canvasContext: CanvasRenderingContext, pxSize: Size, backgroundColor: string): void {
+        canvasContext.clearRect(0, 0, pxSize.width, pxSize.height);
+        canvasContext.fillStyle = backgroundColor;
+        canvasContext.fillRect(0, 0, pxSize.width, pxSize.height);
     }
 }

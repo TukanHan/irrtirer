@@ -32,7 +32,6 @@ export class GeneratedSectorModel {
         const tiles = this.tiles();
         this.tilesVisibility.set(areTilesVisible);
         tiles.forEach((tile) => tile.tileObject.setVisibility(areTilesVisible));
-        tiles[0]?.tileObject.parentCanvas?.redraw();
     }
 }
 

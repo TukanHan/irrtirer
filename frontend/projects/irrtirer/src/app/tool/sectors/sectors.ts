@@ -56,10 +56,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
             iconName: 'recenter',
             visibility: signal('enabled'),
             tooltipKey: 'tool.ribbon.focusOnImage',
-            onClick: () => {
-                this.focusOnImage();
-                this.activeCanvas.redraw();
-            },
+            onClick: () => this.focusOnImage(),
         },
     ];
 
@@ -106,8 +103,6 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         for (const object of this.visualElements) {
             this.activeCanvas.addCanvasObject(object);
         }
-
-        this.activeCanvas.redraw();
     }
 
     private prepareSectorsContours(): CanvasObject[] {
@@ -162,7 +157,6 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
             if (shouldFocusOnObject) {
                 this.focusOnImage();
             }
-            this.activeCanvas.redraw();
         });
 
         return { canvasActions: this.canvasActions };

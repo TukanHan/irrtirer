@@ -27,5 +27,5 @@ export interface CanvasObject {
 
     getVisibility(): boolean;
 
-    setVisibility(visibility: boolean, redraw?: boolean): void;
+    setVisibility(visibility: boolean): void;
 }

@@ -11,10 +11,14 @@ export interface IActiveCanvas {
 
     clicked: OutputEmitterRef<IVector>;
 
-    addCanvasObject(addedObject: CanvasObject, redraw?: boolean): void;
+    addCanvasObject(addedObject: CanvasObject): void;
     removeObject(removedObject: CanvasObject): void;
-    removeObjects(redraw?: boolean): void;
-    setViewport(zoom?: number, position?: IVector, redraw?: boolean): void;
+    removeObjects(): void;
+    setViewport(zoom?: number, position?: IVector): void;
+    /**
+     * Requests a draw in the next animation frame; any number of requests gives a single draw.
+     * Methods of the canvas and its objects request it themselves. Call it after a change they do not make, e.g. of CSS colors.
+     */
     redraw(): void;
     saveAsImage(options?: CanvasToImageOptions): Promise<Blob>;
 }

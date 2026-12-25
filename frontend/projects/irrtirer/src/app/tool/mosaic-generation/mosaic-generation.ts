@@ -62,10 +62,7 @@ export class MosaicGeneration implements ToolView {
             iconName: 'recenter',
             visibility: signal('enabled'),
             tooltipKey: 'tool.ribbon.focusOnImage',
-            onClick: () => {
-                this.focusOnImage();
-                this.activeCanvas.redraw();
-            },
+            onClick: () => this.focusOnImage(),
         },
         {
             iconName: 'graph_3',
@@ -113,7 +110,7 @@ export class MosaicGeneration implements ToolView {
         }
 
         this.sectors$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sectors) => this.drawScene(sectors));
-        this.generator.tilesAdded$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tiles) => this.drawAddedTiles(tiles));
+        this.generator.tilesAdded$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tiles) => this.addTilesToCanvas(tiles));
     }
 
     private drawScene(sectors: GeneratedSectorModel[]): void {
@@ -125,13 +122,6 @@ export class MosaicGeneration implements ToolView {
             sector.visualObjects.forEach((visualObject) => this.activeCanvas.addCanvasObject(visualObject));
             this.addTilesToCanvas(sector.tiles());
         }
-
-        this.activeCanvas.redraw();
-    }
-
-    private drawAddedTiles(tiles: GeneratedTileModel[]): void {
-        this.addTilesToCanvas(tiles);
-        this.activeCanvas.redraw();
     }
 
     private addTilesToCanvas(tiles: GeneratedTileModel[]): void {
@@ -165,14 +155,12 @@ export class MosaicGeneration implements ToolView {
     private toggleMeshVisibility(): void {
         const isVisible = !this.isMeshVisible();
         this.generationState.sectors().forEach((sector) => sector.setSectorMeshVisibility(isVisible));
-        this.activeCanvas.redraw();
         this.isMeshVisible.set(isVisible);
     }
 
     private toggleImageVisibility(): void {
         const isVisible = !this.isImageVisible();
         this.imageObject!.setVisibility(isVisible);
-        this.activeCanvas.redraw();
         this.isImageVisible.set(isVisible);
     }
 

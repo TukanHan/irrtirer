@@ -24,10 +24,8 @@ export abstract class BaseCanvasObject implements CanvasObject {
         return this.isVisible;
     }
 
-    public setVisibility(visibility: boolean, redraw: boolean = false): void {
+    public setVisibility(visibility: boolean): void {
         this.isVisible = visibility;
-        if (redraw) {
-            this.parentCanvas?.redraw();
-        }
+        this.parentCanvas?.redraw();
     }
 }

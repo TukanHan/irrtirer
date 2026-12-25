@@ -1,13 +1,19 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideMockStore } from '@ngrx/store/testing';
+import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { fireEvent, render } from '@testing-library/angular';
+import { afterEach, describe, expect, it, MockInstance, vi } from 'vitest';
+import { ActiveCanvas } from 'active-canvas';
 import { Tool } from './tool';
 
+interface RenderedTool {
+    fixture: ComponentFixture<Tool>;
+    redraw: MockInstance<ActiveCanvas['redraw']>;
+    canvas: Element;
+}
+
 describe('Tool', () => {
-    let component: Tool;
-    let fixture: ComponentFixture<Tool>;
     const initialState = {
         mosaicProject: {
             config: {
@@ -20,18 +26,40 @@ describe('Tool', () => {
         userPreferences: {},
     };
 
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [Tool],
-            providers: [provideRouter([]), provideMockStore({ initialState }), provideTranslateService({})],
-        }).compileComponents();
+    afterEach(() => vi.restoreAllMocks());
 
-        fixture = TestBed.createComponent(Tool);
-        component = fixture.componentInstance;
-        fixture.detectChanges();
+    async function renderTool(): Promise<RenderedTool> {
+        const redraw = vi.spyOn(ActiveCanvas.prototype, 'redraw');
+        const { fixture, container } = await render(Tool, {
+            providers: [provideRouter([]), provideMockStore({ initialState }), provideTranslateService({})],
+        });
+        await fixture.whenStable();
+        redraw.mockClear();
+
+        return { fixture, redraw, canvas: container.querySelector('ac-active-canvas canvas')! };
+    }
+
+    it('should create', async () => {
+        const { fixture } = await renderTool();
+
+        expect(fixture.componentInstance).toBeTruthy();
     });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+    it('redraws the canvas when the theme changes', async () => {
+        const { fixture, redraw } = await renderTool();
+
+        fixture.debugElement.injector.get(MockStore).setState({ ...initialState, userPreferences: { theme: 'light' } });
+        await fixture.whenStable();
+
+        expect(redraw).toHaveBeenCalledOnce();
+    });
+
+    it('does not request another redraw when the viewport changes', async () => {
+        const { fixture, redraw, canvas } = await renderTool();
+
+        fireEvent.wheel(canvas, { deltaY: 100 });
+        await fixture.whenStable();
+
+        expect(redraw).toHaveBeenCalledOnce();
     });
 });

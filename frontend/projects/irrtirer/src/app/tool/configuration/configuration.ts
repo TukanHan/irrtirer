@@ -45,10 +45,7 @@ export class Configuration implements ToolView {
             iconName: 'recenter',
             tooltipKey: 'tool.ribbon.focusOnImage',
             visibility: computed(() => (this.imageObject() ? 'enabled' : 'disabled')),
-            onClick: () => {
-                this.focusOnImage(this.imageObject()!);
-                this.activeCanvas.redraw();
-            },
+            onClick: () => this.focusOnImage(this.imageObject()!),
         },
     ];
 
@@ -66,21 +63,17 @@ export class Configuration implements ToolView {
     }
 
     private async drawImage(mosaicConfig: MosaicConfig | null, focusOn: boolean): Promise<void> {
-        let imageObject: ImageObject | null = this.imageObject();
-        imageObject?.removeObject();
-        imageObject = null;
+        const imageObject = mosaicConfig ? await CanvasToolkit.createImageObject(mosaicConfig) : null;
+        this.imageObject()?.removeObject();
+        this.imageObject.set(imageObject);
 
-        if (mosaicConfig) {
-            imageObject = await CanvasToolkit.createImageObject(mosaicConfig);
-            this.activeCanvas.addCanvasObject(imageObject, false);
+        if (imageObject) {
+            this.activeCanvas.addCanvasObject(imageObject);
 
             if (focusOn) {
                 this.focusOnImage(imageObject);
             }
         }
-
-        this.imageObject.set(imageObject);
-        this.activeCanvas.redraw();
     }
 
     private focusOnImage(imageObject: ImageObject): void {
