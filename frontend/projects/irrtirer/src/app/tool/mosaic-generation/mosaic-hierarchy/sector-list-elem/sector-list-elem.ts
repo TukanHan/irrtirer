@@ -17,7 +17,7 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
             {{ sector().schema.name }}
             <ids-flat-button
                 actions
-                class="visibility-icon button-size-8 button-content-fg-muted"
+                class="button-size-8 button-content-fg-muted"
                 [ariaLabel]="(areTilesVisible() ? 'tool.generation.sectorList.hideTiles' : 'tool.generation.sectorList.showTiles') | translate"
                 (clicked)="toggleTilesVisibility()"
             >

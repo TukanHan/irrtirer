@@ -13,8 +13,6 @@
     }
 
     .ids-error-more {
-        --ids-icon-weight: 300;
-
         display: inline-flex;
         flex-shrink: 0;
         border-radius: 50%;

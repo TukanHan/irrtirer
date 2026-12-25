@@ -1,7 +1,7 @@
 @property --ids-icon-weight {
     syntax: '<number>';
     inherits: true;
-    initial-value: 200;
+    initial-value: 300;
 }
 
 :host {

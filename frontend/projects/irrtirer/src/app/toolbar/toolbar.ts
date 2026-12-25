@@ -61,7 +61,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
             [idsMenuTriggerFor]="menu"
             [idsTooltip]="compact() ? ('toolbar.language' | translate) : ''"
         >
-            <ids-icon class="icon-weight-300" name="translate" />
+            <ids-icon name="translate" />
             @if (!compact()) {
                 <span class="min-w-5">{{ selectedLanguage() | uppercase }}</span>
             }
@@ -73,7 +73,7 @@ const themeOptions: { preference: ThemePreference; icon: string; switchLabel: st
             [idsTooltip]="nextTheme().switchLabel | translate"
             (clicked)="toggleTheme()"
         >
-            <ids-icon class="icon-weight-300" [name]="currentTheme().icon" />
+            <ids-icon [name]="currentTheme().icon" />
         </ids-flat-button>
 
         <ids-menu #menu>

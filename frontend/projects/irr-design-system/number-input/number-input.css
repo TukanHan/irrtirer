@@ -36,7 +36,6 @@
         color: var(--ids-color-text-secondary);
         font-size: 1rem;
         line-height: 1;
-        --ids-icon-weight: 300;
         cursor: pointer;
         transition-property: color, background-color;
         transition-duration: var(--ids-duration-base);

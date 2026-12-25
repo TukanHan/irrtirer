@@ -14,7 +14,6 @@
 .ids-dialog-title-close {
     --ids-flat-button-size: 2rem;
     --ids-flat-button-content-color: var(--ids-color-text-muted);
-    --ids-icon-weight: 300;
 
     margin-block: calc((var(--ids-font-size-lg) * var(--ids-line-height-lg) - var(--ids-flat-button-size)) / 2);
     margin-inline-end: calc(-1 * var(--ids-space-sm));

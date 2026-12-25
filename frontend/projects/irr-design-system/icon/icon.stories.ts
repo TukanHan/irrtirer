@@ -65,7 +65,7 @@ const meta: Meta<IdsIconStoryArgs> = {
             '--ids-icon-weight': {
                 description: 'Stroke weight of a font icon, from 100 to 700.',
                 syntax: '<number>',
-                defaultValue: '200',
+                defaultValue: '300',
             },
             '--ids-icon-margin-inline': {
                 description: 'Inline margin of the icon. By default, `0`; buttons and links use a negative one to pull the icon towards their edge.',

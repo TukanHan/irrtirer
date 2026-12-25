@@ -16,7 +16,6 @@
 
 .ids-snackbar-panel-icon {
     --ids-icon-color: var(--ids-color-text-secondary);
-    --ids-icon-weight: 300;
 
     text-shadow: 0 0 var(--ids-glow-size-md) oklch(from var(--ids-color-tint) l c h / 10%);
 }
@@ -47,7 +46,6 @@
 
 .ids-snackbar-panel-close {
     --ids-flat-button-size: 1.75rem;
-    --ids-icon-weight: 300;
 }
 
 @keyframes ids-snackbar-panel-sheen {

@@ -23,7 +23,7 @@ import { CanvasAction } from './canvas-action.interface';
                     [idsTooltip]="translate.instant(action.tooltipKey)"
                     idsTooltipPosition="bottom"
                 >
-                    <ids-icon [name]="action.iconName" />
+                    <ids-icon class="icon-weight-200" [name]="action.iconName" />
                 </ids-flat-button>
             }
         </app-floating-bar>

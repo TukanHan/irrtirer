@@ -3,6 +3,7 @@
 
     --ids-item-color: var(--ids-color-text);
     --ids-icon-size: 1.25em;
+    --ids-icon-weight: 200;
     --ids-icon-color: var(--ids-color-text-secondary);
     /* `ids-menu` sets `--ids-menu-has-icons` to 1 when any of its items has an icon. */
     --ids-menu-item-icon-column: calc(var(--ids-menu-has-icons, 0) * (var(--ids-icon-size) + var(--ids-space-sm)));
