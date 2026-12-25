@@ -1,4 +1,4 @@
-import { BaseCanvasObject, CanvasObject, Vector, Viewport } from 'active-canvas';
+import { CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { truncateText } from '../../core/helpers/text-helper';
 import { Rect } from '../../core/models/math/rect.interface';
 
@@ -13,7 +13,7 @@ const TEXT_CENTER_TO_CAPTION_RATIO = 0.65;
 const COUNT_GAP_TO_FONT_RATIO = 0.5;
 
 /** Rounded frame of a tiles set with its name and tiles count underneath. */
-export class TilesSetFrameObject extends BaseCanvasObject implements CanvasObject {
+export class TilesSetFrameObject extends CanvasObject {
     constructor(
         private readonly name: string,
         private readonly tilesCount: number,
@@ -23,7 +23,7 @@ export class TilesSetFrameObject extends BaseCanvasObject implements CanvasObjec
         super();
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const styles = getComputedStyle(document.body);
         const caption = this.toViewportRect(this.caption, viewport);
 
@@ -37,7 +37,7 @@ export class TilesSetFrameObject extends BaseCanvasObject implements CanvasObjec
         ctx.restore();
     }
 
-    private drawFrame(ctx: CanvasRenderingContext2D, viewport: Viewport, styles: CSSStyleDeclaration, cornerRadius: number): void {
+    private drawFrame(ctx: CanvasRenderingContext, viewport: Viewport, styles: CSSStyleDeclaration, cornerRadius: number): void {
         const { x, y, width, height } = this.toViewportRect(this.frame, viewport);
 
         ctx.beginPath();
@@ -47,7 +47,7 @@ export class TilesSetFrameObject extends BaseCanvasObject implements CanvasObjec
         ctx.stroke();
     }
 
-    private drawCaption(ctx: CanvasRenderingContext2D, { x, y, width, height }: Rect, styles: CSSStyleDeclaration): void {
+    private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, styles: CSSStyleDeclaration): void {
         const fontSize = height * FONT_SIZE_TO_CAPTION_RATIO;
         const nameFont = `${NAME_FONT_WEIGHT} ${fontSize}px ${styles.fontFamily}`;
         const countFont = `${COUNT_FONT_WEIGHT} ${fontSize}px ${styles.fontFamily}`;

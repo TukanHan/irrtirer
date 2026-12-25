@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
 import { Viewport } from '../models/canvas/viewport.model';
 import { IVector } from '../models/math/vector.interface';
 import { Vector } from '../models/math/vector.model';
@@ -15,7 +16,7 @@ class TestObject extends TransformedObject {
         return 0;
     }
 
-    protected drawShape(ctx: CanvasRenderingContext2D): void {
+    protected drawShape(ctx: CanvasRenderingContext): void {
         const { a, b, c, d, e, f } = ctx.getTransform();
 
         this.drawnPoint = {

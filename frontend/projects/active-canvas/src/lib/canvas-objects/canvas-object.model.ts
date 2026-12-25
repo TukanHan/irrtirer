@@ -1,0 +1,34 @@
+import { IActiveCanvas } from '../models/canvas/active-canvas.interface';
+import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
+import { Viewport } from '../models/canvas/viewport.model';
+
+/** Base of everything shown on the canvas. An object belongs to one canvas at a time. */
+export abstract class CanvasObject {
+    private parentCanvas: IActiveCanvas | null = null;
+
+    private isVisible: boolean = true;
+
+    /** Called by the canvas. Implement it to draw the object. */
+    public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
+
+    /** Called by the canvas. Objects of a higher order are drawn above the others. */
+    public abstract getOrder(): number;
+
+    /** Called by the canvas when the object is added or removed. */
+    public setParent(activeCanvas: IActiveCanvas | null): void {
+        this.parentCanvas = activeCanvas;
+    }
+
+    public removeObject(): void {
+        this.parentCanvas?.removeObject(this);
+    }
+
+    public getVisibility(): boolean {
+        return this.isVisible;
+    }
+
+    public setVisibility(visibility: boolean): void {
+        this.isVisible = visibility;
+        this.parentCanvas?.redraw();
+    }
+}

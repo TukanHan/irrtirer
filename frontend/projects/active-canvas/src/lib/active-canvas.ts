@@ -14,7 +14,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { CanvasObject } from './canvas-objects/canvas-object.interface';
+import { CanvasObject } from './canvas-objects/canvas-object.model';
 import { GridObject } from './canvas-objects/grid-object.model';
 import { DEFAULT_CANVAS_OPTIONS } from './constants/canvas-options.const';
 import { IActiveCanvas } from './models/canvas/active-canvas.interface';
@@ -99,7 +99,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     private configureGrid(): void {
-        this.canvasObjects = this.canvasObjects.filter((object) => object !== this.gridObject);
+        this.gridObject?.removeObject();
         const options = this.currentOptions();
 
         if (options.showGrid) {
@@ -194,6 +194,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public addCanvasObject(addedObject: CanvasObject): void {
+        addedObject.removeObject();
         this.canvasObjects.push(addedObject);
         this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
         addedObject.setParent(this);
@@ -201,12 +202,20 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public removeObject(removedObject: CanvasObject): void {
+        if (!this.canvasObjects.includes(removedObject)) {
+            return;
+        }
+
+        removedObject.setParent(null);
         this.canvasObjects = this.canvasObjects.filter((canvasObj) => canvasObj !== removedObject);
         this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
         this.redraw();
     }
 
     public removeObjects(): void {
+        const removedObjects = this.canvasObjects.filter((object) => object !== this.gridObject);
+        removedObjects.forEach((object) => object.setParent(null));
+
         this.canvasObjects = this.canvasObjects.filter((object) => object === this.gridObject);
         this.redraw();
     }

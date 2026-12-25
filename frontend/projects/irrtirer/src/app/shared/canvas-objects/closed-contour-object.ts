@@ -1,6 +1,6 @@
-import { BaseCanvasObject, CanvasObject, IVector, Viewport } from 'active-canvas';
+import { CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 
-export class ClosedContourObject extends BaseCanvasObject implements CanvasObject {
+export class ClosedContourObject extends CanvasObject {
     constructor(
         private readonly vertices: IVector[],
         private readonly hexColor: string,
@@ -10,7 +10,7 @@ export class ClosedContourObject extends BaseCanvasObject implements CanvasObjec
         super();
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length < 3) {
             return;
         }

@@ -4,7 +4,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 ## Open: Foundations
 
-- [ ] Separate the public part of `CanvasObject` from the internal one and fix the type of its rendering context
 - [ ] Zoom where a greater value means closer
 - [ ] Apply `scaleFactor` in the canvas instead of in every object
 

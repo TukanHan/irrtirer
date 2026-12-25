@@ -1,9 +1,9 @@
-import { BaseCanvasObject, CanvasObject, IVector, Viewport } from 'active-canvas';
+import { CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 
 const BASE_LINE_THICKNESS: number = 10;
 const BASE_POINT_RADIUS: number = 10;
 
-export class OpenedContourObject extends BaseCanvasObject implements CanvasObject {
+export class OpenedContourObject extends CanvasObject {
     constructor(
         private readonly vertices: IVector[],
         private readonly selectedIndex: number,
@@ -13,7 +13,7 @@ export class OpenedContourObject extends BaseCanvasObject implements CanvasObjec
         super();
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length >= 2) {
             const lineThickness = BASE_LINE_THICKNESS * viewport.scaleFactor;
             ctx.lineWidth = lineThickness;
@@ -48,7 +48,7 @@ export class OpenedContourObject extends BaseCanvasObject implements CanvasObjec
         }
     }
 
-    private drawPoint(ctx: CanvasRenderingContext2D, viewport: Viewport, position: IVector): void {
+    private drawPoint(ctx: CanvasRenderingContext, viewport: Viewport, position: IVector): void {
         const viewportPosition = viewport.getViewportPosition(position);
 
         ctx.beginPath();

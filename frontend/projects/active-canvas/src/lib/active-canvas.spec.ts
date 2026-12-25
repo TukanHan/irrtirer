@@ -1,12 +1,14 @@
 import { ComponentFixture } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { fireEvent, render } from '@testing-library/angular';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ActiveCanvas } from './active-canvas';
-import { BaseCanvasObject } from './canvas-objects/base-canvas-object.model';
+import { CanvasObject } from './canvas-objects/canvas-object.model';
+import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
 import { Viewport } from './models/canvas/viewport.model';
 
-class TestObject extends BaseCanvasObject {
-    public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext2D, viewport: Viewport) => void>();
+class TestObject extends CanvasObject {
+    public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
 
     public getOrder(): number {
         return 0;
@@ -95,6 +97,63 @@ describe('ActiveCanvas', () => {
         vi.advanceTimersToNextFrame();
 
         expect(clearRect).toHaveBeenCalledOnce();
+    });
+
+    it.each<{ way: string; remove: (activeCanvas: ActiveCanvas, object: TestObject) => void }>([
+        { way: 'by itself', remove: (_, object) => object.removeObject() },
+        { way: 'through the canvas', remove: (activeCanvas, object) => activeCanvas.removeObject(object) },
+        { way: 'with all objects', remove: (activeCanvas) => activeCanvas.removeObjects() },
+    ])('no longer draws or redraws for an object removed $way', async ({ remove }) => {
+        const { activeCanvas, object } = await renderWithObject();
+        remove(activeCanvas, object);
+        vi.advanceTimersToNextFrame();
+        const redraw = vi.spyOn(activeCanvas, 'redraw');
+
+        object.setVisibility(true);
+        activeCanvas.setViewport(2);
+        vi.advanceTimersToNextFrame();
+
+        expect(redraw).toHaveBeenCalledOnce();
+        expect(object.drawObject).not.toHaveBeenCalled();
+    });
+
+    it('draws and redraws for a removed object after it is added again', async () => {
+        const { activeCanvas, object } = await renderWithObject();
+
+        activeCanvas.removeObjects();
+        activeCanvas.addCanvasObject(object);
+        vi.advanceTimersToNextFrame();
+        object.setVisibility(true);
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledTimes(2);
+    });
+
+    it('draws an object added twice only once', async () => {
+        const { activeCanvas, object } = await renderWithObject();
+
+        activeCanvas.addCanvasObject(object);
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledOnce();
+    });
+
+    it('takes over an object from another canvas', async () => {
+        const { fixture } = await render('<ac-active-canvas /><ac-active-canvas />', { imports: [ActiveCanvas] });
+        const [previousCanvas, nextCanvas] = fixture.debugElement
+            .queryAll(By.directive(ActiveCanvas))
+            .map((element): ActiveCanvas => element.componentInstance);
+        const object = new TestObject();
+        previousCanvas.addCanvasObject(object);
+
+        nextCanvas.addCanvasObject(object);
+        previousCanvas.removeObjects();
+        previousCanvas.removeObject(object);
+        vi.advanceTimersToNextFrame();
+        object.setVisibility(true);
+        vi.advanceTimersToNextFrame();
+
+        expect(object.drawObject).toHaveBeenCalledTimes(2);
     });
 
     it('draws again when a redraw is requested after the previous frame', async () => {

@@ -1,8 +1,8 @@
+import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
 import { Viewport } from '../models/canvas/viewport.model';
 import { IVector } from '../models/math/vector.interface';
 import { Vector } from '../models/math/vector.model';
-import { BaseCanvasObject } from './base-canvas-object.model';
-import { CanvasObject } from './canvas-object.interface';
+import { CanvasObject } from './canvas-object.model';
 
 interface GridLine {
     start: IVector;
@@ -10,14 +10,14 @@ interface GridLine {
     depthLevel: number;
 }
 
-export class GridObject extends BaseCanvasObject implements CanvasObject {
+export class GridObject extends CanvasObject {
     public gridBaseColor: string = '';
 
     public getOrder(): number {
         return -1;
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const start = viewport.startWorldPos;
         const end = viewport.endWorldPos;
 
@@ -72,7 +72,7 @@ export class GridObject extends BaseCanvasObject implements CanvasObject {
         }
     }
 
-    private drawLine(ctx: CanvasRenderingContext2D, start: IVector, end: IVector): void {
+    private drawLine(ctx: CanvasRenderingContext, start: IVector, end: IVector): void {
         ctx.beginPath();
         ctx.moveTo(start.x, start.y);
         ctx.lineTo(end.x, end.y);

@@ -1,1 +1,1 @@
-export type CanvasRenderingContext = CanvasRect & CanvasFillStrokeStyles;
+export type CanvasRenderingContext = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;

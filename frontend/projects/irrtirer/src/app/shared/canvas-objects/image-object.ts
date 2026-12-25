@@ -1,6 +1,6 @@
-import { CanvasObject, IVector, Size, TransformedObject } from 'active-canvas';
+import { CanvasRenderingContext, IVector, Size, TransformedObject } from 'active-canvas';
 
-export class ImageObject extends TransformedObject implements CanvasObject {
+export class ImageObject extends TransformedObject {
     constructor(
         private readonly image: HTMLImageElement,
         position: IVector,
@@ -14,7 +14,7 @@ export class ImageObject extends TransformedObject implements CanvasObject {
         return this.order;
     }
 
-    protected drawShape(ctx: CanvasRenderingContext2D): void {
+    protected drawShape(ctx: CanvasRenderingContext): void {
         const { width, height } = this.size;
         ctx.drawImage(this.image, -width / 2, -height / 2, width, height);
     }

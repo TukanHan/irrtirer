@@ -1,6 +1,6 @@
-import { CanvasObject, IVector, TransformedObject } from 'active-canvas';
+import { CanvasRenderingContext, IVector, TransformedObject } from 'active-canvas';
 
-export class TileObject extends TransformedObject implements CanvasObject {
+export class TileObject extends TransformedObject {
     private readonly shape: Path2D;
 
     constructor(
@@ -21,7 +21,7 @@ export class TileObject extends TransformedObject implements CanvasObject {
         return shape;
     }
 
-    protected drawShape(ctx: CanvasRenderingContext2D): void {
+    protected drawShape(ctx: CanvasRenderingContext): void {
         ctx.fillStyle = this.hexColor;
         ctx.fill(this.shape);
     }

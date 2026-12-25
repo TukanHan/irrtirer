@@ -1,5 +1,5 @@
 import { ModelSignal, OutputEmitterRef, Signal } from '@angular/core';
-import { CanvasObject } from '../../canvas-objects/canvas-object.interface';
+import { CanvasObject } from '../../canvas-objects/canvas-object.model';
 import { IVector } from '../math/vector.interface';
 import { CanvasOptions } from './canvas-options.interface';
 import { CanvasToImageOptions } from './canvas-to-image-options';

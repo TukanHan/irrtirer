@@ -1,11 +1,12 @@
+import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
 import { Viewport } from '../models/canvas/viewport.model';
 import { IVector } from '../models/math/vector.interface';
-import { BaseCanvasObject } from './base-canvas-object.model';
+import { CanvasObject } from './canvas-object.model';
 
 const DEGREES_TO_RADIANS = Math.PI / 180;
 
 /** Object drawn in its own local coordinates and placed in the world by its position, rotation and scale. */
-export abstract class TransformedObject extends BaseCanvasObject {
+export abstract class TransformedObject extends CanvasObject {
     /** World position of the local origin. Belongs to this object only; change its coordinates to move the object. */
     public readonly position: IVector;
 
@@ -20,15 +21,15 @@ export abstract class TransformedObject extends BaseCanvasObject {
     }
 
     /** Draws the object in local coordinates, in world units. */
-    protected abstract drawShape(ctx: CanvasRenderingContext2D, viewport: Viewport): void;
+    protected abstract drawShape(ctx: CanvasRenderingContext, viewport: Viewport): void;
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         this.applyTransform(ctx, viewport);
         this.drawShape(ctx, viewport);
         ctx.resetTransform();
     }
 
-    private applyTransform(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    private applyTransform(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const pixelsPerUnit = viewport.pxSize.width / viewport.cmSize.width;
         const radians = this.rotation * DEGREES_TO_RADIANS;
         const cos = Math.cos(radians) * this.scale * pixelsPerUnit;

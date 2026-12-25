@@ -1,8 +1,8 @@
-import { BaseCanvasObject, CanvasObject, IVector, Vector, Viewport } from 'active-canvas';
+import { CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
 import { Line } from '../../core/models/math/line.model';
 import { Triangle } from '../../core/models/math/triangle.model';
 
-export class TriangulatedContourObject extends BaseCanvasObject implements CanvasObject {
+export class TriangulatedContourObject extends CanvasObject {
     private readonly outerContour: Vector[];
     private readonly innerLines: Line[];
 
@@ -21,7 +21,7 @@ export class TriangulatedContourObject extends BaseCanvasObject implements Canva
         this.innerLines = TriangulatedContourObject.getLines(mesh);
     }
 
-    public drawObject(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.outerContour.length < 3) {
             return;
         }
@@ -33,7 +33,7 @@ export class TriangulatedContourObject extends BaseCanvasObject implements Canva
         ctx.lineWidth = 1;
     }
 
-    private drawBorder(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    private drawBorder(ctx: CanvasRenderingContext, viewport: Viewport): void {
         ctx.lineWidth = this.borderThickness * viewport.scaleFactor;
         let point: IVector = viewport.getViewportPosition(this.outerContour[0]);
 
@@ -53,7 +53,7 @@ export class TriangulatedContourObject extends BaseCanvasObject implements Canva
         ctx.globalAlpha = 1;
     }
 
-    private drawTriangulationMesh(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+    private drawTriangulationMesh(ctx: CanvasRenderingContext, viewport: Viewport): void {
         ctx.lineWidth = this.innerThickness * viewport.scaleFactor;
         ctx.globalAlpha = 0.3;
 
