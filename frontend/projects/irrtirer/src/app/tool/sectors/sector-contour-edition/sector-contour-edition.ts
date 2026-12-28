@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
-import { Component, computed, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FieldState, form, FormField, required } from '@angular/forms/signals';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -90,7 +90,7 @@ import { polygonValidator } from './polygon.validator';
         </div>
     `,
 })
-export class SectorContourEdition implements OnInit {
+export class SectorContourEdition implements OnInit, OnDestroy {
     protected readonly selectedVertex = signal<Vector | null>(null);
 
     private readonly store = inject(Store);
@@ -136,6 +136,10 @@ export class SectorContourEdition implements OnInit {
     public ngOnInit(): void {
         this.prepareSector();
         this.subscribeOnCanvasClicked();
+    }
+
+    public ngOnDestroy(): void {
+        this.sectorsEventBus.emitEditedSectorContour(null);
     }
 
     private subscribeOnCanvasClicked(): void {
@@ -184,14 +188,12 @@ export class SectorContourEdition implements OnInit {
     }
 
     protected cancel(): void {
-        this.sectorsEventBus.emitEditedSectorContour(null);
         this.navigateToSectorList();
     }
 
     protected save(): void {
         if (this.form().valid()) {
             this.store.dispatch(MosaicProjectActions.sectorModified({ modifiedSector: this.formData() }));
-            this.sectorsEventBus.emitEditedSectorContour(null);
             this.navigateToSectorList();
         } else {
             const errorMessage = this.showValidationError();

@@ -813,18 +813,94 @@ describe('ActiveCanvas', () => {
             });
         });
 
-        it('ends panning when the mouse is released after moving was turned off', async () => {
+        it.each([
+            { button: 'left', code: 0 },
+            { button: 'middle', code: 1 },
+        ])('pans with the $button button and reports no click', async ({ code }) => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const onClicked = vi.fn();
+            activeCanvas.clicked.subscribe(onClicked);
+            const grabbedPosition = activeCanvas.viewport().getWorldPosition(cursor);
+
+            fireEvent.mouseDown(canvas, { button: code, clientX: cursor.x, clientY: cursor.y });
+            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.mouseUp(window, { button: code });
+
+            expectPosition(activeCanvas.viewport().getWorldPosition({ x: cursor.x + 30, y: cursor.y }), grabbedPosition);
+            expect(onClicked).not.toHaveBeenCalled();
+        });
+
+        it('stops panning when the button is released', async () => {
             const { activeCanvas, canvas } = await renderWithSize();
             fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
-            activeCanvas.options.set({ isMovable: false });
+            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
             fireEvent.mouseUp(window);
-            activeCanvas.options.set({ isMovable: true });
-            const { position } = activeCanvas.viewport();
+            const viewport = activeCanvas.viewport();
 
-            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y - 20 });
+            fireEvent.mouseMove(window, { clientX: cursor.x + 60, clientY: cursor.y });
 
-            expect(activeCanvas.viewport().position).toEqual(position);
-            expect(document.body.style.cursor).toBe('');
+            expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        it('reports a click at the pressed point on release, ignoring a slight movement', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const onClicked = vi.fn();
+            activeCanvas.clicked.subscribe(onClicked);
+            const viewport = activeCanvas.viewport();
+
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.mouseMove(window, { clientX: cursor.x + 2, clientY: cursor.y + 2 });
+            expect(onClicked).not.toHaveBeenCalled();
+            fireEvent.mouseUp(window);
+
+            expect(onClicked).toHaveBeenCalledExactlyOnceWith(viewport.getWorldPosition(cursor));
+            expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        it('reports no click after a drag that returns to its start', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const onClicked = vi.fn();
+            activeCanvas.clicked.subscribe(onClicked);
+
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.mouseMove(window, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.mouseUp(window);
+
+            expect(onClicked).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            { button: 'middle', code: 1 },
+            { button: 'right', code: 2 },
+        ])('reports no click of the $button button', async ({ code }) => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const onClicked = vi.fn();
+            activeCanvas.clicked.subscribe(onClicked);
+
+            fireEvent.mouseDown(canvas, { button: code, clientX: cursor.x, clientY: cursor.y });
+            fireEvent.mouseUp(window, { button: code });
+
+            expect(onClicked).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            { state: 'clickable', isClickable: true, idleCursor: 'crosshair' },
+            { state: 'not clickable', isClickable: false, idleCursor: 'grab' },
+        ])('shows by the cursor that the canvas is $state or being dragged', async ({ isClickable, idleCursor }) => {
+            const { fixture, activeCanvas, canvas } = await renderWithSize();
+            activeCanvas.options.set({ isClickable });
+            await fixture.whenStable();
+            expect(canvas.style.cursor).toBe(idleCursor);
+
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
+            await fixture.whenStable();
+            expect(canvas.style.cursor).toBe('grabbing');
+
+            fireEvent.mouseUp(window);
+            await fixture.whenStable();
+            expect(canvas.style.cursor).toBe(idleCursor);
         });
     });
 

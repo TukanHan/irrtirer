@@ -100,7 +100,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     private onEditedSectorChanged(sector: EditedSectorContour | null): void {
         this.activeCanvas.options.update((state) => ({
             ...state,
-            isMovable: !sector,
+            isClickable: sector !== null,
         }));
 
         this.redrawSectors();

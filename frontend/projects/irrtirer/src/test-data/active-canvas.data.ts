@@ -1,11 +1,9 @@
-import { EventEmitter } from '@angular/core';
+import { EventEmitter, signal } from '@angular/core';
 import { vi } from 'vitest';
-import { IActiveCanvas, IVector } from 'active-canvas';
+import { CanvasOptions, IActiveCanvas, IVector } from 'active-canvas';
 
 export const activeCanvas: IActiveCanvas = {
-    options: {
-        update: vi.fn(),
-    },
+    options: signal<CanvasOptions>({}),
     viewport: vi.fn(() => ({
         cmSize: {
             width: 0,

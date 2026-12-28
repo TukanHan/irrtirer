@@ -14,6 +14,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
+import { CanvasInput } from './canvas-input';
 import { CanvasObject } from './canvas-objects/canvas-object.model';
 import { GridObject } from './canvas-objects/grid-object.model';
 import { DEFAULT_CANVAS_OPTIONS } from './constants/canvas-options.const';
@@ -28,8 +29,6 @@ import { IVector } from './models/math/vector.interface';
 import { Vector } from './models/math/vector.model';
 
 const DRAWING_MARGIN_PX = 50;
-
-const WHEEL_ZOOM_SPEED = 0.001;
 
 const ZOOM_SMOOTHING_TIME_MS = 45;
 
@@ -63,7 +62,7 @@ interface MotionStep {
 
 @Component({
     selector: 'ac-active-canvas',
-    template: `<canvas #canvas></canvas>`,
+    template: `<canvas #canvas [style.cursor]="cursor()"></canvas>`,
     styleUrl: 'active-canvas.css',
 })
 export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
@@ -85,7 +84,20 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     public readonly viewport = this._viewport.asReadonly();
 
-    private lastDragPosition: IVector | null = null;
+    private readonly input = new CanvasInput({
+        onPress: () => this.stopMotion(),
+        onClick: (position) => this.clicked.emit(this._viewport().getWorldPosition(position)),
+        onDrag: (movement) => this.pan(movement),
+        onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
+    });
+
+    protected readonly cursor = computed<string>(() => {
+        if (this.input.isDragging()) {
+            return 'grabbing';
+        }
+
+        return this.currentOptions().isClickable ? 'crosshair' : 'grab';
+    });
 
     private readonly ctx = computed<CanvasRenderingContext2D>(() => this.canvas().nativeElement.getContext('2d')!);
 
@@ -94,14 +106,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private canvasObjects: CanvasObject[] = [];
 
     private isOrderOutdated: boolean = false;
-
-    private readonly handleMouseUp: () => void = this.onMouseUp.bind(this);
-
-    private readonly handleMouseMove: (event: MouseEvent) => void = this.onMouseMove.bind(this);
-
-    private readonly handleMouseDown: (event: MouseEvent) => void = this.onMouseDown.bind(this);
-
-    private readonly handleWheelMove: (event: WheelEvent) => void = this.onWheelMove.bind(this);
 
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
@@ -127,10 +131,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public ngOnInit(): void {
-        this.canvas().nativeElement.addEventListener('wheel', this.handleWheelMove);
-        this.canvas().nativeElement.addEventListener('mousedown', this.handleMouseDown);
-        window.addEventListener('mousemove', this.handleMouseMove);
-        window.addEventListener('mouseup', this.handleMouseUp);
+        this.input.connect(this.canvas().nativeElement);
         this.resizeObserver.observe(this.canvas().nativeElement);
     }
 
@@ -149,19 +150,21 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public ngOnDestroy(): void {
-        this.canvas().nativeElement.removeEventListener('wheel', this.handleWheelMove);
-        this.canvas().nativeElement.removeEventListener('mousedown', this.handleMouseDown);
-        window.removeEventListener('mousemove', this.handleMouseMove);
-        window.removeEventListener('mouseup', this.handleMouseUp);
+        this.input.disconnect(this.canvas().nativeElement);
         this.resizeObserver.unobserve(this.canvas().nativeElement);
         this.cancelPendingFrame();
     }
 
-    private onWheelMove(event: WheelEvent): void {
+    private pan(movement: IVector): void {
+        this.stopMotion();
+        this._viewport.set(this._viewport().movedBy(movement));
+        this.redraw();
+    }
+
+    private zoom(cursorPosition: IVector, zoomRatio: number): void {
         const viewport = this._viewport();
-        const cursorPosition = new Vector(event.offsetX, event.offsetY);
         const previousTargetZoom = this.zoomAnimation?.targetZoom ?? viewport.zoom;
-        const targetZoom = this.limitZoom(previousTargetZoom * Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED));
+        const targetZoom = this.limitZoom(previousTargetZoom * zoomRatio);
 
         this.travel = null;
         if (ActiveCanvas.isReducedMotionPreferred()) {
@@ -173,7 +176,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         this.redraw();
-        event.preventDefault();
     }
 
     private advanceZoomAnimation(): void {
@@ -237,40 +239,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private limitZoom(zoom: number): number {
         const { minZoom, maxZoom } = this.currentOptions();
         return Math.min(Math.max(zoom, minZoom), maxZoom);
-    }
-
-    private onMouseDown(event: MouseEvent): void {
-        this.clicked.emit(this._viewport().getWorldPosition(new Vector(event.offsetX, event.offsetY)));
-        if (this.currentOptions().isMovable === false) {
-            return;
-        }
-
-        this.stopMotion();
-        document.body.style.cursor = 'grab';
-        this.lastDragPosition = { x: event.clientX, y: event.clientY };
-        this.cd.markForCheck();
-    }
-
-    private onMouseMove(event: MouseEvent): void {
-        if (this.currentOptions().isMovable === false) {
-            return;
-        }
-
-        if (this.lastDragPosition) {
-            const dragPosition = new Vector(event.clientX, event.clientY);
-            const movement = Vector.sub(dragPosition, this.lastDragPosition);
-
-            this.stopMotion();
-            this.lastDragPosition = dragPosition;
-            this._viewport.set(this._viewport().movedBy(movement));
-            this.redraw();
-        }
-    }
-
-    private onMouseUp(): void {
-        document.body.style.cursor = '';
-        this.lastDragPosition = null;
-        this.cd.markForCheck();
     }
 
     private updateCanvasSize(): void {

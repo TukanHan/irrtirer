@@ -2,17 +2,22 @@
 
 Direction for the library: tailored to what the editor needs, neither a patchwork nor an all-purpose engine. Sections are in the order of work. Remove an item once done.
 
+## Open: Interaction
+
+One behavior in every view: a click acts, a drag moves what is under the pointer (a vertex of the edited contour, otherwise the view), the wheel zooms.
+
+- [ ] Persistent object for the edited contour, with all its vertices visible
+- [ ] Detect the contour vertex under the pointer: highlight it, select it with a click; a click elsewhere adds a vertex after the selected one
+- [ ] Move contour vertices by dragging them
+- [ ] Keyboard while the canvas has focus: arrows, +/-, Shift+1 to fit everything; a fit button also in the tray
+- [ ] Even pace of pinch zoom on a touchpad
+- [ ] Discreet icon on the canvas that opens a short list of the controls of the current view
+
 ## Open: Canvas objects
 
-- [ ] Persistent objects with an identity and changeable state, instead of recreating them on every change
-- [ ] Detect the object under the cursor: hover, click, drag
+- [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
+- [ ] Detect the remaining objects under the cursor: hover, click
 - [ ] Split the existing objects into elementary ones (labels, frames, vertices, buttons, shapes) that objects are composed of, with richer looks such as highlights
-
-## Open: Navigation
-
-- [ ] Pan while clicking on the canvas is in use (space or middle button), report a click only when the pointer did not move
-- [ ] Touchpad and touch: two-finger pan, pinch zoom
-- [ ] Keyboard: arrows, +/-, fit to view
 
 ## Open: Motion
 
@@ -22,11 +27,10 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 - [ ] Editor options to turn features on and off, e.g. the grid
 - [ ] Link elements of the editor panel with edges on the canvas, so that clicking one triggers the other
-- [ ] Move contour vertices by dragging them on the canvas
 
 ## Open: Documentation
 
-- [ ] Replace the generated `README.md` with one page: units, meaning of zoom, layer order, writing a custom object
+- [ ] Replace the generated `README.md` with one page: units, meaning of zoom, layer order, controls, writing a custom object
 - [ ] Correct the data models entry in `AGENTS.md`
 
 ## Later: Effects

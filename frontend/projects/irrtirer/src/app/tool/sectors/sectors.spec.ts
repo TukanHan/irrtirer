@@ -109,6 +109,19 @@ describe('Sectors', () => {
         expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds());
     });
 
+    it.each([{ destination: '' }, { destination: 'other' }])(
+        'makes the canvas clickable only until the contour edition is left for "$destination"',
+        async ({ destination }) => {
+            await finishImageLoading();
+            await navigate('contour');
+            expect(activeCanvas.options().isClickable).toBe(true);
+
+            await navigate(destination);
+
+            expect(activeCanvas.options().isClickable).toBe(false);
+        },
+    );
+
     describe('opening a sector', () => {
         const sectorArea = Bounds.ofPoints(faceSector.vertices).scaledBy(1.5);
 
