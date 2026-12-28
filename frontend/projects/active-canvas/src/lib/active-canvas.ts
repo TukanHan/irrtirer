@@ -317,7 +317,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         for (const object of this.canvasObjects) {
-            if (object.getVisibility()) {
+            if (object.getVisibility() && viewport.isInView(object.getBounds())) {
                 canvasContext.save();
                 object.drawObject(canvasContext, viewport);
                 canvasContext.restore();

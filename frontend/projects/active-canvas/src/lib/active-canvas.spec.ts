@@ -6,6 +6,7 @@ import { ActiveCanvas } from './active-canvas';
 import { CanvasObject } from './canvas-objects/canvas-object.model';
 import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
 import { Viewport } from './models/canvas/viewport.model';
+import { Bounds } from './models/math/bounds.model';
 import { IVector } from './models/math/vector.interface';
 
 class TestObject extends CanvasObject {
@@ -215,6 +216,49 @@ describe('ActiveCanvas', () => {
             await activeCanvas.saveAsImage();
 
             expect(drawn).toEqual(expectedOrder);
+        });
+    });
+
+    describe('objects outside the view', () => {
+        const boundsInView = new Bounds(0, 0, 1, 1);
+        const boundsOutsideView = new Bounds(1000, 0, 1001, 1);
+
+        async function renderWithBounds(bounds: Bounds): Promise<RenderedCanvas> {
+            vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
+            const rendered = await renderWithObject();
+            vi.spyOn(rendered.object, 'getBounds').mockReturnValue(bounds);
+
+            return rendered;
+        }
+
+        it.each([
+            { action: 'draws', place: 'in view', bounds: boundsInView, expectedCalls: 1 },
+            { action: 'skips', place: 'outside the view', bounds: boundsOutsideView, expectedCalls: 0 },
+        ])('$action an object $place', async ({ bounds, expectedCalls }) => {
+            const { activeCanvas, object } = await renderWithBounds(bounds);
+
+            activeCanvas.redraw();
+            vi.advanceTimersToNextFrame();
+
+            expect(object.drawObject).toHaveBeenCalledTimes(expectedCalls);
+        });
+
+        it('are drawn after the view moves to them', async () => {
+            const { activeCanvas, object } = await renderWithBounds(boundsOutsideView);
+
+            activeCanvas.setViewport(null, { x: 1000, y: 0 });
+            vi.advanceTimersToNextFrame();
+
+            expect(object.drawObject).toHaveBeenCalledOnce();
+        });
+
+        it('are skipped in a saved image', async () => {
+            stubOffscreenCanvas();
+            const { activeCanvas, object } = await renderWithBounds(boundsOutsideView);
+
+            await activeCanvas.saveAsImage();
+
+            expect(object.drawObject).not.toHaveBeenCalled();
         });
     });
 

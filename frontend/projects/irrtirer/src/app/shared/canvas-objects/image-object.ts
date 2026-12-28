@@ -1,6 +1,8 @@
-import { CanvasRenderingContext, IVector, Size, TransformedObject } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, IVector, Size, TransformedObject } from 'active-canvas';
 
 export class ImageObject extends TransformedObject {
+    protected readonly localBounds: Bounds;
+
     constructor(
         private readonly image: HTMLImageElement,
         position: IVector,
@@ -8,6 +10,7 @@ export class ImageObject extends TransformedObject {
         private readonly order: number = 0,
     ) {
         super(position);
+        this.localBounds = new Bounds(-size.width / 2, -size.height / 2, size.width / 2, size.height / 2);
     }
 
     public getOrder(): number {

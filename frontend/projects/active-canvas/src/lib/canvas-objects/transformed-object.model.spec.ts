@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
 import { Viewport } from '../models/canvas/viewport.model';
+import { Bounds } from '../models/math/bounds.model';
 import { IVector } from '../models/math/vector.interface';
 import { Vector } from '../models/math/vector.model';
 import { UnitConverter } from '../utils/unit-converter';
@@ -10,6 +11,8 @@ const PIXELS_PER_UNIT = 10;
 const LOCAL_POINT: IVector = { x: 2, y: 0 };
 
 class TestObject extends TransformedObject {
+    protected readonly localBounds = new Bounds(1, 0, 3, 1);
+
     public drawnPoint?: IVector;
 
     public getOrder(): number {
@@ -43,6 +46,13 @@ describe('TransformedObject', () => {
         expect(object.drawnPoint!.y).toBeCloseTo(expected.y);
     }
 
+    function expectBounds(actual: Bounds, expected: Bounds): void {
+        expect(actual.minX).toBeCloseTo(expected.minX);
+        expect(actual.minY).toBeCloseTo(expected.minY);
+        expect(actual.maxX).toBeCloseTo(expected.maxX);
+        expect(actual.maxY).toBeCloseTo(expected.maxY);
+    }
+
     it.each([
         { description: 'position', position: { x: 3, y: -4 }, rotation: 0, scale: 1, expected: { x: 450, y: 260 } },
         { description: 'clockwise rotation', position: { x: 0, y: 0 }, rotation: 90, scale: 1, expected: { x: 400, y: 320 } },
@@ -63,6 +73,30 @@ describe('TransformedObject', () => {
         object.drawObject(ctx, createViewport());
 
         expectDrawnAt(object, { x: 900, y: 520 });
+    });
+
+    it.each([
+        { description: 'position', rotation: 0, scale: 1, expected: new Bounds(11, 20, 13, 21) },
+        { description: 'right angle', rotation: 90, scale: 1, expected: new Bounds(9, 21, 10, 23) },
+        { description: 'any angle', rotation: 45, scale: 1, expected: new Bounds(10, 20.707, 12.121, 22.828) },
+        { description: 'scale', rotation: 0, scale: 2, expected: new Bounds(12, 20, 16, 22) },
+        { description: 'mirroring scale', rotation: 0, scale: -1, expected: new Bounds(7, 19, 9, 20) },
+    ])('has world bounds with $description applied', ({ rotation, scale, expected }) => {
+        const object = new TestObject({ x: 10, y: 20 }, rotation, scale);
+
+        expectBounds(object.getBounds(), expected);
+    });
+
+    it('has bounds that follow later changes of the object', () => {
+        const object = new TestObject(Vector.zero);
+        object.getBounds();
+
+        object.position.x = 10;
+        object.position.y = 20;
+        object.rotation = 90;
+        object.scale = 2;
+
+        expectBounds(object.getBounds(), new Bounds(8, 22, 10, 26));
     });
 
     it('moves after its position changes, without changing the vector it was created with', () => {

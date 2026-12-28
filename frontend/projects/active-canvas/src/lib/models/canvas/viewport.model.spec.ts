@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Bounds } from '../math/bounds.model';
 import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
 import { Viewport } from './viewport.model';
@@ -18,6 +19,27 @@ describe('Viewport', () => {
 
         expect(end.x - start.x).toBeCloseTo(PIXELS_PER_CM * zoom);
         expect(end.y - start.y).toBeCloseTo(PIXELS_PER_CM * zoom);
+    });
+
+    describe('isInView', () => {
+        const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
+        const { x: startX, y: startY } = viewport.startWorldPos;
+        const { x: endX, y: endY } = viewport.endWorldPos;
+
+        it.each([
+            { place: 'inside', bounds: new Bounds(2, -5, 4, -3), expected: true },
+            { place: 'larger than the view', bounds: new Bounds(startX - 1, startY - 1, endX + 1, endY + 1), expected: true },
+            { place: 'unlimited', bounds: Bounds.unlimited, expected: true },
+            { place: 'partly inside', bounds: new Bounds(startX - 1, startY - 1, startX + 1, startY + 1), expected: true },
+            { place: 'touching the start corner', bounds: new Bounds(startX - 1, startY - 1, startX, startY), expected: true },
+            { place: 'touching the end corner', bounds: new Bounds(endX, endY, endX + 1, endY + 1), expected: true },
+            { place: 'on the left', bounds: new Bounds(startX - 2, -5, startX - 1, -3), expected: false },
+            { place: 'on the right', bounds: new Bounds(endX + 1, -5, endX + 2, -3), expected: false },
+            { place: 'above', bounds: new Bounds(2, startY - 2, 4, startY - 1), expected: false },
+            { place: 'below', bounds: new Bounds(2, endY + 1, 4, endY + 2), expected: false },
+        ])('is $expected for an area $place', ({ bounds, expected }) => {
+            expect(viewport.isInView(bounds)).toBe(expected);
+        });
     });
 
     describe('navigation', () => {

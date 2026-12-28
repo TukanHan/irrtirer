@@ -1,6 +1,7 @@
 import { IActiveCanvas } from '../models/canvas/active-canvas.interface';
 import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
 import { Viewport } from '../models/canvas/viewport.model';
+import { Bounds } from '../models/math/bounds.model';
 
 /** Base of everything shown on the canvas. An object belongs to one canvas at a time. */
 export abstract class CanvasObject {
@@ -13,6 +14,11 @@ export abstract class CanvasObject {
 
     /** Called by the canvas. Objects of a higher order are drawn above the others. */
     public abstract getOrder(): number;
+
+    /** Called by the canvas on every draw. World area containing everything the object draws; outside the view the object is not drawn. */
+    public getBounds(): Readonly<Bounds> {
+        return Bounds.unlimited;
+    }
 
     /** Called by the canvas when the object is added or removed. */
     public setParent(activeCanvas: IActiveCanvas | null): void {

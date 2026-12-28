@@ -1,4 +1,5 @@
 import { UnitConverter } from '../../utils/unit-converter';
+import { Bounds } from '../math/bounds.model';
 import { Size } from '../math/size.interface';
 import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
@@ -39,6 +40,14 @@ export class Viewport {
 
     private calculateEndWorldPos(): IVector {
         return new Vector(this.position.x + this.cmSize.width / 2, this.position.y + this.cmSize.height / 2);
+    }
+
+    /** Whether any part of the given world area is in view. Touching the edge counts. */
+    public isInView({ minX, minY, maxX, maxY }: Readonly<Bounds>): boolean {
+        const isInHorizontalRange = maxX >= this.startWorldPos.x && minX <= this.endWorldPos.x;
+        const isInVerticalRange = maxY >= this.startWorldPos.y && minY <= this.endWorldPos.y;
+
+        return isInHorizontalRange && isInVerticalRange;
     }
 
     /** Viewport of the given zoom that keeps the world point under the given canvas point (in CSS px) in place. */

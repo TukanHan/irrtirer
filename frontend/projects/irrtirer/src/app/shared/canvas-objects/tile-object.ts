@@ -1,6 +1,8 @@
-import { CanvasRenderingContext, IVector, TransformedObject } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, IVector, TransformedObject } from 'active-canvas';
 
 export class TileObject extends TransformedObject {
+    protected readonly localBounds: Bounds;
+
     private readonly shape: Path2D;
 
     constructor(
@@ -10,6 +12,7 @@ export class TileObject extends TransformedObject {
         rotation: number = 0,
     ) {
         super(position, rotation);
+        this.localBounds = Bounds.ofPoints(vertices);
         this.shape = TileObject.createShape(vertices);
     }
 
