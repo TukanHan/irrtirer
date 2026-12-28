@@ -599,6 +599,22 @@ describe('ActiveCanvas', () => {
                 expect(object.onLeave).toHaveBeenCalledOnce();
                 expect(canvas.style.cursor).toBe('grab');
             });
+
+            it('keeps the usual cursor over an object that cannot be clicked', async () => {
+                class HoveredObject extends TestObject {
+                    public override readonly isHit = vi.fn(() => true);
+                    public override readonly onHover = vi.fn();
+                }
+                const { fixture, activeCanvas, canvas } = await renderWithSize();
+                const object = new HoveredObject();
+                activeCanvas.addCanvasObject(object);
+
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                await fixture.whenStable();
+
+                expect(object.onHover).toHaveBeenCalledOnce();
+                expect(canvas.style.cursor).toBe('grab');
+            });
         });
 
         it('finishes the animated zoom after a resize', async () => {

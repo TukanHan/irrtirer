@@ -1,8 +1,8 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 import { truncateText } from '../../core/helpers/text-helper';
 import { Rect } from '../../core/models/math/rect.interface';
+import { drawFrame, toViewportRect } from './frame-drawing';
 
-const LINE_THICKNESS = 1.5;
 const NAME_FONT_WEIGHT = 400;
 const COUNT_FONT_WEIGHT = 300;
 const MIN_READABLE_FONT_SIZE = 6;
@@ -39,23 +39,13 @@ export class TilesSetFrameObject extends CanvasObject {
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const styles = getComputedStyle(document.body);
-        const caption = this.toViewportRect(this.caption, viewport);
+        const caption = toViewportRect(this.caption, viewport);
 
-        this.drawFrame(ctx, viewport, styles, caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
+        drawFrame(ctx, toViewportRect(this.frame, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
 
         if (caption.height * FONT_SIZE_TO_CAPTION_RATIO >= MIN_READABLE_FONT_SIZE) {
             this.drawCaption(ctx, caption, styles);
         }
-    }
-
-    private drawFrame(ctx: CanvasRenderingContext, viewport: Viewport, styles: CSSStyleDeclaration, cornerRadius: number): void {
-        const { x, y, width, height } = this.toViewportRect(this.frame, viewport);
-
-        ctx.beginPath();
-        ctx.roundRect(x, y, width, height, cornerRadius);
-        ctx.lineWidth = LINE_THICKNESS;
-        ctx.strokeStyle = styles.getPropertyValue('--color-canvas-frame');
-        ctx.stroke();
     }
 
     private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, styles: CSSStyleDeclaration): void {
@@ -82,13 +72,6 @@ export class TilesSetFrameObject extends CanvasObject {
         ctx.font = countFont;
         ctx.fillStyle = styles.getPropertyValue('--color-canvas-caption-muted');
         ctx.fillText(count, x + nameWidth + countGap, textY);
-    }
-
-    private toViewportRect({ x, y, width, height }: Rect, viewport: Viewport): Rect {
-        const start = viewport.getViewportPosition(new Vector(x, y));
-        const end = viewport.getViewportPosition(new Vector(x + width, y + height));
-
-        return { x: start.x, y: start.y, width: end.x - start.x, height: end.y - start.y };
     }
 
     public getOrder(): number {

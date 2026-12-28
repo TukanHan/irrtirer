@@ -10,7 +10,7 @@ const ORDER: number = 101;
 export class VertexObject extends CanvasObject {
     private readonly bounds: Bounds;
 
-    private readonly highlight = new Transition();
+    private readonly highlight = new Transition(() => this.requestRedraw());
 
     private isSelected: boolean = false;
 
@@ -54,12 +54,7 @@ export class VertexObject extends CanvasObject {
     }
 
     private updateHighlight(): void {
-        const isHighlighted = this.isSelected || this.isHovered;
-
-        if (isHighlighted !== this.highlight.isOn()) {
-            this.highlight.switchTo(isHighlighted);
-            this.requestRedraw();
-        }
+        this.highlight.switchTo(this.isSelected || this.isHovered);
     }
 
     public override getBounds(): Readonly<Bounds> {

@@ -67,7 +67,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             return 'grabbing';
         }
 
-        if (this.hoveredObject()) {
+        if (this.hoveredObject()?.onClick) {
             return 'pointer';
         }
 

@@ -3,13 +3,15 @@ import { Transition } from './transition';
 
 describe('Transition', () => {
     let isMotionReduced: boolean;
+    let requestFrame: () => void;
     let transition: Transition;
 
     beforeEach(() => {
         isMotionReduced = false;
+        requestFrame = vi.fn();
         vi.stubGlobal('matchMedia', () => ({ matches: isMotionReduced }));
         vi.useFakeTimers({ toFake: ['performance'] });
-        transition = new Transition();
+        transition = new Transition(requestFrame);
     });
 
     afterEach(() => {
@@ -54,6 +56,7 @@ describe('Transition', () => {
         transition.switchTo(true);
 
         expect(transition.isRunning()).toBe(false);
+        expect(requestFrame).toHaveBeenCalledOnce();
     });
 
     it('changes at once when reduced motion is preferred', () => {
@@ -63,5 +66,6 @@ describe('Transition', () => {
 
         expect(transition.getStrength()).toBe(1);
         expect(transition.isRunning()).toBe(false);
+        expect(requestFrame).toHaveBeenCalledOnce();
     });
 });

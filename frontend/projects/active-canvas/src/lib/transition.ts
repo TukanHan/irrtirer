@@ -10,9 +10,7 @@ export class Transition {
 
     private startTime: number = 0;
 
-    public isOn(): boolean {
-        return this.isTurnedOn;
-    }
+    constructor(private readonly requestFrame: () => void) {}
 
     /** Turned back halfway, it returns from the current point. */
     public switchTo(isOn: boolean): void {
@@ -23,6 +21,7 @@ export class Transition {
         this.startProgress = isReducedMotionPreferred() ? Number(isOn) : this.getProgress();
         this.startTime = performance.now();
         this.isTurnedOn = isOn;
+        this.requestFrame();
     }
 
     public isRunning(): boolean {
