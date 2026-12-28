@@ -541,6 +541,66 @@ describe('ActiveCanvas', () => {
             expect(activeCanvas.viewport()).toBe(viewport);
         });
 
+        describe('pointing at an object', () => {
+            class HitObject extends TestObject {
+                public override readonly isHit = vi.fn(() => true);
+                public override readonly onHover = vi.fn();
+                public override readonly onLeave = vi.fn();
+                public override readonly onClick = vi.fn();
+            }
+
+            it('gives a click to the topmost object hit and reports no click on the canvas', async () => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const [top, bottom] = [new HitObject(2), new HitObject(1)];
+                [top, bottom].forEach((object) => activeCanvas.addCanvasObject(object));
+                const onClicked = vi.fn();
+                activeCanvas.clicked.subscribe(onClicked);
+
+                fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.mouseUp(window);
+
+                expect(top.onClick).toHaveBeenCalledOnce();
+                expect(bottom.onClick).not.toHaveBeenCalled();
+                expect(onClicked).not.toHaveBeenCalled();
+            });
+
+            it('passes over a hidden object', async () => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object);
+                object.setVisibility(false);
+
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                expect(object.onHover).not.toHaveBeenCalled();
+            });
+
+            it.each<{ way: string; leave: (canvas: HTMLCanvasElement, object: HitObject) => void }>([
+                {
+                    way: 'moves off it',
+                    leave: (canvas, object) => {
+                        object.isHit.mockReturnValue(false);
+                        fireEvent.mouseMove(canvas);
+                    },
+                },
+                { way: 'leaves the canvas', leave: (canvas) => fireEvent.mouseLeave(canvas) },
+            ])('shows a pointer over the object until the pointer $way', async ({ leave }) => {
+                const { fixture, activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object);
+
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                await fixture.whenStable();
+                expect(object.onHover).toHaveBeenCalledOnce();
+                expect(canvas.style.cursor).toBe('pointer');
+
+                leave(canvas, object);
+                await fixture.whenStable();
+                expect(object.onLeave).toHaveBeenCalledOnce();
+                expect(canvas.style.cursor).toBe('grab');
+            });
+        });
+
         it('finishes the animated zoom after a resize', async () => {
             const { activeCanvas, canvas } = await renderWithSize();
             moveWheel(canvas, -300);

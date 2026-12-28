@@ -1,7 +1,7 @@
 import { Service } from '@angular/core';
 import Color from 'color';
 import { BehaviorSubject, ReplaySubject, Subject } from 'rxjs';
-import { IVector } from 'active-canvas';
+import { IVector, Vector } from 'active-canvas';
 import { RandomHelper } from '../../core/helpers/random-helper';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { EditedSectorContour, EditedSectorWithTriangulationMesh, SectorListChangeEvent } from './sectors-contours.interfaces';
@@ -28,6 +28,10 @@ export class SectorsEventBus {
 
     public readonly canvasClicked$ = this.canvasClickedSub.asObservable();
 
+    private readonly vertexClickedSub = new Subject<Vector>();
+
+    public readonly vertexClicked$ = this.vertexClickedSub.asObservable();
+
     public emitEditedSectorContour(sectorContour: EditedSectorContour | null): void {
         this.sectorForContourEditionChanged.next(sectorContour);
     }
@@ -46,6 +50,10 @@ export class SectorsEventBus {
 
     public emitCanvasClicked(point: IVector): void {
         this.canvasClickedSub.next(point);
+    }
+
+    public emitVertexClicked(vertex: Vector): void {
+        this.vertexClickedSub.next(vertex);
     }
 
     public static createNewSector(): SectorSchema {

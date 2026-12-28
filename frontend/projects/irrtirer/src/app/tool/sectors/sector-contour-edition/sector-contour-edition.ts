@@ -136,6 +136,7 @@ export class SectorContourEdition implements OnInit, OnDestroy {
     public ngOnInit(): void {
         this.prepareSector();
         this.subscribeOnCanvasClicked();
+        this.subscribeOnVertexClicked();
     }
 
     public ngOnDestroy(): void {
@@ -146,6 +147,10 @@ export class SectorContourEdition implements OnInit, OnDestroy {
         this.sectorsEventBus.canvasClicked$
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((vector) => this.addVertex(new Vector(vector.x, vector.y)));
+    }
+
+    private subscribeOnVertexClicked(): void {
+        this.sectorsEventBus.vertexClicked$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((vertex) => this.selectedVertex.set(vertex));
     }
 
     private prepareSector(): void {

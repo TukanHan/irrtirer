@@ -6,7 +6,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 One behavior in every view: a click acts, a drag moves what is under the pointer (a vertex of the edited contour, otherwise the view), the wheel zooms.
 
-- [ ] Detect the contour vertex under the pointer: highlight it, select it with a click; a click elsewhere adds a vertex after the selected one
 - [ ] Move contour vertices by dragging them
 - [ ] Keyboard while the canvas has focus: arrows, +/-, Shift+1 to fit everything; a fit button also in the tray
 - [ ] Even pace of pinch zoom on a touchpad
@@ -15,7 +14,7 @@ One behavior in every view: a click acts, a drag moves what is under the pointer
 ## Open: Canvas objects
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
-- [ ] Detect the remaining objects under the cursor: hover, click
+- [ ] React to the pointer in the remaining objects: hover, click
 - [ ] Split the existing objects into elementary ones (labels, frames, vertices, buttons, shapes) that objects are composed of, with richer looks such as highlights
 
 ## Open: Motion

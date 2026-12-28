@@ -10,6 +10,7 @@ export interface IActiveCanvas {
     options: ModelSignal<CanvasOptions>;
     viewport: Signal<Viewport>;
 
+    /** World point of a click that hit no object. */
     clicked: OutputEmitterRef<IVector>;
 
     addCanvasObject(addedObject: CanvasObject): void;

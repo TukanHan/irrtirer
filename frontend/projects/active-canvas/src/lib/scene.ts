@@ -3,6 +3,7 @@ import { GridObject } from './canvas-objects/grid-object.model';
 import { IActiveCanvas } from './models/canvas/active-canvas.interface';
 import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
 import { Viewport } from './models/canvas/viewport.model';
+import { IVector } from './models/math/vector.interface';
 
 const DRAWING_MARGIN_PX = 50;
 
@@ -38,6 +39,12 @@ export class Scene {
     public clear(): void {
         this.objects.forEach((object) => object.setParent(null));
         this.objects = [];
+    }
+
+    public findAt(position: IVector, viewport: Viewport): CanvasObject | null {
+        this.sortObjectsWhenOutdated();
+
+        return this.objects.filter((object) => object.getVisibility() && object.isHit?.(position, viewport)).at(-1) ?? null;
     }
 
     public draw(canvasContext: CanvasRenderingContext, viewport: Viewport, gridColor: string): void {

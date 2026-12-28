@@ -112,7 +112,9 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     }
 
     private startContourEdition({ sector, selectedVertex }: EditedSectorContour): void {
-        this.editedContour = new OpenedContourObject(sector.vertices, selectedVertex, sector.color);
+        this.editedContour = new OpenedContourObject(sector.vertices, selectedVertex, sector.color, (vertex) =>
+            this.service.emitVertexClicked(vertex),
+        );
         this.setCanvasClickable(true);
         this.redrawSectors();
     }

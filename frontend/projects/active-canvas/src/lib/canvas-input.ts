@@ -12,6 +12,8 @@ const WHEEL_ZOOM_SPEED = 0.001;
 
 /** Positions and movements are in CSS px. */
 export interface CanvasGestures {
+    onHover: (position: IVector) => void;
+    onLeave: () => void;
     onPress: () => void;
     onClick: (position: IVector) => void;
     onDrag: (movement: IVector) => void;
@@ -36,6 +38,8 @@ export class CanvasInput {
     public connect(canvas: HTMLCanvasElement): void {
         canvas.addEventListener('wheel', this.handleWheel);
         canvas.addEventListener('mousedown', this.handleMouseDown);
+        canvas.addEventListener('mousemove', this.handleCanvasMouseMove);
+        canvas.addEventListener('mouseleave', this.gestures.onLeave);
         window.addEventListener('mousemove', this.handleMouseMove);
         window.addEventListener('mouseup', this.handleMouseUp);
     }
@@ -43,6 +47,8 @@ export class CanvasInput {
     public disconnect(canvas: HTMLCanvasElement): void {
         canvas.removeEventListener('wheel', this.handleWheel);
         canvas.removeEventListener('mousedown', this.handleMouseDown);
+        canvas.removeEventListener('mousemove', this.handleCanvasMouseMove);
+        canvas.removeEventListener('mouseleave', this.gestures.onLeave);
         window.removeEventListener('mousemove', this.handleMouseMove);
         window.removeEventListener('mouseup', this.handleMouseUp);
     }
@@ -71,6 +77,12 @@ export class CanvasInput {
             lastPosition: new Vector(event.clientX, event.clientY),
         };
         this.gestures.onPress();
+    };
+
+    private readonly handleCanvasMouseMove = (event: MouseEvent): void => {
+        if (!this.press) {
+            this.gestures.onHover(new Vector(event.offsetX, event.offsetY));
+        }
     };
 
     private readonly handleMouseMove = (event: MouseEvent): void => {

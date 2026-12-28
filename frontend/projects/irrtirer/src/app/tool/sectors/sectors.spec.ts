@@ -7,7 +7,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Bounds, Vector } from 'active-canvas';
+import { Bounds, Vector, Viewport } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { faceSector } from '../../../test-data/sector.data';
@@ -134,6 +134,23 @@ describe('Sectors', () => {
 
         expect(setVertices).toHaveBeenLastCalledWith([new Vector(1, 2)]);
         expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
+    });
+
+    it('adds a new vertex after the one clicked on the canvas', async () => {
+        await finishImageLoading();
+        await navigate(`${faceSector.id}/contour`);
+        const contour = vi
+            .mocked(activeCanvas.addCanvasObject)
+            .mock.calls.map(([object]) => object)
+            .find((object) => object instanceof OpenedContourObject)!;
+        const viewport = new Viewport(faceSector.vertices[3], 1, { width: 800, height: 600 });
+
+        contour.onClick({ x: 400, y: 300 }, viewport);
+        activeCanvas.clicked.emit({ x: 1, y: 2 });
+
+        await screen.findByText('(1.00, 2.00)');
+        const labels = screen.getAllByText(/^\(.+, .+\)$/).map(({ textContent }) => textContent.trim());
+        expect(labels[4]).toBe('(1.00, 2.00)');
     });
 
     describe('opening a sector', () => {

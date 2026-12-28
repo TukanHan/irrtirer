@@ -11,6 +11,7 @@ import {
     OnDestroy,
     OnInit,
     output,
+    signal,
     viewChild,
 } from '@angular/core';
 import { Camera } from './camera';
@@ -51,15 +52,23 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     public readonly viewport = this.camera.viewport;
 
     private readonly input = new CanvasInput({
+        onHover: (position) => this.hover(position),
+        onLeave: () => this.leaveHoveredObject(),
         onPress: () => this.camera.stop(),
-        onClick: (position) => this.clicked.emit(this.viewport().getWorldPosition(position)),
+        onClick: (position) => this.click(position),
         onDrag: (movement) => this.camera.pan(movement),
         onZoom: (position, zoomRatio) => this.camera.zoom(position, zoomRatio),
     });
 
+    private readonly hoveredObject = signal<CanvasObject | null>(null);
+
     protected readonly cursor = computed<string>(() => {
         if (this.input.isDragging()) {
             return 'grabbing';
+        }
+
+        if (this.hoveredObject()) {
+            return 'pointer';
         }
 
         return this.currentOptions().isClickable ? 'crosshair' : 'grab';
@@ -97,6 +106,31 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.input.disconnect(this.canvas().nativeElement);
         this.resizeObserver.unobserve(this.canvas().nativeElement);
         this.cancelPendingFrame();
+    }
+
+    private hover(position: IVector): void {
+        const object = this.scene.findAt(position, this.viewport());
+        if (object !== this.hoveredObject()) {
+            this.leaveHoveredObject();
+            this.hoveredObject.set(object);
+        }
+
+        object?.onHover?.(position, this.viewport());
+    }
+
+    private leaveHoveredObject(): void {
+        this.hoveredObject()?.onLeave?.();
+        this.hoveredObject.set(null);
+    }
+
+    private click(position: IVector): void {
+        const object = this.scene.findAt(position, this.viewport());
+
+        if (object) {
+            object.onClick?.(position, this.viewport());
+        } else {
+            this.clicked.emit(this.viewport().getWorldPosition(position));
+        }
     }
 
     private updateCanvasSize(): void {
