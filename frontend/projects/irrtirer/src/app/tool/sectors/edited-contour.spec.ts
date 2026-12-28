@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CanvasObject, Vector } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { faceSector } from '../../../test-data/sector.data';
-import { OpenedContourObject } from '../../shared/canvas-objects/opened-contour-object';
-import { VertexObject } from '../../shared/canvas-objects/vertex-object';
+import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
+import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { EditedContour } from './edited-contour';
 import { EditedSectorContour } from './sectors-contours.interfaces';
 

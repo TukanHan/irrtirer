@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { Vector } from 'active-canvas';
 import { faceSector } from '../../../test-data/sector.data';
 import { tileMock } from '../../../test-data/tiles-set.data';
-import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { MosaicGenerationState } from './mosaic-generation-state';
 import { GeneratedTileModel } from './mosaic-generation.interface';
 

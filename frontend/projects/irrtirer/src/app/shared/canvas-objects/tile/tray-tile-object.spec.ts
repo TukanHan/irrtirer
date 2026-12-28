@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Vector, Viewport } from 'active-canvas';
-import { activeCanvas } from '../../../test-data/active-canvas.data';
+import { activeCanvas } from '../../../../test-data/active-canvas.data';
 import { TrayTileObject } from './tray-tile-object';
 
 const TRANSITION_TIME = 1000;

@@ -14,18 +14,18 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { Camera } from './camera';
+import { Bounds } from '../math/bounds.model';
+import { Size } from '../math/size.interface';
+import { IVector } from '../math/vector.interface';
+import { CanvasObject } from '../scene/canvas-object.model';
+import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
+import { Scene } from '../scene/scene';
+import { Camera } from '../view/camera';
+import { IActiveCanvas } from './active-canvas.interface';
 import { CanvasInput } from './canvas-input';
-import { CanvasObject } from './canvas-objects/canvas-object.model';
-import { DEFAULT_CANVAS_OPTIONS } from './constants/canvas-options.const';
-import { IActiveCanvas } from './models/canvas/active-canvas.interface';
-import { CanvasOptions } from './models/canvas/canvas-options.interface';
-import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
-import { CanvasToImageOptions } from './models/canvas/canvas-to-image-options';
-import { Bounds } from './models/math/bounds.model';
-import { Size } from './models/math/size.interface';
-import { IVector } from './models/math/vector.interface';
-import { Scene } from './scene';
+import { DEFAULT_CANVAS_OPTIONS } from './canvas-options.const';
+import { CanvasOptions } from './canvas-options.interface';
+import { CanvasToImageOptions } from './canvas-to-image-options';
 
 @Component({
     selector: 'ac-active-canvas',

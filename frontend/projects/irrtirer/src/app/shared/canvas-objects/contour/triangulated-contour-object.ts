@@ -1,6 +1,6 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
-import { Line } from '../../core/models/math/line.model';
-import { Triangle } from '../../core/models/math/triangle.model';
+import { Line } from '../../../core/models/math/line.model';
+import { Triangle } from '../../../core/models/math/triangle.model';
 
 export class TriangulatedContourObject extends CanvasObject {
     private readonly outerContour: Vector[];

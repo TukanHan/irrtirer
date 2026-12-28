@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Viewport } from '../models/canvas/viewport.model';
+import { Viewport } from '../view/viewport.model';
 import { GridObject } from './grid-object.model';
 
 describe('GridObject', () => {

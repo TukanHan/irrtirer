@@ -1,10 +1,10 @@
 import { ModelSignal, OutputEmitterRef, Signal } from '@angular/core';
-import { CanvasObject } from '../../canvas-objects/canvas-object.model';
 import { Bounds } from '../math/bounds.model';
 import { IVector } from '../math/vector.interface';
+import { CanvasObject } from '../scene/canvas-object.model';
+import { Viewport } from '../view/viewport.model';
 import { CanvasOptions } from './canvas-options.interface';
 import { CanvasToImageOptions } from './canvas-to-image-options';
-import { Viewport } from './viewport.model';
 
 export interface IActiveCanvas {
     options: ModelSignal<CanvasOptions>;

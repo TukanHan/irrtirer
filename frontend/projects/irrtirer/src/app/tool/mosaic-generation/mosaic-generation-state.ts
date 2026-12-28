@@ -1,8 +1,8 @@
 import { Service, signal } from '@angular/core';
 import { InitMosaicGenerationRequestModel, SectorTriangulationMeshPartsModel } from '../../core/models/api/api.models';
 import { MosaicConfig, SectorSchema } from '../../core/models/mosaic-project.model';
-import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-object';
-import { TriangulatedContourObject } from '../../shared/canvas-objects/triangulated-contour-object';
+import { ClosedContourObject } from '../../shared/canvas-objects/contour/closed-contour-object';
+import { TriangulatedContourObject } from '../../shared/canvas-objects/contour/triangulated-contour-object';
 import { GeneratedSectorModel, GeneratedTileModel } from './mosaic-generation.interface';
 import { GenerationProgress, GenerationSummary } from './progress-info/progress-info.interface';
 

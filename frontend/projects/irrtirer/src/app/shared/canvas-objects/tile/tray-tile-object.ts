@@ -1,7 +1,7 @@
 import { CanvasRenderingContext, IVector, Transition, Viewport } from 'active-canvas';
-import { Rect } from '../../core/models/math/rect.interface';
-import { drawFrame, toViewportRect } from '../../shared/canvas-objects/frame-drawing';
-import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { Rect } from '../../../core/models/math/rect.interface';
+import { drawFrame, toViewportRect } from './frame-drawing';
+import { TileObject } from './tile-object';
 
 const PADDING_TO_TILE_RATIO = 0.15;
 

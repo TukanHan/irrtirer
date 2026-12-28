@@ -1,4 +1,4 @@
-import { isReducedMotionPreferred } from './utils/reduced-motion';
+import { isReducedMotionPreferred } from './reduced-motion';
 
 const DURATION_MS = 200;
 

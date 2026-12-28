@@ -1,8 +1,8 @@
-import { UnitConverter } from '../../utils/unit-converter';
 import { Bounds } from '../math/bounds.model';
 import { Size } from '../math/size.interface';
 import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
+import { UnitConverter } from './unit-converter';
 
 export class Viewport {
     /** Size of canvas in unit */

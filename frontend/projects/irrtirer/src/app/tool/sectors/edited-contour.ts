@@ -1,6 +1,6 @@
 import { IActiveCanvas, Vector } from 'active-canvas';
-import { OpenedContourObject } from '../../shared/canvas-objects/opened-contour-object';
-import { VertexObject } from '../../shared/canvas-objects/vertex-object';
+import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
+import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { EditedSectorContour } from './sectors-contours.interfaces';
 
 export class EditedContour {

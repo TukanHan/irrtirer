@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Bounds, CanvasObject, Vector } from 'active-canvas';
-import { activeCanvas } from '../../../test-data/active-canvas.data';
+import { activeCanvas } from '../../../../test-data/active-canvas.data';
 import { ClosedContourObject } from './closed-contour-object';
 import { OpenedContourObject } from './opened-contour-object';
 import { TriangulatedContourObject } from './triangulated-contour-object';

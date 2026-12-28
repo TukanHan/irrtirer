@@ -1,9 +1,9 @@
-import { CanvasObject } from './canvas-objects/canvas-object.model';
-import { GridObject } from './canvas-objects/grid-object.model';
-import { IActiveCanvas } from './models/canvas/active-canvas.interface';
-import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
-import { Viewport } from './models/canvas/viewport.model';
-import { IVector } from './models/math/vector.interface';
+import { IActiveCanvas } from '../active-canvas/active-canvas.interface';
+import { IVector } from '../math/vector.interface';
+import { Viewport } from '../view/viewport.model';
+import { CanvasObject } from './canvas-object.model';
+import { CanvasRenderingContext } from './canvas-rendering-context';
+import { GridObject } from './grid-object.model';
 
 const DRAWING_MARGIN_PX = 50;
 

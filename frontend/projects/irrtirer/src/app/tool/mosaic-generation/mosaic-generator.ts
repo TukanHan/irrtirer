@@ -12,7 +12,7 @@ import {
 import { MosaicProjectModel } from '../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { selectMosaicProject, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
-import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { MosaicGenerationHub } from './mosaic-generation-hub';
 import { MosaicGenerationState } from './mosaic-generation-state';
 import { GeneratedTileModel } from './mosaic-generation.interface';

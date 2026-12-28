@@ -1,11 +1,11 @@
 import { signal, Signal } from '@angular/core';
-import { CanvasOptions } from './models/canvas/canvas-options.interface';
-import { Viewport } from './models/canvas/viewport.model';
-import { Bounds } from './models/math/bounds.model';
-import { Size } from './models/math/size.interface';
-import { IVector } from './models/math/vector.interface';
-import { Vector } from './models/math/vector.model';
-import { isReducedMotionPreferred } from './utils/reduced-motion';
+import { CanvasOptions } from '../active-canvas/canvas-options.interface';
+import { Bounds } from '../math/bounds.model';
+import { Size } from '../math/size.interface';
+import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector.model';
+import { isReducedMotionPreferred } from '../motion/reduced-motion';
+import { Viewport } from './viewport.model';
 
 const ZOOM_SMOOTHING_TIME_MS = 45;
 

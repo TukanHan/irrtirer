@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
-import { Viewport } from '../models/canvas/viewport.model';
-import { Bounds } from '../models/math/bounds.model';
-import { IVector } from '../models/math/vector.interface';
-import { Vector } from '../models/math/vector.model';
-import { UnitConverter } from '../utils/unit-converter';
+import { Bounds } from '../math/bounds.model';
+import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector.model';
+import { UnitConverter } from '../view/unit-converter';
+import { Viewport } from '../view/viewport.model';
+import { CanvasRenderingContext } from './canvas-rendering-context';
 import { TransformedObject } from './transformed-object.model';
 
 const PIXELS_PER_UNIT = 10;

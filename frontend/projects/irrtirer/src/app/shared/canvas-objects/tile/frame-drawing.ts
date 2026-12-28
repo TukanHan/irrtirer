@@ -1,5 +1,5 @@
 import { CanvasRenderingContext, Viewport } from 'active-canvas';
-import { Rect } from '../../core/models/math/rect.interface';
+import { Rect } from '../../../core/models/math/rect.interface';
 
 const LINE_THICKNESS = 1.5;
 

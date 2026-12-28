@@ -1,4 +1,4 @@
-import { CanvasOptions } from '../models/canvas/canvas-options.interface';
+import { CanvasOptions } from './canvas-options.interface';
 
 export const DEFAULT_CANVAS_OPTIONS: CanvasOptions = {
     isClickable: false,

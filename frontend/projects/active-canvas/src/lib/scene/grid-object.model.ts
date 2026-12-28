@@ -1,8 +1,8 @@
-import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
-import { Viewport } from '../models/canvas/viewport.model';
-import { IVector } from '../models/math/vector.interface';
-import { Vector } from '../models/math/vector.model';
+import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector.model';
+import { Viewport } from '../view/viewport.model';
 import { CanvasObject } from './canvas-object.model';
+import { CanvasRenderingContext } from './canvas-rendering-context';
 
 interface GridLine {
     start: IVector;

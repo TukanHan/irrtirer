@@ -1,6 +1,6 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
-import { truncateText } from '../../core/helpers/text-helper';
-import { Rect } from '../../core/models/math/rect.interface';
+import { truncateText } from '../../../core/helpers/text-helper';
+import { Rect } from '../../../core/models/math/rect.interface';
 import { drawFrame, toViewportRect } from './frame-drawing';
 
 const NAME_FONT_WEIGHT = 400;

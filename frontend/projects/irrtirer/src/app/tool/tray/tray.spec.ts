@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { tilesSetMock } from '../../../test-data/tiles-set.data';
-import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { TileDetail } from './tile-detail/tile-detail';
 import { layoutTilesSets } from './tiles-layout/tiles-sets-layout';

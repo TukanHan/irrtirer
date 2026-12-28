@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { CanvasObject } from 'active-canvas';
 import { SectorSchema, TileModel } from '../../core/models/mosaic-project.model';
-import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 
 export class GeneratedSectorModel {
     public sectionCount = 0;

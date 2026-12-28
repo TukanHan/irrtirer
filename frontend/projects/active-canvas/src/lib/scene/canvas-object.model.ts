@@ -1,8 +1,8 @@
-import { IActiveCanvas } from '../models/canvas/active-canvas.interface';
-import { CanvasRenderingContext } from '../models/canvas/canvas-rendering-context';
-import { Viewport } from '../models/canvas/viewport.model';
-import { Bounds } from '../models/math/bounds.model';
-import { IVector } from '../models/math/vector.interface';
+import { IActiveCanvas } from '../active-canvas/active-canvas.interface';
+import { Bounds } from '../math/bounds.model';
+import { IVector } from '../math/vector.interface';
+import { Viewport } from '../view/viewport.model';
+import { CanvasRenderingContext } from './canvas-rendering-context';
 
 /** Base of everything shown on the canvas. An object belongs to one canvas at a time. */
 export abstract class CanvasObject {

@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
-import { IVector } from './models/math/vector.interface';
-import { Vector } from './models/math/vector.model';
+import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector.model';
 
 const LEFT_BUTTON = 0;
 

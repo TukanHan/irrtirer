@@ -14,7 +14,7 @@ import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hu
 import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-generation.data';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
-import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';

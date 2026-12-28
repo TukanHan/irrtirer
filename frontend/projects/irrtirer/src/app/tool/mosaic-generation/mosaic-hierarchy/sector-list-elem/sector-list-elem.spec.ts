@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Vector } from 'active-canvas';
 import { faceSector } from '../../../../../test-data/sector.data';
 import { tileMock } from '../../../../../test-data/tiles-set.data';
-import { TileObject } from '../../../../shared/canvas-objects/tile-object';
+import { TileObject } from '../../../../shared/canvas-objects/tile/tile-object';
 import { GeneratedSectorModel } from '../../mosaic-generation.interface';
 import { SectorListElem } from './sector-list-elem';
 
