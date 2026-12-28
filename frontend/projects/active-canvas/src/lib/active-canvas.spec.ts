@@ -31,7 +31,8 @@ describe('ActiveCanvas', () => {
     let triggerResize: () => void;
 
     beforeEach(() => {
-        vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
+        vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+        stubReducedMotion(false);
         vi.stubGlobal(
             'ResizeObserver',
             class {
@@ -50,6 +51,13 @@ describe('ActiveCanvas', () => {
         vi.unstubAllGlobals();
         vi.restoreAllMocks();
     });
+
+    function stubReducedMotion(matches: boolean): void {
+        vi.stubGlobal(
+            'matchMedia',
+            vi.fn(() => ({ matches })),
+        );
+    }
 
     async function renderWithObject(): Promise<RenderedCanvas> {
         const { fixture, container } = await render(ActiveCanvas);
@@ -291,17 +299,6 @@ describe('ActiveCanvas', () => {
         expect(object.drawObject).toHaveBeenCalledTimes(2);
     });
 
-    it('draws once per wheel move', async () => {
-        const { fixture, object, canvas } = await renderWithObject();
-
-        fireEvent.wheel(canvas, { deltaY: 100 });
-        vi.advanceTimersToNextFrame();
-        await fixture.whenStable();
-        vi.advanceTimersToNextFrame();
-
-        expect(object.drawObject).toHaveBeenCalledOnce();
-    });
-
     describe('navigation', () => {
         const cursor: IVector = { x: 200, y: 450 };
 
@@ -312,6 +309,10 @@ describe('ActiveCanvas', () => {
 
         function moveWheel(canvas: HTMLCanvasElement, deltaY: number): void {
             fireEvent.wheel(canvas, { deltaY, clientX: cursor.x, clientY: cursor.y });
+        }
+
+        function finishZoom(): void {
+            vi.runAllTimers();
         }
 
         function expectPosition(actual: IVector, expected: IVector): void {
@@ -326,6 +327,7 @@ describe('ActiveCanvas', () => {
             const { activeCanvas, canvas } = await renderWithSize();
 
             moveWheel(canvas, deltaY);
+            finishZoom();
 
             expect(activeCanvas.viewport().zoom).toBeCloseTo(expected);
         });
@@ -335,20 +337,31 @@ describe('ActiveCanvas', () => {
             const position: IVector = { x: 3, y: -4 };
             activeCanvas.setViewport(2, position);
 
-            [100, 100, 250, -250, -100, -100].forEach((deltaY) => moveWheel(canvas, deltaY));
+            [100, 100, 250, -250, -100, -100].forEach((deltaY) => {
+                moveWheel(canvas, deltaY);
+                vi.advanceTimersToNextFrame();
+            });
+            finishZoom();
 
             expect(activeCanvas.viewport().zoom).toBeCloseTo(2, 10);
             expectPosition(activeCanvas.viewport().position, position);
         });
 
-        it.each([{ deltaY: -300 }, { deltaY: 300 }])('keeps the point under the cursor when the wheel moves by $deltaY', async ({ deltaY }) => {
-            const { activeCanvas, canvas } = await renderWithSize();
-            const pointedPosition = activeCanvas.viewport().getWorldPosition(cursor);
+        it.each([{ deltaY: -300 }, { deltaY: 300 }])(
+            'keeps the point under the cursor in every frame when the wheel moves by $deltaY',
+            async ({ deltaY }) => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const pointedPosition = activeCanvas.viewport().getWorldPosition(cursor);
 
-            moveWheel(canvas, deltaY);
+                moveWheel(canvas, deltaY);
 
-            expectPosition(activeCanvas.viewport().getWorldPosition(cursor), pointedPosition);
-        });
+                while (vi.getTimerCount() > 0) {
+                    vi.advanceTimersToNextFrame();
+                    expectPosition(activeCanvas.viewport().getWorldPosition(cursor), pointedPosition);
+                }
+                expect(activeCanvas.viewport().zoom).toBeCloseTo(Math.exp(-deltaY / 1000));
+            },
+        );
 
         it.each([
             { limit: 'maximum', deltaY: -10_000, expected: 5 },
@@ -358,8 +371,157 @@ describe('ActiveCanvas', () => {
             activeCanvas.options.set({ minZoom: 0.5, maxZoom: 5 });
 
             moveWheel(canvas, deltaY);
+            finishZoom();
 
             expect(activeCanvas.viewport().zoom).toBe(expected);
+        });
+
+        it('zooms gradually, drawing once per frame and only until the target is reached', async () => {
+            const { activeCanvas, object, canvas } = await renderWithSize();
+            const drawnZooms: number[] = [];
+            object.drawObject.mockImplementation((_, viewport) => drawnZooms.push(viewport.zoom));
+            const targetZoom = Math.exp(0.3);
+
+            moveWheel(canvas, -300);
+            let frameCount = 0;
+            while (vi.getTimerCount() > 0) {
+                vi.advanceTimersToNextFrame();
+                frameCount++;
+            }
+
+            expect(frameCount).toBeGreaterThan(5);
+            expect(drawnZooms).toHaveLength(frameCount);
+            expect(drawnZooms).toEqual([...drawnZooms].sort((a, b) => a - b));
+            expect(drawnZooms[0]).toBeLessThan(targetZoom);
+            expect(activeCanvas.viewport().zoom).toBeCloseTo(targetZoom, 10);
+        });
+
+        it('adds wheel moves made during the animation to its target', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+
+            for (let i = 0; i < 3; i++) {
+                moveWheel(canvas, -100);
+                vi.advanceTimersToNextFrame();
+            }
+            finishZoom();
+
+            expect(activeCanvas.viewport().zoom).toBeCloseTo(Math.exp(0.3), 10);
+        });
+
+        it('starts softly and keeps its speed when the wheel moves again', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+
+            function zoomChangeInNextFrame(): number {
+                const previousZoom = activeCanvas.viewport().zoom;
+                vi.advanceTimersToNextFrame();
+                return activeCanvas.viewport().zoom / previousZoom;
+            }
+            moveWheel(canvas, -100);
+            vi.advanceTimersToNextFrame();
+            const firstChange = zoomChangeInNextFrame();
+            const secondChange = zoomChangeInNextFrame();
+            moveWheel(canvas, -100);
+            const changeAfterNextMove = zoomChangeInNextFrame();
+
+            expect(secondChange).toBeGreaterThan(firstChange);
+            expect(changeAfterNextMove).toBeGreaterThan(secondChange);
+        });
+
+        it('zooms at the same pace regardless of the frame rate', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            let currentTime = 0;
+            vi.spyOn(performance, 'now').mockImplementation(() => currentTime);
+
+            function zoomAfterFrames(frameCount: number, frameDuration: number): number {
+                activeCanvas.setViewport(1);
+                moveWheel(canvas, -300);
+                for (let i = 0; i < frameCount; i++) {
+                    currentTime += frameDuration;
+                    vi.advanceTimersToNextFrame();
+                }
+                return activeCanvas.viewport().zoom;
+            }
+            const zoomOnSlowScreen = zoomAfterFrames(6, 16);
+            const zoomOnFastScreen = zoomAfterFrames(16, 6);
+
+            expect(zoomOnSlowScreen).toBeGreaterThan(1);
+            expect(zoomOnSlowScreen).toBeLessThan(Math.exp(0.3));
+            expect(zoomOnFastScreen).toBeCloseTo(zoomOnSlowScreen, 10);
+        });
+
+        it('stops the animated zoom when the viewport is set', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            moveWheel(canvas, -300);
+            vi.advanceTimersToNextFrame();
+
+            activeCanvas.setViewport(2, { x: 3, y: -4 });
+            const viewport = activeCanvas.viewport();
+            finishZoom();
+
+            expect(viewport.zoom).toBe(2);
+            expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        it('stops the animated zoom when the canvas is grabbed', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            moveWheel(canvas, -300);
+            vi.advanceTimersToNextFrame();
+
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            const viewport = activeCanvas.viewport();
+            finishZoom();
+            fireEvent.mouseUp(window);
+
+            expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        it('stops a zoom started while dragging when the drag goes on', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            moveWheel(canvas, -300);
+            vi.advanceTimersToNextFrame();
+
+            fireEvent.mouseMove(window, { clientX: cursor.x + 10, clientY: cursor.y });
+            const viewport = activeCanvas.viewport();
+            finishZoom();
+            fireEvent.mouseUp(window);
+
+            expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        it('finishes the animated zoom after a resize', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            moveWheel(canvas, -300);
+            vi.advanceTimersToNextFrame();
+
+            triggerResize();
+            finishZoom();
+
+            expect(activeCanvas.viewport().zoom).toBeCloseTo(Math.exp(0.3), 10);
+        });
+
+        it('draws no more when destroyed during the animation', async () => {
+            const { fixture, object, canvas } = await renderWithSize();
+            moveWheel(canvas, -300);
+            vi.advanceTimersToNextFrame();
+            object.drawObject.mockClear();
+
+            fixture.destroy();
+            finishZoom();
+
+            expect(object.drawObject).not.toHaveBeenCalled();
+        });
+
+        it('zooms at once when reduced motion is preferred', async () => {
+            stubReducedMotion(true);
+            const { activeCanvas, object, canvas } = await renderWithSize();
+
+            moveWheel(canvas, -300);
+            const { zoom } = activeCanvas.viewport();
+            finishZoom();
+
+            expect(zoom).toBeCloseTo(Math.exp(0.3), 10);
+            expect(object.drawObject).toHaveBeenCalledOnce();
         });
 
         it.each([{ zoom: 0.5 }, { zoom: 1 }, { zoom: 4 }])(

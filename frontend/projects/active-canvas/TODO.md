@@ -20,7 +20,7 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 ## Open: Motion
 
-- [ ] Make the canvas world fluid: intermediate states, animated elements, smooth zoom
+- [ ] Make the canvas world fluid: intermediate states, animated elements
 - [ ] Zoom by travelling to an element, a position or a frame
 
 ## Open: Editor

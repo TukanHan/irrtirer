@@ -28,6 +28,17 @@ import { Vector } from './models/math/vector.model';
 
 const WHEEL_ZOOM_SPEED = 0.001;
 
+const ZOOM_SMOOTHING_TIME_MS = 45;
+
+const ZOOM_PRECISION = 0.001;
+
+interface ZoomAnimation {
+    targetZoom: number;
+    cursorPosition: IVector;
+    speed: number;
+    lastStepTime: number;
+}
+
 @Component({
     selector: 'ac-active-canvas',
     template: `<canvas #canvas></canvas>`,
@@ -73,6 +84,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
     private pendingFrameId: number | null = null;
+
+    private zoomAnimation: ZoomAnimation | null = null;
 
     private readonly cd = inject(ChangeDetectorRef);
 
@@ -123,11 +136,41 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private onWheelMove(event: WheelEvent): void {
         const viewport = this._viewport();
         const cursorPosition = new Vector(event.offsetX, event.offsetY);
-        const newZoom = this.limitZoom(viewport.zoom * Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED));
+        const previousTargetZoom = this.zoomAnimation?.targetZoom ?? viewport.zoom;
+        const targetZoom = this.limitZoom(previousTargetZoom * Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED));
 
-        this._viewport.set(viewport.zoomedAt(cursorPosition, newZoom));
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            this.zoomAnimation = null;
+            this._viewport.set(viewport.zoomedAt(cursorPosition, targetZoom));
+        } else {
+            const { speed, lastStepTime } = this.zoomAnimation ?? { speed: 0, lastStepTime: performance.now() };
+            this.zoomAnimation = { targetZoom, cursorPosition, speed, lastStepTime };
+        }
+
         this.redraw();
         event.preventDefault();
+    }
+
+    private advanceZoomAnimation(): void {
+        if (!this.zoomAnimation) {
+            return;
+        }
+
+        const { targetZoom, cursorPosition, speed, lastStepTime } = this.zoomAnimation;
+        const viewport = this._viewport();
+        const currentTime = performance.now();
+        const elapsed = (currentTime - lastStepTime) / ZOOM_SMOOTHING_TIME_MS;
+        const damping = Math.exp(-elapsed);
+
+        const distance = Math.log(viewport.zoom / targetZoom);
+        const speedChange = (speed + distance) * elapsed;
+        const newDistance = (distance + speedChange) * damping;
+        const newSpeed = (speed - speedChange) * damping;
+        const isFinished = Math.abs(newDistance) < ZOOM_PRECISION && Math.abs(newSpeed) < ZOOM_PRECISION;
+
+        const zoom = isFinished ? targetZoom : targetZoom * Math.exp(newDistance);
+        this._viewport.set(viewport.zoomedAt(cursorPosition, zoom));
+        this.zoomAnimation = isFinished ? null : { targetZoom, cursorPosition, speed: newSpeed, lastStepTime: currentTime };
     }
 
     private limitZoom(zoom: number): number {
@@ -141,6 +184,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             return;
         }
 
+        this.zoomAnimation = null;
         document.body.style.cursor = 'grab';
         this.lastDragPosition = { x: event.clientX, y: event.clientY };
         this.cd.markForCheck();
@@ -155,6 +199,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             const dragPosition = new Vector(event.clientX, event.clientY);
             const movement = Vector.sub(dragPosition, this.lastDragPosition);
 
+            this.zoomAnimation = null;
             this.lastDragPosition = dragPosition;
             this._viewport.set(this._viewport().movedBy(movement));
             this.redraw();
@@ -181,6 +226,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public setViewport(zoom: number | null = null, position: IVector | null = null): void {
+        this.zoomAnimation = null;
         const viewport = this._viewport();
         this._viewport.set(new Viewport(position ?? viewport.position, zoom ?? viewport.zoom, viewport.pxSize));
         this.redraw();
@@ -217,7 +263,10 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             return;
         }
 
-        this.pendingFrameId = requestAnimationFrame(() => this.draw());
+        this.pendingFrameId = requestAnimationFrame(() => {
+            this.advanceZoomAnimation();
+            this.draw();
+        });
         this.cd.markForCheck();
     }
 
@@ -228,6 +277,10 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         const viewport = this._viewport();
         canvasContext.clearRect(0, 0, viewport.pxSize.width, viewport.pxSize.height);
         this.drawObjects(canvasContext, viewport);
+
+        if (this.zoomAnimation) {
+            this.redraw();
+        }
     }
 
     private cancelPendingFrame(): void {
