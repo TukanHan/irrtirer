@@ -16,18 +16,15 @@ import {
 import { Camera } from './camera';
 import { CanvasInput } from './canvas-input';
 import { CanvasObject } from './canvas-objects/canvas-object.model';
-import { GridObject } from './canvas-objects/grid-object.model';
 import { DEFAULT_CANVAS_OPTIONS } from './constants/canvas-options.const';
 import { IActiveCanvas } from './models/canvas/active-canvas.interface';
 import { CanvasOptions } from './models/canvas/canvas-options.interface';
 import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
 import { CanvasToImageOptions } from './models/canvas/canvas-to-image-options';
-import { Viewport } from './models/canvas/viewport.model';
 import { Bounds } from './models/math/bounds.model';
 import { Size } from './models/math/size.interface';
 import { IVector } from './models/math/vector.interface';
-
-const DRAWING_MARGIN_PX = 50;
+import { Scene } from './scene';
 
 @Component({
     selector: 'ac-active-canvas',
@@ -70,11 +67,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private readonly ctx = computed<CanvasRenderingContext2D>(() => this.canvas().nativeElement.getContext('2d')!);
 
-    private gridObject?: GridObject;
-
-    private canvasObjects: CanvasObject[] = [];
-
-    private isOrderOutdated: boolean = false;
+    private readonly scene = new Scene(this);
 
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
@@ -87,7 +80,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
     protected readonly configChangeEffect = afterRenderEffect(() => {
-        this.configureCanvas();
+        this.scene.setGridVisibility(this.currentOptions().showGrid);
         this.redraw();
     });
 
@@ -98,20 +91,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     public ngOnInit(): void {
         this.input.connect(this.canvas().nativeElement);
         this.resizeObserver.observe(this.canvas().nativeElement);
-    }
-
-    private configureCanvas(): void {
-        this.configureGrid();
-    }
-
-    private configureGrid(): void {
-        this.gridObject?.removeObject();
-        const options = this.currentOptions();
-
-        if (options.showGrid) {
-            this.gridObject = new GridObject();
-            this.addCanvasObject(this.gridObject);
-        }
     }
 
     public ngOnDestroy(): void {
@@ -141,28 +120,19 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public addCanvasObject(addedObject: CanvasObject): void {
-        addedObject.removeObject();
-        this.canvasObjects.push(addedObject);
-        this.isOrderOutdated = true;
-        addedObject.setParent(this);
+        this.scene.add(addedObject);
         this.redraw();
     }
 
     public removeObject(removedObject: CanvasObject): void {
-        if (!this.canvasObjects.includes(removedObject)) {
-            return;
+        if (this.scene.has(removedObject)) {
+            this.scene.remove(removedObject);
+            this.redraw();
         }
-
-        removedObject.setParent(null);
-        this.canvasObjects = this.canvasObjects.filter((canvasObj) => canvasObj !== removedObject);
-        this.redraw();
     }
 
     public removeObjects(): void {
-        const removedObjects = this.canvasObjects.filter((object) => object !== this.gridObject);
-        removedObjects.forEach((object) => object.setParent(null));
-
-        this.canvasObjects = this.canvasObjects.filter((object) => object === this.gridObject);
+        this.scene.clear();
         this.redraw();
     }
 
@@ -182,9 +152,9 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.cancelPendingFrame();
 
         const canvasContext = this.ctx();
-        const viewport = this.viewport();
-        canvasContext.clearRect(0, 0, viewport.pxSize.width, viewport.pxSize.height);
-        this.drawObjects(canvasContext, viewport);
+        const { width, height } = this.viewport().pxSize;
+        canvasContext.clearRect(0, 0, width, height);
+        this.drawScene(canvasContext);
 
         if (this.camera.isMoving()) {
             this.redraw();
@@ -208,7 +178,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
         const backgroundColor = options?.transparentBackground ? 'transparent' : this.readHostColor('--ac-snapshot-background');
         ActiveCanvas.drawBackground(canvasContext, viewport.pxSize, backgroundColor);
-        this.drawObjects(canvasContext, viewport);
+        this.drawScene(canvasContext);
 
         return offscreenCanvas.convertToBlob({ type: 'image/png' });
     }
@@ -217,27 +187,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         return getComputedStyle(this.host.nativeElement).getPropertyValue(propertyName);
     }
 
-    private drawObjects(canvasContext: CanvasRenderingContext, viewport: Viewport): void {
-        this.sortObjectsWhenOutdated();
-
-        if (this.gridObject) {
-            this.gridObject.gridBaseColor = this.readHostColor('--ac-grid-color');
-        }
-
-        for (const object of this.canvasObjects) {
-            if (object.getVisibility() && viewport.isInView(object.getBounds(), DRAWING_MARGIN_PX)) {
-                canvasContext.save();
-                object.drawObject(canvasContext, viewport);
-                canvasContext.restore();
-            }
-        }
-    }
-
-    private sortObjectsWhenOutdated(): void {
-        if (this.isOrderOutdated) {
-            this.canvasObjects.sort((a, b) => a.getOrder() - b.getOrder());
-            this.isOrderOutdated = false;
-        }
+    private drawScene(canvasContext: CanvasRenderingContext): void {
+        this.scene.draw(canvasContext, this.viewport(), this.readHostColor('--ac-grid-color'));
     }
 
     private static drawBackground(canvasContext: CanvasRenderingContext, pxSize: Size, backgroundColor: string): void {
