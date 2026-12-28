@@ -42,10 +42,11 @@ export class Viewport {
         return new Vector(this.position.x + this.cmSize.width / 2, this.position.y + this.cmSize.height / 2);
     }
 
-    /** Whether any part of the given world area is in view. Touching the edge counts. */
-    public isInView({ minX, minY, maxX, maxY }: Readonly<Bounds>): boolean {
-        const isInHorizontalRange = maxX >= this.startWorldPos.x && minX <= this.endWorldPos.x;
-        const isInVerticalRange = maxY >= this.startWorldPos.y && minY <= this.endWorldPos.y;
+    /** Whether any part of the given world area is in view enlarged on each side by the margin in CSS px. Touching the edge counts. */
+    public isInView({ minX, minY, maxX, maxY }: Readonly<Bounds>, pxMargin: number = 0): boolean {
+        const margin = UnitConverter.pxToCm(pxMargin) / this.zoom;
+        const isInHorizontalRange = maxX >= this.startWorldPos.x - margin && minX <= this.endWorldPos.x + margin;
+        const isInVerticalRange = maxY >= this.startWorldPos.y - margin && minY <= this.endWorldPos.y + margin;
 
         return isInHorizontalRange && isInVerticalRange;
     }

@@ -1,4 +1,4 @@
-import { CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
 import { truncateText } from '../../core/helpers/text-helper';
 import { Rect } from '../../core/models/math/rect.interface';
 
@@ -14,6 +14,8 @@ const COUNT_GAP_TO_FONT_RATIO = 0.5;
 
 /** Rounded frame of a tiles set with its name and tiles count underneath. */
 export class TilesSetFrameObject extends CanvasObject {
+    private readonly bounds: Bounds;
+
     constructor(
         private readonly name: string,
         private readonly tilesCount: number,
@@ -21,6 +23,18 @@ export class TilesSetFrameObject extends CanvasObject {
         private readonly caption: Rect,
     ) {
         super();
+        this.bounds = Bounds.ofPoints([frame, caption].flatMap(TilesSetFrameObject.getOppositeCorners));
+    }
+
+    private static getOppositeCorners({ x, y, width, height }: Rect): IVector[] {
+        return [
+            { x, y },
+            { x: x + width, y: y + height },
+        ];
+    }
+
+    public override getBounds(): Readonly<Bounds> {
+        return this.bounds;
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {

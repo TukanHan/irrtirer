@@ -15,7 +15,7 @@ export abstract class CanvasObject {
     /** Called by the canvas. Objects of a higher order are drawn above the others. */
     public abstract getOrder(): number;
 
-    /** Called by the canvas on every draw. World area containing everything the object draws; outside the view the object is not drawn. */
+    /** Called by the canvas on every draw. World area of the object; outside the view the object is not drawn. Parts sized in pixels, such as lines, may reach up to 50 px beyond it. */
     public getBounds(): Readonly<Bounds> {
         return Bounds.unlimited;
     }

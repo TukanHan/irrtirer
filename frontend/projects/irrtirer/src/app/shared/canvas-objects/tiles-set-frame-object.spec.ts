@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Vector, Viewport } from 'active-canvas';
+import { Bounds, Vector, Viewport } from 'active-canvas';
 import { TilesSetFrameObject } from './tiles-set-frame-object';
 
 const CHARACTER_WIDTH = 10;
@@ -35,6 +35,12 @@ describe('TilesSetFrameObject', () => {
 
         expect(name).toMatch(/^Lorem ipsum.*…$/);
         expect(count).toBe('150');
+    });
+
+    it('has bounds containing the frame and the caption', () => {
+        const object = new TilesSetFrameObject('Marmur', 150, frame, caption);
+
+        expect(object.getBounds()).toEqual(new Bounds(0, 0, 10, 6));
     });
 
     it('hides the caption when it is too small to read', () => {

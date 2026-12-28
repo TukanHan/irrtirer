@@ -26,6 +26,8 @@ import { Size } from './models/math/size.interface';
 import { IVector } from './models/math/vector.interface';
 import { Vector } from './models/math/vector.model';
 
+const DRAWING_MARGIN_PX = 50;
+
 const WHEEL_ZOOM_SPEED = 0.001;
 
 const ZOOM_SMOOTHING_TIME_MS = 45;
@@ -317,7 +319,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         for (const object of this.canvasObjects) {
-            if (object.getVisibility() && viewport.isInView(object.getBounds())) {
+            if (object.getVisibility() && viewport.isInView(object.getBounds(), DRAWING_MARGIN_PX)) {
                 canvasContext.save();
                 object.drawObject(canvasContext, viewport);
                 canvasContext.restore();

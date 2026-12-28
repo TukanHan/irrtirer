@@ -2,10 +2,6 @@
 
 Direction for the library: tailored to what the editor needs, neither a patchwork nor an all-purpose engine. Sections are in the order of work. Remove an item once done.
 
-## Open: Rendering
-
-- [ ] Skip objects outside the viewport
-
 ## Open: Canvas objects
 
 - [ ] Persistent objects with an identity and changeable state, instead of recreating them on every change

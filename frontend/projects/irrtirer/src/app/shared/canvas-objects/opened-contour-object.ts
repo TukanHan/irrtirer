@@ -1,9 +1,11 @@
-import { CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 
 const LINE_THICKNESS: number = 10;
 const POINT_RADIUS: number = 10;
 
 export class OpenedContourObject extends CanvasObject {
+    private readonly bounds: Bounds;
+
     constructor(
         private readonly vertices: IVector[],
         private readonly selectedIndex: number,
@@ -11,6 +13,11 @@ export class OpenedContourObject extends CanvasObject {
         private readonly order: number = 100,
     ) {
         super();
+        this.bounds = Bounds.ofPoints(vertices);
+    }
+
+    public override getBounds(): Readonly<Bounds> {
+        return this.bounds;
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {

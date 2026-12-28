@@ -1,10 +1,12 @@
-import { CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
 import { Line } from '../../core/models/math/line.model';
 import { Triangle } from '../../core/models/math/triangle.model';
 
 export class TriangulatedContourObject extends CanvasObject {
     private readonly outerContour: Vector[];
     private readonly innerLines: Line[];
+
+    private readonly bounds: Bounds;
 
     private readonly borderThickness: number = 8;
     private readonly innerThickness: number = 3;
@@ -17,8 +19,13 @@ export class TriangulatedContourObject extends CanvasObject {
     ) {
         super();
 
+        this.bounds = Bounds.ofPoints(contour);
         this.outerContour = contour;
         this.innerLines = TriangulatedContourObject.getLines(mesh);
+    }
+
+    public override getBounds(): Readonly<Bounds> {
+        return this.bounds;
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {

@@ -1,6 +1,8 @@
-import { CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 
 export class ClosedContourObject extends CanvasObject {
+    private readonly bounds: Bounds;
+
     constructor(
         private readonly vertices: IVector[],
         private readonly hexColor: string,
@@ -8,6 +10,11 @@ export class ClosedContourObject extends CanvasObject {
         private readonly lineThickness: number = 8,
     ) {
         super();
+        this.bounds = Bounds.ofPoints(vertices);
+    }
+
+    public override getBounds(): Readonly<Bounds> {
+        return this.bounds;
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {

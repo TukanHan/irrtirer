@@ -40,6 +40,15 @@ describe('Viewport', () => {
         ])('is $expected for an area $place', ({ bounds, expected }) => {
             expect(viewport.isInView(bounds)).toBe(expected);
         });
+
+        it.each([
+            { distance: 49, expected: true },
+            { distance: 51, expected: false },
+        ])('is $expected for an area $distance px away with a margin of 50 px', ({ distance, expected }) => {
+            const { x, y } = viewport.getWorldPosition({ x: -distance, y: -distance });
+
+            expect(viewport.isInView(new Bounds(x - 1, y - 1, x, y), 50)).toBe(expected);
+        });
     });
 
     describe('navigation', () => {

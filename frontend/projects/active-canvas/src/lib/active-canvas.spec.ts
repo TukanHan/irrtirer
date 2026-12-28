@@ -221,6 +221,7 @@ describe('ActiveCanvas', () => {
 
     describe('objects outside the view', () => {
         const boundsInView = new Bounds(0, 0, 1, 1);
+        const boundsCloseToView = new Bounds(11, 0, 12, 1);
         const boundsOutsideView = new Bounds(1000, 0, 1001, 1);
 
         async function renderWithBounds(bounds: Bounds): Promise<RenderedCanvas> {
@@ -233,6 +234,7 @@ describe('ActiveCanvas', () => {
 
         it.each([
             { action: 'draws', place: 'in view', bounds: boundsInView, expectedCalls: 1 },
+            { action: 'draws', place: 'whose lines may reach the view', bounds: boundsCloseToView, expectedCalls: 1 },
             { action: 'skips', place: 'outside the view', bounds: boundsOutsideView, expectedCalls: 0 },
         ])('$action an object $place', async ({ bounds, expectedCalls }) => {
             const { activeCanvas, object } = await renderWithBounds(bounds);
