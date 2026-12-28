@@ -5,6 +5,7 @@ import { Bounds } from './models/math/bounds.model';
 import { Size } from './models/math/size.interface';
 import { IVector } from './models/math/vector.interface';
 import { Vector } from './models/math/vector.model';
+import { isReducedMotionPreferred } from './utils/reduced-motion';
 
 const ZOOM_SMOOTHING_TIME_MS = 45;
 
@@ -83,7 +84,7 @@ export class Camera {
         const targetZoom = this.limitZoom(previousTargetZoom * zoomRatio);
 
         this.travel = null;
-        if (Camera.isReducedMotionPreferred()) {
+        if (isReducedMotionPreferred()) {
             this.zoomAnimation = null;
             this._viewport.set(viewport.zoomedAt(cursorPosition, targetZoom));
         } else {
@@ -143,10 +144,6 @@ export class Camera {
         return Math.abs(distance) < precision && Math.abs(speed) < precision;
     }
 
-    private static isReducedMotionPreferred(): boolean {
-        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-
     private limitZoom(zoom: number): number {
         const { minZoom, maxZoom } = this.zoomLimits();
         return Math.min(Math.max(zoom, minZoom), maxZoom);
@@ -170,7 +167,7 @@ export class Camera {
         const position = new Vector((minX + maxX) / 2, (minY + maxY) / 2);
         const zoom = this.calculateZoomForArea(areaSize);
 
-        if (motion === 'instant' || Camera.isReducedMotionPreferred()) {
+        if (motion === 'instant' || isReducedMotionPreferred()) {
             this.setView(zoom, position);
         } else {
             this.startTravel(position, zoom);

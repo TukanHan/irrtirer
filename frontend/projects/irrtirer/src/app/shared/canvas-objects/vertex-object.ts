@@ -1,4 +1,4 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Transition, Vector, Viewport } from 'active-canvas';
 
 const RADIUS: number = 7;
 const HIGHLIGHTED_RADIUS: number = 10;
@@ -9,6 +9,8 @@ const ORDER: number = 101;
 
 export class VertexObject extends CanvasObject {
     private readonly bounds: Bounds;
+
+    private readonly highlight = new Transition();
 
     private isSelected: boolean = false;
 
@@ -25,7 +27,7 @@ export class VertexObject extends CanvasObject {
 
     public setSelected(isSelected: boolean): void {
         this.isSelected = isSelected;
-        this.requestRedraw();
+        this.updateHighlight();
     }
 
     public setColor(hexColor: string): void {
@@ -38,20 +40,24 @@ export class VertexObject extends CanvasObject {
     }
 
     public override onHover(): void {
-        this.setHovered(true);
+        this.isHovered = true;
+        this.updateHighlight();
     }
 
     public override onLeave(): void {
-        this.setHovered(false);
+        this.isHovered = false;
+        this.updateHighlight();
     }
 
     public override onClick(): void {
         this.onClicked();
     }
 
-    private setHovered(isHovered: boolean): void {
-        if (isHovered !== this.isHovered) {
-            this.isHovered = isHovered;
+    private updateHighlight(): void {
+        const isHighlighted = this.isSelected || this.isHovered;
+
+        if (isHighlighted !== this.highlight.isOn()) {
+            this.highlight.switchTo(isHighlighted);
             this.requestRedraw();
         }
     }
@@ -61,16 +67,20 @@ export class VertexObject extends CanvasObject {
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const isHighlighted = this.isSelected || this.isHovered;
+        if (this.highlight.isRunning()) {
+            this.requestRedraw();
+        }
+
+        const strength = this.highlight.getStrength();
         ctx.fillStyle = this.hexColor;
 
-        if (isHighlighted) {
-            ctx.globalAlpha = GLOW_OPACITY;
-            this.fillCircle(ctx, viewport, GLOW_RADIUS);
+        if (strength > 0) {
+            ctx.globalAlpha = GLOW_OPACITY * strength;
+            this.fillCircle(ctx, viewport, RADIUS + (GLOW_RADIUS - RADIUS) * strength);
             ctx.globalAlpha = 1;
         }
 
-        this.fillCircle(ctx, viewport, isHighlighted ? HIGHLIGHTED_RADIUS : RADIUS);
+        this.fillCircle(ctx, viewport, RADIUS + (HIGHLIGHTED_RADIUS - RADIUS) * strength);
     }
 
     private fillCircle(ctx: CanvasRenderingContext, viewport: Viewport, radius: number): void {

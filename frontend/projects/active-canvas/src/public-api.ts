@@ -17,3 +17,4 @@ export * from './lib/models/math/size.interface';
 //Canvas Objects
 export * from './lib/canvas-objects/canvas-object.model';
 export * from './lib/canvas-objects/transformed-object.model';
+export * from './lib/transition';
