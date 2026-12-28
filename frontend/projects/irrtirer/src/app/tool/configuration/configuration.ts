@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { skip } from 'rxjs';
-import { IActiveCanvas, Vector } from 'active-canvas';
+import { IActiveCanvas } from 'active-canvas';
 import { MosaicConfig } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
@@ -75,14 +75,13 @@ export class Configuration implements ToolView {
             this.activeCanvas.addCanvasObject(imageObject);
 
             if (focusOn) {
-                this.focusOnImage(imageObject);
+                this.activeCanvas.showArea(imageObject.getBounds(), 'instant');
             }
         }
     }
 
     private focusOnImage(imageObject: ImageObject): void {
-        const zoom = CanvasToolkit.calculateZoomForImage(imageObject.size, this.activeCanvas.viewport());
-        this.activeCanvas.setViewport(zoom, Vector.zero);
+        this.activeCanvas.showArea(imageObject.getBounds());
     }
 
     protected onRouterChange(): void {

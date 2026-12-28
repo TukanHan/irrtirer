@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
 import { Configuration } from './configuration';
@@ -21,6 +22,13 @@ const initialState = {
 describe('Configuration', () => {
     let finishImageLoading: () => Promise<void>;
     let navigate: (path: string) => Promise<boolean>;
+    let canvasActions: CanvasAction[];
+
+    const onActivate = (view: ToolView | OtherView): void => {
+        if ('sectionEntered' in view) {
+            ({ canvasActions } = view.sectionEntered(activeCanvas, true));
+        }
+    };
 
     beforeEach(async () => {
         vi.clearAllMocks();
@@ -34,7 +42,7 @@ describe('Configuration', () => {
                 { path: '', component: Configuration, children: [{ path: '', component: OtherView }] },
                 { path: 'other', component: OtherView },
             ],
-            componentProperties: { onActivate: (view: ToolView | OtherView) => 'sectionEntered' in view && view.sectionEntered(activeCanvas, true) },
+            componentProperties: { onActivate },
             providers: [provideMockStore({ initialState }), provideTranslateService({}), { provide: CanvasToolkit, useValue: {} }],
         });
         await view.fixture.whenStable();
@@ -65,5 +73,15 @@ describe('Configuration', () => {
 
         expect(activeCanvas.removeObjects).not.toHaveBeenCalled();
         expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
+    });
+
+    it('shows the whole image at once when opened and travels to it on demand', async () => {
+        await finishImageLoading();
+
+        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds(), 'instant');
+
+        canvasActions.find(({ iconName }) => iconName === 'recenter')!.onClick();
+
+        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds());
     });
 });

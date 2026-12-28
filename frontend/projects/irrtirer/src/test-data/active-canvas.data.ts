@@ -19,4 +19,5 @@ export const activeCanvas: IActiveCanvas = {
     addCanvasObject: vi.fn(),
     removeObjects: vi.fn(),
     setViewport: vi.fn(),
+    showArea: vi.fn(),
 } as unknown as IActiveCanvas;

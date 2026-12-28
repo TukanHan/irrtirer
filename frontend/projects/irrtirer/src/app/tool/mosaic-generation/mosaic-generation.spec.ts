@@ -15,6 +15,7 @@ import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
+import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
 import { MosaicGeneration } from './mosaic-generation';
@@ -28,6 +29,13 @@ describe('MosaicGeneration', () => {
     let hub: MosaicGenerationHubStub;
     let isConfirmed: boolean;
     let navigate: (path: string) => Promise<boolean>;
+    let canvasActions: CanvasAction[];
+
+    const onActivate = (view: ToolView | OtherView): void => {
+        if ('sectionEntered' in view) {
+            ({ canvasActions } = view.sectionEntered(activeCanvas, true));
+        }
+    };
 
     const findButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', { name });
 
@@ -48,7 +56,7 @@ describe('MosaicGeneration', () => {
                 { path: '', component: MosaicGeneration },
                 { path: 'other', component: OtherView },
             ],
-            componentProperties: { onActivate: (view: ToolView | OtherView) => 'sectionEntered' in view && view.sectionEntered(activeCanvas, true) },
+            componentProperties: { onActivate },
             providers: [
                 provideStore({ mosaicProject: mosaicProjectReducer }, { initialState: { mosaicProject: singleTileProject } }),
                 provideTranslateService({}),
@@ -143,5 +151,15 @@ describe('MosaicGeneration', () => {
         await user.click(await findButton('tool.generation.generate'));
 
         expect(await screen.findByText('tool.generation.message.errorOnServerConnection')).toBeTruthy();
+    });
+
+    it('shows the whole image at once when opened and travels to it on demand', async () => {
+        await findButton('tool.generation.generate');
+
+        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds(), 'instant');
+
+        canvasActions.find(({ iconName }) => iconName === 'recenter')!.onClick();
+
+        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds());
     });
 });

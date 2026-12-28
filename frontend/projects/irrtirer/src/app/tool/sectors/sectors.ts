@@ -3,7 +3,7 @@ import { outputToObservable, takeUntilDestroyed, toSignal } from '@angular/core/
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs';
-import { IActiveCanvas, CanvasObject, Vector } from 'active-canvas';
+import { IActiveCanvas, CanvasObject } from 'active-canvas';
 import { ArrayHelpers } from '../../core/helpers/array-helpers';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
@@ -171,12 +171,11 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         this.redrawSectors();
 
         if (shouldFocusOnObject) {
-            this.focusOnImage();
+            this.activeCanvas.showArea(imageObject.getBounds(), 'instant');
         }
     }
 
     private focusOnImage(): void {
-        const zoom = CanvasToolkit.calculateZoomForImage(this.imageObject!.size, this.activeCanvas.viewport());
-        this.activeCanvas.setViewport(zoom, Vector.zero);
+        this.activeCanvas.showArea(this.imageObject!.getBounds());
     }
 }

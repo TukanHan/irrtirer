@@ -60,6 +60,26 @@ export class Viewport {
         return new Viewport(Vector.sub(worldPos, distanceToCenter), zoom, this.pxSize);
     }
 
+    /**
+     * Viewport moved towards the given position and zoom by a part of the way: 0 is this viewport, 1 is the target.
+     * The whole way looks like zooming around a single fixed point.
+     */
+    public movedTowards(position: IVector, zoom: number, progress: number): Viewport {
+        const zoomDistance = Math.log(zoom / this.zoom);
+        const positionProgress = zoomDistance === 0 ? progress : Math.expm1(-zoomDistance * progress) / Math.expm1(-zoomDistance);
+        const movement = Vector.multiply(Vector.sub(position, this.position), positionProgress);
+
+        return new Viewport(Vector.add(this.position, movement), this.zoom * Math.exp(zoomDistance * progress), this.pxSize);
+    }
+
+    /** The greatest zoom at which an area of the given size in world units fits in the canvas. */
+    public getFittingZoom(worldSize: Size): number {
+        const horizontalZoom = UnitConverter.pxToCm(this.pxSize.width) / worldSize.width;
+        const verticalZoom = UnitConverter.pxToCm(this.pxSize.height) / worldSize.height;
+
+        return Math.min(horizontalZoom, verticalZoom);
+    }
+
     /** Viewport after dragging the world by the given distance in CSS px. */
     public movedBy(pxMovement: IVector): Viewport {
         const cmMovement = new Vector(UnitConverter.pxToCm(pxMovement.x) / this.zoom, UnitConverter.pxToCm(pxMovement.y) / this.zoom);

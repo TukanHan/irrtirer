@@ -68,6 +68,47 @@ describe('Viewport', () => {
             expectPosition(zoomed.getWorldPosition(point), viewport.getWorldPosition(point));
         });
 
+        it.each([
+            { shape: 'wide', worldSize: { width: 100, height: 10 }, expected: { width: 100, height: 75 } },
+            { shape: 'tall', worldSize: { width: 10, height: 60 }, expected: { width: 80, height: 60 } },
+        ])('fits a whole $shape area at its fitting zoom', ({ worldSize, expected }) => {
+            const { cmSize } = new Viewport(Vector.zero, viewport.getFittingZoom(worldSize), viewport.pxSize);
+
+            expect(cmSize.width).toBeCloseTo(expected.width);
+            expect(cmSize.height).toBeCloseTo(expected.height);
+        });
+
+        it.each([{ zoom: 0.01 }, { zoom: 2 }, { zoom: 2.000_000_1 }, { zoom: 500 }])(
+            'moves from its own view to the given one at zoom $zoom',
+            ({ zoom }) => {
+                const position: IVector = { x: 40, y: 25 };
+
+                const start = viewport.movedTowards(position, zoom, 0);
+                const end = viewport.movedTowards(position, zoom, 1);
+
+                expectPosition(start.position, viewport.position);
+                expect(start.zoom).toBeCloseTo(viewport.zoom);
+                expectPosition(end.position, position);
+                expect(end.zoom).toBeCloseTo(zoom);
+            },
+        );
+
+        it('keeps one point of the screen in place on the way to another position and zoom', () => {
+            const target = viewport.zoomedAt(point, 50);
+
+            const halfway = viewport.movedTowards(target.position, target.zoom, 0.5);
+
+            expect(halfway.zoom).toBeCloseTo(10);
+            expectPosition(halfway.getWorldPosition(point), viewport.getWorldPosition(point));
+        });
+
+        it('moves evenly when the zoom stays the same', () => {
+            const halfway = viewport.movedTowards({ x: 13, y: 6 }, viewport.zoom, 0.5);
+
+            expect(halfway.zoom).toBe(viewport.zoom);
+            expectPosition(halfway.position, { x: 8, y: 1 });
+        });
+
         it('moves the world by the given distance on the screen', () => {
             const moved = viewport.movedBy({ x: 30, y: -20 });
 

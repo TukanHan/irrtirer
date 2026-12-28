@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { IActiveCanvas, Size, Vector, Viewport } from 'active-canvas';
+import { IActiveCanvas, Size, Vector } from 'active-canvas';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { saveAs } from '../core/helpers/download-helper';
 import { ImageHelper } from '../core/helpers/image-helper';
@@ -21,15 +21,6 @@ export class CanvasToolkit {
         };
 
         return new ImageObject(image, Vector.zero, imageSize);
-    }
-
-    public static calculateZoomForImage(imageSize: Size, viewport: Viewport): number {
-        const imageZoom: Size = {
-            height: (viewport.cmSize.height / (imageSize.height * 1.1)) * viewport.zoom,
-            width: (viewport.cmSize.width / (imageSize.width * 1.1)) * viewport.zoom,
-        };
-
-        return Math.min(imageZoom.height, imageZoom.width);
     }
 
     public openTakeSnapshotDialog(activeCanvas: IActiveCanvas, fileName: string): void {
