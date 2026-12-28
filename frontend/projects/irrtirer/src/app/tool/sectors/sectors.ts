@@ -144,8 +144,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
                 const contour = sectorWithTriangulationMesh.contour!;
                 return new TriangulatedContourObject(triangles, contour, sectorWithTriangulationMesh.sector.color);
             } else {
-                const baseLineThickness = sector.id === selectedSectorOnList?.id ? 10 : 8;
-                return new ClosedContourObject([...sector.vertices], sector.color, 10 + index, baseLineThickness);
+                const lineThickness = sector.id === selectedSectorOnList?.id ? 10 : 8;
+                return new ClosedContourObject([...sector.vertices], sector.color, 10 + index, lineThickness);
             }
         });
     }

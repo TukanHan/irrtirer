@@ -27,14 +27,11 @@ export class TilesSetFrameObject extends CanvasObject {
         const styles = getComputedStyle(document.body);
         const caption = this.toViewportRect(this.caption, viewport);
 
-        ctx.save();
         this.drawFrame(ctx, viewport, styles, caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
 
         if (caption.height * FONT_SIZE_TO_CAPTION_RATIO >= MIN_READABLE_FONT_SIZE) {
             this.drawCaption(ctx, caption, styles);
         }
-
-        ctx.restore();
     }
 
     private drawFrame(ctx: CanvasRenderingContext, viewport: Viewport, styles: CSSStyleDeclaration, cornerRadius: number): void {

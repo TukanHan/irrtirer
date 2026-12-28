@@ -25,7 +25,6 @@ import { Viewport } from './models/canvas/viewport.model';
 import { Size } from './models/math/size.interface';
 import { IVector } from './models/math/vector.interface';
 import { Vector } from './models/math/vector.model';
-import { UnitConverter } from './utils/unit-converter';
 
 const WHEEL_ZOOM_SPEED = 0.001;
 
@@ -123,16 +122,10 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private onWheelMove(event: WheelEvent): void {
         const viewport = this._viewport();
-        const cursorWorldPos: IVector = viewport.getWorldPosition(new Vector(event.offsetX, event.offsetY));
+        const cursorPosition = new Vector(event.offsetX, event.offsetY);
         const newZoom = this.limitZoom(viewport.zoom * Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED));
-        const distanceRatio = viewport.zoom / newZoom;
 
-        const newPosition: Vector = new Vector(
-            cursorWorldPos.x - (cursorWorldPos.x - viewport.position.x) * distanceRatio,
-            cursorWorldPos.y - (cursorWorldPos.y - viewport.position.y) * distanceRatio,
-        );
-
-        this._viewport.set(new Viewport(newPosition, newZoom, viewport.pxSize));
+        this._viewport.set(viewport.zoomedAt(cursorPosition, newZoom));
         this.redraw();
         event.preventDefault();
     }
@@ -159,25 +152,16 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         if (this.lastDragPosition) {
-            const viewport = this._viewport();
-            const movementX = event.clientX - this.lastDragPosition.x;
-            const movementY = event.clientY - this.lastDragPosition.y;
-            const newPosition: Vector = new Vector(
-                viewport.position.x - UnitConverter.pxToCm(movementX) / viewport.zoom,
-                viewport.position.y - UnitConverter.pxToCm(movementY) / viewport.zoom,
-            );
+            const dragPosition = new Vector(event.clientX, event.clientY);
+            const movement = Vector.sub(dragPosition, this.lastDragPosition);
 
-            this.lastDragPosition = { x: event.clientX, y: event.clientY };
-            this._viewport.set(new Viewport(newPosition, viewport.zoom, viewport.pxSize));
+            this.lastDragPosition = dragPosition;
+            this._viewport.set(this._viewport().movedBy(movement));
             this.redraw();
         }
     }
 
     private onMouseUp(): void {
-        if (this.currentOptions().isMovable === false) {
-            return;
-        }
-
         document.body.style.cursor = '';
         this.lastDragPosition = null;
         this.cd.markForCheck();

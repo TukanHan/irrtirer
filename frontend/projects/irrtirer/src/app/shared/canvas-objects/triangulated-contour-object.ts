@@ -30,7 +30,6 @@ export class TriangulatedContourObject extends CanvasObject {
 
         this.drawTriangulationMesh(ctx, viewport);
         this.drawBorder(ctx, viewport);
-        ctx.lineWidth = 1;
     }
 
     private drawBorder(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -50,7 +49,6 @@ export class TriangulatedContourObject extends CanvasObject {
         ctx.globalAlpha = 0.25;
         ctx.fillStyle = this.hexColor;
         ctx.fill();
-        ctx.globalAlpha = 1;
     }
 
     private drawTriangulationMesh(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -60,10 +58,10 @@ export class TriangulatedContourObject extends CanvasObject {
         for (const line of this.innerLines) {
             ctx.beginPath();
 
-            const startWorldPos: IVector = viewport.getViewportPosition(line.start);
-            ctx.moveTo(startWorldPos.x, startWorldPos.y);
-            const endWorldPos: IVector = viewport.getViewportPosition(line.end);
-            ctx.lineTo(endWorldPos.x, endWorldPos.y);
+            const start: IVector = viewport.getViewportPosition(line.start);
+            ctx.moveTo(start.x, start.y);
+            const end: IVector = viewport.getViewportPosition(line.end);
+            ctx.lineTo(end.x, end.y);
 
             ctx.stroke();
         }

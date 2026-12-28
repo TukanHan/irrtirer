@@ -41,6 +41,22 @@ export class Viewport {
         return new Vector(this.position.x + this.cmSize.width / 2, this.position.y + this.cmSize.height / 2);
     }
 
+    /** Viewport of the given zoom that keeps the world point under the given canvas point (in CSS px) in place. */
+    public zoomedAt(viewportPos: IVector, zoom: number): Viewport {
+        const worldPos = this.getWorldPosition(viewportPos);
+        const distanceRatio = this.zoom / zoom;
+        const distanceToCenter = Vector.multiply(Vector.sub(worldPos, this.position), distanceRatio);
+
+        return new Viewport(Vector.sub(worldPos, distanceToCenter), zoom, this.pxSize);
+    }
+
+    /** Viewport after dragging the world by the given distance in CSS px. */
+    public movedBy(pxMovement: IVector): Viewport {
+        const cmMovement = new Vector(UnitConverter.pxToCm(pxMovement.x) / this.zoom, UnitConverter.pxToCm(pxMovement.y) / this.zoom);
+
+        return new Viewport(Vector.sub(this.position, cmMovement), this.zoom, this.pxSize);
+    }
+
     public getViewportPosition(worldPos: IVector): IVector {
         return new Vector(this.getViewportXPosition(worldPos.x), this.getViewportYPosition(worldPos.y));
     }

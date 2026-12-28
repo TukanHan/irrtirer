@@ -1,7 +1,7 @@
 import { CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 
-const BASE_LINE_THICKNESS: number = 10;
-const BASE_POINT_RADIUS: number = 10;
+const LINE_THICKNESS: number = 10;
+const POINT_RADIUS: number = 10;
 
 export class OpenedContourObject extends CanvasObject {
     constructor(
@@ -15,9 +15,9 @@ export class OpenedContourObject extends CanvasObject {
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length >= 2) {
-            ctx.lineWidth = BASE_LINE_THICKNESS;
+            ctx.lineWidth = LINE_THICKNESS;
             ctx.strokeStyle = this.hexColor;
-            ctx.setLineDash([BASE_LINE_THICKNESS]);
+            ctx.setLineDash([LINE_THICKNESS]);
 
             ctx.beginPath();
             ctx.globalAlpha = 0.25;
@@ -40,7 +40,6 @@ export class OpenedContourObject extends CanvasObject {
             ctx.stroke();
         }
 
-        ctx.lineWidth = 1;
         ctx.globalAlpha = 1;
         if (this.selectedIndex !== -1) {
             this.drawPoint(ctx, viewport, this.vertices[this.selectedIndex]);
@@ -51,7 +50,7 @@ export class OpenedContourObject extends CanvasObject {
         const viewportPosition = viewport.getViewportPosition(position);
 
         ctx.beginPath();
-        ctx.arc(viewportPosition.x, viewportPosition.y, BASE_POINT_RADIUS, 0, 2 * Math.PI);
+        ctx.arc(viewportPosition.x, viewportPosition.y, POINT_RADIUS, 0, 2 * Math.PI);
 
         ctx.fillStyle = this.hexColor;
         ctx.fill();

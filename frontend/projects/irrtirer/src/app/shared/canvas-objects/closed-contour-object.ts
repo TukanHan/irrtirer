@@ -5,7 +5,7 @@ export class ClosedContourObject extends CanvasObject {
         private readonly vertices: IVector[],
         private readonly hexColor: string,
         private readonly order: number = 10,
-        private readonly baseLineThickness: number = 8,
+        private readonly lineThickness: number = 8,
     ) {
         super();
     }
@@ -23,7 +23,7 @@ export class ClosedContourObject extends CanvasObject {
             ctx.lineTo(point.x, point.y);
         }
 
-        ctx.lineWidth = this.baseLineThickness;
+        ctx.lineWidth = this.lineThickness;
         ctx.strokeStyle = this.hexColor;
         ctx.closePath();
 
@@ -33,7 +33,6 @@ export class ClosedContourObject extends CanvasObject {
         ctx.globalAlpha = 1;
 
         ctx.stroke();
-        ctx.lineWidth = 1;
     }
 
     public getOrder(): number {

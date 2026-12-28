@@ -48,9 +48,6 @@ export class GridObject extends CanvasObject {
                 ctx.globalAlpha = GridObject.getLineAlphaForDepth(line.depthLevel, currentZoomGridAlphas);
                 this.drawLine(ctx, line.start, line.end);
             });
-
-        ctx.globalAlpha = 1;
-        ctx.lineWidth = 1;
     }
 
     private static getLineCoordinates(start: number, end: number, gridLength: number): number[] {

@@ -377,6 +377,20 @@ describe('ActiveCanvas', () => {
                 expectPosition(activeCanvas.viewport().getWorldPosition({ x: cursor.x + 30, y: cursor.y - 20 }), grabbedPosition);
             },
         );
+
+        it('ends panning when the mouse is released after moving was turned off', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            activeCanvas.options.set({ isMovable: false });
+            fireEvent.mouseUp(window);
+            activeCanvas.options.set({ isMovable: true });
+            const { position } = activeCanvas.viewport();
+
+            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y - 20 });
+
+            expect(activeCanvas.viewport().position).toEqual(position);
+            expect(document.body.style.cursor).toBe('');
+        });
     });
 
     it('redraws when the options change', async () => {

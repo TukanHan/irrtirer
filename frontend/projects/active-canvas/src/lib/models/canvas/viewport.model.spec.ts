@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
 import { Viewport } from './viewport.model';
 
@@ -17,5 +18,31 @@ describe('Viewport', () => {
 
         expect(end.x - start.x).toBeCloseTo(PIXELS_PER_CM * zoom);
         expect(end.y - start.y).toBeCloseTo(PIXELS_PER_CM * zoom);
+    });
+
+    describe('navigation', () => {
+        const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
+        const point: IVector = { x: 200, y: 450 };
+
+        function expectPosition(actual: IVector, expected: IVector): void {
+            expect(actual.x).toBeCloseTo(expected.x);
+            expect(actual.y).toBeCloseTo(expected.y);
+        }
+
+        it.each([{ zoom: 0.5 }, { zoom: 8 }])('keeps the world under the given point when zoomed to $zoom', ({ zoom }) => {
+            const zoomed = viewport.zoomedAt(point, zoom);
+
+            expect(zoomed.zoom).toBe(zoom);
+            expect(zoomed.pxSize).toEqual(viewport.pxSize);
+            expectPosition(zoomed.getWorldPosition(point), viewport.getWorldPosition(point));
+        });
+
+        it('moves the world by the given distance on the screen', () => {
+            const moved = viewport.movedBy({ x: 30, y: -20 });
+
+            expect(moved.zoom).toBe(viewport.zoom);
+            expect(moved.pxSize).toEqual(viewport.pxSize);
+            expectPosition(moved.getWorldPosition({ x: 230, y: 430 }), viewport.getWorldPosition(point));
+        });
     });
 });
