@@ -11,9 +11,9 @@ import {
     OnDestroy,
     OnInit,
     output,
-    signal,
     viewChild,
 } from '@angular/core';
+import { Camera } from './camera';
 import { CanvasInput } from './canvas-input';
 import { CanvasObject } from './canvas-objects/canvas-object.model';
 import { GridObject } from './canvas-objects/grid-object.model';
@@ -26,39 +26,8 @@ import { Viewport } from './models/canvas/viewport.model';
 import { Bounds } from './models/math/bounds.model';
 import { Size } from './models/math/size.interface';
 import { IVector } from './models/math/vector.interface';
-import { Vector } from './models/math/vector.model';
 
 const DRAWING_MARGIN_PX = 50;
-
-const ZOOM_SMOOTHING_TIME_MS = 45;
-
-const ZOOM_PRECISION = 0.001;
-
-const TRAVEL_SMOOTHING_TIME_MS = 45;
-
-const TRAVEL_PRECISION = 0.0001;
-
-const SHOWN_AREA_MARGIN_RATIO = 1.1;
-
-interface ZoomAnimation {
-    targetZoom: number;
-    cursorPosition: IVector;
-    speed: number;
-    lastStepTime: number;
-}
-
-interface Travel {
-    targetPosition: IVector;
-    targetZoom: number;
-    remainingPart: number;
-    speed: number;
-    lastStepTime: number;
-}
-
-interface MotionStep {
-    distance: number;
-    speed: number;
-}
 
 @Component({
     selector: 'ac-active-canvas',
@@ -80,15 +49,15 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             }) as Required<CanvasOptions>,
     );
 
-    private readonly _viewport = signal<Viewport>(new Viewport(Vector.zero, 1, { width: 0, height: 0 }));
+    private readonly camera = new Camera(this.currentOptions, () => this.redraw());
 
-    public readonly viewport = this._viewport.asReadonly();
+    public readonly viewport = this.camera.viewport;
 
     private readonly input = new CanvasInput({
-        onPress: () => this.stopMotion(),
-        onClick: (position) => this.clicked.emit(this._viewport().getWorldPosition(position)),
-        onDrag: (movement) => this.pan(movement),
-        onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
+        onPress: () => this.camera.stop(),
+        onClick: (position) => this.clicked.emit(this.viewport().getWorldPosition(position)),
+        onDrag: (movement) => this.camera.pan(movement),
+        onZoom: (position, zoomRatio) => this.camera.zoom(position, zoomRatio),
     });
 
     protected readonly cursor = computed<string>(() => {
@@ -110,10 +79,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
     private pendingFrameId: number | null = null;
-
-    private zoomAnimation: ZoomAnimation | null = null;
-
-    private travel: Travel | null = null;
 
     private readonly cd = inject(ChangeDetectorRef);
 
@@ -155,92 +120,6 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.cancelPendingFrame();
     }
 
-    private pan(movement: IVector): void {
-        this.stopMotion();
-        this._viewport.set(this._viewport().movedBy(movement));
-        this.redraw();
-    }
-
-    private zoom(cursorPosition: IVector, zoomRatio: number): void {
-        const viewport = this._viewport();
-        const previousTargetZoom = this.zoomAnimation?.targetZoom ?? viewport.zoom;
-        const targetZoom = this.limitZoom(previousTargetZoom * zoomRatio);
-
-        this.travel = null;
-        if (ActiveCanvas.isReducedMotionPreferred()) {
-            this.zoomAnimation = null;
-            this._viewport.set(viewport.zoomedAt(cursorPosition, targetZoom));
-        } else {
-            const { speed, lastStepTime } = this.zoomAnimation ?? { speed: 0, lastStepTime: performance.now() };
-            this.zoomAnimation = { targetZoom, cursorPosition, speed, lastStepTime };
-        }
-
-        this.redraw();
-    }
-
-    private advanceZoomAnimation(): void {
-        if (!this.zoomAnimation) {
-            return;
-        }
-
-        const { targetZoom, cursorPosition, speed, lastStepTime } = this.zoomAnimation;
-        const viewport = this._viewport();
-        const currentTime = performance.now();
-        const elapsed = (currentTime - lastStepTime) / ZOOM_SMOOTHING_TIME_MS;
-        const step = ActiveCanvas.stepTowardsTarget({ distance: Math.log(viewport.zoom / targetZoom), speed }, elapsed);
-        const isFinished = ActiveCanvas.isTargetReached(step, ZOOM_PRECISION);
-
-        const zoom = isFinished ? targetZoom : targetZoom * Math.exp(step.distance);
-        this._viewport.set(viewport.zoomedAt(cursorPosition, zoom));
-        this.zoomAnimation = isFinished ? null : { targetZoom, cursorPosition, speed: step.speed, lastStepTime: currentTime };
-    }
-
-    private advanceTravel(): void {
-        if (!this.travel) {
-            return;
-        }
-
-        const { targetPosition, targetZoom, remainingPart, speed, lastStepTime } = this.travel;
-        const viewport = this._viewport();
-        const currentTime = performance.now();
-        const elapsed = (currentTime - lastStepTime) / TRAVEL_SMOOTHING_TIME_MS;
-        const step = ActiveCanvas.stepTowardsTarget({ distance: remainingPart, speed }, elapsed);
-
-        if (ActiveCanvas.isTargetReached(step, TRAVEL_PRECISION)) {
-            this.travel = null;
-            this._viewport.set(new Viewport(targetPosition, targetZoom, viewport.pxSize));
-        } else {
-            const progress = 1 - step.distance / remainingPart;
-            this.travel = { targetPosition, targetZoom, remainingPart: step.distance, speed: step.speed, lastStepTime: currentTime };
-            this._viewport.set(viewport.movedTowards(targetPosition, targetZoom, progress));
-        }
-    }
-
-    private static stepTowardsTarget({ distance, speed }: MotionStep, elapsed: number): MotionStep {
-        const damping = Math.exp(-elapsed);
-        const speedChange = (speed + distance) * elapsed;
-
-        return { distance: (distance + speedChange) * damping, speed: (speed - speedChange) * damping };
-    }
-
-    private static isTargetReached({ distance, speed }: MotionStep, precision: number): boolean {
-        return Math.abs(distance) < precision && Math.abs(speed) < precision;
-    }
-
-    private static isReducedMotionPreferred(): boolean {
-        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-
-    private stopMotion(): void {
-        this.zoomAnimation = null;
-        this.travel = null;
-    }
-
-    private limitZoom(zoom: number): number {
-        const { minZoom, maxZoom } = this.currentOptions();
-        return Math.min(Math.max(zoom, minZoom), maxZoom);
-    }
-
     private updateCanvasSize(): void {
         const canvas = this.canvas().nativeElement;
         const { width, height } = canvas.getBoundingClientRect();
@@ -249,58 +128,16 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         canvas.height = Math.round(height * window.devicePixelRatio);
         this.ctx().scale(canvas.width / width, canvas.height / height);
 
-        const viewport = this._viewport();
-        this._viewport.set(new Viewport(viewport.position, viewport.zoom, { width, height }));
+        this.camera.resize({ width, height });
         this.draw();
     }
 
     public setViewport(zoom: number | null = null, position: IVector | null = null): void {
-        this.stopMotion();
-        const viewport = this._viewport();
-        this._viewport.set(new Viewport(position ?? viewport.position, zoom ?? viewport.zoom, viewport.pxSize));
-        this.redraw();
+        this.camera.setView(zoom, position);
     }
 
-    public showArea({ minX, minY, maxX, maxY }: Readonly<Bounds>, motion: 'smooth' | 'instant' = 'smooth'): void {
-        const { pxSize } = this._viewport();
-        const areaSize: Size = { width: maxX - minX, height: maxY - minY };
-        const hasCanvasSize = pxSize.width > 0 && pxSize.height > 0;
-        if (!hasCanvasSize || !ActiveCanvas.isSizeLimited(areaSize)) {
-            return;
-        }
-
-        const position = new Vector((minX + maxX) / 2, (minY + maxY) / 2);
-        const zoom = this.calculateZoomForArea(areaSize);
-
-        if (motion === 'instant' || ActiveCanvas.isReducedMotionPreferred()) {
-            this.setViewport(zoom, position);
-        } else {
-            this.startTravel(position, zoom);
-        }
-    }
-
-    private static isSizeLimited({ width, height }: Size): boolean {
-        return width >= 0 && height >= 0 && Number.isFinite(width) && Number.isFinite(height);
-    }
-
-    private calculateZoomForArea({ width, height }: Size): number {
-        const viewport = this._viewport();
-        const isPoint = width === 0 && height === 0;
-        const sizeWithMargin: Size = { width: width * SHOWN_AREA_MARGIN_RATIO, height: height * SHOWN_AREA_MARGIN_RATIO };
-
-        return this.limitZoom(isPoint ? viewport.zoom : viewport.getFittingZoom(sizeWithMargin));
-    }
-
-    private startTravel(targetPosition: IVector, targetZoom: number): void {
-        this.stopMotion();
-
-        const { position, zoom } = this._viewport();
-        if (zoom === targetZoom && Vector.areEqual(position, targetPosition)) {
-            return;
-        }
-
-        this.travel = { targetPosition, targetZoom, remainingPart: 1, speed: 0, lastStepTime: performance.now() };
-        this.redraw();
+    public showArea(area: Readonly<Bounds>, motion: 'smooth' | 'instant' = 'smooth'): void {
+        this.camera.showArea(area, motion);
     }
 
     public addCanvasObject(addedObject: CanvasObject): void {
@@ -335,8 +172,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         this.pendingFrameId = requestAnimationFrame(() => {
-            this.advanceZoomAnimation();
-            this.advanceTravel();
+            this.camera.advance();
             this.draw();
         });
         this.cd.markForCheck();
@@ -346,11 +182,11 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.cancelPendingFrame();
 
         const canvasContext = this.ctx();
-        const viewport = this._viewport();
+        const viewport = this.viewport();
         canvasContext.clearRect(0, 0, viewport.pxSize.width, viewport.pxSize.height);
         this.drawObjects(canvasContext, viewport);
 
-        if (this.zoomAnimation || this.travel) {
+        if (this.camera.isMoving()) {
             this.redraw();
         }
     }
@@ -363,7 +199,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     public saveAsImage(options?: CanvasToImageOptions): Promise<Blob> {
-        const viewport = this._viewport();
+        const viewport = this.viewport();
         const scaleFactor = options?.scaleFactor ?? 1.0;
 
         const offscreenCanvas = new OffscreenCanvas(viewport.pxSize.width * scaleFactor, viewport.pxSize.height * scaleFactor);
