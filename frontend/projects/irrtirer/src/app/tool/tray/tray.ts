@@ -4,7 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { IActiveCanvas } from 'active-canvas';
-import { TilesSet } from '../../core/models/mosaic-project.model';
+import { TileModel, TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { TileObject } from '../../shared/canvas-objects/tile-object';
 import { TilesSetFrameObject } from '../../shared/canvas-objects/tiles-set-frame-object';
@@ -12,10 +12,14 @@ import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { PlacedTile } from './tiles-layout/tile-rows';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-layout/tiles-sets-layout';
+import { TrayEventBus } from './tray-event-bus';
+
+const PREVIEWED_AREA_RATIO = 2;
 
 @Component({
     selector: 'app-tray',
     imports: [RouterOutlet],
+    providers: [TrayEventBus],
     template: `<router-outlet />`,
     host: { class: 'flex flex-col min-h-full' },
 })
@@ -26,16 +30,35 @@ export class Tray implements ToolView, AfterViewInit {
 
     private readonly canvasToolkit = inject(CanvasToolkit);
 
+    private readonly eventBus = inject(TrayEventBus);
+
     private readonly tilesSets$: Observable<TilesSet[]> = this.store.select(selectTilesSets);
 
     private activeCanvas!: IActiveCanvas;
 
+    private readonly tileObjects = new Map<string, TileObject>();
+
     public ngAfterViewInit(): void {
-        queueMicrotask(() => this.subscribeOnTilesSetsChange());
+        queueMicrotask(() => {
+            this.subscribeOnTilesSetsChange();
+            this.subscribeOnTilePreview();
+        });
     }
 
     private subscribeOnTilesSetsChange(): void {
         this.tilesSets$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tilesSets) => this.drawTilesSets(tilesSets));
+    }
+
+    private subscribeOnTilePreview(): void {
+        this.eventBus.tilePreviewed$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tile) => this.travelToTile(tile));
+    }
+
+    private travelToTile({ id }: TileModel): void {
+        const tileObject = this.tileObjects.get(id);
+
+        if (tileObject) {
+            this.activeCanvas.showArea(tileObject.getBounds().scaledBy(PREVIEWED_AREA_RATIO));
+        }
     }
 
     public sectionEntered(activeCanvas: IActiveCanvas): ToolViewInitSetting {
@@ -54,6 +77,7 @@ export class Tray implements ToolView, AfterViewInit {
 
     private drawTilesSets(tilesSets: TilesSet[]): void {
         this.activeCanvas.removeObjects();
+        this.tileObjects.clear();
 
         for (const placedTilesSet of layoutTilesSets(tilesSets)) {
             this.drawFrame(placedTilesSet);
@@ -66,6 +90,8 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private drawTile({ tile, position }: PlacedTile): void {
-        this.activeCanvas.addCanvasObject(new TileObject(tile.vertices, tile.color, position));
+        const tileObject = new TileObject(tile.vertices, tile.color, position);
+        this.tileObjects.set(tile.id, tileObject);
+        this.activeCanvas.addCanvasObject(tileObject);
     }
 }

@@ -18,4 +18,12 @@ export class Bounds {
 
         return new Bounds(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
     }
+
+    /** Bounds with the same center and sides multiplied by the ratio. */
+    public scaledBy(ratio: number): Bounds {
+        const horizontalChange = ((this.maxX - this.minX) * (ratio - 1)) / 2;
+        const verticalChange = ((this.maxY - this.minY) * (ratio - 1)) / 2;
+
+        return new Bounds(this.minX - horizontalChange, this.minY - verticalChange, this.maxX + horizontalChange, this.maxY + verticalChange);
+    }
 }

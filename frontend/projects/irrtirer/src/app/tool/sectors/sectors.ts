@@ -3,7 +3,7 @@ import { outputToObservable, takeUntilDestroyed, toSignal } from '@angular/core/
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs';
-import { IActiveCanvas, CanvasObject } from 'active-canvas';
+import { Bounds, CanvasObject, IActiveCanvas } from 'active-canvas';
 import { ArrayHelpers } from '../../core/helpers/array-helpers';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
@@ -16,6 +16,8 @@ import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { EditedSectorContour, EditedSectorWithTriangulationMesh } from './sectors-contours.interfaces';
 import { SectorsEventBus } from './sectors-event-bus';
+
+const OPENED_SECTOR_AREA_RATIO = 1.5;
 
 @Component({
     selector: 'app-sectors',
@@ -85,6 +87,14 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
     private subscribeOnSectorListChange(): void {
         this.service.sectorListChange$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.redrawSectors());
+    }
+
+    private subscribeOnSectorOpened(): void {
+        this.service.sectorOpened$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sector) => this.travelToSector(sector));
+    }
+
+    private travelToSector({ vertices }: SectorSchema): void {
+        this.activeCanvas.showArea(Bounds.ofPoints(vertices).scaledBy(OPENED_SECTOR_AREA_RATIO));
     }
 
     private onEditedSectorChanged(sector: EditedSectorContour | null): void {
@@ -173,6 +183,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         if (shouldFocusOnObject) {
             this.activeCanvas.showArea(imageObject.getBounds(), 'instant');
         }
+
+        this.subscribeOnSectorOpened();
     }
 
     private focusOnImage(): void {

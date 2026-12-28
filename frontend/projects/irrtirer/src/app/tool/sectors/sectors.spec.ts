@@ -1,9 +1,13 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { render } from '@testing-library/angular';
+import { render, screen } from '@testing-library/angular';
+import { userEvent } from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Bounds } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { faceSector } from '../../../test-data/sector.data';
@@ -12,6 +16,8 @@ import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
+import { SectorContourEdition } from './sector-contour-edition/sector-contour-edition';
+import { SectorPropertyEditor } from './sector-property-editor/sector-property-editor';
 import { Sectors } from './sectors';
 
 @Component({ template: '' })
@@ -41,11 +47,26 @@ describe('Sectors', () => {
         const view = await render('<router-outlet (activate)="onActivate($event)" />', {
             imports: [RouterOutlet],
             routes: [
-                { path: '', component: Sectors },
                 { path: 'other', component: OtherView },
+                {
+                    path: '',
+                    component: Sectors,
+                    children: [
+                        { path: '', pathMatch: 'full', component: OtherView },
+                        { path: 'contour', component: SectorContourEdition },
+                        { path: ':id/contour', component: SectorContourEdition },
+                        { path: ':id/property', component: SectorPropertyEditor },
+                    ],
+                },
             ],
             componentProperties: { onActivate },
-            providers: [provideMockStore({ initialState }), provideTranslateService({}), { provide: CanvasToolkit, useValue: {} }],
+            providers: [
+                provideMockStore({ initialState }),
+                provideTranslateService({}),
+                provideHttpClient(),
+                provideHttpClientTesting(),
+                { provide: CanvasToolkit, useValue: {} },
+            ],
         });
         await view.fixture.whenStable();
 
@@ -86,5 +107,56 @@ describe('Sectors', () => {
         canvasActions.find(({ iconName }) => iconName === 'recenter')!.onClick();
 
         expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds());
+    });
+
+    describe('opening a sector', () => {
+        const sectorArea = Bounds.ofPoints(faceSector.vertices).scaledBy(1.5);
+
+        it.each([{ edition: 'contour' }, { edition: 'property' }])(
+            'travels to the sector when its $edition edition is opened',
+            async ({ edition }) => {
+                await finishImageLoading();
+                vi.mocked(activeCanvas.showArea).mockClear();
+
+                await navigate(`${faceSector.id}/${edition}`);
+
+                expect(activeCanvas.showArea).toHaveBeenCalledExactlyOnceWith(sectorArea);
+            },
+        );
+
+        it('travels to the sector after the image is shown when the image loads later', async () => {
+            await navigate(`${faceSector.id}/contour`);
+            expect(activeCanvas.showArea).not.toHaveBeenCalled();
+
+            await finishImageLoading();
+
+            expect(vi.mocked(activeCanvas.showArea).mock.calls).toEqual([[imageObjectMock.getBounds(), 'instant'], [sectorArea]]);
+        });
+
+        it('does not move the view when the contour changes', async () => {
+            const user = userEvent.setup();
+            await finishImageLoading();
+            await navigate(`${faceSector.id}/contour`);
+            vi.mocked(activeCanvas.showArea).mockClear();
+            const removeButtons = screen.getAllByRole('button', { name: 'tool.sectors.sectorContour.removeVertex' });
+
+            await user.click(removeButtons[0]);
+            activeCanvas.clicked.emit({ x: 1, y: 2 });
+
+            expect(await screen.findByText('(1.00, 2.00)')).toBeTruthy();
+            expect(screen.getAllByRole('button', { name: 'tool.sectors.sectorContour.removeVertex' })).toHaveLength(removeButtons.length);
+            expect(activeCanvas.showArea).not.toHaveBeenCalled();
+        });
+
+        it('does not move the view for a new sector', async () => {
+            await finishImageLoading();
+            vi.mocked(activeCanvas.showArea).mockClear();
+
+            await navigate('contour');
+            activeCanvas.clicked.emit({ x: 1, y: 2 });
+
+            expect(await screen.findByText('(1.00, 2.00)')).toBeTruthy();
+            expect(activeCanvas.showArea).not.toHaveBeenCalled();
+        });
     });
 });

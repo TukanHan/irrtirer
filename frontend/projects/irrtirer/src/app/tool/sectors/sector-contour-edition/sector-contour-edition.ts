@@ -154,6 +154,7 @@ export class SectorContourEdition implements OnInit {
             });
 
             this.selectedVertex.set(this.formData().vertices[0]);
+            this.sectorsEventBus.emitSectorOpened(sector);
         }
     }
 

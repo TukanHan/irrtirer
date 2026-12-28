@@ -391,6 +391,8 @@ export class SectorPropertyEditor implements OnInit {
                 populationParams: { ...properties.populationParams },
                 evaluationParams: { ...properties.evaluationParams },
             });
+
+            this.service.emitSectorOpened(this.sector);
         }
     }
 

@@ -11,4 +11,11 @@ describe('Bounds', () => {
 
         expect(Bounds.ofPoints(points)).toEqual(new Bounds(-3, -2, 1, 7));
     });
+
+    it.each([
+        { ratio: 3, expected: new Bounds(-2, 4, 10, 10) },
+        { ratio: 0.5, expected: new Bounds(3, 6.5, 5, 7.5) },
+    ])('keeps its center when scaled by $ratio', ({ ratio, expected }) => {
+        expect(new Bounds(2, 6, 6, 8).scaledBy(ratio)).toEqual(expected);
+    });
 });

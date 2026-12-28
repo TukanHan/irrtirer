@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { Vector } from 'active-canvas';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
+import { TrayEventBus } from '../tray-event-bus';
 import { TileDetail } from './tile-detail';
 
 const tilesSet: TilesSet = {
@@ -20,7 +21,7 @@ async function renderTileDetail(tileId: string): Promise<void> {
         imports: [RouterOutlet],
         routes: [{ path: ':id', component: TileDetail }],
         initialRoute: tileId,
-        providers: [provideMockStore({ selectors: [{ selector: selectTilesSets, value: [tilesSet] }] }), provideTranslateService({})],
+        providers: [TrayEventBus, provideMockStore({ selectors: [{ selector: selectTilesSets, value: [tilesSet] }] }), provideTranslateService({})],
     });
 }
 
