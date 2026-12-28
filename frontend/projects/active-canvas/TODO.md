@@ -2,10 +2,6 @@
 
 Direction for the library: tailored to what the editor needs, neither a patchwork nor an all-purpose engine. Sections are in the order of work. Remove an item once done.
 
-## Open: Foundations
-
-- [ ] Apply `scaleFactor` in the canvas instead of in every object
-
 ## Open: Rendering
 
 - [ ] Skip objects outside the viewport

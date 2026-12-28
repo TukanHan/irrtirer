@@ -26,7 +26,6 @@ export abstract class TransformedObject extends CanvasObject {
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         this.applyTransform(ctx, viewport);
         this.drawShape(ctx, viewport);
-        ctx.resetTransform();
     }
 
     private applyTransform(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -37,6 +36,6 @@ export abstract class TransformedObject extends CanvasObject {
         const x = viewport.getViewportXPosition(this.position.x);
         const y = viewport.getViewportYPosition(this.position.y);
 
-        ctx.setTransform(cos, sin, -sin, cos, x, y);
+        ctx.transform(cos, sin, -sin, cos, x, y);
     }
 }

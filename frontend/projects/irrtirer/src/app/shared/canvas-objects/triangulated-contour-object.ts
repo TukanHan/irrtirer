@@ -34,7 +34,7 @@ export class TriangulatedContourObject extends CanvasObject {
     }
 
     private drawBorder(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        ctx.lineWidth = this.borderThickness * viewport.scaleFactor;
+        ctx.lineWidth = this.borderThickness;
         let point: IVector = viewport.getViewportPosition(this.outerContour[0]);
 
         ctx.beginPath();
@@ -54,7 +54,7 @@ export class TriangulatedContourObject extends CanvasObject {
     }
 
     private drawTriangulationMesh(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        ctx.lineWidth = this.innerThickness * viewport.scaleFactor;
+        ctx.lineWidth = this.innerThickness;
         ctx.globalAlpha = 0.3;
 
         for (const line of this.innerLines) {

@@ -33,9 +33,9 @@ describe('TransformedObject', () => {
         ctx = document.createElement('canvas').getContext('2d')!;
     });
 
-    function createViewport(scaleFactor: number = 1): Viewport {
+    function createViewport(): Viewport {
         const zoom = UnitConverter.pxToCm(1) * PIXELS_PER_UNIT;
-        return new Viewport(Vector.zero, zoom * scaleFactor, { width: 800 * scaleFactor, height: 600 * scaleFactor }, scaleFactor);
+        return new Viewport(Vector.zero, zoom, { width: 800, height: 600 });
     }
 
     function expectDrawnAt(object: TestObject, expected: IVector): void {
@@ -58,8 +58,9 @@ describe('TransformedObject', () => {
 
     it('draws the shape in the same place of an enlarged image', () => {
         const object = new TestObject({ x: 3, y: -4 });
+        ctx.scale(2, 2);
 
-        object.drawObject(ctx, createViewport(2));
+        object.drawObject(ctx, createViewport());
 
         expectDrawnAt(object, { x: 900, y: 520 });
     });
@@ -72,12 +73,5 @@ describe('TransformedObject', () => {
 
         expectDrawnAt(object, { x: 470, y: 300 });
         expect(Vector.zero).toEqual({ x: 0, y: 0 });
-    });
-
-    it('leaves the context without a transform for the next objects', () => {
-        new TestObject({ x: 3, y: -4 }, 90, 3).drawObject(ctx, createViewport());
-
-        const { a, b, c, d, e, f } = ctx.getTransform();
-        expect([a, b, c, d, e, f]).toEqual([1, 0, 0, 1, 0, 0]);
     });
 });

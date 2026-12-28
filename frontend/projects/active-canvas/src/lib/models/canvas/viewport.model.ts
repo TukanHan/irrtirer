@@ -18,16 +18,8 @@ export class Viewport {
         public readonly position: IVector,
         /** Magnification of the world: 1 is the natural size, a greater value means closer */
         public readonly zoom: number,
-        /** Size of canvas in px */
+        /** Size of canvas in CSS px */
         public readonly pxSize: Size,
-        /**
-         * This represents that the generated image is produced at a larger
-         * scale (higher resolution) to increase detail. Rendering code
-         * should use this value to scale stroke widths so lines are
-         * adjusted appropriately when the output is generated at a
-         * higher scale (not because of viewport zoom).
-         */
-        public readonly scaleFactor: number = 1,
     ) {
         this.cmSize = this.calculateCmSize();
         this.startWorldPos = this.calculateStartWorldPos();

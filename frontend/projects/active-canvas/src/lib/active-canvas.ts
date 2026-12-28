@@ -255,19 +255,14 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     public saveAsImage(options?: CanvasToImageOptions): Promise<Blob> {
         const viewport = this._viewport();
         const scaleFactor = options?.scaleFactor ?? 1.0;
-        const pxSize = {
-            width: viewport.pxSize.width * scaleFactor,
-            height: viewport.pxSize.height * scaleFactor,
-        };
 
-        const snapshotViewport = new Viewport(viewport.position, viewport.zoom * scaleFactor, pxSize, scaleFactor);
-
-        const offscreenCanvas = new OffscreenCanvas(pxSize.width, pxSize.height);
+        const offscreenCanvas = new OffscreenCanvas(viewport.pxSize.width * scaleFactor, viewport.pxSize.height * scaleFactor);
         const canvasContext = offscreenCanvas.getContext('2d')!;
+        canvasContext.scale(scaleFactor, scaleFactor);
 
         const backgroundColor = options?.transparentBackground ? 'transparent' : this.readHostColor('--ac-snapshot-background');
-        ActiveCanvas.drawBackground(canvasContext, pxSize, backgroundColor);
-        this.drawObjects(canvasContext, snapshotViewport);
+        ActiveCanvas.drawBackground(canvasContext, viewport.pxSize, backgroundColor);
+        this.drawObjects(canvasContext, viewport);
 
         return offscreenCanvas.convertToBlob({ type: 'image/png' });
     }
@@ -285,7 +280,9 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
         for (const object of this.canvasObjects) {
             if (object.getVisibility()) {
+                canvasContext.save();
                 object.drawObject(canvasContext, viewport);
+                canvasContext.restore();
             }
         }
     }

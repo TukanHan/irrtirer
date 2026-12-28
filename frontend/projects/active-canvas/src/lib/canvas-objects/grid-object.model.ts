@@ -39,7 +39,7 @@ export class GridObject extends CanvasObject {
             lines.push({ start: startY, end: endY, depthLevel: GridObject.getLineDepthLevel(x, gridLength) });
         }
 
-        ctx.lineWidth = viewport.scaleFactor;
+        ctx.lineWidth = 1;
         ctx.strokeStyle = this.gridBaseColor;
 
         lines

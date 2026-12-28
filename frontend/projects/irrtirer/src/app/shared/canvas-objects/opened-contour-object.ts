@@ -15,10 +15,9 @@ export class OpenedContourObject extends CanvasObject {
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length >= 2) {
-            const lineThickness = BASE_LINE_THICKNESS * viewport.scaleFactor;
-            ctx.lineWidth = lineThickness;
+            ctx.lineWidth = BASE_LINE_THICKNESS;
             ctx.strokeStyle = this.hexColor;
-            ctx.setLineDash([lineThickness]);
+            ctx.setLineDash([BASE_LINE_THICKNESS]);
 
             ctx.beginPath();
             ctx.globalAlpha = 0.25;
@@ -52,8 +51,7 @@ export class OpenedContourObject extends CanvasObject {
         const viewportPosition = viewport.getViewportPosition(position);
 
         ctx.beginPath();
-        const pointRadius = BASE_POINT_RADIUS * viewport.scaleFactor;
-        ctx.arc(viewportPosition.x, viewportPosition.y, pointRadius, 0, 2 * Math.PI);
+        ctx.arc(viewportPosition.x, viewportPosition.y, BASE_POINT_RADIUS, 0, 2 * Math.PI);
 
         ctx.fillStyle = this.hexColor;
         ctx.fill();

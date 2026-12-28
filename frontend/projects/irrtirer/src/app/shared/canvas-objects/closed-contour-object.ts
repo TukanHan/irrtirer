@@ -23,7 +23,7 @@ export class ClosedContourObject extends CanvasObject {
             ctx.lineTo(point.x, point.y);
         }
 
-        ctx.lineWidth = this.baseLineThickness * viewport.scaleFactor;
+        ctx.lineWidth = this.baseLineThickness;
         ctx.strokeStyle = this.hexColor;
         ctx.closePath();
 

@@ -62,6 +62,16 @@ describe('ActiveCanvas', () => {
         return { fixture, activeCanvas, object, canvas: container.querySelector('canvas')! };
     }
 
+    function stubOffscreenCanvas(): void {
+        vi.stubGlobal(
+            'OffscreenCanvas',
+            class {
+                public readonly getContext = (): CanvasRenderingContext2D => document.createElement('canvas').getContext('2d')!;
+                public readonly convertToBlob = async (): Promise<Blob> => new Blob();
+            },
+        );
+    }
+
     it('should create', async () => {
         const { fixture } = await render(ActiveCanvas);
 
@@ -191,18 +201,57 @@ describe('ActiveCanvas', () => {
         });
 
         it('is the same in an image saved before the next frame', async () => {
-            vi.stubGlobal(
-                'OffscreenCanvas',
-                class {
-                    public readonly getContext = (): CanvasRenderingContext2D => document.createElement('canvas').getContext('2d')!;
-                    public readonly convertToBlob = async (): Promise<Blob> => new Blob();
-                },
-            );
+            stubOffscreenCanvas();
             const { activeCanvas, drawn } = await renderWithUnorderedObjects();
 
             await activeCanvas.saveAsImage();
 
             expect(drawn).toEqual(expectedOrder);
+        });
+    });
+
+    describe('context given to objects', () => {
+        interface DrawnState {
+            scale: number;
+            offset: number;
+            alpha: number;
+        }
+
+        function recordStates(object: TestObject): DrawnState[] {
+            const states: DrawnState[] = [];
+            object.drawObject.mockImplementation((ctx) => {
+                const { a, e } = ctx.getTransform();
+                states.push({ scale: a, offset: e, alpha: ctx.globalAlpha });
+                ctx.translate(50, 50);
+                ctx.globalAlpha = 0.5;
+            });
+
+            return states;
+        }
+
+        it('is not affected by the objects drawn before', async () => {
+            const { activeCanvas, object } = await renderWithObject();
+            const nextObject = new TestObject(1);
+            const states = recordStates(nextObject);
+            recordStates(object);
+
+            activeCanvas.addCanvasObject(nextObject);
+            vi.advanceTimersToNextFrame();
+            activeCanvas.redraw();
+            vi.advanceTimersToNextFrame();
+
+            expect(states).toEqual(Array(2).fill({ scale: 1, offset: 0, alpha: 1 }));
+        });
+
+        it('is enlarged in a saved image, while the viewport stays the same', async () => {
+            stubOffscreenCanvas();
+            const { activeCanvas, object } = await renderWithObject();
+            const states = recordStates(object);
+
+            await activeCanvas.saveAsImage({ scaleFactor: 3 });
+
+            expect(states).toEqual([{ scale: 3, offset: 0, alpha: 1 }]);
+            expect(object.drawObject).toHaveBeenCalledExactlyOnceWith(expect.anything(), activeCanvas.viewport());
         });
     });
 

@@ -8,7 +8,7 @@ export abstract class CanvasObject {
 
     private isVisible: boolean = true;
 
-    /** Called by the canvas. Implement it to draw the object. */
+    /** Called by the canvas. Implement it to draw the object in CSS pixels. The canvas restores the state of the context afterwards. */
     public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
 
     /** Called by the canvas. Objects of a higher order are drawn above the others. */

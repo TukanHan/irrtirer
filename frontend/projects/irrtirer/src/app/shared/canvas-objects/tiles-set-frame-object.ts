@@ -30,7 +30,7 @@ export class TilesSetFrameObject extends CanvasObject {
         ctx.save();
         this.drawFrame(ctx, viewport, styles, caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
 
-        if (caption.height * FONT_SIZE_TO_CAPTION_RATIO >= MIN_READABLE_FONT_SIZE * viewport.scaleFactor) {
+        if (caption.height * FONT_SIZE_TO_CAPTION_RATIO >= MIN_READABLE_FONT_SIZE) {
             this.drawCaption(ctx, caption, styles);
         }
 
@@ -42,7 +42,7 @@ export class TilesSetFrameObject extends CanvasObject {
 
         ctx.beginPath();
         ctx.roundRect(x, y, width, height, cornerRadius);
-        ctx.lineWidth = LINE_THICKNESS * viewport.scaleFactor;
+        ctx.lineWidth = LINE_THICKNESS;
         ctx.strokeStyle = styles.getPropertyValue('--color-canvas-frame');
         ctx.stroke();
     }
