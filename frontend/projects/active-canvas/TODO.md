@@ -6,7 +6,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 One behavior in every view: a click acts, a drag moves what is under the pointer (a vertex of the edited contour, otherwise the view), the wheel zooms.
 
-- [ ] Persistent object for the edited contour, with all its vertices visible
 - [ ] Detect the contour vertex under the pointer: highlight it, select it with a click; a click elsewhere adds a vertex after the selected one
 - [ ] Move contour vertices by dragging them
 - [ ] Keyboard while the canvas has focus: arrows, +/-, Shift+1 to fit everything; a fit button also in the tray

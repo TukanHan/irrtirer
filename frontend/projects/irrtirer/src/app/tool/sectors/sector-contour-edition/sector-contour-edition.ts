@@ -238,7 +238,7 @@ export class SectorContourEdition implements OnInit, OnDestroy {
     protected readonly onContourChangeEffect = effect(() => {
         this.sectorsEventBus.emitEditedSectorContour({
             sector: this.formData(),
-            selectedVertex: this.selectedVertex()!,
+            selectedVertex: this.selectedVertex(),
         });
     });
 }

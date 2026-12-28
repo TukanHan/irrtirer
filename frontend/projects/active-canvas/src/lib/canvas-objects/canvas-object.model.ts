@@ -35,6 +35,11 @@ export abstract class CanvasObject {
 
     public setVisibility(visibility: boolean): void {
         this.isVisible = visibility;
+        this.requestRedraw();
+    }
+
+    /** Call it after a change of the object that should be seen. */
+    protected requestRedraw(): void {
         this.parentCanvas?.redraw();
     }
 }

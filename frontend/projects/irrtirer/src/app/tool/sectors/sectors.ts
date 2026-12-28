@@ -45,6 +45,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
     private visualElements: CanvasObject[] = [];
 
+    private editedContour: OpenedContourObject | null = null;
+
     private imageObject?: ImageObject;
 
     protected readonly canvasActions: CanvasAction[] = [
@@ -97,13 +99,32 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         this.activeCanvas.showArea(Bounds.ofPoints(vertices).scaledBy(OPENED_SECTOR_AREA_RATIO));
     }
 
-    private onEditedSectorChanged(sector: EditedSectorContour | null): void {
-        this.activeCanvas.options.update((state) => ({
-            ...state,
-            isClickable: sector !== null,
-        }));
+    private onEditedSectorChanged(editedSector: EditedSectorContour | null): void {
+        if (!editedSector) {
+            this.finishContourEdition();
+        } else if (!this.editedContour) {
+            this.startContourEdition(editedSector);
+        } else {
+            this.editedContour.setVertices(editedSector.sector.vertices);
+            this.editedContour.selectVertex(editedSector.selectedVertex);
+            this.editedContour.setColor(editedSector.sector.color);
+        }
+    }
 
+    private startContourEdition({ sector, selectedVertex }: EditedSectorContour): void {
+        this.editedContour = new OpenedContourObject(sector.vertices, selectedVertex, sector.color);
+        this.setCanvasClickable(true);
         this.redrawSectors();
+    }
+
+    private finishContourEdition(): void {
+        this.editedContour = null;
+        this.setCanvasClickable(false);
+        this.redrawSectors();
+    }
+
+    private setCanvasClickable(isClickable: boolean): void {
+        this.activeCanvas.options.update((options) => ({ ...options, isClickable }));
     }
 
     private redrawSectors(): void {
@@ -143,12 +164,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         selectedSectorOnList?: SectorSchema,
     ): CanvasObject[] {
         return sectors.map((sector, index) => {
-            if (sector.id === editedSector?.sector.id) {
-                return new OpenedContourObject(
-                    [...editedSector.sector.vertices],
-                    editedSector.sector.vertices.indexOf(editedSector.selectedVertex),
-                    editedSector.sector.color,
-                );
+            if (this.editedContour && sector.id === editedSector?.sector.id) {
+                return this.editedContour;
             } else if (sectorWithTriangulationMesh?.mesh && sector.id === sectorWithTriangulationMesh.sector.id) {
                 const triangles = sectorWithTriangulationMesh.mesh;
                 const contour = sectorWithTriangulationMesh.contour!;

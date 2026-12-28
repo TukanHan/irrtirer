@@ -4,7 +4,7 @@ import { SectorSchema } from '../../core/models/mosaic-project.model';
 
 export interface EditedSectorContour {
     sector: SectorSchema;
-    selectedVertex: Vector;
+    selectedVertex: Vector | null;
 }
 
 export interface EditedSectorWithTriangulationMesh {
