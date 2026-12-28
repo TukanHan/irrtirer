@@ -16,7 +16,7 @@ export class Viewport {
     constructor(
         /** Position of canvas center in unit  */
         public readonly position: IVector,
-        /** Zoom of viewport */
+        /** Magnification of the world: 1 is the natural size, a greater value means closer */
         public readonly zoom: number,
         /** Size of canvas in px */
         public readonly pxSize: Size,
@@ -36,8 +36,8 @@ export class Viewport {
 
     private calculateCmSize(): Size {
         return {
-            width: UnitConverter.pxToCm(this.pxSize.width) * this.zoom,
-            height: UnitConverter.pxToCm(this.pxSize.height) * this.zoom,
+            width: UnitConverter.pxToCm(this.pxSize.width) / this.zoom,
+            height: UnitConverter.pxToCm(this.pxSize.height) / this.zoom,
         };
     }
 

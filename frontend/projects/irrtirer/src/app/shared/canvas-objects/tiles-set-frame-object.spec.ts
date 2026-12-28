@@ -38,7 +38,7 @@ describe('TilesSetFrameObject', () => {
     });
 
     it('hides the caption when it is too small to read', () => {
-        const texts = drawWithZoom('Marmur', 10);
+        const texts = drawWithZoom('Marmur', 0.1);
 
         expect(ctx.roundRect).toHaveBeenCalledOnce();
         expect(texts).toEqual([]);

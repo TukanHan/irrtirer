@@ -25,11 +25,11 @@ export class CanvasToolkit {
 
     public static calculateZoomForImage(imageSize: Size, viewport: Viewport): number {
         const imageZoom: Size = {
-            height: ((imageSize.height * 1.1) / viewport.cmSize.height) * viewport.zoom,
-            width: ((imageSize.width * 1.1) / viewport.cmSize.width) * viewport.zoom,
+            height: (viewport.cmSize.height / (imageSize.height * 1.1)) * viewport.zoom,
+            width: (viewport.cmSize.width / (imageSize.width * 1.1)) * viewport.zoom,
         };
 
-        return Math.max(imageZoom.height, imageZoom.width);
+        return Math.min(imageZoom.height, imageZoom.width);
     }
 
     public openTakeSnapshotDialog(activeCanvas: IActiveCanvas, fileName: string): void {

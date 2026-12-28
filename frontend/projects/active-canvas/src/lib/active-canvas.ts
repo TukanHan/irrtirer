@@ -27,6 +27,8 @@ import { IVector } from './models/math/vector.interface';
 import { Vector } from './models/math/vector.model';
 import { UnitConverter } from './utils/unit-converter';
 
+const WHEEL_ZOOM_SPEED = 0.001;
+
 @Component({
     selector: 'ac-active-canvas',
     template: `<canvas #canvas></canvas>`,
@@ -122,18 +124,22 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private onWheelMove(event: WheelEvent): void {
         const viewport = this._viewport();
         const cursorWorldPos: IVector = viewport.getWorldPosition(new Vector(event.offsetX, event.offsetY));
-        const zoomDelta: number = viewport.zoom * (event.deltaY / 1000);
-        const zoomMultiplier =
-            Math.max(Math.min(viewport.zoom + zoomDelta, this.currentOptions().maxZoom), this.currentOptions().minZoom) / viewport.zoom;
+        const newZoom = this.limitZoom(viewport.zoom * Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED));
+        const distanceRatio = viewport.zoom / newZoom;
 
         const newPosition: Vector = new Vector(
-            cursorWorldPos.x - (cursorWorldPos.x - viewport.position.x) * zoomMultiplier,
-            cursorWorldPos.y - (cursorWorldPos.y - viewport.position.y) * zoomMultiplier,
+            cursorWorldPos.x - (cursorWorldPos.x - viewport.position.x) * distanceRatio,
+            cursorWorldPos.y - (cursorWorldPos.y - viewport.position.y) * distanceRatio,
         );
 
-        this._viewport.set(new Viewport(newPosition, viewport.zoom * zoomMultiplier, viewport.pxSize));
+        this._viewport.set(new Viewport(newPosition, newZoom, viewport.pxSize));
         this.redraw();
         event.preventDefault();
+    }
+
+    private limitZoom(zoom: number): number {
+        const { minZoom, maxZoom } = this.currentOptions();
+        return Math.min(Math.max(zoom, minZoom), maxZoom);
     }
 
     private onMouseDown(event: MouseEvent): void {
@@ -155,8 +161,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         if (this.isDragging) {
             const viewport = this._viewport();
             const newPosition: Vector = new Vector(
-                viewport.position.x - UnitConverter.pxToCm(event.movementX) * viewport.zoom,
-                viewport.position.y - UnitConverter.pxToCm(event.movementY) * viewport.zoom,
+                viewport.position.x - UnitConverter.pxToCm(event.movementX) / viewport.zoom,
+                viewport.position.y - UnitConverter.pxToCm(event.movementY) / viewport.zoom,
             );
 
             this._viewport.set(new Viewport(newPosition, viewport.zoom, viewport.pxSize));
@@ -254,7 +260,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             height: viewport.pxSize.height * scaleFactor,
         };
 
-        const snapshotViewport = new Viewport(viewport.position, viewport.zoom / scaleFactor, pxSize, scaleFactor);
+        const snapshotViewport = new Viewport(viewport.position, viewport.zoom * scaleFactor, pxSize, scaleFactor);
 
         const offscreenCanvas = new OffscreenCanvas(pxSize.width, pxSize.height);
         const canvasContext = offscreenCanvas.getContext('2d')!;

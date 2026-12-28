@@ -6,6 +6,7 @@ import { ActiveCanvas } from './active-canvas';
 import { CanvasObject } from './canvas-objects/canvas-object.model';
 import { CanvasRenderingContext } from './models/canvas/canvas-rendering-context';
 import { Viewport } from './models/canvas/viewport.model';
+import { IVector } from './models/math/vector.interface';
 
 class TestObject extends CanvasObject {
     public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
@@ -225,6 +226,82 @@ describe('ActiveCanvas', () => {
         vi.advanceTimersToNextFrame();
 
         expect(object.drawObject).toHaveBeenCalledOnce();
+    });
+
+    describe('navigation', () => {
+        const cursor: IVector = { x: 200, y: 450 };
+
+        async function renderWithSize(): Promise<RenderedCanvas> {
+            vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
+            return renderWithObject();
+        }
+
+        function moveWheel(canvas: HTMLCanvasElement, deltaY: number): void {
+            fireEvent.wheel(canvas, { deltaY, clientX: cursor.x, clientY: cursor.y });
+        }
+
+        function expectPosition(actual: IVector, expected: IVector): void {
+            expect(actual.x).toBeCloseTo(expected.x);
+            expect(actual.y).toBeCloseTo(expected.y);
+        }
+
+        it.each([
+            { direction: 'closer when the wheel moves up', deltaY: -100, expected: 1.105 },
+            { direction: 'away when the wheel moves down', deltaY: 100, expected: 0.905 },
+        ])('zooms $direction', async ({ deltaY, expected }) => {
+            const { activeCanvas, canvas } = await renderWithSize();
+
+            moveWheel(canvas, deltaY);
+
+            expect(activeCanvas.viewport().zoom).toBeCloseTo(expected);
+        });
+
+        it('returns to the same view after the same wheel steps back', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const position: IVector = { x: 3, y: -4 };
+            activeCanvas.setViewport(2, position);
+
+            [100, 100, 250, -250, -100, -100].forEach((deltaY) => moveWheel(canvas, deltaY));
+
+            expect(activeCanvas.viewport().zoom).toBeCloseTo(2, 10);
+            expectPosition(activeCanvas.viewport().position, position);
+        });
+
+        it.each([{ deltaY: -300 }, { deltaY: 300 }])('keeps the point under the cursor when the wheel moves by $deltaY', async ({ deltaY }) => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const pointedPosition = activeCanvas.viewport().getWorldPosition(cursor);
+
+            moveWheel(canvas, deltaY);
+
+            expectPosition(activeCanvas.viewport().getWorldPosition(cursor), pointedPosition);
+        });
+
+        it.each([
+            { limit: 'maximum', deltaY: -10_000, expected: 5 },
+            { limit: 'minimum', deltaY: 10_000, expected: 0.5 },
+        ])('stops the wheel zoom at the $limit', async ({ deltaY, expected }) => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            activeCanvas.options.set({ minZoom: 0.5, maxZoom: 5 });
+
+            moveWheel(canvas, deltaY);
+
+            expect(activeCanvas.viewport().zoom).toBe(expected);
+        });
+
+        it.each([{ zoom: 0.5 }, { zoom: 1 }, { zoom: 4 }])(
+            'keeps the grabbed point under the cursor when panning at zoom $zoom',
+            async ({ zoom }) => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                activeCanvas.setViewport(zoom);
+                const grabbedPosition = activeCanvas.viewport().getWorldPosition(cursor);
+
+                fireEvent.mouseDown(canvas);
+                fireEvent.mouseMove(window, { movementX: 30, movementY: -20 });
+                fireEvent.mouseUp(window);
+
+                expectPosition(activeCanvas.viewport().getWorldPosition({ x: cursor.x + 30, y: cursor.y - 20 }), grabbedPosition);
+            },
+        );
     });
 
     it('redraws when the options change', async () => {

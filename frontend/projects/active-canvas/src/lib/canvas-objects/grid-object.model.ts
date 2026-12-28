@@ -21,22 +21,22 @@ export class GridObject extends CanvasObject {
         const start = viewport.startWorldPos;
         const end = viewport.endWorldPos;
 
-        const gridLength: number = Math.pow(10, Math.ceil(Math.log(viewport.zoom) / Math.log(10))) / 10;
+        const gridLength: number = Math.pow(10, Math.ceil(-Math.log10(viewport.zoom))) / 10;
         const currentZoomGridAlphas: number[] = GridObject.calculateGridAlphasForZoom(gridLength, viewport.zoom);
         const lines: GridLine[] = [];
 
-        for (let i = Math.floor(start.y / gridLength) * gridLength; end.y > i; i += gridLength) {
-            const horizontal = viewport.getViewportYPosition(i);
+        for (const y of GridObject.getLineCoordinates(start.y, end.y, gridLength)) {
+            const horizontal = viewport.getViewportYPosition(y);
             const startX: IVector = new Vector(0, horizontal);
             const endX: IVector = new Vector(viewport.pxSize.width, horizontal);
-            lines.push({ start: startX, end: endX, depthLevel: GridObject.getLineDepthLevel(i, gridLength) });
+            lines.push({ start: startX, end: endX, depthLevel: GridObject.getLineDepthLevel(y, gridLength) });
         }
 
-        for (let i = Math.floor(start.x / gridLength) * gridLength; end.x > i; i += gridLength) {
-            const vertical = viewport.getViewportXPosition(i);
+        for (const x of GridObject.getLineCoordinates(start.x, end.x, gridLength)) {
+            const vertical = viewport.getViewportXPosition(x);
             const startY: IVector = new Vector(vertical, 0);
             const endY: IVector = new Vector(vertical, viewport.pxSize.height);
-            lines.push({ start: startY, end: endY, depthLevel: GridObject.getLineDepthLevel(i, gridLength) });
+            lines.push({ start: startY, end: endY, depthLevel: GridObject.getLineDepthLevel(x, gridLength) });
         }
 
         ctx.lineWidth = viewport.scaleFactor;
@@ -51,6 +51,13 @@ export class GridObject extends CanvasObject {
 
         ctx.globalAlpha = 1;
         ctx.lineWidth = 1;
+    }
+
+    private static getLineCoordinates(start: number, end: number, gridLength: number): number[] {
+        const firstLine = Math.floor(start / gridLength) * gridLength;
+        const linesCount = Math.ceil((end - firstLine) / gridLength);
+
+        return Array.from({ length: linesCount }, (_, index) => firstLine + index * gridLength);
     }
 
     private static getLineAlphaForDepth(depthLevel: number, alphas: number[]): number {
@@ -80,7 +87,7 @@ export class GridObject extends CanvasObject {
     }
 
     public static calculateGridAlphasForZoom(gridLength: number, zoom: number): number[] {
-        const interpolationValue = (zoom - gridLength) / (gridLength * 10 - gridLength);
+        const interpolationValue = (1 / zoom - gridLength) / (gridLength * 10 - gridLength);
 
         return [
             1,

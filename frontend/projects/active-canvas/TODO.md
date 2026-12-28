@@ -4,7 +4,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 ## Open: Foundations
 
-- [ ] Zoom where a greater value means closer
 - [ ] Apply `scaleFactor` in the canvas instead of in every object
 
 ## Open: Rendering
@@ -22,7 +21,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 - [ ] Pan while clicking on the canvas is in use (space or middle button), report a click only when the pointer did not move
 - [ ] Touchpad and touch: two-finger pan, pinch zoom
-- [ ] Sensible default zoom limits
 - [ ] Keyboard: arrows, +/-, fit to view
 
 ## Open: Motion

@@ -34,8 +34,8 @@ describe('TransformedObject', () => {
     });
 
     function createViewport(scaleFactor: number = 1): Viewport {
-        const zoom = 1 / (UnitConverter.pxToCm(1) * PIXELS_PER_UNIT);
-        return new Viewport(Vector.zero, zoom / scaleFactor, { width: 800 * scaleFactor, height: 600 * scaleFactor }, scaleFactor);
+        const zoom = UnitConverter.pxToCm(1) * PIXELS_PER_UNIT;
+        return new Viewport(Vector.zero, zoom * scaleFactor, { width: 800 * scaleFactor, height: 600 * scaleFactor }, scaleFactor);
     }
 
     function expectDrawnAt(object: TestObject, expected: IVector): void {
