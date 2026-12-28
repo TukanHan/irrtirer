@@ -5,7 +5,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 ## Open: Rendering
 
 - [ ] Skip objects outside the viewport
-- [ ] Sharp image on HiDPI screens
 
 ## Open: Canvas objects
 

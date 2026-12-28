@@ -255,6 +255,31 @@ describe('ActiveCanvas', () => {
         });
     });
 
+    describe('on a screen of a high pixel ratio', () => {
+        beforeEach(() => {
+            vi.stubGlobal('devicePixelRatio', 1.5);
+            vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600.5));
+        });
+
+        it('enlarges the canvas to whole pixels of the screen, but not the viewport', async () => {
+            const { activeCanvas, canvas } = await renderWithObject();
+
+            expect([canvas.width, canvas.height]).toEqual([1200, 901]);
+            expect(activeCanvas.viewport().pxSize).toEqual({ width: 800, height: 600.5 });
+        });
+
+        it('scales the drawing of objects', async () => {
+            const { activeCanvas, object } = await renderWithObject();
+            let scale = 0;
+            object.drawObject.mockImplementation((ctx) => (scale = ctx.getTransform().a));
+
+            activeCanvas.redraw();
+            vi.advanceTimersToNextFrame();
+
+            expect(scale).toBe(1.5);
+        });
+    });
+
     it('draws again when a redraw is requested after the previous frame', async () => {
         const { activeCanvas, object } = await renderWithObject();
 
@@ -344,8 +369,9 @@ describe('ActiveCanvas', () => {
                 activeCanvas.setViewport(zoom);
                 const grabbedPosition = activeCanvas.viewport().getWorldPosition(cursor);
 
-                fireEvent.mouseDown(canvas);
-                fireEvent.mouseMove(window, { movementX: 30, movementY: -20 });
+                fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.mouseMove(window, { clientX: cursor.x + 10, clientY: cursor.y + 5 });
+                fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y - 20 });
                 fireEvent.mouseUp(window);
 
                 expectPosition(activeCanvas.viewport().getWorldPosition({ x: cursor.x + 30, y: cursor.y - 20 }), grabbedPosition);

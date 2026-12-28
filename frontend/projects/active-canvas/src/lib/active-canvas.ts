@@ -53,7 +53,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     public readonly viewport = this._viewport.asReadonly();
 
-    private isDragging = false;
+    private lastDragPosition: IVector | null = null;
 
     private readonly ctx = computed<CanvasRenderingContext2D>(() => this.canvas().nativeElement.getContext('2d')!);
 
@@ -149,7 +149,7 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         document.body.style.cursor = 'grab';
-        this.isDragging = true;
+        this.lastDragPosition = { x: event.clientX, y: event.clientY };
         this.cd.markForCheck();
     }
 
@@ -158,13 +158,16 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
             return;
         }
 
-        if (this.isDragging) {
+        if (this.lastDragPosition) {
             const viewport = this._viewport();
+            const movementX = event.clientX - this.lastDragPosition.x;
+            const movementY = event.clientY - this.lastDragPosition.y;
             const newPosition: Vector = new Vector(
-                viewport.position.x - UnitConverter.pxToCm(event.movementX) / viewport.zoom,
-                viewport.position.y - UnitConverter.pxToCm(event.movementY) / viewport.zoom,
+                viewport.position.x - UnitConverter.pxToCm(movementX) / viewport.zoom,
+                viewport.position.y - UnitConverter.pxToCm(movementY) / viewport.zoom,
             );
 
+            this.lastDragPosition = { x: event.clientX, y: event.clientY };
             this._viewport.set(new Viewport(newPosition, viewport.zoom, viewport.pxSize));
             this.redraw();
         }
@@ -176,22 +179,20 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         }
 
         document.body.style.cursor = '';
-        this.isDragging = false;
+        this.lastDragPosition = null;
         this.cd.markForCheck();
     }
 
     private updateCanvasSize(): void {
-        const canvasRect: DOMRect = this.canvas().nativeElement.getBoundingClientRect();
-        const newCanvasSize: Size = {
-            height: canvasRect.height,
-            width: canvasRect.width,
-        };
+        const canvas = this.canvas().nativeElement;
+        const { width, height } = canvas.getBoundingClientRect();
 
-        this.canvas().nativeElement.width = newCanvasSize.width;
-        this.canvas().nativeElement.height = newCanvasSize.height;
+        canvas.width = Math.round(width * window.devicePixelRatio);
+        canvas.height = Math.round(height * window.devicePixelRatio);
+        this.ctx().scale(canvas.width / width, canvas.height / height);
 
         const viewport = this._viewport();
-        this._viewport.set(new Viewport(viewport.position, viewport.zoom, newCanvasSize));
+        this._viewport.set(new Viewport(viewport.position, viewport.zoom, { width, height }));
         this.draw();
     }
 
