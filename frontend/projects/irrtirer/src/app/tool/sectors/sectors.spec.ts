@@ -7,13 +7,13 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Bounds, Vector, Viewport } from 'active-canvas';
+import { Bounds } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { faceSector } from '../../../test-data/sector.data';
 import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-object';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
-import { OpenedContourObject } from '../../shared/canvas-objects/opened-contour-object';
+import { VertexObject } from '../../shared/canvas-objects/vertex-object';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
@@ -123,8 +123,7 @@ describe('Sectors', () => {
         },
     );
 
-    it('changes the edited contour in place, leaving the canvas objects as they are', async () => {
-        const setVertices = vi.spyOn(OpenedContourObject.prototype, 'setVertices');
+    it('changes the edited contour in place, adding only the new vertex to the canvas', async () => {
         await finishImageLoading();
         await navigate('contour');
         vi.mocked(activeCanvas.addCanvasObject).mockClear();
@@ -132,20 +131,18 @@ describe('Sectors', () => {
         activeCanvas.clicked.emit({ x: 1, y: 2 });
         await screen.findByText('(1.00, 2.00)');
 
-        expect(setVertices).toHaveBeenLastCalledWith([new Vector(1, 2)]);
-        expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
+        expect(activeCanvas.addCanvasObject).toHaveBeenCalledExactlyOnceWith(expect.any(VertexObject));
     });
 
     it('adds a new vertex after the one clicked on the canvas', async () => {
         await finishImageLoading();
         await navigate(`${faceSector.id}/contour`);
-        const contour = vi
+        const vertexObjects = vi
             .mocked(activeCanvas.addCanvasObject)
             .mock.calls.map(([object]) => object)
-            .find((object) => object instanceof OpenedContourObject)!;
-        const viewport = new Viewport(faceSector.vertices[3], 1, { width: 800, height: 600 });
+            .filter((object) => object instanceof VertexObject);
 
-        contour.onClick({ x: 400, y: 300 }, viewport);
+        vertexObjects[3].onClick();
         activeCanvas.clicked.emit({ x: 1, y: 2 });
 
         await screen.findByText('(1.00, 2.00)');

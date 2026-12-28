@@ -4,16 +4,15 @@ import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs';
 import { Bounds, CanvasObject, IActiveCanvas } from 'active-canvas';
-import { ArrayHelpers } from '../../core/helpers/array-helpers';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ClosedContourObject } from '../../shared/canvas-objects/closed-contour-object';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
-import { OpenedContourObject } from '../../shared/canvas-objects/opened-contour-object';
 import { TriangulatedContourObject } from '../../shared/canvas-objects/triangulated-contour-object';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
+import { EditedContour } from './edited-contour';
 import { EditedSectorContour, EditedSectorWithTriangulationMesh } from './sectors-contours.interfaces';
 import { SectorsEventBus } from './sectors-event-bus';
 
@@ -45,7 +44,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
     private visualElements: CanvasObject[] = [];
 
-    private editedContour: OpenedContourObject | null = null;
+    private editedContour: EditedContour | null = null;
 
     private imageObject?: ImageObject;
 
@@ -105,21 +104,18 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         } else if (!this.editedContour) {
             this.startContourEdition(editedSector);
         } else {
-            this.editedContour.setVertices(editedSector.sector.vertices);
-            this.editedContour.selectVertex(editedSector.selectedVertex);
-            this.editedContour.setColor(editedSector.sector.color);
+            this.editedContour.update(editedSector);
         }
     }
 
-    private startContourEdition({ sector, selectedVertex }: EditedSectorContour): void {
-        this.editedContour = new OpenedContourObject(sector.vertices, selectedVertex, sector.color, (vertex) =>
-            this.service.emitVertexClicked(vertex),
-        );
+    private startContourEdition(editedSector: EditedSectorContour): void {
+        this.editedContour = new EditedContour(editedSector, (vertex) => this.service.emitVertexClicked(vertex));
         this.setCanvasClickable(true);
         this.redrawSectors();
     }
 
     private finishContourEdition(): void {
+        this.editedContour?.remove();
         this.editedContour = null;
         this.setCanvasClickable(false);
         this.redrawSectors();
@@ -140,6 +136,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         for (const object of this.visualElements) {
             this.activeCanvas.addCanvasObject(object);
         }
+
+        this.editedContour?.addTo(this.activeCanvas);
     }
 
     private prepareSectorsContours(): CanvasObject[] {
@@ -149,26 +147,23 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
         let sectors: SectorSchema[] = this.store.selectSignal(selectSectors)();
         if (editedSectorContour) {
-            sectors = ArrayHelpers.addOrUpdate([...sectors], editedSectorContour.sector, (x) => x.id === editedSectorContour.sector.id);
+            sectors = sectors.filter(({ id }) => id !== editedSectorContour.sector.id);
         } else {
             this.service.sectorListChange$.pipe(first()).subscribe((event) => {
                 selectedSectorOnList = event?.selectedSector;
             });
         }
 
-        return this.mapSectorsToContours(sectors, editedSectorContour, sectorWithTriangulationMesh, selectedSectorOnList);
+        return this.mapSectorsToContours(sectors, sectorWithTriangulationMesh, selectedSectorOnList);
     }
 
     private mapSectorsToContours(
         sectors: SectorSchema[],
-        editedSector: EditedSectorContour | null,
         sectorWithTriangulationMesh: EditedSectorWithTriangulationMesh | null,
         selectedSectorOnList?: SectorSchema,
     ): CanvasObject[] {
         return sectors.map((sector, index) => {
-            if (this.editedContour && sector.id === editedSector?.sector.id) {
-                return this.editedContour;
-            } else if (sectorWithTriangulationMesh?.mesh && sector.id === sectorWithTriangulationMesh.sector.id) {
+            if (sectorWithTriangulationMesh?.mesh && sector.id === sectorWithTriangulationMesh.sector.id) {
                 const triangles = sectorWithTriangulationMesh.mesh;
                 const contour = sectorWithTriangulationMesh.contour!;
                 return new TriangulatedContourObject(triangles, contour, sectorWithTriangulationMesh.sector.color);
