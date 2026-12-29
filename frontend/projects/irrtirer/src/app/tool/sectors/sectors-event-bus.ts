@@ -2,7 +2,7 @@ import { Service } from '@angular/core';
 import Color from 'color';
 import { BehaviorSubject, ReplaySubject, Subject } from 'rxjs';
 import { IVector, Vector } from 'active-canvas';
-import { RandomHelper } from '../../core/helpers/random-helper';
+import { randomFloat } from '../../core/helpers/random-helper';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { EditedSectorContour, EditedSectorWithTriangulationMesh, MovedVertex, SectorListChangeEvent } from './sectors-contours.interfaces';
 
@@ -68,7 +68,7 @@ export class SectorsEventBus {
         return {
             id: crypto.randomUUID(),
             name: '',
-            color: Color({ h: RandomHelper.nextFloat(0, 360), s: 75, v: 95 }).hex(),
+            color: Color({ h: randomFloat(0, 360), s: 75, v: 95 }).hex(),
             vertices: [],
             properties: {
                 sectionMaxArea: 5,

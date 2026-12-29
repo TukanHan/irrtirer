@@ -7,7 +7,7 @@ import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
-import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
+import { getFieldErrorLabel } from '../../../core/helpers/form-helper/form-helper';
 import { MosaicProjectModel } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectMosaicConfig } from '../../../core/state/mosaic-project/mosaic-project.selectors';
@@ -165,7 +165,7 @@ export class ConfigProject {
     }
 
     protected getFieldErrorLabel(field: FieldState<unknown>): string | null {
-        return FormHelper.getFieldErrorLabel(field, this.errorLabels);
+        return getFieldErrorLabel(field, this.errorLabels);
     }
 
     protected onImageSelected(event: Event): void {

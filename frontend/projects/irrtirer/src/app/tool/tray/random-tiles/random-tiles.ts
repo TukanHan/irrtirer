@@ -10,8 +10,8 @@ import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
-import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
-import { ImageHelper } from '../../../core/helpers/image-helper';
+import { getFieldErrorLabel } from '../../../core/helpers/form-helper/form-helper';
+import { getImageSrcPixelArray } from '../../../core/helpers/image-helper';
 import { GeneratedTilesSet, TilesSet } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectMosaicConfig, selectMosaicImage, selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
@@ -200,7 +200,7 @@ export class RandomTiles implements OnInit {
     }
 
     protected getFieldErrorLabel(field: FieldState<unknown>): string | null {
-        return FormHelper.getFieldErrorLabel(field, this.errorLabels);
+        return getFieldErrorLabel(field, this.errorLabels);
     }
 
     protected trySaveTileSet(): void {
@@ -263,7 +263,7 @@ export class RandomTiles implements OnInit {
 
     private async getImagePixelArray(): Promise<Uint8ClampedArray> {
         const imageSrc = this.store.selectSignal(selectMosaicImage)();
-        return ImageHelper.getImageSrcPixelArray(imageSrc);
+        return getImageSrcPixelArray(imageSrc);
     }
 
     protected navigateToMenu(): void {

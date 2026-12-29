@@ -5,7 +5,7 @@ import JSZip from 'jszip';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../environment/environment';
 import { saveAs } from '../../helpers/download-helper';
-import { ImageHelper } from '../../helpers/image-helper';
+import { base64ToUint8Array } from '../../helpers/image-helper';
 import { MosaicProjectModel } from '../../models/mosaic-project.model';
 import { selectMosaicProject } from '../../state/mosaic-project/mosaic-project.selectors';
 
@@ -36,7 +36,7 @@ export class ProjectArchive {
 
         zip.file('project.json', JSON.stringify(project));
 
-        const imageData = ImageHelper.base64ToUint8Array(base64Image);
+        const imageData = base64ToUint8Array(base64Image);
         zip.file('image.png', imageData, { binary: true });
 
         zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }).then((content) => {

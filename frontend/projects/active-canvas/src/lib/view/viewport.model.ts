@@ -3,7 +3,7 @@ import { Rect } from '../math/rect.interface';
 import { Size } from '../math/size.interface';
 import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
-import { UnitConverter } from './unit-converter';
+import { pxToCm } from './unit-converter';
 
 export class Viewport {
     /** Size of the visible world area in cm */
@@ -30,8 +30,8 @@ export class Viewport {
 
     private calculateCmSize(): Size {
         return {
-            width: UnitConverter.pxToCm(this.pxSize.width) / this.zoom,
-            height: UnitConverter.pxToCm(this.pxSize.height) / this.zoom,
+            width: pxToCm(this.pxSize.width) / this.zoom,
+            height: pxToCm(this.pxSize.height) / this.zoom,
         };
     }
 
@@ -45,7 +45,7 @@ export class Viewport {
 
     /** Whether any part of the given world area is in view enlarged on each side by the margin in CSS px. Touching the edge counts. */
     public isInView({ minX, minY, maxX, maxY }: Readonly<Bounds>, pxMargin: number = 0): boolean {
-        const margin = UnitConverter.pxToCm(pxMargin) / this.zoom;
+        const margin = pxToCm(pxMargin) / this.zoom;
         const isInHorizontalRange = maxX >= this.startWorldPos.x - margin && minX <= this.endWorldPos.x + margin;
         const isInVerticalRange = maxY >= this.startWorldPos.y - margin && minY <= this.endWorldPos.y + margin;
 
@@ -75,8 +75,8 @@ export class Viewport {
 
     /** The greatest zoom at which an area of the given size in world units fits in the canvas. */
     public getFittingZoom(worldSize: Size): number {
-        const horizontalZoom = UnitConverter.pxToCm(this.pxSize.width) / worldSize.width;
-        const verticalZoom = UnitConverter.pxToCm(this.pxSize.height) / worldSize.height;
+        const horizontalZoom = pxToCm(this.pxSize.width) / worldSize.width;
+        const verticalZoom = pxToCm(this.pxSize.height) / worldSize.height;
 
         return Math.min(horizontalZoom, verticalZoom);
     }
@@ -87,7 +87,7 @@ export class Viewport {
     }
 
     public getWorldMovement(pxMovement: IVector): IVector {
-        return new Vector(UnitConverter.pxToCm(pxMovement.x) / this.zoom, UnitConverter.pxToCm(pxMovement.y) / this.zoom);
+        return new Vector(pxToCm(pxMovement.x) / this.zoom, pxToCm(pxMovement.y) / this.zoom);
     }
 
     public getViewportPosition(worldPos: IVector): IVector {

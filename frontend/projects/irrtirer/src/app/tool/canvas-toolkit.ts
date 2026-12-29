@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { IActiveCanvas, Size, Vector } from 'active-canvas';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { saveAs } from '../core/helpers/download-helper';
-import { ImageHelper } from '../core/helpers/image-helper';
+import { getImageObjectBySrc } from '../core/helpers/image-helper';
 import { MosaicConfig } from '../core/models/mosaic-project.model';
 import { ImageObject } from '../shared/canvas-objects/image-object';
 import { SnapshotOptionsDialog } from './snapshot-options-dialog/snapshot-options-dialog';
@@ -13,7 +13,7 @@ export class CanvasToolkit {
     private readonly dialog = inject(IdsDialog);
 
     public static async createImageObject(mosaicConfig: MosaicConfig): Promise<ImageObject> {
-        const image = await ImageHelper.getImageObjectBySrc(mosaicConfig.base64Image);
+        const image = await getImageObjectBySrc(mosaicConfig.base64Image);
 
         const imageSize: Size = {
             height: (image.height / image.width) * mosaicConfig.mosaicWidth,

@@ -12,7 +12,7 @@ import { IdsError } from 'irr-design-system/form';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { IdsTextInput } from 'irr-design-system/text-input';
-import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
+import { getErrorLabel } from '../../../core/helpers/form-helper/form-helper';
 import { SectorSchema } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project.selectors';
@@ -226,11 +226,11 @@ export class SectorContourEdition implements OnInit, OnDestroy {
 
     private showValidationError(): string | null {
         const errors = this.form().errorSummary();
-        return FormHelper.getErrorLabel(errors, this.errorLabels);
+        return getErrorLabel(errors, this.errorLabels);
     }
 
     protected getFieldErrorLabel(field: FieldState<unknown>): string | null {
-        return FormHelper.getErrorLabel(field.errorSummary(), this.errorLabels);
+        return getErrorLabel(field.errorSummary(), this.errorLabels);
     }
 
     private showWarning(message: string): void {

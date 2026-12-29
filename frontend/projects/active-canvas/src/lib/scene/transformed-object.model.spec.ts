@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { Bounds } from '../math/bounds.model';
 import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
-import { UnitConverter } from '../view/unit-converter';
+import { pxToCm } from '../view/unit-converter';
 import { Viewport } from '../view/viewport.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 import { TransformedObject } from './transformed-object.model';
@@ -45,7 +45,7 @@ describe('TransformedObject', () => {
     });
 
     function createViewport(): Viewport {
-        const zoom = UnitConverter.pxToCm(1) * PIXELS_PER_UNIT;
+        const zoom = pxToCm(1) * PIXELS_PER_UNIT;
         return new Viewport(Vector.zero, zoom, { width: 800, height: 600 });
     }
 

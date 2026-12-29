@@ -1,7 +1,7 @@
 import Color, { ColorInstance } from 'color';
 import { Vector } from 'active-canvas';
 import { calculateConvexityFactor, calculatePolygonCentroid } from '../../../core/helpers/polygon/polygon-helper';
-import { RandomHelper } from '../../../core/helpers/random-helper';
+import { randomFloat, randomInt } from '../../../core/helpers/random-helper';
 import { Range } from '../../../core/models/math/range.interface';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
@@ -37,11 +37,11 @@ export class TileGenerator {
     }
 
     private generateVertices(radiusRange: Range): Vector[] {
-        const corners: number = RandomHelper.nextInt(4, 6);
+        const corners: number = randomInt(4, 6);
         const tileCornerPoints: Vector[] = [];
 
         for (let i = 0; i < corners; ++i) {
-            const radius: number = RandomHelper.nextFloat(radiusRange.min, radiusRange.max);
+            const radius: number = randomFloat(radiusRange.min, radiusRange.max);
             tileCornerPoints.push(this.generateVertex(i, corners, radius));
         }
 
@@ -49,7 +49,7 @@ export class TileGenerator {
     }
 
     private generateVertex(vertexIndex: number, verticesCount: number, radius: number): Vector {
-        const angle: number = ((360 / verticesCount) * vertexIndex + RandomHelper.nextFloat(0, 30)) % 360;
+        const angle: number = ((360 / verticesCount) * vertexIndex + randomFloat(0, 30)) % 360;
         const radians: number = (angle * Math.PI) / 180;
         const directionVector = new Vector(Math.sin(radians), Math.cos(radians));
 
@@ -58,7 +58,7 @@ export class TileGenerator {
 
     private randomColor(): ColorInstance {
         const pixelCount = this.imagePixelArray.length / 4;
-        const pixelIndex = RandomHelper.nextInt(0, pixelCount - 1);
+        const pixelIndex = randomInt(0, pixelCount - 1);
 
         return Color({
             r: this.imagePixelArray[pixelIndex * 4],

@@ -9,7 +9,7 @@ import { IdsError, IdsSuffix } from 'irr-design-system/form';
 import { IdsNumberInput } from 'irr-design-system/number-input';
 import { IdsSnackbar } from 'irr-design-system/snackbar';
 import { IdsTooltip } from 'irr-design-system/tooltip';
-import { FormHelper } from '../../../core/helpers/form-helper/form-helper';
+import { getFieldErrorLabel } from '../../../core/helpers/form-helper/form-helper';
 import { SectorTriangulationRequestModel } from '../../../core/models/api/api.models';
 import { SectorSchema, SectorSchemaProperties } from '../../../core/models/mosaic-project.model';
 import { TriangulationApi } from '../../../core/services/triangulation-api/triangulation-api';
@@ -406,7 +406,7 @@ export class SectorPropertyEditor implements OnInit {
     }
 
     protected getFieldErrorLabel(field: FieldState<unknown>): string | null {
-        return FormHelper.getFieldErrorLabel(field, this.errorLabels);
+        return getFieldErrorLabel(field, this.errorLabels);
     }
 
     protected save(): void {

@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
-import { ArrayHelpers } from '../../helpers/array-helpers';
+import { addOrUpdate, moveElemInArray } from '../../helpers/array-helpers';
 import { MosaicProjectModel } from '../../models/mosaic-project.model';
 import { MosaicProjectActions } from './mosaic-project.actions';
 
@@ -15,7 +15,7 @@ export const mosaicProjectReducer = createReducer<MosaicProjectModel | null>(
     })),
     on(MosaicProjectActions.sectorModified, (state, { modifiedSector }) => ({
         ...state!,
-        sectors: ArrayHelpers.addOrUpdate([...state!.sectors], modifiedSector, (x) => x.id === modifiedSector.id),
+        sectors: addOrUpdate([...state!.sectors], modifiedSector, (x) => x.id === modifiedSector.id),
     })),
     on(MosaicProjectActions.sectorRemoved, (state, { sector }) => ({
         ...state!,
@@ -23,7 +23,7 @@ export const mosaicProjectReducer = createReducer<MosaicProjectModel | null>(
     })),
     on(MosaicProjectActions.sectorShifted, (state, { prevIndex, newIndex }) => ({
         ...state!,
-        sectors: ArrayHelpers.moveElemInArray([...state!.sectors], prevIndex, newIndex),
+        sectors: moveElemInArray([...state!.sectors], prevIndex, newIndex),
     })),
     on(MosaicProjectActions.tilesSetCommitted, (state, { tilesSet }) => ({
         ...state!,
