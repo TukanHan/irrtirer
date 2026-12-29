@@ -1,5 +1,6 @@
 import { Bounds } from '../math/bounds.model';
 import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector.model';
 import { Viewport } from '../view/viewport.model';
 import { CanvasObject } from './canvas-object.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
@@ -61,6 +62,16 @@ export abstract class TransformedObject extends CanvasObject {
         const shorterSide = Math.min(maxX - minX, maxY - minY);
 
         return viewport.getViewportLength(shorterSide) < MIN_REACTING_SIZE_PX;
+    }
+
+    /** Converts a world position to the local coordinates of the object. */
+    protected getLocalPosition(worldPosition: IVector): IVector {
+        const { x, y } = Vector.sub(worldPosition, this.position);
+        const radians = this.rotation * DEGREES_TO_RADIANS;
+        const cos = Math.cos(radians) / this.scale;
+        const sin = Math.sin(radians) / this.scale;
+
+        return new Vector(cos * x + sin * y, cos * y - sin * x);
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {

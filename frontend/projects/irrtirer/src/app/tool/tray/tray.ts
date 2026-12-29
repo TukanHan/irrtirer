@@ -6,8 +6,8 @@ import { Observable } from 'rxjs';
 import { IActiveCanvas } from 'active-canvas';
 import { TileModel, TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
+import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { TilesSetFrameObject } from '../../shared/canvas-objects/tile/tiles-set-frame-object';
-import { TrayTileObject } from '../../shared/canvas-objects/tile/tray-tile-object';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { PlacedTile } from './tiles-layout/tile-rows';
@@ -37,7 +37,7 @@ export class Tray implements ToolView, AfterViewInit {
 
     private activeCanvas!: IActiveCanvas;
 
-    private readonly tileObjects = new Map<string, TrayTileObject>();
+    private readonly tileObjects = new Map<string, TileObject>();
 
     public ngAfterViewInit(): void {
         queueMicrotask(() => {
@@ -91,7 +91,7 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private drawTile({ tile, position }: PlacedTile): void {
-        const tileObject = new TrayTileObject(tile.id.slice(0, TILE_NAME_LENGTH), tile.vertices, tile.color, position);
+        const tileObject = new TileObject(tile.vertices, tile.color, position, 0, tile.id.slice(0, TILE_NAME_LENGTH));
         this.tileObjects.set(tile.id, tileObject);
         this.activeCanvas.addCanvasObject(tileObject);
     }
