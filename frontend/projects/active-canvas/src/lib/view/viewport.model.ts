@@ -5,17 +5,17 @@ import { Vector } from '../math/vector.model';
 import { UnitConverter } from './unit-converter';
 
 export class Viewport {
-    /** Size of canvas in unit */
+    /** Size of the visible world area in cm */
     public readonly cmSize: Size;
 
-    /** Position of canvas point (0,0) in unit system  */
+    /** World position of the top left corner of the canvas, in cm */
     public readonly startWorldPos: IVector;
 
-    /** Position of canvas point (w,h) in unit system  */
+    /** World position of the bottom right corner of the canvas, in cm */
     public readonly endWorldPos: IVector;
 
     constructor(
-        /** Position of canvas center in unit  */
+        /** World position of the canvas center, in cm */
         public readonly position: IVector,
         /** Magnification of the world: 1 is the natural size, a greater value means closer */
         public readonly zoom: number,

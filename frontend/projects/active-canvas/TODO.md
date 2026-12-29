@@ -15,6 +15,8 @@ One behavior in every view: a click acts, a drag moves what is under the pointer
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
 - [ ] React to the pointer in the remaining objects: hover, click
 - [ ] Split the existing objects into elementary ones (labels, frames, vertices, buttons, shapes) that objects are composed of, with richer looks such as highlights
+- [ ] One shared look of sector contours: common drawing, thicknesses and opacities for the closed, triangulated and edited contour
+- [ ] Final look of the frame around the tile under the pointer in the tray
 
 ## Open: Motion
 
@@ -24,11 +26,6 @@ One behavior in every view: a click acts, a drag moves what is under the pointer
 
 - [ ] Editor options to turn features on and off, e.g. the grid
 - [ ] Link elements of the editor panel with edges on the canvas, so that clicking one triggers the other
-
-## Open: Documentation
-
-- [ ] Replace the generated `README.md` with one page: units, meaning of zoom, layer order, controls, writing a custom object
-- [ ] Correct the data models entry in `AGENTS.md`
 
 ## Later: Effects
 

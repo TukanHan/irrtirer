@@ -1,12 +1,13 @@
 # active-canvas - local AI guidelines
 
-Core logic for the interactive canvas, drawing algorithms, and canvas-related state.
+Interactive 2D canvas: camera, scene, pointer input, motion and base classes of objects. Tailored to what the editor in `irrtirer` needs, not an all-purpose engine.
 
 Extends `../../AGENTS.md`.
 
 ## Local context
 
-- **Performance first:** heavy drawing runs without Zone.js - keep signal updates and manual redraw triggers minimal and batched.
-- **Allocations:** code that runs every frame for every object (drawing, animation) creates no objects; everywhere else vectors are immutable and operations return new ones.
-- **Data models:** primary interfaces for `Sector`, `ImageObject`, and `ActiveCanvas` live here.
-- **Math:** prefer pure functions for coordinate and geometry calculations; cover them with unit tests (`vitest-canvas-mock` is available for canvas APIs).
+- **Boundary:** the library knows no sectors, vertices or tiles. Objects showing them live in `irrtirer` and extend the base classes from here.
+- **World coordinates:** centimeters, with the Y axis pointing down.
+- **Base class of an object:** `TransformedObject` when the whole object scales with the world; `CanvasObject` when any part keeps its size in pixels, e.g. lines or handles.
+- **Allocations:** code that runs every frame for every object (drawing, animation) creates no objects. Everywhere else vectors are immutable and operations return new ones.
+- **Input:** mouse and touchpad only; touch screens are not supported.
