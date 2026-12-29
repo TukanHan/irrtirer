@@ -86,8 +86,8 @@ export class Tray implements ToolView, AfterViewInit {
         }
     }
 
-    private drawFrame({ tilesSet, frame, caption }: PlacedTilesSet): void {
-        this.activeCanvas.addCanvasObject(new TilesSetFrameObject(tilesSet.name, tilesSet.tiles.length, frame, caption));
+    private drawFrame({ tilesSet, frame, frameScale }: PlacedTilesSet): void {
+        this.activeCanvas.addCanvasObject(new TilesSetFrameObject(tilesSet.name, tilesSet.tiles.length, frame, frameScale));
     }
 
     private drawTile({ tile, position }: PlacedTile): void {

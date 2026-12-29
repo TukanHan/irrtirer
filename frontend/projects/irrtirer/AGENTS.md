@@ -12,5 +12,6 @@ Extends `../../AGENTS.md`.
 - **Forms:** Signal Forms (`@angular/forms/signals`) exclusively.
 - **UI components:** all UI atoms (buttons, inputs, dialogs, icons, ...) come from `irr-design-system`.
 - **ids look:** change it only through semantic or public component tokens (no selectors into `ids-` classes, no `::ng-deep`); never import `irr-design-system/internal`.
+- **Canvas sizes:** a size that grows with an object is defined in centimeters for one reference size of that object (1 cm for a tile) and multiplied by a single scale, never as a ratio of another ratio.
 - **Translations:** every user-facing string of the app goes through ngx-translate with keys in both `en.json` and `pl.json`.
 - **Tests:** Vitest specs next to the tested file; welcome for logic and non-trivial components.

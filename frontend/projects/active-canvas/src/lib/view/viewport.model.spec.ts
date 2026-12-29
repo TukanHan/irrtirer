@@ -32,6 +32,12 @@ describe('Viewport', () => {
         expect(rect.height).toBeCloseTo(PIXELS_PER_CM * 6);
     });
 
+    it('gives the length on the canvas of a world length', () => {
+        const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
+
+        expect(viewport.getViewportLength(3)).toBeCloseTo(PIXELS_PER_CM * 6);
+    });
+
     describe('isInView', () => {
         const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
         const { x: startX, y: startY } = viewport.startWorldPos;

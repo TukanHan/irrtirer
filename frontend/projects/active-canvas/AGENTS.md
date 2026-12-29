@@ -7,7 +7,7 @@ Extends `../../AGENTS.md`.
 ## Local context
 
 - **Boundary:** the library knows no sectors, vertices or tiles. Objects showing them live in `irrtirer` and extend the base classes from here.
-- **World coordinates:** centimeters, with the Y axis pointing down.
+- **World coordinates:** centimeters, with the Y axis pointing down. A length is defined in centimeters when it scales with the world, in CSS px when it stays constant on the screen.
 - **Object** (`...Object`): stands on the scene by itself and may react to the pointer.
 - **Part** (`...Part`): an element of the look shared by several objects, e.g. a text. It only draws; state such as hover stays in the object. Takes its style when created, its place and size in CSS px when drawn.
 - **Base class of an object:** `TransformedObject` when the whole object scales with the world; `CanvasObject` when anything in it keeps its size in pixels, e.g. lines or handles.

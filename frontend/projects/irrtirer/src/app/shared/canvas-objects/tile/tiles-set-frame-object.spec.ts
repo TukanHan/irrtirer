@@ -6,7 +6,7 @@ const CHARACTER_WIDTH = 10;
 
 describe('TilesSetFrameObject', () => {
     const frame = { x: 0, y: 0, width: 10, height: 5 };
-    const caption = { x: 0, y: 5, width: 10, height: 1 };
+    const frameScale = 4;
 
     let ctx: CanvasRenderingContext2D;
 
@@ -18,7 +18,7 @@ describe('TilesSetFrameObject', () => {
 
     function drawWithZoom(name: string, zoom: number): string[] {
         const viewport = new Viewport(new Vector(0, 0), zoom, { width: 800, height: 600 });
-        new TilesSetFrameObject(name, 150, frame, caption).drawObject(ctx, viewport);
+        new TilesSetFrameObject(name, 150, frame, frameScale).drawObject(ctx, viewport);
 
         return vi.mocked(ctx.fillText).mock.calls.map(([text]) => text);
     }
@@ -38,7 +38,7 @@ describe('TilesSetFrameObject', () => {
     });
 
     it('has bounds containing the frame and the caption', () => {
-        const object = new TilesSetFrameObject('Marmur', 150, frame, caption);
+        const object = new TilesSetFrameObject('Marmur', 150, frame, frameScale);
 
         expect(object.getBounds()).toEqual(new Bounds(0, 0, 10, 6));
     });

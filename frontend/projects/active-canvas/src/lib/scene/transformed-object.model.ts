@@ -60,11 +60,7 @@ export abstract class TransformedObject extends CanvasObject {
         const { minX, minY, maxX, maxY } = this.getBounds();
         const shorterSide = Math.min(maxX - minX, maxY - minY);
 
-        return shorterSide * TransformedObject.getPixelsPerUnit(viewport) < MIN_REACTING_SIZE_PX;
-    }
-
-    private static getPixelsPerUnit({ pxSize, cmSize }: Viewport): number {
-        return pxSize.width / cmSize.width;
+        return viewport.getViewportLength(shorterSide) < MIN_REACTING_SIZE_PX;
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -73,10 +69,10 @@ export abstract class TransformedObject extends CanvasObject {
     }
 
     private applyTransform(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const pixelsPerUnit = TransformedObject.getPixelsPerUnit(viewport);
+        const localUnitLength = viewport.getViewportLength(this.scale);
         const radians = this.rotation * DEGREES_TO_RADIANS;
-        const cos = Math.cos(radians) * this.scale * pixelsPerUnit;
-        const sin = Math.sin(radians) * this.scale * pixelsPerUnit;
+        const cos = Math.cos(radians) * localUnitLength;
+        const sin = Math.sin(radians) * localUnitLength;
         const x = viewport.getViewportXPosition(this.position.x);
         const y = viewport.getViewportYPosition(this.position.y);
 

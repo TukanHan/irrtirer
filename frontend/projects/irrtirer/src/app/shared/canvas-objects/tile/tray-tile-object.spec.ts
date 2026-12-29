@@ -24,12 +24,12 @@ describe('TrayTileObject', () => {
         vi.unstubAllGlobals();
     });
 
-    function drawAfterTransition(): { framesCount: number; texts: string[] } {
+    function drawAfterTransition(currentViewport: Viewport = viewport): { framesCount: number; texts: string[] } {
         vi.advanceTimersByTime(TRANSITION_TIME);
         const ctx = document.createElement('canvas').getContext('2d')!;
         ctx.roundRect = vi.fn();
         ctx.measureText = vi.fn(() => ({ width: 1 }) as TextMetrics);
-        tile.drawObject(ctx, viewport);
+        tile.drawObject(ctx, currentViewport);
 
         return {
             framesCount: vi.mocked(ctx.roundRect).mock.calls.length,
@@ -52,6 +52,15 @@ describe('TrayTileObject', () => {
 
         tile.onLeave();
         expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
+    });
+
+    it('has a readable name on the smallest tile that reacts to the pointer', () => {
+        const smallestReactingTileViewport = new Viewport(new Vector(10, 20), 0.67, { width: 800, height: 600 });
+        expect(tile.isTooSmallToReact(smallestReactingTileViewport)).toBe(false);
+
+        tile.onHover();
+
+        expect(drawAfterTransition(smallestReactingTileViewport).texts).toEqual(['a1b2c3d4']);
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {

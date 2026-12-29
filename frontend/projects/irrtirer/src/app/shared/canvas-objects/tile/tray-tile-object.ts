@@ -1,13 +1,6 @@
 import { CanvasRenderingContext, FramePart, IVector, Rect, TextPart, Transition, Viewport } from 'active-canvas';
-import {
-    CORNER_RADIUS_TO_CAPTION_RATIO,
-    FONT_SIZE_TO_CAPTION_RATIO,
-    FRAME_PADDING_TO_CAPTION_RATIO,
-    TEXT_CENTER_TO_CAPTION_RATIO,
-} from './caption-proportions';
+import { CORNER_RADIUS, FONT_SIZE, FRAME_PADDING, TEXT_CENTER } from './frame-sizes';
 import { TileObject } from './tile-object';
-
-const CAPTION_TO_TILE_RATIO = 0.25;
 
 /** Tile that gets a frame with its name underneath while the pointer is over it. */
 export class TrayTileObject extends TileObject {
@@ -17,9 +10,18 @@ export class TrayTileObject extends TileObject {
 
     private readonly name: TextPart;
 
+    private readonly frameScale: number;
+
     constructor(name: string, vertices: IVector[], hexColor: string, position: IVector) {
         super(vertices, hexColor, position);
         this.name = new TextPart(name, { weight: 400, color: '--color-canvas-caption' });
+        this.frameScale = this.getShorterSide();
+    }
+
+    private getShorterSide(): number {
+        const { minX, minY, maxX, maxY } = this.localBounds;
+
+        return Math.min(maxX - minX, maxY - minY);
     }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
@@ -61,28 +63,18 @@ export class TrayTileObject extends TileObject {
     }
 
     private drawFrame(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const frameArea = this.getFrameArea();
-        const caption = viewport.getViewportRect(this.getCaptionArea(frameArea));
-        const textY = caption.y + caption.height * TEXT_CENTER_TO_CAPTION_RATIO;
+        const frame = viewport.getViewportRect(this.getFrameArea());
+        const pxScale = viewport.getViewportLength(this.frameScale);
+        const textY = frame.y + frame.height + TEXT_CENTER * pxScale;
 
-        this.frame.draw(ctx, viewport.getViewportRect(frameArea), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
-        this.name.draw(ctx, caption.x, textY, caption.height * FONT_SIZE_TO_CAPTION_RATIO, caption.width);
+        this.frame.draw(ctx, frame, CORNER_RADIUS * pxScale);
+        this.name.draw(ctx, frame.x, textY, FONT_SIZE * pxScale, frame.width);
     }
 
     private getFrameArea(): Rect {
         const { minX, minY, maxX, maxY } = this.getBounds();
-        const padding = this.getCaptionHeight() * FRAME_PADDING_TO_CAPTION_RATIO;
+        const padding = FRAME_PADDING * this.frameScale;
 
         return { x: minX - padding, y: minY - padding, width: maxX - minX + 2 * padding, height: maxY - minY + 2 * padding };
-    }
-
-    private getCaptionArea({ x, y, width, height }: Rect): Rect {
-        return { x, y: y + height, width, height: this.getCaptionHeight() };
-    }
-
-    private getCaptionHeight(): number {
-        const { minX, minY, maxX, maxY } = this.getBounds();
-
-        return Math.min(maxX - minX, maxY - minY) * CAPTION_TO_TILE_RATIO;
     }
 }

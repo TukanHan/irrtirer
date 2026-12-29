@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Rect, Vector } from 'active-canvas';
 import { findOverlapping } from '../../../../test-data/find-overlapping';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
+import { CAPTION_HEIGHT } from '../../../shared/canvas-objects/tile/frame-sizes';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-sets-layout';
 
 function createSet(name: string, tilesCount: number, tileSize: number): TilesSet {
@@ -15,8 +16,8 @@ function createSets(count: number): TilesSet[] {
     return Array.from({ length: count }, (_, index) => createSet(`${index}`, 1 + ((index * 7) % 40), 1 + (index % 6)));
 }
 
-function getOccupiedSpace({ frame, caption }: PlacedTilesSet): Rect {
-    return { ...frame, height: frame.height + caption.height };
+function getOccupiedSpace({ frame, frameScale }: PlacedTilesSet): Rect {
+    return { ...frame, height: frame.height + CAPTION_HEIGHT * frameScale };
 }
 
 function areTilesInsideFrame({ frame, tiles }: PlacedTilesSet): boolean {

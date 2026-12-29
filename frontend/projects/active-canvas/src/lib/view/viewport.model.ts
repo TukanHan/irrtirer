@@ -103,6 +103,11 @@ export class Viewport {
         return { x: startX, y: startY, width: endX - startX, height: endY - startY };
     }
 
+    /** Length in CSS px of the given length in cm. */
+    public getViewportLength(worldLength: number): number {
+        return (worldLength / this.cmSize.width) * this.pxSize.width;
+    }
+
     public getViewportXPosition(worldXPos: number): number {
         return ((worldXPos - this.startWorldPos.x) / this.cmSize.width) * this.pxSize.width;
     }
