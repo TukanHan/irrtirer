@@ -22,9 +22,30 @@
     initial-value: transparent;
 }
 
+@property --color-canvas-label {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-label-border {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-label-shadow {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
 :root {
     --color-canvas-frame: oklch(from var(--color-canvas) calc(l + var(--ids-theme-sign) * 0.12) c h);
     --color-canvas-tile-frame: light-dark(oklch(from var(--color-canvas-frame) l c h / 0.5), oklch(from var(--color-canvas-frame) l c h / 0.7));
     --color-canvas-caption: var(--ids-color-text-secondary);
     --color-canvas-caption-muted: var(--ids-color-text-muted);
+    --color-canvas-label: oklch(from var(--ids-color-surface-floating) l c h / 0.95);
+    --color-canvas-label-border: oklch(from var(--ids-color-surface-floating) calc(l + var(--ids-theme-sign) * var(--ids-shift-hairline)) c h);
+    --color-canvas-label-shadow: var(--ids-color-shadow);
 }

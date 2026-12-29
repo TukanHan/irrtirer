@@ -37,18 +37,18 @@ describe('TileObject', () => {
         return ctx;
     }
 
-    function drawAfter(time: number, currentViewport: Viewport = viewport): { framesCount: number; texts: string[] } {
+    function drawAfter(time: number, currentViewport: Viewport = viewport): { isFrameDrawn: boolean; texts: string[] } {
         vi.advanceTimersByTime(time);
         const ctx = createContext();
         tile.drawObject(ctx, currentViewport);
 
         return {
-            framesCount: vi.mocked(ctx.roundRect).mock.calls.length,
+            isFrameDrawn: vi.mocked(ctx.roundRect).mock.calls.length > 0,
             texts: vi.mocked(ctx.fillText).mock.calls.map(([text]) => text),
         };
     }
 
-    function drawAfterTransition(): { framesCount: number; texts: string[] } {
+    function drawAfterTransition(): { isFrameDrawn: boolean; texts: string[] } {
         return drawAfter(TRANSITION_TIME);
     }
 
@@ -74,13 +74,13 @@ describe('TileObject', () => {
     });
 
     it('has a frame with its shortened name only while the pointer is over it', () => {
-        expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
 
         tile.onHover();
-        expect(drawAfterTransition()).toEqual({ framesCount: 1, texts: ['a1b2c3d4'] });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, texts: ['a1b2c3d4'] });
 
         tile.onLeave();
-        expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
     });
 
     it.each([{ zoom: 1 }, { zoom: 3 }])('has a frame 8 px away from its rotated shape, with the same corners, at zoom $zoom', ({ zoom }) => {
@@ -100,6 +100,18 @@ describe('TileObject', () => {
         expect(cornerRadius).toBe(6);
     });
 
+    it('has its name in the middle under the frame', () => {
+        const ctx = createContext();
+
+        tile.onHover();
+        vi.advanceTimersByTime(TRANSITION_TIME);
+        tile.drawObject(ctx, viewport);
+
+        const [[frameX, frameY, frameWidth, frameHeight], [labelX, labelY, labelWidth]] = vi.mocked(ctx.roundRect).mock.calls;
+        expect(labelX + labelWidth / 2).toBeCloseTo(frameX + frameWidth / 2);
+        expect(labelY).toBeCloseTo(frameY + frameHeight + 8);
+    });
+
     it('fades out its name together with the frame when it gets too small to react', () => {
         const distantViewport = new Viewport(new Vector(10, 20), 0.5, { width: 800, height: 600 });
         expect(tile.isTooSmallToReact(distantViewport)).toBe(true);
@@ -108,8 +120,8 @@ describe('TileObject', () => {
 
         tile.onLeave();
 
-        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ framesCount: 1, texts: ['a1b2c3d4'] });
-        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ framesCount: 0, texts: [] });
+        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ isFrameDrawn: true, texts: ['a1b2c3d4'] });
+        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ isFrameDrawn: false, texts: [] });
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {

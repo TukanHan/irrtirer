@@ -1,13 +1,14 @@
-import { Bounds, CanvasRenderingContext, FramePart, IVector, Rect, TextPart, TransformedObject, Transition, Viewport } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, FramePart, IVector, LabelPart, Rect, TransformedObject, Transition, Viewport } from 'active-canvas';
 import { PresenceInPoligonHelper } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
-import { FONT_SIZE, TEXT_CENTER } from './frame-sizes';
 
 const NAME_LENGTH = 8;
 const FRAME_MARGIN_PX = 8;
 const FRAME_CORNER_RADIUS_PX = 6;
+const LABEL_GAP_PX = 8;
+const LABEL_CORNER_RADIUS_PX = 8;
 
-/** Tile that gets a frame with its name underneath while the pointer is over it. */
+/** Tile that gets a frame with a label with its name underneath while the pointer is over it. */
 export class TileObject extends TransformedObject {
     protected readonly localBounds: Bounds;
 
@@ -15,9 +16,7 @@ export class TileObject extends TransformedObject {
 
     private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame' });
 
-    private readonly name: TextPart;
-
-    private readonly frameScale: number;
+    private readonly label: LabelPart;
 
     private highlight: Transition | null = null;
 
@@ -29,8 +28,13 @@ export class TileObject extends TransformedObject {
         super(position, rotation);
         this.localBounds = Bounds.ofPoints(tile.vertices);
         this.shape = TileObject.createShape(tile.vertices);
-        this.name = new TextPart(tile.id.slice(0, NAME_LENGTH), { weight: 400, color: '--color-canvas-caption' });
-        this.frameScale = this.getShorterSide();
+        this.label = new LabelPart(tile.id.slice(0, NAME_LENGTH), {
+            textColor: '--color-canvas-caption',
+            backgroundColor: '--color-canvas-label',
+            borderColor: '--color-canvas-label-border',
+            shadowColor: '--color-canvas-label-shadow',
+            cornerRadius: LABEL_CORNER_RADIUS_PX,
+        });
     }
 
     private static createShape(vertices: IVector[]): Path2D {
@@ -39,12 +43,6 @@ export class TileObject extends TransformedObject {
         shape.closePath();
 
         return shape;
-    }
-
-    private getShorterSide(): number {
-        const { minX, minY, maxX, maxY } = this.localBounds;
-
-        return Math.min(maxX - minX, maxY - minY);
     }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
@@ -95,11 +93,9 @@ export class TileObject extends TransformedObject {
 
     private drawFrame(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const frame = this.getFrameRect(viewport);
-        const pxScale = viewport.getViewportLength(this.frameScale);
-        const textY = frame.y + frame.height + TEXT_CENTER * pxScale;
 
         this.frame.draw(ctx, frame, FRAME_CORNER_RADIUS_PX);
-        this.name.draw(ctx, frame.x, textY, FONT_SIZE * pxScale, frame.width);
+        this.label.draw(ctx, frame.x + frame.width / 2, frame.y + frame.height + LABEL_GAP_PX);
     }
 
     private getFrameRect(viewport: Viewport): Rect {
