@@ -1,7 +1,7 @@
-import { CanvasRenderingContext, IVector, TextPart, Transition, Viewport } from 'active-canvas';
+import { CanvasRenderingContext, FramePart, IVector, TextPart, Transition, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { drawFrame, toViewportRect } from './frame-drawing';
 import { TileObject } from './tile-object';
+import { toViewportRect } from './viewport-rect';
 
 const PADDING_TO_TILE_RATIO = 0.15;
 const FONT_SIZE_TO_PADDING_RATIO = 0.9;
@@ -10,6 +10,8 @@ const TEXT_CENTER_TO_FONT_RATIO = 0.8;
 /** Tile that gets a frame with its name underneath while the pointer is over it. */
 export class TrayTileObject extends TileObject {
     private highlight: Transition | null = null;
+
+    private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-frame' });
 
     private readonly name: TextPart;
 
@@ -51,12 +53,12 @@ export class TrayTileObject extends TileObject {
         const strength = highlight.getStrength();
         if (strength > 0) {
             const padding = this.getFramePadding();
-            const frame = toViewportRect(this.getFrame(padding), viewport);
+            const frameArea = toViewportRect(this.getFrameArea(padding), viewport);
             const cornerRadius = viewport.getViewportXPosition(padding) - viewport.getViewportXPosition(0);
 
             ctx.globalAlpha = strength;
-            drawFrame(ctx, frame, cornerRadius);
-            this.drawCaption(ctx, frame, cornerRadius * FONT_SIZE_TO_PADDING_RATIO);
+            this.frame.draw(ctx, frameArea, cornerRadius);
+            this.drawCaption(ctx, frameArea, cornerRadius * FONT_SIZE_TO_PADDING_RATIO);
             ctx.globalAlpha = 1;
         }
     }
@@ -72,7 +74,7 @@ export class TrayTileObject extends TileObject {
         return Math.min(maxX - minX, maxY - minY) * PADDING_TO_TILE_RATIO;
     }
 
-    private getFrame(padding: number): Rect {
+    private getFrameArea(padding: number): Rect {
         const { minX, minY, maxX, maxY } = this.getBounds();
 
         return { x: minX - padding, y: minY - padding, width: maxX - minX + 2 * padding, height: maxY - minY + 2 * padding };

@@ -1,6 +1,6 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, TextPart, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, FramePart, IVector, TextPart, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { drawFrame, toViewportRect } from './frame-drawing';
+import { toViewportRect } from './viewport-rect';
 
 const CORNER_RADIUS_TO_CAPTION_RATIO = 0.15;
 const FONT_SIZE_TO_CAPTION_RATIO = 0.48;
@@ -11,6 +11,8 @@ const COUNT_GAP_TO_FONT_RATIO = 0.5;
 export class TilesSetFrameObject extends CanvasObject {
     private readonly bounds: Bounds;
 
+    private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-frame' });
+
     private readonly name: TextPart;
 
     private readonly count: TextPart;
@@ -18,13 +20,13 @@ export class TilesSetFrameObject extends CanvasObject {
     constructor(
         name: string,
         tilesCount: number,
-        private readonly frame: Rect,
-        private readonly caption: Rect,
+        private readonly frameArea: Rect,
+        private readonly captionArea: Rect,
     ) {
         super();
         this.name = new TextPart(name, { weight: 400, color: '--color-canvas-caption' });
         this.count = new TextPart(tilesCount.toString(), { weight: 300, color: '--color-canvas-caption-muted' });
-        this.bounds = Bounds.ofPoints([frame, caption].flatMap(TilesSetFrameObject.getOppositeCorners));
+        this.bounds = Bounds.ofPoints([frameArea, captionArea].flatMap(TilesSetFrameObject.getOppositeCorners));
     }
 
     private static getOppositeCorners({ x, y, width, height }: Rect): IVector[] {
@@ -39,9 +41,9 @@ export class TilesSetFrameObject extends CanvasObject {
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const caption = toViewportRect(this.caption, viewport);
+        const caption = toViewportRect(this.captionArea, viewport);
 
-        drawFrame(ctx, toViewportRect(this.frame, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
+        this.frame.draw(ctx, toViewportRect(this.frameArea, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
         this.drawCaption(ctx, caption);
     }
 

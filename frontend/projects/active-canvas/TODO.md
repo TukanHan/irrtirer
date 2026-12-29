@@ -14,7 +14,6 @@ One behavior in every view: a click acts, a drag moves what is under the pointer
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
 - [ ] React to the pointer in the remaining objects: hover, click
-- [ ] `FramePart`: frame of a set and of a tile; replaces `drawFrame`
 - [ ] `ContourPart`: one shared look of sector contours, with common drawing, thicknesses and opacities for the closed, triangulated and edited contour
 - [ ] Final look of the frame around the tile under the pointer in the tray
 

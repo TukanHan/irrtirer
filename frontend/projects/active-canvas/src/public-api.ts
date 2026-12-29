@@ -12,6 +12,7 @@ export * from './lib/scene/canvas-object.model';
 export * from './lib/scene/canvas-rendering-context';
 export * from './lib/scene/transformed-object.model';
 
+export * from './lib/parts/frame-part';
 export * from './lib/parts/text-part';
 
 export * from './lib/motion/transition';
