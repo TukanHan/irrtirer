@@ -24,8 +24,8 @@ describe('TrayTileObject', () => {
         vi.unstubAllGlobals();
     });
 
-    function drawAfterTransition(currentViewport: Viewport = viewport): { framesCount: number; texts: string[] } {
-        vi.advanceTimersByTime(TRANSITION_TIME);
+    function drawAfter(time: number, currentViewport: Viewport = viewport): { framesCount: number; texts: string[] } {
+        vi.advanceTimersByTime(time);
         const ctx = document.createElement('canvas').getContext('2d')!;
         ctx.roundRect = vi.fn();
         ctx.measureText = vi.fn(() => ({ width: 1 }) as TextMetrics);
@@ -35,6 +35,10 @@ describe('TrayTileObject', () => {
             framesCount: vi.mocked(ctx.roundRect).mock.calls.length,
             texts: vi.mocked(ctx.fillText).mock.calls.map(([text]) => text),
         };
+    }
+
+    function drawAfterTransition(): { framesCount: number; texts: string[] } {
+        return drawAfter(TRANSITION_TIME);
     }
 
     it.each([
@@ -54,13 +58,16 @@ describe('TrayTileObject', () => {
         expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
     });
 
-    it('has a readable name on the smallest tile that reacts to the pointer', () => {
-        const smallestReactingTileViewport = new Viewport(new Vector(10, 20), 0.67, { width: 800, height: 600 });
-        expect(tile.isTooSmallToReact(smallestReactingTileViewport)).toBe(false);
-
+    it('fades out its name together with the frame when it gets too small to react', () => {
+        const distantViewport = new Viewport(new Vector(10, 20), 0.5, { width: 800, height: 600 });
+        expect(tile.isTooSmallToReact(distantViewport)).toBe(true);
         tile.onHover();
+        drawAfterTransition();
 
-        expect(drawAfterTransition(smallestReactingTileViewport).texts).toEqual(['a1b2c3d4']);
+        tile.onLeave();
+
+        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ framesCount: 1, texts: ['a1b2c3d4'] });
+        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ framesCount: 0, texts: [] });
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {

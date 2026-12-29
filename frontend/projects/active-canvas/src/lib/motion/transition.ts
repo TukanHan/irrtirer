@@ -6,7 +6,7 @@ const DURATION_MS = 200;
 export class Transition {
     private isTurnedOn: boolean = false;
 
-    private startProgress: number = 0;
+    private startStrength: number = 0;
 
     private startTime: number = 0;
 
@@ -18,26 +18,20 @@ export class Transition {
             return;
         }
 
-        this.startProgress = isReducedMotionPreferred() ? Number(isOn) : this.getProgress();
+        this.startStrength = isReducedMotionPreferred() ? Number(isOn) : this.getStrength();
         this.startTime = performance.now();
         this.isTurnedOn = isOn;
         this.requestFrame();
     }
 
     public isRunning(): boolean {
-        return this.getProgress() !== Number(this.isTurnedOn);
+        return this.getStrength() !== Number(this.isTurnedOn);
     }
 
-    /** From 0 (off) to 1 (on), with a soft start and end. */
+    /** From 0 (off) to 1 (on), changing evenly. */
     public getStrength(): number {
-        const progress = this.getProgress();
-
-        return progress * progress * (3 - 2 * progress);
-    }
-
-    private getProgress(): number {
         const change = (performance.now() - this.startTime) / DURATION_MS;
 
-        return this.isTurnedOn ? Math.min(this.startProgress + change, 1) : Math.max(this.startProgress - change, 0);
+        return this.isTurnedOn ? Math.min(this.startStrength + change, 1) : Math.max(this.startStrength - change, 0);
     }
 }

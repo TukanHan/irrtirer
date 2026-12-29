@@ -24,15 +24,15 @@ describe('Transition', () => {
         expect(transition.isRunning()).toBe(false);
     });
 
-    it('gradually reaches the full strength', () => {
+    it('evenly reaches the full strength', () => {
         transition.switchTo(true);
         expect(transition.getStrength()).toBe(0);
         expect(transition.isRunning()).toBe(true);
 
-        vi.advanceTimersByTime(100);
-        expect(transition.getStrength()).toBeCloseTo(0.5);
+        vi.advanceTimersByTime(50);
+        expect(transition.getStrength()).toBeCloseTo(0.25);
 
-        vi.advanceTimersByTime(100);
+        vi.advanceTimersByTime(150);
         expect(transition.getStrength()).toBe(1);
         expect(transition.isRunning()).toBe(false);
     });

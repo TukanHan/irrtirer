@@ -30,10 +30,4 @@ describe('TextPart', () => {
         expect(createText('Marmur').getWidth(ctx, 12)).toBe(60);
         expect(createText('Marmur').getWidth(ctx, 12, 50)).toBe(50);
     });
-
-    it('is not drawn when it is too small to read', () => {
-        createText('Marmur').draw(ctx, 20, 30, 5);
-
-        expect(ctx.fillText).not.toHaveBeenCalled();
-    });
 });

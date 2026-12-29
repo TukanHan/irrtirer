@@ -2,7 +2,9 @@ import { Rect, Vector } from 'active-canvas';
 import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
-const GAP_RATIO = 0.4;
+/** Space between tiles with a side of 1 cm, in cm. */
+const TILE_GAP = 0.4;
+
 const MIN_HEIGHT_RATIO_IN_ROW = 0.5;
 
 /** Tile with the size it takes up in the layout. */
@@ -90,7 +92,7 @@ function placeRow(row: TileRow, frame: Rect): PlacedTile[] {
 }
 
 function withGap(size: number): number {
-    return size * (1 + GAP_RATIO);
+    return size + TILE_GAP * size;
 }
 
 function sumHeights(rows: TileRow[]): number {

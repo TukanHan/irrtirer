@@ -8,7 +8,7 @@ import { splitFrame } from './treemap';
 const LAYOUT_AREA: Rect = { x: -4, y: -2.4, width: 8, height: 4.8 };
 
 /** Space around each set in the layout area, in cm. */
-const SET_MARGIN = 0.06;
+const SET_MARGIN = 0.05;
 
 /** With more sets their margins, frame paddings and captions are reduced. */
 const MAX_SETS_WITH_FULL_SPACING = 12;

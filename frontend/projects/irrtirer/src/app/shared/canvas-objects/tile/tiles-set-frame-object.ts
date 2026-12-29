@@ -1,6 +1,8 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, FramePart, Rect, TextPart, Viewport } from 'active-canvas';
 import { CAPTION_HEIGHT, CORNER_RADIUS, FONT_SIZE, TEXT_CENTER, TEXT_GAP } from './frame-sizes';
 
+const MIN_READABLE_FONT_SIZE_PX = 6;
+
 /** Rounded frame of a tiles set with its name and tiles count underneath. */
 export class TilesSetFrameObject extends CanvasObject {
     private readonly bounds: Bounds;
@@ -43,6 +45,10 @@ export class TilesSetFrameObject extends CanvasObject {
 
     private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, pxScale: number): void {
         const fontSize = FONT_SIZE * pxScale;
+        if (fontSize < MIN_READABLE_FONT_SIZE_PX) {
+            return;
+        }
+
         const textGap = TEXT_GAP * pxScale;
         const textY = y + height + TEXT_CENTER * pxScale;
         const maxNameWidth = width - textGap - this.count.getWidth(ctx, fontSize);

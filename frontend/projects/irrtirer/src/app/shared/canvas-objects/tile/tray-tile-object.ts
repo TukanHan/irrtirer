@@ -6,7 +6,7 @@ import { TileObject } from './tile-object';
 export class TrayTileObject extends TileObject {
     private highlight: Transition | null = null;
 
-    private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-frame' });
+    private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame' });
 
     private readonly name: TextPart;
 
