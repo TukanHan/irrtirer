@@ -150,6 +150,27 @@ describe('Sectors', () => {
         expect(labels[4]).toBe('(1.00, 2.00)');
     });
 
+    it('changes and selects the vertex dragged on the canvas', async () => {
+        await finishImageLoading();
+        await navigate(`${faceSector.id}/contour`);
+        const vertexObjects = vi
+            .mocked(activeCanvas.addCanvasObject)
+            .mock.calls.map(([object]) => object)
+            .filter((object) => object instanceof VertexObject);
+        const { x, y } = faceSector.vertices[3];
+
+        vertexObjects[3].onDrag({ x: 40 - x, y: 50 - y });
+        await screen.findByText('(40.00, 50.00)');
+        vertexObjects[3].onDrag({ x: 1, y: 1 });
+        await screen.findByText('(41.00, 51.00)');
+        activeCanvas.clicked.emit({ x: 1, y: 2 });
+        await screen.findByText('(1.00, 2.00)');
+
+        const labels = screen.getAllByText(/^\(.+, .+\)$/).map(({ textContent }) => textContent.trim());
+        expect(labels.slice(3, 5)).toEqual(['(41.00, 51.00)', '(1.00, 2.00)']);
+        expect(labels).toHaveLength(faceSector.vertices.length + 1);
+    });
+
     describe('opening a sector', () => {
         const sectorArea = Bounds.ofPoints(faceSector.vertices).scaledBy(1.5);
 

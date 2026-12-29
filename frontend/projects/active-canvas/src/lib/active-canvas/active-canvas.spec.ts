@@ -600,6 +600,53 @@ describe('ActiveCanvas', () => {
                 expect(canvas.style.cursor).toBe('grab');
             });
 
+            describe('dragging', () => {
+                class DraggedObject extends TestObject {
+                    public override readonly isHit = vi.fn(() => true);
+                    public override readonly onDrag = vi.fn();
+                }
+
+                function drag(canvas: HTMLCanvasElement, button: number = 0): void {
+                    fireEvent.mouseDown(canvas, { button, clientX: cursor.x, clientY: cursor.y });
+                    fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y - 10 });
+                    fireEvent.mouseUp(window, { button });
+                }
+
+                it('gives the drag in world units to the object it started on and leaves the view', async () => {
+                    const { activeCanvas, canvas } = await renderWithSize();
+                    const object = new DraggedObject();
+                    activeCanvas.addCanvasObject(object);
+                    const viewport = activeCanvas.viewport();
+
+                    drag(canvas);
+
+                    expect(object.onDrag).toHaveBeenCalledExactlyOnceWith(viewport.getWorldMovement({ x: 30, y: -10 }));
+                    expect(activeCanvas.viewport()).toBe(viewport);
+                });
+
+                it('moves the view with the middle button also over the object', async () => {
+                    const { activeCanvas, canvas } = await renderWithSize();
+                    const object = new DraggedObject();
+                    activeCanvas.addCanvasObject(object);
+                    const viewport = activeCanvas.viewport();
+
+                    drag(canvas, 1);
+
+                    expect(object.onDrag).not.toHaveBeenCalled();
+                    expect(activeCanvas.viewport()).not.toBe(viewport);
+                });
+
+                it('moves the view when the object under the pointer cannot be dragged', async () => {
+                    const { activeCanvas, canvas } = await renderWithSize();
+                    activeCanvas.addCanvasObject(new HitObject());
+                    const viewport = activeCanvas.viewport();
+
+                    drag(canvas);
+
+                    expect(activeCanvas.viewport()).not.toBe(viewport);
+                });
+            });
+
             it('keeps the usual cursor over an object that cannot be clicked', async () => {
                 class HoveredObject extends TestObject {
                     public override readonly isHit = vi.fn(() => true);

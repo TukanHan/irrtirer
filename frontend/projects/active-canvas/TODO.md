@@ -6,7 +6,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 One behavior in every view: a click acts, a drag moves what is under the pointer (a vertex of the edited contour, otherwise the view), the wheel zooms.
 
-- [ ] Move contour vertices by dragging them
 - [ ] Keyboard while the canvas has focus: arrows, +/-, Shift+1 to fit everything; a fit button also in the tray
 - [ ] Even pace of pinch zoom on a touchpad
 - [ ] Discreet icon on the canvas that opens a short list of the controls of the current view

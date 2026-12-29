@@ -7,6 +7,11 @@ export interface EditedSectorContour {
     selectedVertex: Vector | null;
 }
 
+export interface MovedVertex {
+    previous: Vector;
+    current: Vector;
+}
+
 export interface EditedSectorWithTriangulationMesh {
     sector: SectorSchema;
     mesh: Triangle[] | null;

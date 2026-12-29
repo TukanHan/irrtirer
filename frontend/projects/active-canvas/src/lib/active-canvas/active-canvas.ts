@@ -54,13 +54,15 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private readonly input = new CanvasInput({
         onHover: (position) => this.hover(position),
         onLeave: () => this.leaveHoveredObject(),
-        onPress: () => this.camera.stop(),
+        onPress: (position, button) => this.press(position, button),
         onClick: (position) => this.click(position),
-        onDrag: (movement) => this.camera.pan(movement),
+        onDrag: (movement) => this.drag(movement),
         onZoom: (position, zoomRatio) => this.camera.zoom(position, zoomRatio),
     });
 
     private readonly hoveredObject = signal<CanvasObject | null>(null);
+
+    private draggedObject: CanvasObject | null = null;
 
     protected readonly cursor = computed<string>(() => {
         if (this.input.isDragging()) {
@@ -121,6 +123,21 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     private leaveHoveredObject(): void {
         this.hoveredObject()?.onLeave?.();
         this.hoveredObject.set(null);
+    }
+
+    private press(position: IVector, button: 'left' | 'middle'): void {
+        this.camera.stop();
+
+        const object = button === 'left' ? this.scene.findAt(position, this.viewport()) : null;
+        this.draggedObject = object?.onDrag ? object : null;
+    }
+
+    private drag(movement: IVector): void {
+        if (this.draggedObject) {
+            this.draggedObject.onDrag?.(this.viewport().getWorldMovement(movement));
+        } else {
+            this.camera.pan(movement);
+        }
     }
 
     private click(position: IVector): void {

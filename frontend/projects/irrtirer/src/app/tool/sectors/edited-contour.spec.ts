@@ -5,18 +5,20 @@ import { faceSector } from '../../../test-data/sector.data';
 import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { EditedContour } from './edited-contour';
-import { EditedSectorContour } from './sectors-contours.interfaces';
+import { EditedSectorContour, MovedVertex } from './sectors-contours.interfaces';
 
 const [first, second, third] = [new Vector(1, 1), new Vector(2, 2), new Vector(3, 3)];
 
 describe('EditedContour', () => {
     let onVertexClicked: (vertex: Vector) => void;
+    let onVertexMoved: (movedVertex: MovedVertex) => void;
     let contour: EditedContour;
 
     beforeEach(() => {
         vi.clearAllMocks();
         onVertexClicked = vi.fn();
-        contour = new EditedContour(createEditedSector([first, second]), onVertexClicked);
+        onVertexMoved = vi.fn();
+        contour = new EditedContour(createEditedSector([first, second]), onVertexClicked, onVertexMoved);
         contour.addTo(activeCanvas);
     });
 
@@ -57,6 +59,25 @@ describe('EditedContour', () => {
 
         expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
         expect(removeObject).not.toHaveBeenCalled();
+    });
+
+    it('moves the line with the dragged vertex and keeps the same objects', () => {
+        const setLineVertices = vi.spyOn(OpenedContourObject.prototype, 'setVertices');
+        const secondVertexObject = getAddedObjects()[2] as VertexObject;
+        const movedVertex = new Vector(5, 1);
+
+        secondVertexObject.onDrag({ x: 3, y: -1 });
+
+        expect(setLineVertices).toHaveBeenLastCalledWith([first, movedVertex]);
+        expect(onVertexMoved).toHaveBeenCalledExactlyOnceWith({ previous: second, current: movedVertex });
+
+        const { current } = vi.mocked(onVertexMoved).mock.calls[0][0];
+        const removeObject = vi.spyOn(CanvasObject.prototype, 'removeObject').mockClear();
+        vi.mocked(activeCanvas.addCanvasObject).mockClear();
+        contour.update(createEditedSector([first, current], current));
+
+        expect(removeObject).not.toHaveBeenCalled();
+        expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
     });
 
     it('reports the clicked vertex', () => {

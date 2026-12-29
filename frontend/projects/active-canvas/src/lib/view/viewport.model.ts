@@ -82,9 +82,11 @@ export class Viewport {
 
     /** Viewport after dragging the world by the given distance in CSS px. */
     public movedBy(pxMovement: IVector): Viewport {
-        const cmMovement = new Vector(UnitConverter.pxToCm(pxMovement.x) / this.zoom, UnitConverter.pxToCm(pxMovement.y) / this.zoom);
+        return new Viewport(Vector.sub(this.position, this.getWorldMovement(pxMovement)), this.zoom, this.pxSize);
+    }
 
-        return new Viewport(Vector.sub(this.position, cmMovement), this.zoom, this.pxSize);
+    public getWorldMovement(pxMovement: IVector): IVector {
+        return new Vector(UnitConverter.pxToCm(pxMovement.x) / this.zoom, UnitConverter.pxToCm(pxMovement.y) / this.zoom);
     }
 
     public getViewportPosition(worldPos: IVector): IVector {

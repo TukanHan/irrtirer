@@ -14,7 +14,7 @@ const WHEEL_ZOOM_SPEED = 0.001;
 export interface CanvasGestures {
     onHover: (position: IVector) => void;
     onLeave: () => void;
-    onPress: () => void;
+    onPress: (position: IVector, button: 'left' | 'middle') => void;
     onClick: (position: IVector) => void;
     onDrag: (movement: IVector) => void;
     onZoom: (position: IVector, zoomRatio: number) => void;
@@ -71,12 +71,13 @@ export class CanvasInput {
             event.preventDefault();
         }
 
+        const canvasPosition = new Vector(event.offsetX, event.offsetY);
         this.press = {
             button: event.button,
-            canvasPosition: new Vector(event.offsetX, event.offsetY),
+            canvasPosition,
             lastPosition: new Vector(event.clientX, event.clientY),
         };
-        this.gestures.onPress();
+        this.gestures.onPress(canvasPosition, event.button === LEFT_BUTTON ? 'left' : 'middle');
     };
 
     private readonly handleCanvasMouseMove = (event: MouseEvent): void => {

@@ -19,6 +19,7 @@ import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project
 import { nonUniqueValueValidator } from '../../../core/validators/unique-value.validator';
 import { ListItem } from '../../../shared/list-item/list-item';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
+import { MovedVertex } from '../sectors-contours.interfaces';
 import { SectorsEventBus } from '../sectors-event-bus';
 import { polygonValidator } from './polygon.validator';
 
@@ -137,6 +138,7 @@ export class SectorContourEdition implements OnInit, OnDestroy {
         this.prepareSector();
         this.subscribeOnCanvasClicked();
         this.subscribeOnVertexClicked();
+        this.subscribeOnVertexMoved();
     }
 
     public ngOnDestroy(): void {
@@ -151,6 +153,10 @@ export class SectorContourEdition implements OnInit, OnDestroy {
 
     private subscribeOnVertexClicked(): void {
         this.sectorsEventBus.vertexClicked$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((vertex) => this.selectedVertex.set(vertex));
+    }
+
+    private subscribeOnVertexMoved(): void {
+        this.sectorsEventBus.vertexMoved$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((movedVertex) => this.moveVertex(movedVertex));
     }
 
     private prepareSector(): void {
@@ -174,6 +180,16 @@ export class SectorContourEdition implements OnInit, OnDestroy {
 
         this.form.vertices().controlValue.set(vertices);
         this.selectedVertex.set(vertex);
+    }
+
+    private moveVertex({ previous, current }: MovedVertex): void {
+        const vertices: Vector[] = this.form
+            .vertices()
+            .value()
+            .map((vertex) => (vertex === previous ? current : vertex));
+
+        this.form.vertices().controlValue.set(vertices);
+        this.selectedVertex.set(current);
     }
 
     public removeVertex(vertex: Vector): void {

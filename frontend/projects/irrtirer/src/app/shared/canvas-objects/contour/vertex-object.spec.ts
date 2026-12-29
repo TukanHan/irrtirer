@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Vector, Viewport } from 'active-canvas';
+import { Bounds, Vector, Viewport } from 'active-canvas';
 import { activeCanvas } from '../../../../test-data/active-canvas.data';
 import { VertexObject } from './vertex-object';
 
@@ -10,7 +10,8 @@ describe('VertexObject', () => {
     const position = new Vector(5, 0);
 
     let isMotionReduced: boolean;
-    let onClicked: () => void;
+    let onClicked: (position: Vector) => void;
+    let onMoved: (previousPosition: Vector, position: Vector) => void;
     let vertex: VertexObject;
 
     beforeEach(() => {
@@ -18,7 +19,8 @@ describe('VertexObject', () => {
         vi.stubGlobal('matchMedia', () => ({ matches: isMotionReduced }));
         vi.useFakeTimers({ toFake: ['performance'] });
         onClicked = vi.fn();
-        vertex = new VertexObject(position, '#ffffff', onClicked);
+        onMoved = vi.fn();
+        vertex = new VertexObject(position, '#ffffff', onClicked, onMoved);
         vertex.setParent(activeCanvas);
         vi.mocked(activeCanvas.redraw).mockClear();
     });
@@ -54,7 +56,18 @@ describe('VertexObject', () => {
     it('reports a click', () => {
         vertex.onClick();
 
-        expect(onClicked).toHaveBeenCalledOnce();
+        expect(onClicked).toHaveBeenCalledExactlyOnceWith(position);
+    });
+
+    it('moves with a drag and reports its previous and new position', () => {
+        const newPosition = new Vector(7, -1);
+
+        vertex.onDrag({ x: 2, y: -1 });
+
+        expect(onMoved).toHaveBeenCalledExactlyOnceWith(position, newPosition);
+        expect(vertex.getBounds()).toEqual(new Bounds(7, -1, 7, -1));
+        expect(vertex.isHit(viewport.getViewportPosition(newPosition), viewport)).toBe(true);
+        expect(activeCanvas.redraw).toHaveBeenCalled();
     });
 
     it('glows while it is hovered or selected', () => {

@@ -33,6 +33,9 @@ export abstract class CanvasObject {
     /** Called by the canvas when the object is clicked. */
     public onClick?(position: IVector, viewport: Viewport): void;
 
+    /** Called by the canvas on every move of a drag that started on the object, with the movement in world units. An object without it lets the drag move the view. */
+    public onDrag?(movement: IVector): void;
+
     /** Called by the canvas when the object is added or removed. */
     public setParent(activeCanvas: IActiveCanvas | null): void {
         this.parentCanvas = activeCanvas;

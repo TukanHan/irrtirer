@@ -8,7 +8,7 @@ const HIT_RADIUS: number = 12;
 const ORDER: number = 101;
 
 export class VertexObject extends CanvasObject {
-    private readonly bounds: Bounds;
+    private bounds: Bounds;
 
     private readonly highlight = new Transition(() => this.requestRedraw());
 
@@ -17,9 +17,10 @@ export class VertexObject extends CanvasObject {
     private isHovered: boolean = false;
 
     constructor(
-        private readonly position: Vector,
+        private position: Vector,
         private hexColor: string,
-        private readonly onClicked: () => void,
+        private readonly onClicked: (position: Vector) => void,
+        private readonly onMoved: (previousPosition: Vector, position: Vector) => void,
     ) {
         super();
         this.bounds = Bounds.ofPoints([position]);
@@ -50,7 +51,15 @@ export class VertexObject extends CanvasObject {
     }
 
     public override onClick(): void {
-        this.onClicked();
+        this.onClicked(this.position);
+    }
+
+    public override onDrag(movement: IVector): void {
+        const previousPosition = this.position;
+        this.position = Vector.add(previousPosition, movement);
+        this.bounds = Bounds.ofPoints([this.position]);
+        this.requestRedraw();
+        this.onMoved(previousPosition, this.position);
     }
 
     private updateHighlight(): void {

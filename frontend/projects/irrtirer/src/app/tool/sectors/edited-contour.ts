@@ -1,18 +1,21 @@
 import { IActiveCanvas, Vector } from 'active-canvas';
 import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
-import { EditedSectorContour } from './sectors-contours.interfaces';
+import { EditedSectorContour, MovedVertex } from './sectors-contours.interfaces';
 
 export class EditedContour {
     private readonly line = new OpenedContourObject([], '');
 
     private readonly vertexObjects = new Map<Vector, VertexObject>();
 
+    private vertices: Vector[] = [];
+
     private activeCanvas: IActiveCanvas | null = null;
 
     constructor(
         editedSector: EditedSectorContour,
         private readonly onVertexClicked: (vertex: Vector) => void,
+        private readonly onVertexMoved: (movedVertex: MovedVertex) => void,
     ) {
         this.update(editedSector);
     }
@@ -30,6 +33,7 @@ export class EditedContour {
     }
 
     public update({ sector, selectedVertex }: EditedSectorContour): void {
+        this.vertices = sector.vertices;
         this.line.setVertices(sector.vertices);
         this.line.setColor(sector.color);
 
@@ -40,6 +44,17 @@ export class EditedContour {
             vertexObject.setColor(sector.color);
             vertexObject.setSelected(vertex === selectedVertex);
         });
+    }
+
+    private moveVertex(previous: Vector, current: Vector): void {
+        const vertexObject = this.vertexObjects.get(previous)!;
+        this.vertexObjects.delete(previous);
+        this.vertexObjects.set(current, vertexObject);
+
+        this.vertices = this.vertices.map((vertex) => (vertex === previous ? current : vertex));
+        this.line.setVertices(this.vertices);
+
+        this.onVertexMoved({ previous, current });
     }
 
     private removeMissingVertices(vertices: Vector[]): void {
@@ -54,7 +69,7 @@ export class EditedContour {
     private addNewVertices(vertices: Vector[], color: string): void {
         for (const vertex of vertices) {
             if (!this.vertexObjects.has(vertex)) {
-                const vertexObject = new VertexObject(vertex, color, () => this.onVertexClicked(vertex));
+                const vertexObject = new VertexObject(vertex, color, this.onVertexClicked, (previous, current) => this.moveVertex(previous, current));
                 this.vertexObjects.set(vertex, vertexObject);
                 this.activeCanvas?.addCanvasObject(vertexObject);
             }
