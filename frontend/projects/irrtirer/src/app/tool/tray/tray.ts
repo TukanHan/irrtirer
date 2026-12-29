@@ -15,7 +15,6 @@ import { layoutTilesSets, PlacedTilesSet } from './tiles-layout/tiles-sets-layou
 import { TrayEventBus } from './tray-event-bus';
 
 const PREVIEWED_AREA_RATIO = 2;
-const TILE_NAME_LENGTH = 8;
 
 @Component({
     selector: 'app-tray',
@@ -91,7 +90,7 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private drawTile({ tile, position }: PlacedTile): void {
-        const tileObject = new TileObject(tile.vertices, tile.color, position, 0, tile.id.slice(0, TILE_NAME_LENGTH));
+        const tileObject = new TileObject(tile, position);
         this.tileObjects.set(tile.id, tileObject);
         this.activeCanvas.addCanvasObject(tileObject);
     }

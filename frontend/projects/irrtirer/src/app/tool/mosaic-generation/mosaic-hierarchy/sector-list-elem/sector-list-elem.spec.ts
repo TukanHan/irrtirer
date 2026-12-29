@@ -13,7 +13,7 @@ describe('SectorListElem', () => {
     it('lists the generated tiles by the first 8 characters of their id', async () => {
         const user = userEvent.setup();
         const sector = new GeneratedSectorModel(faceSector);
-        const tileObject = new TileObject(tileMock.vertices, tileMock.color, Vector.zero);
+        const tileObject = new TileObject(tileMock, Vector.zero);
         sector.addSectionTiles([{ tileObject, tile: tileMock }]);
         await render('<app-sector-list-elem [sector]="sector" />', {
             imports: [SectorListElem],

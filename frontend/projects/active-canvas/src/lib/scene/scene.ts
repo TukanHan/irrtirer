@@ -41,6 +41,13 @@ export class Scene {
         this.objects = [];
     }
 
+    /** Draws the object above the others of the same order. */
+    public bringToFront(raisedObject: CanvasObject): void {
+        this.objects = this.objects.filter((object) => object !== raisedObject);
+        this.objects.push(raisedObject);
+        this.isOrderOutdated = true;
+    }
+
     public findAt(position: IVector, viewport: Viewport): CanvasObject | null {
         this.sortObjectsWhenOutdated();
 

@@ -13,7 +13,7 @@ describe('MosaicGenerationState', () => {
     let state: MosaicGenerationState;
 
     const createTile = (): GeneratedTileModel => ({
-        tileObject: new TileObject(tileMock.vertices, tileMock.color, Vector.zero),
+        tileObject: new TileObject(tileMock, Vector.zero),
         tile: tileMock,
     });
 

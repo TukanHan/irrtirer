@@ -23,6 +23,10 @@ class TestObject extends TransformedObject {
         return this.getLocalPosition(worldPosition);
     }
 
+    public toWorld(localPosition: IVector): IVector {
+        return this.getWorldPosition(localPosition);
+    }
+
     protected drawShape(ctx: CanvasRenderingContext): void {
         const { a, b, c, d, e, f } = ctx.getTransform();
 
@@ -105,13 +109,16 @@ describe('TransformedObject', () => {
         { description: 'rotation', rotation: 90, scale: 1, worldPosition: { x: 10, y: 22 } },
         { description: 'scale', rotation: 0, scale: 3, worldPosition: { x: 16, y: 20 } },
         { description: 'all at once', rotation: 90, scale: 3, worldPosition: { x: 10, y: 26 } },
-    ])('converts a world position to a local one with $description applied', ({ rotation, scale, worldPosition }) => {
+    ])('converts positions between the world and the object with $description applied', ({ rotation, scale, worldPosition }) => {
         const object = new TestObject({ x: 10, y: 20 }, rotation, scale);
 
         const localPosition = object.toLocal(worldPosition);
+        const returnedPosition = object.toWorld(LOCAL_POINT);
 
         expect(localPosition.x).toBeCloseTo(LOCAL_POINT.x);
         expect(localPosition.y).toBeCloseTo(LOCAL_POINT.y);
+        expect(returnedPosition.x).toBeCloseTo(worldPosition.x);
+        expect(returnedPosition.y).toBeCloseTo(worldPosition.y);
     });
 
     it('has bounds that follow later changes of the object', () => {

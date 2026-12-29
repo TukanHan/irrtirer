@@ -53,7 +53,7 @@ describe('Tray', () => {
         const placedTiles = layoutTilesSets([tilesSetMock]).flatMap(({ tiles }) => tiles);
         const { tile, position } = placedTiles.find((placedTile) => placedTile.tile.id === tileId)!;
 
-        return new TileObject(tile.vertices, tile.color, position).getBounds().scaledBy(2);
+        return new TileObject(tile, position).getBounds().scaledBy(2);
     }
 
     it('draws all the tiles and does not move the view', async () => {

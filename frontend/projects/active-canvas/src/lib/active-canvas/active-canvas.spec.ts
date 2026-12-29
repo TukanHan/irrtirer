@@ -564,6 +564,23 @@ describe('ActiveCanvas', () => {
                 expect(onClicked).not.toHaveBeenCalled();
             });
 
+            it('draws the object above the others of the same order, but below those of a higher one', async () => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const [hovered, neighbor, higher] = [new HitObject(1), new TestObject(1), new TestObject(2)];
+                const drawn: TestObject[] = [];
+                [hovered, neighbor, higher].forEach((object) => {
+                    object.drawObject.mockImplementation(() => drawn.push(object));
+                    activeCanvas.addCanvasObject(object);
+                });
+                vi.advanceTimersToNextFrame();
+                drawn.length = 0;
+
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                vi.advanceTimersToNextFrame();
+
+                expect(drawn).toEqual([neighbor, hovered, higher]);
+            });
+
             it('passes over a hidden object', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();

@@ -1,20 +1,25 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds, Vector, Viewport } from 'active-canvas';
 import { activeCanvas } from '../../../../test-data/active-canvas.data';
+import { TileModel } from '../../../core/models/mosaic-project.model';
 import { TileObject } from './tile-object';
 
 const TRANSITION_TIME = 1000;
 
 describe('TileObject', () => {
     const viewport = new Viewport(new Vector(10, 20), 1, { width: 800, height: 600 });
-    const vertices = [new Vector(-1, -1), new Vector(1, -1), new Vector(0, 1)];
+    const tileModel: TileModel = {
+        id: 'a1b2c3d4-e5f6',
+        vertices: [new Vector(-1, -1), new Vector(1, -1), new Vector(0, 1)],
+        color: '#ffffff',
+    };
 
     let tile: TileObject;
 
     beforeEach(() => {
         vi.stubGlobal('matchMedia', () => ({ matches: false }));
         vi.useFakeTimers({ toFake: ['performance'] });
-        tile = new TileObject(vertices, '#ffffff', new Vector(10, 20), 0, 'a1b2c3d4');
+        tile = new TileObject(tileModel, new Vector(10, 20));
         tile.setParent(activeCanvas);
         vi.mocked(activeCanvas.redraw).mockClear();
     });
@@ -24,11 +29,17 @@ describe('TileObject', () => {
         vi.unstubAllGlobals();
     });
 
-    function drawAfter(time: number, currentViewport: Viewport = viewport): { framesCount: number; texts: string[] } {
-        vi.advanceTimersByTime(time);
+    function createContext(): CanvasRenderingContext2D {
         const ctx = document.createElement('canvas').getContext('2d')!;
         ctx.roundRect = vi.fn();
         ctx.measureText = vi.fn(() => ({ width: 1 }) as TextMetrics);
+
+        return ctx;
+    }
+
+    function drawAfter(time: number, currentViewport: Viewport = viewport): { framesCount: number; texts: string[] } {
+        vi.advanceTimersByTime(time);
+        const ctx = createContext();
         tile.drawObject(ctx, currentViewport);
 
         return {
@@ -57,18 +68,12 @@ describe('TileObject', () => {
         { place: 'inside', worldPosition: new Vector(10.9, 19.1), expected: true },
         { place: 'in an empty corner around', worldPosition: new Vector(9.1, 19.1), expected: false },
     ])('when rotated, reacts to the pointer $place its shape: $expected', ({ worldPosition, expected }) => {
-        const rotatedTile = new TileObject(vertices, '#ffffff', new Vector(10, 20), 90, 'a1b2c3d4');
+        const rotatedTile = new TileObject(tileModel, new Vector(10, 20), 90);
 
         expect(rotatedTile.isHit(viewport.getViewportPosition(worldPosition), viewport)).toBe(expected);
     });
 
-    it('does not react to the pointer without a name', () => {
-        const namelessTile = new TileObject(vertices, '#ffffff', new Vector(10, 20));
-
-        expect(namelessTile.isHit(viewport.getViewportPosition(new Vector(10, 20)), viewport)).toBe(false);
-    });
-
-    it('has a frame with its name only while the pointer is over it', () => {
+    it('has a frame with its shortened name only while the pointer is over it', () => {
         expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
 
         tile.onHover();
@@ -76,6 +81,23 @@ describe('TileObject', () => {
 
         tile.onLeave();
         expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
+    });
+
+    it.each([{ zoom: 1 }, { zoom: 3 }])('has a frame 8 px away from its rotated shape, with the same corners, at zoom $zoom', ({ zoom }) => {
+        const currentViewport = new Viewport(new Vector(10, 20), zoom, { width: 800, height: 600 });
+        const rotatedTile = new TileObject(tileModel, new Vector(10, 20), 45);
+        const ctx = createContext();
+
+        rotatedTile.onHover();
+        vi.advanceTimersByTime(TRANSITION_TIME);
+        rotatedTile.drawObject(ctx, currentViewport);
+
+        const [x, y, width, height, cornerRadius] = vi.mocked(ctx.roundRect).mock.calls[0];
+        expect(x).toBeCloseTo(currentViewport.getViewportXPosition(10 - Math.SQRT1_2) - 8);
+        expect(y).toBeCloseTo(currentViewport.getViewportYPosition(20 - Math.SQRT2) - 8);
+        expect(width).toBeCloseTo(currentViewport.getViewportLength(Math.SQRT2 + Math.SQRT1_2) + 16);
+        expect(height).toBeCloseTo(currentViewport.getViewportLength(Math.SQRT2 + Math.SQRT1_2) + 16);
+        expect(cornerRadius).toBe(6);
     });
 
     it('fades out its name together with the frame when it gets too small to react', () => {

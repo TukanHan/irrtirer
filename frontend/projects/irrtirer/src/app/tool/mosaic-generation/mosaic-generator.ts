@@ -124,7 +124,7 @@ export class MosaicGenerator {
 
     private createGeneratedTile(tileTransform: TileTransformResult): GeneratedTileModel {
         const tile = this.availableTiles().find((availableTile) => availableTile.id === tileTransform.tileId)!;
-        const tileObject = new TileObject(tile.vertices, tile.color, tileTransform.position, tileTransform.angle);
+        const tileObject = new TileObject(tile, tileTransform.position, tileTransform.angle);
 
         return { tileObject, tile };
     }

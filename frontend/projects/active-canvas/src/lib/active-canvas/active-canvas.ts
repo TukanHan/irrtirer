@@ -133,10 +133,19 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         const object = this.scene.findAt(position, this.viewport());
         if (object !== this.hoveredObject()) {
             this.leaveHoveredObject();
-            this.hoveredObject.set(object);
+            this.enterObject(object);
         }
 
         object?.onHover?.(position, this.viewport());
+    }
+
+    private enterObject(object: CanvasObject | null): void {
+        this.hoveredObject.set(object);
+
+        if (object) {
+            this.scene.bringToFront(object);
+            this.redraw();
+        }
     }
 
     private leaveCanvas(): void {

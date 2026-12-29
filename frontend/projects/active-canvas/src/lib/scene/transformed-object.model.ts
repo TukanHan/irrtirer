@@ -64,6 +64,18 @@ export abstract class TransformedObject extends CanvasObject {
         return viewport.getViewportLength(shorterSide) < MIN_REACTING_SIZE_PX;
     }
 
+    /** Converts a position in the local coordinates of the object to a world position. */
+    protected getWorldPosition(localPosition: IVector): IVector {
+        const radians = this.rotation * DEGREES_TO_RADIANS;
+        const cos = Math.cos(radians) * this.scale;
+        const sin = Math.sin(radians) * this.scale;
+
+        return new Vector(
+            this.position.x + cos * localPosition.x - sin * localPosition.y,
+            this.position.y + sin * localPosition.x + cos * localPosition.y,
+        );
+    }
+
     /** Converts a world position to the local coordinates of the object. */
     protected getLocalPosition(worldPosition: IVector): IVector {
         const { x, y } = Vector.sub(worldPosition, this.position);
