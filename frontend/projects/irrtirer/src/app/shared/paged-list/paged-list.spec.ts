@@ -1,22 +1,22 @@
 import { provideTranslateService } from '@ngx-translate/core';
-import { render, screen } from '@testing-library/angular';
+import { render, RenderResult, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { PagedList } from './paged-list';
 
-async function renderPagedList(itemsCount: number): Promise<void> {
+async function renderPagedList(itemsCount: number): Promise<RenderResult<unknown>> {
     const template = `
-        <app-paged-list [items]="items" [pageSize]="2">
+        <app-paged-list [items]="items" [pageSize]="2" [shownItem]="shownItem">
             <ng-template #element let-item>
                 <span>{{ item }}</span>
             </ng-template>
         </app-paged-list>
     `;
 
-    await render(template, {
+    return render(template, {
         imports: [PagedList],
         providers: [provideTranslateService({})],
-        componentProperties: { items: Array.from({ length: itemsCount }, (_, i) => `Item ${i + 1}`) },
+        componentProperties: { items: Array.from({ length: itemsCount }, (_, i) => `Item ${i + 1}`), shownItem: null },
     });
 }
 
@@ -59,6 +59,26 @@ describe('PagedList', () => {
 
         expect(visibleItems()).toEqual(['Item 3']);
         expect(screen.queryByRole('button', { name: /common.nextElements/ })).toBeNull();
+    });
+
+    it('goes to the page of the shown item and stays there when it is cleared', async () => {
+        const { rerender } = await renderPagedList(5);
+
+        await rerender({ componentProperties: { shownItem: 'Item 4' }, partialUpdate: true });
+        expect(visibleItems()).toEqual(['Item 3', 'Item 4']);
+
+        await rerender({ componentProperties: { shownItem: null }, partialUpdate: true });
+        expect(visibleItems()).toEqual(['Item 3', 'Item 4']);
+    });
+
+    it('can leave the page of the shown item', async () => {
+        const user = userEvent.setup();
+        const { rerender } = await renderPagedList(5);
+        await rerender({ componentProperties: { shownItem: 'Item 4' }, partialUpdate: true });
+
+        await user.click(screen.getByRole('button', { name: 'common.nextElements 5-5' }));
+
+        expect(visibleItems()).toEqual(['Item 5']);
     });
 
     it('shows no buttons when all items fit on one page', async () => {

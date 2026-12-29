@@ -16,9 +16,13 @@ export class TileObject extends TransformedObject {
 
     private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame' });
 
+    private readonly selectedFrame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame-selected' });
+
     private readonly label: LabelPart;
 
     private highlight: Transition | null = null;
+
+    private isSelected: boolean = false;
 
     constructor(
         private readonly tile: TileModel,
@@ -43,6 +47,11 @@ export class TileObject extends TransformedObject {
         shape.closePath();
 
         return shape;
+    }
+
+    public setSelected(isSelected: boolean): void {
+        this.isSelected = isSelected;
+        this.requestRedraw();
     }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
@@ -73,6 +82,10 @@ export class TileObject extends TransformedObject {
     public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.highlight) {
             this.drawHighlight(ctx, viewport, this.highlight);
+        }
+
+        if (this.isSelected) {
+            this.selectedFrame.draw(ctx, this.getFrameRect(viewport), FRAME_CORNER_RADIUS_PX);
         }
 
         super.drawObject(ctx, viewport);

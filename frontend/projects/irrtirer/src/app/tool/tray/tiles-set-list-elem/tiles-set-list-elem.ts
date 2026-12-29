@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, linkedSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -8,13 +8,14 @@ import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { IdsIcon } from 'irr-design-system/icon';
 import { IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger } from 'irr-design-system/menu';
-import { TilesSet } from '../../../core/models/mosaic-project.model';
+import { TileModel, TilesSet } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
 import { ExpandablePanel } from '../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../shared/list-item/list-item';
 import { PagedList } from '../../../shared/paged-list/paged-list';
+import { TileSelection } from '../tile-selection';
 import { TileListElem } from './tile-list-elem/tile-list-elem';
 
 @Component({
@@ -70,7 +71,7 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
             </ids-menu>
         </app-list-item>
         <app-expandable-panel [isOpen]="isOpen()">
-            <app-paged-list class="mt-1.5" [items]="tilesSetValue.tiles">
+            <app-paged-list class="mt-1.5" [items]="tilesSetValue.tiles" [shownItem]="selectedTile()">
                 <ng-template #element let-tile>
                     <app-tile-list-elem [tile]="tile" />
                 </ng-template>
@@ -81,7 +82,14 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
 export class TilesSetListElem {
     public readonly tilesSet = input.required<TilesSet>();
 
-    protected readonly isOpen = signal<boolean>(false);
+    private readonly selection = inject(TileSelection);
+
+    protected readonly selectedTile = computed(() => this.tilesSet().tiles.find((tile) => tile.id === this.selection.selectedTileId()) ?? null);
+
+    protected readonly isOpen = linkedSignal<TileModel | null, boolean>({
+        source: this.selectedTile,
+        computation: (tile, previous) => tile !== null || (previous?.value ?? false),
+    });
 
     private readonly store = inject(Store);
 

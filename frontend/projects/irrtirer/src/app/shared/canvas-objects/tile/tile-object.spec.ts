@@ -83,6 +83,14 @@ describe('TileObject', () => {
         expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
     });
 
+    it('has a frame without its name while it is selected', () => {
+        tile.setSelected(true);
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, texts: [] });
+
+        tile.setSelected(false);
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
+    });
+
     it.each([{ zoom: 1 }, { zoom: 3 }])('has a frame 8 px away from its rotated shape, with the same corners, at zoom $zoom', ({ zoom }) => {
         const currentViewport = new Viewport(new Vector(10, 20), zoom, { width: 800, height: 600 });
         const rotatedTile = new TileObject(tileModel, new Vector(10, 20), 45);

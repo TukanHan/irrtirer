@@ -3,6 +3,8 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { tilesSetMock } from '../../../../test-data/tiles-set.data';
+import { TileSelection } from '../tile-selection';
+import { TrayEventBus } from '../tray-event-bus';
 import { TrayMenu } from './tray-menu';
 
 const initialState = {
@@ -18,7 +20,7 @@ describe('TrayMenu', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [TrayMenu],
-            providers: [provideTranslateService({}), provideMockStore({ initialState })],
+            providers: [TileSelection, TrayEventBus, provideTranslateService({}), provideMockStore({ initialState })],
         }).compileComponents();
 
         fixture = TestBed.createComponent(TrayMenu);

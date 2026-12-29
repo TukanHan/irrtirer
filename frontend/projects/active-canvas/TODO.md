@@ -14,6 +14,10 @@ One behavior in every view: a click acts, a drag moves what is under the pointer
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
 - [ ] React to the pointer in the remaining objects: hover, click
+- [ ] Clicking a tile in the mosaic selects it on the list in the editor panel, as in the tray
+- [ ] Look of the selected tile closer to the focus in the app, if tiles are to have such a mark at all
+- [ ] Tile details: another tile stays selected on the canvas and its mark does not go away
+- [ ] Mark of the selected tile disappears when the view is too far away, like the hover does
 - [ ] `ContourPart`: one shared look of sector contours, with common drawing, thicknesses and opacities for the closed, triangulated and edited contour
 - [ ] Final look of the frame around the tile under the pointer in the tray
 

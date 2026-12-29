@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, contentChild, input, signal, TemplateRef } from '@angular/core';
+import { Component, computed, contentChild, input, linkedSignal, TemplateRef } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 
@@ -46,7 +46,13 @@ export class PagedList<T> {
     /** All items, not only those of the current page. */
     public readonly items = input.required<T[]>();
 
-    private readonly page = signal<number>(1);
+    /** Item whose page is shown when it changes; without one the list stays on the current page. */
+    public readonly shownItem = input<T | null>(null);
+
+    private readonly page = linkedSignal<T | null, number>({
+        source: this.shownItem,
+        computation: (item, previous) => this.findPageOf(item) ?? previous?.value ?? 1,
+    });
 
     protected readonly itemsToShow = computed<T[]>(() => {
         const pageSize = this.pageSize();
@@ -69,6 +75,12 @@ export class PagedList<T> {
         const to = (this.page() + 1) * this.pageSize();
         return { from: Math.min(from, this.items().length), to: Math.min(to, this.items().length) };
     });
+
+    private findPageOf(shownItem: T | null): number | null {
+        const index = this.items().findIndex((item) => item === shownItem);
+
+        return index === -1 ? null : Math.floor(index / this.pageSize()) + 1;
+    }
 
     protected goToPreviousPage(): void {
         if (this.hasPreviousPage()) {

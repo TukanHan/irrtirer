@@ -1,30 +1,35 @@
-import { inputBinding } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/angular';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { tilesSetMock } from '../../../../test-data/tiles-set.data';
+import { TileSelection } from '../tile-selection';
+import { TrayEventBus } from '../tray-event-bus';
 import { TilesSetListElem } from './tiles-set-list-elem';
 
 describe('TilesSetListElem', () => {
-    let component: TilesSetListElem;
-    let fixture: ComponentFixture<TilesSetListElem>;
-
-    beforeEach(async () => {
-        await TestBed.configureTestingModule({
-            imports: [TilesSetListElem],
-            providers: [provideMockStore(), provideTranslateService({})],
-        }).compileComponents();
-
-        fixture = TestBed.createComponent(TilesSetListElem, {
-            bindings: [inputBinding('tilesSet', () => tilesSetMock)],
-        });
-
-        component = fixture.componentInstance;
-        fixture.detectChanges();
+    beforeEach(() => {
+        Element.prototype.scrollIntoView = vi.fn();
+        Element.prototype.getAnimations = vi.fn(() => []);
     });
 
-    it('should create', () => {
-        expect(component).toBeTruthy();
+    it('expands and stays expanded when one of its tiles is selected and cleared', async () => {
+        const { fixture } = await render('<app-tiles-set-list-elem [tilesSet]="tilesSet" />', {
+            imports: [TilesSetListElem],
+            providers: [TileSelection, TrayEventBus, provideMockStore(), provideTranslateService({})],
+            componentProperties: { tilesSet: tilesSetMock },
+        });
+        const selection = TestBed.inject(TileSelection);
+        const expandButton = screen.getByRole('button', { name: tilesSetMock.name });
+        expect(expandButton.getAttribute('aria-expanded')).toBe('false');
+
+        selection.toggle(tilesSetMock.tiles[1].id);
+        await fixture.whenStable();
+        expect(expandButton.getAttribute('aria-expanded')).toBe('true');
+
+        selection.clear();
+        await fixture.whenStable();
+        expect(expandButton.getAttribute('aria-expanded')).toBe('true');
     });
 });

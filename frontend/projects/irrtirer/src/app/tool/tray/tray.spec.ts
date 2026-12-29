@@ -1,20 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
-import { render, RenderResult } from '@testing-library/angular';
+import { render, RenderResult, screen } from '@testing-library/angular';
+import { userEvent } from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Bounds } from 'active-canvas';
+import { Bounds, Vector } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { tilesSetMock } from '../../../test-data/tiles-set.data';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { TileDetail } from './tile-detail/tile-detail';
+import { TileSelection } from './tile-selection';
 import { layoutTilesSets } from './tiles-layout/tiles-sets-layout';
 import { Tray } from './tray';
 
-@Component({ template: '' })
-class Menu {}
+@Component({ template: `<button (click)="selection.toggle(tileId)">Select</button>` })
+class Menu {
+    protected readonly selection = inject(TileSelection);
+
+    protected readonly tileId = tilesSetMock.tiles[1].id;
+}
 
 const initialState = {
     mosaicProject: {
@@ -62,6 +68,46 @@ describe('Tray', () => {
         const drawnTiles = vi.mocked(activeCanvas.addCanvasObject).mock.calls.filter(([object]) => object instanceof TileObject);
         expect(drawnTiles).toHaveLength(tilesSetMock.tiles.length);
         expect(activeCanvas.showArea).not.toHaveBeenCalled();
+    });
+
+    it('marks only the selected tile', async () => {
+        const setSelected = vi.spyOn(TileObject.prototype, 'setSelected');
+        const view = await renderTray('tray');
+        setSelected.mockClear();
+
+        await userEvent.click(screen.getByRole('button', { name: 'Select' }));
+        await view.fixture.whenStable();
+
+        const markedTiles = setSelected.mock.contexts.filter((_, index) => setSelected.mock.calls[index][0]);
+        expect(markedTiles.map((tile) => (tile as TileObject).getBounds().scaledBy(2))).toEqual([getPreviewedArea(tilesSetMock.tiles[1].id)]);
+    });
+
+    it.each([
+        { view: 'list', route: 'tray', expectedMarks: 1 },
+        { view: 'details', route: `tray/tile/${tilesSetMock.tiles[0].id}`, expectedMarks: 0 },
+    ])('marks $expectedMarks tiles after a click on one while the $view is shown', async ({ route, expectedMarks }) => {
+        const setSelected = vi.spyOn(TileObject.prototype, 'setSelected');
+        const view = await renderTray(route);
+        const drawnObjects = vi.mocked(activeCanvas.addCanvasObject).mock.calls.map(([object]) => object);
+        const tileObject = drawnObjects.find((object) => object instanceof TileObject)!;
+        setSelected.mockClear();
+
+        tileObject.onClick!(Vector.zero, activeCanvas.viewport());
+        await view.fixture.whenStable();
+
+        expect(setSelected.mock.calls.filter(([isSelected]) => isSelected)).toHaveLength(expectedMarks);
+    });
+
+    it('clears the selection when an empty place on the canvas is clicked', async () => {
+        const view = await renderTray('tray');
+        await userEvent.click(screen.getByRole('button', { name: 'Select' }));
+        await view.fixture.whenStable();
+        const setSelected = vi.spyOn(TileObject.prototype, 'setSelected').mockClear();
+
+        activeCanvas.clicked.emit(Vector.zero);
+        await view.fixture.whenStable();
+
+        expect(setSelected.mock.calls).toEqual([[false], [false]]);
     });
 
     it.each(tilesSetMock.tiles)('travels to the place of tile $id when its preview is opened', async ({ id }) => {
