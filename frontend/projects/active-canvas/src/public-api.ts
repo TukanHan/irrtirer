@@ -18,6 +18,7 @@ export * from './lib/parts/text-part';
 export * from './lib/motion/transition';
 
 export * from './lib/math/bounds.model';
+export * from './lib/math/rect.interface';
 export * from './lib/math/size.interface';
 export * from './lib/math/vector.interface';
 export * from './lib/math/vector.model';

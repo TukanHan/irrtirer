@@ -21,6 +21,17 @@ describe('Viewport', () => {
         expect(end.y - start.y).toBeCloseTo(PIXELS_PER_CM * zoom);
     });
 
+    it('gives the place of a world rectangle on the canvas', () => {
+        const viewport = new Viewport(Vector.zero, 2, { width: 800, height: 600 });
+
+        const rect = viewport.getViewportRect({ x: 0, y: 0, width: 1, height: 3 });
+
+        expect(rect.x).toBeCloseTo(400);
+        expect(rect.y).toBeCloseTo(300);
+        expect(rect.width).toBeCloseTo(PIXELS_PER_CM * 2);
+        expect(rect.height).toBeCloseTo(PIXELS_PER_CM * 6);
+    });
+
     describe('isInView', () => {
         const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
         const { x: startX, y: startY } = viewport.startWorldPos;

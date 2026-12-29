@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Rect } from '../../../core/models/math/rect.interface';
+import { Rect } from 'active-canvas';
 import { splitFrame } from './treemap';
 
 const frame: Rect = { x: 10, y: -20, width: 100, height: 60 };

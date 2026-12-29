@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Vector } from 'active-canvas';
+import { Rect, Vector } from 'active-canvas';
 import { findOverlapping } from '../../../../test-data/find-overlapping';
-import { Rect } from '../../../core/models/math/rect.interface';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { getRowsHeight, groupTilesInRows, measureTiles, PlacedTile, placeRows } from './tile-rows';
 

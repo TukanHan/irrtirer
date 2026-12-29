@@ -1,4 +1,4 @@
-import { Rect } from '../../../core/models/math/rect.interface';
+import { Rect } from 'active-canvas';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
 import { getRowsHeight, groupTilesInRows, MeasuredTile, measureTiles, PlacedTile, placeRows } from './tile-rows';
 import { splitFrame } from './treemap';

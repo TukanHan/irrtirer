@@ -1,6 +1,4 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, FramePart, IVector, TextPart, Viewport } from 'active-canvas';
-import { Rect } from '../../../core/models/math/rect.interface';
-import { toViewportRect } from './viewport-rect';
+import { Bounds, CanvasObject, CanvasRenderingContext, FramePart, IVector, Rect, TextPart, Viewport } from 'active-canvas';
 
 const CORNER_RADIUS_TO_CAPTION_RATIO = 0.15;
 const FONT_SIZE_TO_CAPTION_RATIO = 0.48;
@@ -41,9 +39,9 @@ export class TilesSetFrameObject extends CanvasObject {
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const caption = toViewportRect(this.captionArea, viewport);
+        const caption = viewport.getViewportRect(this.captionArea);
 
-        this.frame.draw(ctx, toViewportRect(this.frameArea, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
+        this.frame.draw(ctx, viewport.getViewportRect(this.frameArea), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
         this.drawCaption(ctx, caption);
     }
 

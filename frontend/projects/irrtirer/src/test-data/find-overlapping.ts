@@ -1,4 +1,4 @@
-import { Rect } from '../app/core/models/math/rect.interface';
+import { Rect } from 'active-canvas';
 
 const PRECISION = 1e-9;
 

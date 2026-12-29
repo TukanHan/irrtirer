@@ -1,5 +1,4 @@
-import { Vector } from 'active-canvas';
-import { Rect } from '../../models/math/rect.interface';
+import { Rect, Vector } from 'active-canvas';
 
 export class PolygonHelper {
     public static calculateConvexityFactor(vertices: Vector[]): number {

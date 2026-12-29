@@ -1,4 +1,5 @@
 import { Bounds } from '../math/bounds.model';
+import { Rect } from '../math/rect.interface';
 import { Size } from '../math/size.interface';
 import { IVector } from '../math/vector.interface';
 import { Vector } from '../math/vector.model';
@@ -91,6 +92,15 @@ export class Viewport {
 
     public getViewportPosition(worldPos: IVector): IVector {
         return new Vector(this.getViewportXPosition(worldPos.x), this.getViewportYPosition(worldPos.y));
+    }
+
+    public getViewportRect({ x, y, width, height }: Rect): Rect {
+        const startX = this.getViewportXPosition(x);
+        const startY = this.getViewportYPosition(y);
+        const endX = this.getViewportXPosition(x + width);
+        const endY = this.getViewportYPosition(y + height);
+
+        return { x: startX, y: startY, width: endX - startX, height: endY - startY };
     }
 
     public getViewportXPosition(worldXPos: number): number {

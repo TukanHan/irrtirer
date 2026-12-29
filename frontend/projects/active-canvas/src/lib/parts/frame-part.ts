@@ -1,5 +1,4 @@
-import { Size } from '../math/size.interface';
-import { IVector } from '../math/vector.interface';
+import { Rect } from '../math/rect.interface';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
 
 export interface FrameStyle {
@@ -12,8 +11,7 @@ export interface FrameStyle {
 export class FramePart {
     constructor(private readonly style: FrameStyle) {}
 
-    /** The position is the top left corner of the frame. */
-    public draw(ctx: CanvasRenderingContext, { x, y, width, height }: IVector & Size, cornerRadius: number): void {
+    public draw(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, cornerRadius: number): void {
         ctx.beginPath();
         ctx.roundRect(x, y, width, height, cornerRadius);
         ctx.lineWidth = this.style.thickness;

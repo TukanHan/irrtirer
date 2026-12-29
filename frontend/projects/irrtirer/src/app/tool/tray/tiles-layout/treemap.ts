@@ -1,4 +1,4 @@
-import { Rect } from '../../../core/models/math/rect.interface';
+import { Rect } from 'active-canvas';
 
 interface TreemapItem {
     index: number;

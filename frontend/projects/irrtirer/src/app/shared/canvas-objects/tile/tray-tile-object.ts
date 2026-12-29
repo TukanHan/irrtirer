@@ -1,7 +1,5 @@
-import { CanvasRenderingContext, FramePart, IVector, TextPart, Transition, Viewport } from 'active-canvas';
-import { Rect } from '../../../core/models/math/rect.interface';
+import { CanvasRenderingContext, FramePart, IVector, Rect, TextPart, Transition, Viewport } from 'active-canvas';
 import { TileObject } from './tile-object';
-import { toViewportRect } from './viewport-rect';
 
 const PADDING_TO_TILE_RATIO = 0.15;
 const FONT_SIZE_TO_PADDING_RATIO = 0.9;
@@ -53,7 +51,7 @@ export class TrayTileObject extends TileObject {
         const strength = highlight.getStrength();
         if (strength > 0) {
             const padding = this.getFramePadding();
-            const frameArea = toViewportRect(this.getFrameArea(padding), viewport);
+            const frameArea = viewport.getViewportRect(this.getFrameArea(padding));
             const cornerRadius = viewport.getViewportXPosition(padding) - viewport.getViewportXPosition(0);
 
             ctx.globalAlpha = strength;
