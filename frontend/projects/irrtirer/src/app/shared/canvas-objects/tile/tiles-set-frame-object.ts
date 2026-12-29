@@ -1,8 +1,6 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, FramePart, IVector, Rect, TextPart, Viewport } from 'active-canvas';
+import { CORNER_RADIUS_TO_CAPTION_RATIO, FONT_SIZE_TO_CAPTION_RATIO, TEXT_CENTER_TO_CAPTION_RATIO } from './caption-proportions';
 
-const CORNER_RADIUS_TO_CAPTION_RATIO = 0.15;
-const FONT_SIZE_TO_CAPTION_RATIO = 0.48;
-const TEXT_CENTER_TO_CAPTION_RATIO = 0.65;
 const COUNT_GAP_TO_FONT_RATIO = 0.5;
 
 /** Rounded frame of a tiles set with its name and tiles count underneath. */

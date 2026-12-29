@@ -1,13 +1,16 @@
 import { Rect } from 'active-canvas';
 import { TilesSet } from '../../../core/models/mosaic-project.model';
+import { FRAME_PADDING_TO_CAPTION_RATIO } from '../../../shared/canvas-objects/tile/caption-proportions';
 import { getRowsHeight, groupTilesInRows, MeasuredTile, measureTiles, PlacedTile, placeRows } from './tile-rows';
 import { splitFrame } from './treemap';
 
 /** Proportions of the whole layout; its final size depends on the tiles. */
 const UNIT_FRAME: Rect = { x: -0.5, y: -0.3, width: 1, height: 0.6 };
 
+const FULL_CAPTION = 0.03;
+
 /** Spacing in the unit frame, reduced when there are more sets than `MAX_SETS_WITH_FULL_SPACING`. */
-const FULL_SPACING: Spacing = { margin: 0.0075, padding: 0.0135, caption: 0.03 };
+const FULL_SPACING: Spacing = { margin: 0.0075, padding: FULL_CAPTION * FRAME_PADDING_TO_CAPTION_RATIO, caption: FULL_CAPTION };
 const MAX_SETS_WITH_FULL_SPACING = 12;
 
 const BALANCING_STEPS = 40;
