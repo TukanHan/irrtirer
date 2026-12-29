@@ -1,6 +1,6 @@
 import Color, { ColorInstance } from 'color';
 import { Vector } from 'active-canvas';
-import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
+import { calculateConvexityFactor, calculatePolygonCentroid } from '../../../core/helpers/polygon/polygon-helper';
 import { RandomHelper } from '../../../core/helpers/random-helper';
 import { Range } from '../../../core/models/math/range.interface';
 import { TileModel } from '../../../core/models/mosaic-project.model';
@@ -23,10 +23,10 @@ export class TileGenerator {
 
         do {
             vertices = this.generateVertices(range);
-        } while (PolygonHelper.calculateConvexityFactor([...vertices].reverse()) < 0.18);
+        } while (calculateConvexityFactor([...vertices].reverse()) < 0.18);
 
         const horizontalOrientedVertices = this.rotatePolygonToHorizontal(vertices);
-        const centroid = PolygonHelper.calculatePolygonCentroid(horizontalOrientedVertices);
+        const centroid = calculatePolygonCentroid(horizontalOrientedVertices);
         const normalizedVertices = this.normalizeVertices(horizontalOrientedVertices, centroid);
 
         return {

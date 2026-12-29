@@ -1,5 +1,5 @@
 import { Bounds, CanvasRenderingContext, FramePart, IVector, LabelPart, Rect, TransformedObject, Transition, Viewport } from 'active-canvas';
-import { PresenceInPoligonHelper } from '../../../core/helpers/polygon/presence-in-polygon-helper';
+import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
 const NAME_LENGTH = 8;
@@ -67,7 +67,7 @@ export class TileObject extends TransformedObject {
     }
 
     private isInShape(worldPosition: IVector): boolean {
-        return PresenceInPoligonHelper.isPointInsidePolygon(this.tile.vertices, this.getLocalPosition(worldPosition));
+        return isPointInsidePolygon(this.tile.vertices, this.getLocalPosition(worldPosition));
     }
 
     public override onHover(): void {

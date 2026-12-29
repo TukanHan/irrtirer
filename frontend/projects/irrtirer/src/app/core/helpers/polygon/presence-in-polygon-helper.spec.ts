@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Vector } from 'active-canvas';
-import { PresenceInPoligonHelper } from './presence-in-polygon-helper';
+import { isPointInsidePolygon } from './presence-in-polygon-helper';
 
-describe('PresenceInPoligonHelper', () => {
+describe('isPointInsidePolygon', () => {
     const diamond = [new Vector(0, -1), new Vector(1, 0), new Vector(0, 1), new Vector(-1, 0)];
     const concave = [new Vector(-2, -2), new Vector(0, 0), new Vector(2, -2), new Vector(2, 2), new Vector(-2, 2)];
 
@@ -15,6 +15,6 @@ describe('PresenceInPoligonHelper', () => {
         { place: 'in an arm of a concave polygon', vertices: concave, point: new Vector(-1.5, -1), expected: true },
         { place: 'in the notch of a concave polygon', vertices: concave, point: new Vector(0, -1), expected: false },
     ])('finds a point $place: $expected', ({ vertices, point, expected }) => {
-        expect(PresenceInPoligonHelper.isPointInsidePolygon(vertices, point)).toBe(expected);
+        expect(isPointInsidePolygon(vertices, point)).toBe(expected);
     });
 });

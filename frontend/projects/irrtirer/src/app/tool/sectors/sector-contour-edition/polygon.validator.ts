@@ -1,7 +1,7 @@
 import { Signal } from '@angular/core';
 import { SchemaPath, validate } from '@angular/forms/signals';
 import { Vector } from 'active-canvas';
-import { PresenceInPoligonHelper } from '../../../core/helpers/polygon/presence-in-polygon-helper';
+import { areLinesIntersecting } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { Line } from '../../../core/models/math/line.model';
 
 export function polygonValidator(field: SchemaPath<Vector[]>): void {
@@ -33,7 +33,7 @@ function arePolygonEdgesIntersecting(vertices: Vector[]): boolean {
                 continue;
             }
 
-            if (PresenceInPoligonHelper.areLineIntersecting(edges[i], edges[j])) {
+            if (areLinesIntersecting(edges[i], edges[j])) {
                 return true;
             }
         }
