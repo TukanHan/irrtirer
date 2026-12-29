@@ -18,4 +18,8 @@ describe('Bounds', () => {
     ])('keeps its center when scaled by $ratio', ({ ratio, expected }) => {
         expect(new Bounds(2, 6, 6, 8).scaledBy(ratio)).toEqual(expected);
     });
+
+    it('converts to a rectangle with the same corners', () => {
+        expect(new Bounds(-3, -2, 1, 7).toRect()).toEqual({ x: -3, y: -2, width: 4, height: 9 });
+    });
 });

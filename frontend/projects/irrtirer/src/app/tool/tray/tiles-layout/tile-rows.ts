@@ -1,5 +1,4 @@
-import { Rect, Vector } from 'active-canvas';
-import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
+import { Bounds, Rect, Vector } from 'active-canvas';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
 /** Space between tiles with a side of 1 cm, in cm. */
@@ -10,8 +9,8 @@ const MIN_HEIGHT_RATIO_IN_ROW = 0.5;
 /** Tile with the size it takes up in the layout. */
 export interface MeasuredTile {
     tile: TileModel;
-    /** Bounding box in the local coordinates of the tile. */
-    bounds: Rect;
+    /** The smallest rectangle containing the tile, in its local coordinates. */
+    area: Rect;
 }
 
 /** Tiles of similar height placed side by side. */
@@ -33,7 +32,7 @@ export interface PlacedTile {
 }
 
 export function measureTiles(tiles: TileModel[]): MeasuredTile[] {
-    return tiles.map((tile) => ({ tile, bounds: PolygonHelper.calculateBounds(tile.vertices) })).sort((a, b) => b.bounds.height - a.bounds.height);
+    return tiles.map((tile) => ({ tile, area: Bounds.ofPoints(tile.vertices).toRect() })).sort((a, b) => b.area.height - a.area.height);
 }
 
 /** Expects tiles sorted from the highest, as returned by `measureTiles`. */
@@ -42,7 +41,7 @@ export function groupTilesInRows(tiles: MeasuredTile[], width: number): TileRow[
     let row: TileRow | undefined;
 
     for (const tile of tiles) {
-        const { width: tileWidth, height: tileHeight } = tile.bounds;
+        const { width: tileWidth, height: tileHeight } = tile.area;
 
         if (row) {
             row.isFull = withGap(row.tilesWidth + tileWidth) > width;
@@ -84,9 +83,9 @@ function placeRow(row: TileRow, frame: Rect): PlacedTile[] {
     const centerY = frame.y + frame.height / 2;
     let x = frame.x + tileGap / 2;
 
-    return row.tiles.map(({ tile, bounds }) => {
-        const position = new Vector(x - bounds.x, centerY - bounds.y - bounds.height / 2);
-        x += bounds.width + tileGap;
+    return row.tiles.map(({ tile, area }) => {
+        const position = new Vector(x - area.x, centerY - area.y - area.height / 2);
+        x += area.width + tileGap;
         return { tile, position };
     });
 }

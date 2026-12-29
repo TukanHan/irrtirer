@@ -124,9 +124,8 @@ export class TileObject extends TransformedObject {
 
     private getShapeArea(): Rect {
         const worldVertices = this.tile.vertices.map((vertex) => this.getWorldPosition(vertex));
-        const { minX, minY, maxX, maxY } = Bounds.ofPoints(worldVertices);
 
-        return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+        return Bounds.ofPoints(worldVertices).toRect();
     }
 
     protected drawShape(ctx: CanvasRenderingContext): void {

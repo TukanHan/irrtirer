@@ -2,10 +2,10 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Bounds } from 'active-canvas';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsColorInput } from 'irr-design-system/color-input';
 import { IdsTextInput } from 'irr-design-system/text-input';
-import { PolygonHelper } from '../../../core/helpers/polygon/polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { SizeDisplayPipe } from '../../../core/pipes/size-display.pipe';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
@@ -39,7 +39,7 @@ export class TileDetail implements OnInit {
 
     protected readonly size = computed(() => {
         const tile = this.tile();
-        return tile && PolygonHelper.calculateBounds(tile.vertices);
+        return tile && Bounds.ofPoints(tile.vertices).toRect();
     });
 
     private readonly route = inject(ActivatedRoute);

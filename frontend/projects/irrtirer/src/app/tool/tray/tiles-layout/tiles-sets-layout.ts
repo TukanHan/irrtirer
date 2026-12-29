@@ -138,8 +138,8 @@ function measureSet(tilesSet: TilesSet): MeasuredSet {
     return {
         tilesSet,
         tiles,
-        tilesArea: tiles.reduce((sum, { bounds }) => sum + bounds.width * bounds.height, 0),
-        maxTileWidth: tiles.reduce((max, { bounds }) => Math.max(max, bounds.width), 0),
+        tilesArea: tiles.reduce((sum, { area }) => sum + area.width * area.height, 0),
+        maxTileWidth: tiles.reduce((max, { area }) => Math.max(max, area.width), 0),
     };
 }
 

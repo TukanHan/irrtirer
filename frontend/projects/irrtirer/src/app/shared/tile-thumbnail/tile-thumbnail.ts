@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { PolygonHelper } from '../../core/helpers/polygon/polygon-helper';
+import { Bounds } from 'active-canvas';
 import { TileModel } from '../../core/models/mosaic-project.model';
 
 @Component({
@@ -21,7 +21,7 @@ export class TileThumbnail {
     public readonly tile = input.required<TileModel>();
 
     protected readonly viewBox = computed(() => {
-        const { x, y, width, height } = PolygonHelper.calculateBounds(this.tile().vertices);
+        const { x, y, width, height } = Bounds.ofPoints(this.tile().vertices).toRect();
         return `${x} ${y} ${width} ${height}`;
     });
 

@@ -1,3 +1,4 @@
+import { Rect } from './rect.interface';
 import { IVector } from './vector.interface';
 
 /** Rectangle with sides parallel to the axes. */
@@ -25,5 +26,9 @@ export class Bounds {
         const verticalChange = ((this.maxY - this.minY) * (ratio - 1)) / 2;
 
         return new Bounds(this.minX - horizontalChange, this.minY - verticalChange, this.maxX + horizontalChange, this.maxY + verticalChange);
+    }
+
+    public toRect(): Rect {
+        return { x: this.minX, y: this.minY, width: this.maxX - this.minX, height: this.maxY - this.minY };
     }
 }

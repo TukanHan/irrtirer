@@ -1,4 +1,4 @@
-import { Rect, Vector } from 'active-canvas';
+import { Vector } from 'active-canvas';
 
 export class PolygonHelper {
     public static calculateConvexityFactor(vertices: Vector[]): number {
@@ -55,15 +55,6 @@ export class PolygonHelper {
         area *= 3;
 
         return area == 0 ? Vector.zero : new Vector(x / area, y / area);
-    }
-
-    public static calculateBounds(vertices: Vector[]): Rect {
-        const xs = vertices.map((vertex) => vertex.x);
-        const ys = vertices.map((vertex) => vertex.y);
-        const x = Math.min(...xs);
-        const y = Math.min(...ys);
-
-        return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
     }
 
     public static calculateOuterRadius(vertices: Vector[]): number {
