@@ -1,11 +1,10 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Transition, Vector, Viewport } from 'active-canvas';
 
-const RADIUS: number = 7;
-const HIGHLIGHTED_RADIUS: number = 10;
-const GLOW_RADIUS: number = 16;
-const GLOW_OPACITY: number = 0.35;
-const HIT_RADIUS: number = 12;
-const ORDER: number = 101;
+const RADIUS_PX = 7;
+const HIGHLIGHTED_RADIUS_PX = 10;
+const GLOW_RADIUS_PX = 16;
+const GLOW_OPACITY = 0.35;
+const HIT_RADIUS_PX = 12;
 
 export class VertexObject extends CanvasObject {
     private bounds: Bounds;
@@ -37,7 +36,7 @@ export class VertexObject extends CanvasObject {
     }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
-        return Vector.distance(position, viewport.getViewportPosition(this.position)) <= HIT_RADIUS;
+        return Vector.distance(position, viewport.getViewportPosition(this.position)) <= HIT_RADIUS_PX;
     }
 
     public override onHover(): void {
@@ -80,11 +79,11 @@ export class VertexObject extends CanvasObject {
 
         if (strength > 0) {
             ctx.globalAlpha = GLOW_OPACITY * strength;
-            this.fillCircle(ctx, viewport, RADIUS + (GLOW_RADIUS - RADIUS) * strength);
+            this.fillCircle(ctx, viewport, RADIUS_PX + (GLOW_RADIUS_PX - RADIUS_PX) * strength);
             ctx.globalAlpha = 1;
         }
 
-        this.fillCircle(ctx, viewport, RADIUS + (HIGHLIGHTED_RADIUS - RADIUS) * strength);
+        this.fillCircle(ctx, viewport, RADIUS_PX + (HIGHLIGHTED_RADIUS_PX - RADIUS_PX) * strength);
     }
 
     private fillCircle(ctx: CanvasRenderingContext, viewport: Viewport, radius: number): void {
@@ -94,9 +93,5 @@ export class VertexObject extends CanvasObject {
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, 2 * Math.PI);
         ctx.fill();
-    }
-
-    public getOrder(): number {
-        return ORDER;
     }
 }

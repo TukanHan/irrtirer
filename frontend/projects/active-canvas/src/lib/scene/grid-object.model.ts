@@ -13,10 +13,6 @@ interface GridLine {
 export class GridObject extends CanvasObject {
     public gridBaseColor: string = '';
 
-    public getOrder(): number {
-        return -1;
-    }
-
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const start = viewport.startWorldPos;
         const end = viewport.endWorldPos;

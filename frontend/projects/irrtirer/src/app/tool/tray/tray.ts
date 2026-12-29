@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { IActiveCanvas } from 'active-canvas';
 import { TileModel, TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { TilesSetFrameObject } from '../../shared/canvas-objects/tile/tiles-set-frame-object';
 import { CanvasToolkit } from '../canvas-toolkit';
@@ -120,13 +121,14 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private drawFrame({ tilesSet, frame, frameScale }: PlacedTilesSet): void {
-        this.activeCanvas.addCanvasObject(new TilesSetFrameObject(tilesSet.name, tilesSet.tiles.length, frame, frameScale));
+        const frameObject = new TilesSetFrameObject(tilesSet.name, tilesSet.tiles.length, frame, frameScale);
+        this.activeCanvas.addCanvasObject(frameObject, Layer.TilesSetFrames);
     }
 
     private drawTile({ tile, position }: PlacedTile): void {
         const tileObject = new TileObject(tile, position);
         tileObject.onClick = () => this.selectClickedTile(tile);
         this.tileObjects.set(tile.id, tileObject);
-        this.activeCanvas.addCanvasObject(tileObject);
+        this.activeCanvas.addCanvasObject(tileObject, Layer.Tiles);
     }
 }

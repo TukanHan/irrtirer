@@ -13,9 +13,6 @@ export abstract class CanvasObject {
     /** Called by the canvas. Implement it to draw the object in CSS pixels. The canvas restores the state of the context afterwards. */
     public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
 
-    /** Called by the canvas. Objects of a higher order are drawn above the others. Of equal order, the one under the pointer comes to the front. */
-    public abstract getOrder(): number;
-
     /** Called by the canvas on every draw. World area of the object; outside the view the object is not drawn. Parts sized in pixels, such as lines, may reach up to 50 px beyond it. */
     public getBounds(): Readonly<Bounds> {
         return Bounds.unlimited;

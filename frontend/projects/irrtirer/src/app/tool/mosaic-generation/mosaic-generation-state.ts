@@ -6,8 +6,6 @@ import { TriangulatedContourObject } from '../../shared/canvas-objects/contour/t
 import { GeneratedSectorModel, GeneratedTileModel } from './mosaic-generation.interface';
 import { GenerationProgress, GenerationSummary } from './progress-info/progress-info.interface';
 
-const SECTORS_BASE_ORDER: number = 10;
-
 @Service()
 export class MosaicGenerationState {
     private readonly sectorsState = signal<GeneratedSectorModel[]>([]);
@@ -35,8 +33,8 @@ export class MosaicGenerationState {
     }
 
     public initGeneratedSectorsData(sectorsSchemas: SectorSchema[]): void {
-        const sectors = sectorsSchemas.map((schema, index) => {
-            const contour = new ClosedContourObject([...schema.vertices], schema.color, SECTORS_BASE_ORDER + index);
+        const sectors = sectorsSchemas.map((schema) => {
+            const contour = new ClosedContourObject([...schema.vertices], schema.color);
             return new GeneratedSectorModel(schema, [contour]);
         });
 
@@ -44,12 +42,10 @@ export class MosaicGenerationState {
     }
 
     public setSectorsMeshes(sectorsMeshes: SectorTriangulationMeshPartsModel[]): void {
-        sectorsMeshes.forEach(({ sectorId, parts }, index) => {
+        sectorsMeshes.forEach(({ sectorId, parts }) => {
             const sector = this.getSectorById(sectorId);
             sector.sectionCount = parts.flatMap((part) => part.triangles).length;
-            sector.visualObjects = parts.map(
-                (part) => new TriangulatedContourObject(part.triangles, part.contour, sector.schema.color, SECTORS_BASE_ORDER + index),
-            );
+            sector.visualObjects = parts.map((part) => new TriangulatedContourObject(part.triangles, part.contour, sector.schema.color));
         });
 
         this.sectorsState.update((sectors) => [...sectors]);

@@ -1,6 +1,7 @@
 import { IActiveCanvas, Vector } from 'active-canvas';
 import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { EditedSectorContour, MovedVertex } from './sectors-contours.interfaces';
 
 export class EditedContour {
@@ -22,8 +23,8 @@ export class EditedContour {
 
     public addTo(activeCanvas: IActiveCanvas): void {
         this.activeCanvas = activeCanvas;
-        activeCanvas.addCanvasObject(this.line);
-        this.vertexObjects.forEach((vertexObject) => activeCanvas.addCanvasObject(vertexObject));
+        activeCanvas.addCanvasObject(this.line, Layer.EditedSector);
+        this.vertexObjects.forEach((vertexObject) => activeCanvas.addCanvasObject(vertexObject, Layer.Vertices));
     }
 
     public remove(): void {
@@ -71,7 +72,7 @@ export class EditedContour {
             if (!this.vertexObjects.has(vertex)) {
                 const vertexObject = new VertexObject(vertex, color, this.onVertexClicked, (previous, current) => this.moveVertex(previous, current));
                 this.vertexObjects.set(vertex, vertexObject);
-                this.activeCanvas?.addCanvasObject(vertexObject);
+                this.activeCanvas?.addCanvasObject(vertexObject, Layer.Vertices);
             }
         }
     }

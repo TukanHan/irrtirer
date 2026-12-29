@@ -25,8 +25,7 @@ import { Scene } from '../scene/scene';
 import { Camera } from '../view/camera';
 import { IActiveCanvas } from './active-canvas.interface';
 import { CanvasInput } from './canvas-input';
-import { DEFAULT_CANVAS_OPTIONS } from './canvas-options.const';
-import { CanvasOptions } from './canvas-options.interface';
+import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
 import { CanvasToImageOptions } from './canvas-to-image-options';
 
 @Component({
@@ -208,8 +207,8 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.camera.showArea(area, motion);
     }
 
-    public addCanvasObject(addedObject: CanvasObject): void {
-        this.scene.add(addedObject);
+    public addCanvasObject(addedObject: CanvasObject, layer: number): void {
+        this.scene.add(addedObject, layer);
         this.redraw();
     }
 

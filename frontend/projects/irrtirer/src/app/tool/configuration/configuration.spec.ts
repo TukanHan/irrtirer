@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
@@ -64,7 +65,7 @@ describe('Configuration', () => {
         await finishImageLoading();
 
         expect(activeCanvas.removeObjects).toHaveBeenCalledOnce();
-        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(imageObjectMock);
+        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(imageObjectMock, Layer.Image);
     });
 
     it('does not touch the canvas when it was left before the image loaded', async () => {

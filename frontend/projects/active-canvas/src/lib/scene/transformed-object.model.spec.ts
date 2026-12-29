@@ -15,10 +15,6 @@ class TestObject extends TransformedObject {
 
     public drawnPoint?: IVector;
 
-    public getOrder(): number {
-        return 0;
-    }
-
     public toLocal(worldPosition: IVector): IVector {
         return this.getLocalPosition(worldPosition);
     }

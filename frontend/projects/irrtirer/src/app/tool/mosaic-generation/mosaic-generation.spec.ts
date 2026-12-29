@@ -14,6 +14,7 @@ import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hu
 import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-generation.data';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
@@ -124,7 +125,7 @@ describe('MosaicGeneration', () => {
         expect(hub.stopConnection).not.toHaveBeenCalled();
         expect(await screen.findByText('tool.generation.progress.done')).toBeTruthy();
         expect(await findButton('tool.generation.generateAgain')).toBeTruthy();
-        await vi.waitFor(() => expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(TileObject)));
+        await vi.waitFor(() => expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(TileObject), Layer.Tiles));
     });
 
     it('tells that the project changed since the generation', async () => {

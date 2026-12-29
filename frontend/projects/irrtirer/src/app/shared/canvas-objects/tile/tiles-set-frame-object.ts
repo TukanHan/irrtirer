@@ -57,8 +57,4 @@ export class TilesSetFrameObject extends CanvasObject {
         this.name.draw(ctx, x, textY, fontSize, maxNameWidth);
         this.count.draw(ctx, x + nameWidth + textGap, textY, fontSize);
     }
-
-    public getOrder(): number {
-        return 50;
-    }
 }

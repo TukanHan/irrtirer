@@ -7,6 +7,7 @@ import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { Dialog } from '../../shared/dialog/dialog';
 import { DialogData } from '../../shared/dialog/dialog-data.interface';
 import { PanelHeader } from '../../shared/panel-header/panel-header';
@@ -115,17 +116,17 @@ export class MosaicGeneration implements ToolView {
 
     private drawScene(sectors: GeneratedSectorModel[]): void {
         this.activeCanvas.removeObjects();
-        this.activeCanvas.addCanvasObject(this.imageObject!);
+        this.activeCanvas.addCanvasObject(this.imageObject!, Layer.Image);
 
         for (const sector of sectors) {
             sector.setSectorMeshVisibility(this.isMeshVisible());
-            sector.visualObjects.forEach((visualObject) => this.activeCanvas.addCanvasObject(visualObject));
+            sector.visualObjects.forEach((visualObject) => this.activeCanvas.addCanvasObject(visualObject, Layer.Sectors));
             this.addTilesToCanvas(sector.tiles());
         }
     }
 
     private addTilesToCanvas(tiles: GeneratedTileModel[]): void {
-        tiles.forEach((tile) => this.activeCanvas.addCanvasObject(tile.tileObject));
+        tiles.forEach((tile) => this.activeCanvas.addCanvasObject(tile.tileObject, Layer.Tiles));
     }
 
     protected requestGeneration(): void {

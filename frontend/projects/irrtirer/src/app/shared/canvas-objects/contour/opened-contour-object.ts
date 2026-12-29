@@ -1,7 +1,8 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
 
-const LINE_THICKNESS: number = 10;
-const ORDER: number = 100;
+const LINE_THICKNESS_PX = 10;
+const LINE_OPACITY = 0.7;
+const CLOSING_LINE_OPACITY = 0.25;
 
 export class OpenedContourObject extends CanvasObject {
     private bounds: Bounds;
@@ -34,19 +35,19 @@ export class OpenedContourObject extends CanvasObject {
             return;
         }
 
-        ctx.lineWidth = LINE_THICKNESS;
+        ctx.lineWidth = LINE_THICKNESS_PX;
         ctx.strokeStyle = this.hexColor;
-        ctx.setLineDash([LINE_THICKNESS]);
+        ctx.setLineDash([LINE_THICKNESS_PX]);
 
         ctx.beginPath();
-        ctx.globalAlpha = 0.25;
+        ctx.globalAlpha = CLOSING_LINE_OPACITY;
         let point: IVector = viewport.getViewportPosition(this.vertices.at(-1)!);
         ctx.moveTo(point.x, point.y);
         point = viewport.getViewportPosition(this.vertices[0]);
         ctx.lineTo(point.x, point.y);
         ctx.stroke();
 
-        ctx.globalAlpha = 0.7;
+        ctx.globalAlpha = LINE_OPACITY;
         ctx.setLineDash([]);
 
         ctx.beginPath();
@@ -57,9 +58,5 @@ export class OpenedContourObject extends CanvasObject {
         }
 
         ctx.stroke();
-    }
-
-    public getOrder(): number {
-        return ORDER;
     }
 }

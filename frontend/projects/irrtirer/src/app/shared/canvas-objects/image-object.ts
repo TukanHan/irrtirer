@@ -7,14 +7,9 @@ export class ImageObject extends TransformedObject {
         private readonly image: HTMLImageElement,
         position: IVector,
         public readonly size: Size,
-        private readonly order: number = 0,
     ) {
         super(position);
         this.localBounds = new Bounds(-size.width / 2, -size.height / 2, size.width / 2, size.height / 2);
-    }
-
-    public getOrder(): number {
-        return this.order;
     }
 
     protected drawShape(ctx: CanvasRenderingContext): void {

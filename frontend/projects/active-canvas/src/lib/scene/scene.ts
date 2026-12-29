@@ -7,10 +7,15 @@ import { GridObject } from './grid-object.model';
 
 const DRAWING_MARGIN_PX = 50;
 
+interface PlacedObject {
+    object: CanvasObject;
+    layer: number;
+}
+
 export class Scene {
     private readonly grid = new GridObject();
 
-    private objects: CanvasObject[] = [];
+    private placedObjects: PlacedObject[] = [];
 
     private isOrderOutdated: boolean = false;
 
@@ -21,37 +26,40 @@ export class Scene {
     }
 
     public has(object: CanvasObject): boolean {
-        return this.objects.includes(object);
+        return this.placedObjects.some((placed) => placed.object === object);
     }
 
-    public add(object: CanvasObject): void {
+    public add(object: CanvasObject, layer: number): void {
         object.removeObject();
         object.setParent(this.canvas);
-        this.objects.push(object);
+        this.placedObjects.push({ object, layer });
         this.isOrderOutdated = true;
     }
 
     public remove(removedObject: CanvasObject): void {
         removedObject.setParent(null);
-        this.objects = this.objects.filter((object) => object !== removedObject);
+        this.placedObjects = this.placedObjects.filter(({ object }) => object !== removedObject);
     }
 
     public clear(): void {
-        this.objects.forEach((object) => object.setParent(null));
-        this.objects = [];
+        this.placedObjects.forEach(({ object }) => object.setParent(null));
+        this.placedObjects = [];
     }
 
-    /** Draws the object above the others of the same order. */
+    /** Draws the object above the others of its layer. */
     public bringToFront(raisedObject: CanvasObject): void {
-        this.objects = this.objects.filter((object) => object !== raisedObject);
-        this.objects.push(raisedObject);
+        const raised = this.placedObjects.find(({ object }) => object === raisedObject)!;
+        this.placedObjects = this.placedObjects.filter((placed) => placed !== raised);
+        this.placedObjects.push(raised);
         this.isOrderOutdated = true;
     }
 
     public findAt(position: IVector, viewport: Viewport): CanvasObject | null {
         this.sortObjectsWhenOutdated();
 
-        return this.objects.filter((object) => Scene.isReactingAt(object, position, viewport)).at(-1) ?? null;
+        const reactingObjects = this.placedObjects.filter(({ object }) => Scene.isReactingAt(object, position, viewport));
+
+        return reactingObjects.at(-1)?.object ?? null;
     }
 
     private static isReactingAt(object: CanvasObject, position: IVector, viewport: Viewport): boolean {
@@ -63,7 +71,7 @@ export class Scene {
         this.grid.gridBaseColor = gridColor;
 
         Scene.drawWhenVisible(this.grid, canvasContext, viewport);
-        this.objects.forEach((object) => Scene.drawWhenVisible(object, canvasContext, viewport));
+        this.placedObjects.forEach(({ object }) => Scene.drawWhenVisible(object, canvasContext, viewport));
     }
 
     private static drawWhenVisible(object: CanvasObject, canvasContext: CanvasRenderingContext, viewport: Viewport): void {
@@ -76,7 +84,7 @@ export class Scene {
 
     private sortObjectsWhenOutdated(): void {
         if (this.isOrderOutdated) {
-            this.objects.sort((a, b) => a.getOrder() - b.getOrder());
+            this.placedObjects.sort((a, b) => a.layer - b.layer);
             this.isOrderOutdated = false;
         }
     }

@@ -132,8 +132,4 @@ export class TileObject extends TransformedObject {
         ctx.fillStyle = this.tile.color;
         ctx.fill(this.shape);
     }
-
-    public getOrder(): number {
-        return 100;
-    }
 }

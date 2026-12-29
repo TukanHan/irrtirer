@@ -9,6 +9,7 @@ import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-proje
 import { ClosedContourObject } from '../../shared/canvas-objects/contour/closed-contour-object';
 import { TriangulatedContourObject } from '../../shared/canvas-objects/contour/triangulated-contour-object';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
@@ -135,16 +136,12 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         }
 
         this.visualElements.forEach((visualElem) => visualElem.removeObject());
-        this.visualElements = this.prepareSectorsContours();
-
-        for (const object of this.visualElements) {
-            this.activeCanvas.addCanvasObject(object);
-        }
-
+        this.visualElements = [];
+        this.drawSectorsContours();
         this.editedContour?.addTo(this.activeCanvas);
     }
 
-    private prepareSectorsContours(): CanvasObject[] {
+    private drawSectorsContours(): void {
         const editedSectorContour = this.sectorForContourEdition();
         const sectorWithTriangulationMesh = this.sectorForPropertyEdition();
         let selectedSectorOnList: SectorSchema | undefined;
@@ -158,24 +155,26 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
             });
         }
 
-        return this.mapSectorsToContours(sectors, sectorWithTriangulationMesh, selectedSectorOnList);
+        sectors.forEach((sector) => this.drawSectorContour(sector, sectorWithTriangulationMesh, selectedSectorOnList));
     }
 
-    private mapSectorsToContours(
-        sectors: SectorSchema[],
+    private drawSectorContour(
+        sector: SectorSchema,
         sectorWithTriangulationMesh: EditedSectorWithTriangulationMesh | null,
         selectedSectorOnList?: SectorSchema,
-    ): CanvasObject[] {
-        return sectors.map((sector, index) => {
-            if (sectorWithTriangulationMesh?.mesh && sector.id === sectorWithTriangulationMesh.sector.id) {
-                const triangles = sectorWithTriangulationMesh.mesh;
-                const contour = sectorWithTriangulationMesh.contour!;
-                return new TriangulatedContourObject(triangles, contour, sectorWithTriangulationMesh.sector.color);
-            } else {
-                const lineThickness = sector.id === selectedSectorOnList?.id ? 10 : 8;
-                return new ClosedContourObject([...sector.vertices], sector.color, 10 + index, lineThickness);
-            }
-        });
+    ): void {
+        if (sectorWithTriangulationMesh?.mesh && sector.id === sectorWithTriangulationMesh.sector.id) {
+            const { mesh, contour, sector: editedSector } = sectorWithTriangulationMesh;
+            this.addVisualElement(new TriangulatedContourObject(mesh, contour!, editedSector.color), Layer.EditedSector);
+        } else {
+            const isSelected = sector.id === selectedSectorOnList?.id;
+            this.addVisualElement(new ClosedContourObject([...sector.vertices], sector.color, isSelected), Layer.Sectors);
+        }
+    }
+
+    private addVisualElement(object: CanvasObject, layer: Layer): void {
+        this.visualElements.push(object);
+        this.activeCanvas.addCanvasObject(object, layer);
     }
 
     public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {
@@ -195,7 +194,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
         this.imageObject = imageObject;
         this.activeCanvas.removeObjects();
-        this.activeCanvas.addCanvasObject(imageObject);
+        this.activeCanvas.addCanvasObject(imageObject, Layer.Image);
         this.redrawSectors();
 
         if (shouldFocusOnObject) {

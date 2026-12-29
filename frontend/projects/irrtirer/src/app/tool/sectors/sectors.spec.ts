@@ -14,6 +14,7 @@ import { faceSector } from '../../../test-data/sector.data';
 import { ClosedContourObject } from '../../shared/canvas-objects/contour/closed-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
@@ -88,8 +89,8 @@ describe('Sectors', () => {
         await finishImageLoading();
 
         expect(activeCanvas.removeObjects).toHaveBeenCalledOnce();
-        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(imageObjectMock);
-        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(ClosedContourObject));
+        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(imageObjectMock, Layer.Image);
+        expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(ClosedContourObject), Layer.Sectors);
     });
 
     it('does not touch the canvas when it was left before the image loaded', async () => {
@@ -131,7 +132,7 @@ describe('Sectors', () => {
         activeCanvas.clicked.emit({ x: 1, y: 2 });
         await screen.findByText('(1.00, 2.00)');
 
-        expect(activeCanvas.addCanvasObject).toHaveBeenCalledExactlyOnceWith(expect.any(VertexObject));
+        expect(activeCanvas.addCanvasObject).toHaveBeenCalledExactlyOnceWith(expect.any(VertexObject), Layer.Vertices);
     });
 
     it('adds a new vertex after the one clicked on the canvas', async () => {

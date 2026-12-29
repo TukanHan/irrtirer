@@ -5,3 +5,10 @@ export interface CanvasOptions {
     minZoom?: number;
     maxZoom?: number;
 }
+
+export const DEFAULT_CANVAS_OPTIONS: CanvasOptions = {
+    isClickable: false,
+    showGrid: true,
+    minZoom: 0.000_001,
+    maxZoom: 1_000_000,
+};

@@ -1,4 +1,7 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
+import { CONTOUR_THICKNESS_PX, FILL_OPACITY } from './contour-look';
+
+const SELECTED_CONTOUR_THICKNESS_PX = 10;
 
 export class ClosedContourObject extends CanvasObject {
     private readonly bounds: Bounds;
@@ -6,8 +9,7 @@ export class ClosedContourObject extends CanvasObject {
     constructor(
         private readonly vertices: IVector[],
         private readonly hexColor: string,
-        private readonly order: number = 10,
-        private readonly lineThickness: number = 8,
+        private readonly isSelected: boolean = false,
     ) {
         super();
         this.bounds = Bounds.ofPoints(vertices);
@@ -30,19 +32,15 @@ export class ClosedContourObject extends CanvasObject {
             ctx.lineTo(point.x, point.y);
         }
 
-        ctx.lineWidth = this.lineThickness;
+        ctx.lineWidth = this.isSelected ? SELECTED_CONTOUR_THICKNESS_PX : CONTOUR_THICKNESS_PX;
         ctx.strokeStyle = this.hexColor;
         ctx.closePath();
 
-        ctx.globalAlpha = 0.25;
+        ctx.globalAlpha = FILL_OPACITY;
         ctx.fillStyle = this.hexColor;
         ctx.fill();
         ctx.globalAlpha = 1;
 
         ctx.stroke();
-    }
-
-    public getOrder(): number {
-        return this.order;
     }
 }

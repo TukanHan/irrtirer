@@ -7,6 +7,7 @@ import { IActiveCanvas } from 'active-canvas';
 import { MosaicConfig } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
+import { Layer } from '../../shared/canvas-objects/layer';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
@@ -72,7 +73,7 @@ export class Configuration implements ToolView {
         this.imageObject.set(imageObject);
 
         if (imageObject) {
-            this.activeCanvas.addCanvasObject(imageObject);
+            this.activeCanvas.addCanvasObject(imageObject, Layer.Image);
 
             if (focusOn) {
                 this.activeCanvas.showArea(imageObject.getBounds(), 'instant');

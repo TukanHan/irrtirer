@@ -1,6 +1,10 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
 import { Line } from '../../../core/models/math/line.model';
 import { Triangle } from '../../../core/models/math/triangle.model';
+import { CONTOUR_THICKNESS_PX, FILL_OPACITY } from './contour-look';
+
+const MESH_THICKNESS_PX = 3;
+const MESH_OPACITY = 0.3;
 
 export class TriangulatedContourObject extends CanvasObject {
     private readonly outerContour: Vector[];
@@ -8,14 +12,10 @@ export class TriangulatedContourObject extends CanvasObject {
 
     private readonly bounds: Bounds;
 
-    private readonly borderThickness: number = 8;
-    private readonly innerThickness: number = 3;
-
     constructor(
         mesh: Triangle[],
         contour: Vector[],
         private readonly hexColor: string,
-        private readonly order: number = 100,
     ) {
         super();
 
@@ -40,7 +40,7 @@ export class TriangulatedContourObject extends CanvasObject {
     }
 
     private drawBorder(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        ctx.lineWidth = this.borderThickness;
+        ctx.lineWidth = CONTOUR_THICKNESS_PX;
         let point: IVector = viewport.getViewportPosition(this.outerContour[0]);
 
         ctx.beginPath();
@@ -53,14 +53,14 @@ export class TriangulatedContourObject extends CanvasObject {
         ctx.closePath();
         ctx.stroke();
 
-        ctx.globalAlpha = 0.25;
+        ctx.globalAlpha = FILL_OPACITY;
         ctx.fillStyle = this.hexColor;
         ctx.fill();
     }
 
     private drawTriangulationMesh(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        ctx.lineWidth = this.innerThickness;
-        ctx.globalAlpha = 0.3;
+        ctx.lineWidth = MESH_THICKNESS_PX;
+        ctx.globalAlpha = MESH_OPACITY;
 
         for (const line of this.innerLines) {
             ctx.beginPath();
@@ -88,10 +88,6 @@ export class TriangulatedContourObject extends CanvasObject {
         }
 
         return innerLines;
-    }
-
-    public getOrder(): number {
-        return this.order;
     }
 
     private static collectMeshLines(triangulationMesh: Triangle[]): Map<number, { line: Line; count: number }> {

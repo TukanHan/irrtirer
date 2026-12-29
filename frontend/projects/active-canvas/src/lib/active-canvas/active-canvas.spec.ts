@@ -11,14 +11,6 @@ import { ActiveCanvas } from './active-canvas';
 
 class TestObject extends CanvasObject {
     public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
-
-    constructor(private readonly order: number = 0) {
-        super();
-    }
-
-    public getOrder(): number {
-        return this.order;
-    }
 }
 
 interface RenderedCanvas {
@@ -64,7 +56,7 @@ describe('ActiveCanvas', () => {
         const { fixture, container } = await render(ActiveCanvas);
         const activeCanvas = fixture.componentInstance;
         const object = new TestObject();
-        activeCanvas.addCanvasObject(object);
+        activeCanvas.addCanvasObject(object, 0);
         vi.advanceTimersToNextFrame();
         object.drawObject.mockClear();
 
@@ -109,7 +101,7 @@ describe('ActiveCanvas', () => {
 
     it.each<{ change: string; apply: (activeCanvas: ActiveCanvas, object: TestObject) => void }>([
         { change: 'the viewport is set', apply: (activeCanvas) => activeCanvas.setViewport(2) },
-        { change: 'an object is added', apply: (activeCanvas) => activeCanvas.addCanvasObject(new TestObject()) },
+        { change: 'an object is added', apply: (activeCanvas) => activeCanvas.addCanvasObject(new TestObject(), 0) },
         { change: 'an object is removed', apply: (_, object) => object.removeObject() },
         { change: 'all objects are removed', apply: (activeCanvas) => activeCanvas.removeObjects() },
         { change: 'an object is hidden', apply: (_, object) => object.setVisibility(false) },
@@ -145,7 +137,7 @@ describe('ActiveCanvas', () => {
         const { activeCanvas, object } = await renderWithObject();
 
         activeCanvas.removeObjects();
-        activeCanvas.addCanvasObject(object);
+        activeCanvas.addCanvasObject(object, 0);
         vi.advanceTimersToNextFrame();
         object.setVisibility(true);
         vi.advanceTimersToNextFrame();
@@ -156,7 +148,7 @@ describe('ActiveCanvas', () => {
     it('draws an object added twice only once', async () => {
         const { activeCanvas, object } = await renderWithObject();
 
-        activeCanvas.addCanvasObject(object);
+        activeCanvas.addCanvasObject(object, 0);
         vi.advanceTimersToNextFrame();
 
         expect(object.drawObject).toHaveBeenCalledOnce();
@@ -168,9 +160,9 @@ describe('ActiveCanvas', () => {
             .queryAll(By.directive(ActiveCanvas))
             .map((element): ActiveCanvas => element.componentInstance);
         const object = new TestObject();
-        previousCanvas.addCanvasObject(object);
+        previousCanvas.addCanvasObject(object, 0);
 
-        nextCanvas.addCanvasObject(object);
+        nextCanvas.addCanvasObject(object, 0);
         previousCanvas.removeObjects();
         previousCanvas.removeObject(object);
         vi.advanceTimersToNextFrame();
@@ -181,32 +173,43 @@ describe('ActiveCanvas', () => {
     });
 
     describe('draw order', () => {
-        async function renderWithUnorderedObjects(): Promise<{ activeCanvas: ActiveCanvas; drawn: string[] }> {
+        async function renderWithUnorderedObjects(): Promise<{ activeCanvas: ActiveCanvas; drawn: string[]; firstMiddle: TestObject }> {
             const { fixture } = await render(ActiveCanvas);
             const activeCanvas = fixture.componentInstance;
             const drawn: string[] = [];
 
-            const addObject = (name: string, order: number): void => {
-                const object = new TestObject(order);
+            const addObject = (name: string, layer: number): TestObject => {
+                const object = new TestObject();
                 object.drawObject.mockImplementation(() => drawn.push(name));
-                activeCanvas.addCanvasObject(object);
+                activeCanvas.addCanvasObject(object, layer);
+
+                return object;
             };
             addObject('top', 2);
-            addObject('first middle', 1);
+            const firstMiddle = addObject('first middle', 1);
             addObject('bottom', 0);
             addObject('second middle', 1);
 
-            return { activeCanvas, drawn };
+            return { activeCanvas, drawn, firstMiddle };
         }
 
         const expectedOrder = ['bottom', 'first middle', 'second middle', 'top'];
 
-        it('follows the order of objects and, when equal, the order of adding', async () => {
+        it('follows the layers and, within a layer, the order of adding', async () => {
             const { drawn } = await renderWithUnorderedObjects();
 
             vi.advanceTimersToNextFrame();
 
             expect(drawn).toEqual(expectedOrder);
+        });
+
+        it('moves an object added again to the top of its layer', async () => {
+            const { activeCanvas, drawn, firstMiddle } = await renderWithUnorderedObjects();
+
+            activeCanvas.addCanvasObject(firstMiddle, 1);
+            vi.advanceTimersToNextFrame();
+
+            expect(drawn).toEqual(['bottom', 'second middle', 'first middle', 'top']);
         });
 
         it('is the same in an image saved before the next frame', async () => {
@@ -285,11 +288,11 @@ describe('ActiveCanvas', () => {
 
         it('is not affected by the objects drawn before', async () => {
             const { activeCanvas, object } = await renderWithObject();
-            const nextObject = new TestObject(1);
+            const nextObject = new TestObject();
             const states = recordStates(nextObject);
             recordStates(object);
 
-            activeCanvas.addCanvasObject(nextObject);
+            activeCanvas.addCanvasObject(nextObject, 1);
             vi.advanceTimersToNextFrame();
             activeCanvas.redraw();
             vi.advanceTimersToNextFrame();
@@ -551,8 +554,9 @@ describe('ActiveCanvas', () => {
 
             it('gives a click to the topmost object hit and reports no click on the canvas', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
-                const [top, bottom] = [new HitObject(2), new HitObject(1)];
-                [top, bottom].forEach((object) => activeCanvas.addCanvasObject(object));
+                const [top, bottom] = [new HitObject(), new HitObject()];
+                activeCanvas.addCanvasObject(top, 2);
+                activeCanvas.addCanvasObject(bottom, 1);
                 const onClicked = vi.fn();
                 activeCanvas.clicked.subscribe(onClicked);
 
@@ -564,14 +568,16 @@ describe('ActiveCanvas', () => {
                 expect(onClicked).not.toHaveBeenCalled();
             });
 
-            it('draws the object above the others of the same order, but below those of a higher one', async () => {
+            it('draws the object above the others of its layer, but below those of a higher one', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
-                const [hovered, neighbor, higher] = [new HitObject(1), new TestObject(1), new TestObject(2)];
+                const [hovered, neighbor, higher] = [new HitObject(), new TestObject(), new TestObject()];
                 const drawn: TestObject[] = [];
                 [hovered, neighbor, higher].forEach((object) => {
                     object.drawObject.mockImplementation(() => drawn.push(object));
-                    activeCanvas.addCanvasObject(object);
                 });
+                activeCanvas.addCanvasObject(hovered, 1);
+                activeCanvas.addCanvasObject(neighbor, 1);
+                activeCanvas.addCanvasObject(higher, 2);
                 vi.advanceTimersToNextFrame();
                 drawn.length = 0;
 
@@ -584,7 +590,7 @@ describe('ActiveCanvas', () => {
             it('passes over a hidden object', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
-                activeCanvas.addCanvasObject(object);
+                activeCanvas.addCanvasObject(object, 0);
                 object.setVisibility(false);
 
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
@@ -594,9 +600,10 @@ describe('ActiveCanvas', () => {
 
             it('passes over an object too small to react', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
-                const [small, large] = [new HitObject(2), new HitObject(1)];
+                const [small, large] = [new HitObject(), new HitObject()];
                 small.isTooSmallToReact = (): boolean => true;
-                [small, large].forEach((object) => activeCanvas.addCanvasObject(object));
+                activeCanvas.addCanvasObject(small, 2);
+                activeCanvas.addCanvasObject(large, 1);
 
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
@@ -608,7 +615,7 @@ describe('ActiveCanvas', () => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
                 object.isTooSmallToReact = (viewport): boolean => viewport.zoom < 1;
-                activeCanvas.addCanvasObject(object);
+                activeCanvas.addCanvasObject(object, 0);
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 activeCanvas.setViewport(0.5);
@@ -620,7 +627,7 @@ describe('ActiveCanvas', () => {
             it('points at no object when the view changes after the pointer left the canvas', async () => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
-                activeCanvas.addCanvasObject(object);
+                activeCanvas.addCanvasObject(object, 0);
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 fireEvent.mouseLeave(canvas);
                 object.onHover.mockClear();
@@ -643,7 +650,7 @@ describe('ActiveCanvas', () => {
             ])('shows a pointer over the object until the pointer $way', async ({ leave }) => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
-                activeCanvas.addCanvasObject(object);
+                activeCanvas.addCanvasObject(object, 0);
 
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 await fixture.whenStable();
@@ -671,7 +678,7 @@ describe('ActiveCanvas', () => {
                 it('gives the drag in world units to the object it started on and leaves the view', async () => {
                     const { activeCanvas, canvas } = await renderWithSize();
                     const object = new DraggedObject();
-                    activeCanvas.addCanvasObject(object);
+                    activeCanvas.addCanvasObject(object, 0);
                     const viewport = activeCanvas.viewport();
 
                     drag(canvas);
@@ -683,7 +690,7 @@ describe('ActiveCanvas', () => {
                 it('moves the view with the middle button also over the object', async () => {
                     const { activeCanvas, canvas } = await renderWithSize();
                     const object = new DraggedObject();
-                    activeCanvas.addCanvasObject(object);
+                    activeCanvas.addCanvasObject(object, 0);
                     const viewport = activeCanvas.viewport();
 
                     drag(canvas, 1);
@@ -694,7 +701,7 @@ describe('ActiveCanvas', () => {
 
                 it('moves the view when the object under the pointer cannot be dragged', async () => {
                     const { activeCanvas, canvas } = await renderWithSize();
-                    activeCanvas.addCanvasObject(new HitObject());
+                    activeCanvas.addCanvasObject(new HitObject(), 0);
                     const viewport = activeCanvas.viewport();
 
                     drag(canvas);
@@ -710,7 +717,7 @@ describe('ActiveCanvas', () => {
                 }
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
                 const object = new HoveredObject();
-                activeCanvas.addCanvasObject(object);
+                activeCanvas.addCanvasObject(object, 0);
 
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 await fixture.whenStable();

@@ -1,5 +1,5 @@
 import { signal, Signal } from '@angular/core';
-import { CanvasOptions } from '../active-canvas/canvas-options.interface';
+import { CanvasOptions } from '../active-canvas/canvas-options';
 import { Bounds } from '../math/bounds.model';
 import { Size } from '../math/size.interface';
 import { IVector } from '../math/vector.interface';
