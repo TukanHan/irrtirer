@@ -1,13 +1,25 @@
 import { CanvasRenderingContext, IVector, Transition, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
+import { drawCaptionName, isReadable } from './caption-drawing';
 import { drawFrame, toViewportRect } from './frame-drawing';
 import { TileObject } from './tile-object';
 
 const PADDING_TO_TILE_RATIO = 0.15;
+const FONT_SIZE_TO_PADDING_RATIO = 0.9;
+const TEXT_CENTER_TO_FONT_RATIO = 0.8;
 
-/** Tile that gets a frame while the pointer is over it. */
+/** Tile that gets a frame with its name underneath while the pointer is over it. */
 export class TrayTileObject extends TileObject {
     private highlight: Transition | null = null;
+
+    constructor(
+        private readonly name: string,
+        vertices: IVector[],
+        hexColor: string,
+        position: IVector,
+    ) {
+        super(vertices, hexColor, position);
+    }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
         const { minX, minY, maxX, maxY } = this.getBounds();
@@ -47,7 +59,15 @@ export class TrayTileObject extends TileObject {
 
             ctx.globalAlpha = strength;
             drawFrame(ctx, frame, cornerRadius);
+            this.drawCaption(ctx, frame, cornerRadius * FONT_SIZE_TO_PADDING_RATIO);
             ctx.globalAlpha = 1;
+        }
+    }
+
+    private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, fontSize: number): void {
+        if (isReadable(fontSize)) {
+            const textY = y + height + fontSize * TEXT_CENTER_TO_FONT_RATIO;
+            drawCaptionName(ctx, this.name, { x, y: textY }, fontSize, width);
         }
     }
 

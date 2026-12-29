@@ -1,11 +1,9 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
-import { truncateText } from '../../../core/helpers/text-helper';
 import { Rect } from '../../../core/models/math/rect.interface';
+import { drawCaptionName, isReadable } from './caption-drawing';
 import { drawFrame, toViewportRect } from './frame-drawing';
 
-const NAME_FONT_WEIGHT = 400;
 const COUNT_FONT_WEIGHT = 300;
-const MIN_READABLE_FONT_SIZE = 6;
 
 const CORNER_RADIUS_TO_CAPTION_RATIO = 0.15;
 const FONT_SIZE_TO_CAPTION_RATIO = 0.48;
@@ -38,36 +36,27 @@ export class TilesSetFrameObject extends CanvasObject {
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const styles = getComputedStyle(document.body);
         const caption = toViewportRect(this.caption, viewport);
+        const fontSize = caption.height * FONT_SIZE_TO_CAPTION_RATIO;
 
         drawFrame(ctx, toViewportRect(this.frame, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
 
-        if (caption.height * FONT_SIZE_TO_CAPTION_RATIO >= MIN_READABLE_FONT_SIZE) {
-            this.drawCaption(ctx, caption, styles);
+        if (isReadable(fontSize)) {
+            this.drawCaption(ctx, caption, fontSize);
         }
     }
 
-    private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, styles: CSSStyleDeclaration): void {
-        const fontSize = height * FONT_SIZE_TO_CAPTION_RATIO;
-        const nameFont = `${NAME_FONT_WEIGHT} ${fontSize}px ${styles.fontFamily}`;
+    private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, fontSize: number): void {
+        const styles = getComputedStyle(document.body);
         const countFont = `${COUNT_FONT_WEIGHT} ${fontSize}px ${styles.fontFamily}`;
-
         const count = this.tilesCount.toString();
         const countGap = fontSize * COUNT_GAP_TO_FONT_RATIO;
         const textY = y + height * TEXT_CENTER_TO_CAPTION_RATIO;
-        const measureWidth = (text: string): number => ctx.measureText(text).width;
-
-        ctx.textBaseline = 'middle';
 
         ctx.font = countFont;
-        const countWidth = measureWidth(count);
+        const countWidth = ctx.measureText(count).width;
 
-        ctx.font = nameFont;
-        const name = truncateText(this.name, width - countGap - countWidth, measureWidth);
-        const nameWidth = measureWidth(name);
-        ctx.fillStyle = styles.getPropertyValue('--color-canvas-caption');
-        ctx.fillText(name, x, textY);
+        const nameWidth = drawCaptionName(ctx, this.name, { x, y: textY }, fontSize, width - countGap - countWidth);
 
         ctx.font = countFont;
         ctx.fillStyle = styles.getPropertyValue('--color-canvas-caption-muted');

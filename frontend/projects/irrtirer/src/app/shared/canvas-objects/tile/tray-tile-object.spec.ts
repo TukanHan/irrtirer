@@ -14,7 +14,7 @@ describe('TrayTileObject', () => {
     beforeEach(() => {
         vi.stubGlobal('matchMedia', () => ({ matches: false }));
         vi.useFakeTimers({ toFake: ['performance'] });
-        tile = new TrayTileObject(vertices, '#ffffff', new Vector(10, 20));
+        tile = new TrayTileObject('a1b2c3d4', vertices, '#ffffff', new Vector(10, 20));
         tile.setParent(activeCanvas);
         vi.mocked(activeCanvas.redraw).mockClear();
     });
@@ -24,13 +24,17 @@ describe('TrayTileObject', () => {
         vi.unstubAllGlobals();
     });
 
-    function countFramesAfterTransition(): number {
+    function drawAfterTransition(zoom: number = 1): { framesCount: number; texts: string[] } {
         vi.advanceTimersByTime(TRANSITION_TIME);
         const ctx = document.createElement('canvas').getContext('2d')!;
         ctx.roundRect = vi.fn();
-        tile.drawObject(ctx, viewport);
+        ctx.measureText = vi.fn(() => ({ width: 1 }) as TextMetrics);
+        tile.drawObject(ctx, new Viewport(new Vector(10, 20), zoom, { width: 800, height: 600 }));
 
-        return vi.mocked(ctx.roundRect).mock.calls.length;
+        return {
+            framesCount: vi.mocked(ctx.roundRect).mock.calls.length,
+            texts: vi.mocked(ctx.fillText).mock.calls.map(([text]) => text),
+        };
     }
 
     it.each([
@@ -40,14 +44,20 @@ describe('TrayTileObject', () => {
         expect(tile.isHit(viewport.getViewportPosition(worldPosition), viewport)).toBe(expected);
     });
 
-    it('has a frame only while the pointer is over it', () => {
-        expect(countFramesAfterTransition()).toBe(0);
+    it('has a frame with its name only while the pointer is over it', () => {
+        expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
 
         tile.onHover();
-        expect(countFramesAfterTransition()).toBe(1);
+        expect(drawAfterTransition()).toEqual({ framesCount: 1, texts: ['a1b2c3d4'] });
 
         tile.onLeave();
-        expect(countFramesAfterTransition()).toBe(0);
+        expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
+    });
+
+    it('hides the name when it is too small to read', () => {
+        tile.onHover();
+
+        expect(drawAfterTransition(0.1)).toEqual({ framesCount: 1, texts: [] });
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {
