@@ -14,8 +14,9 @@ One behavior in every view: a click acts, a drag moves what is under the pointer
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
 - [ ] React to the pointer in the remaining objects: hover, click
-- [ ] Split the existing objects into elementary ones (labels, frames, vertices, buttons, shapes) that objects are composed of, with richer looks such as highlights
-- [ ] One shared look of sector contours: common drawing, thicknesses and opacities for the closed, triangulated and edited contour
+- [ ] `TextPart`: name and tiles count of a set, id of a tile; hides text too small to read and shortens text too long; replaces `caption-drawing.ts`
+- [ ] `FramePart`: frame of a set and of a tile; replaces `drawFrame`
+- [ ] `ContourPart`: one shared look of sector contours, with common drawing, thicknesses and opacities for the closed, triangulated and edited contour
 - [ ] Final look of the frame around the tile under the pointer in the tray
 
 ## Open: Motion

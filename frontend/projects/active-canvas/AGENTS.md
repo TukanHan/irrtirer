@@ -8,6 +8,8 @@ Extends `../../AGENTS.md`.
 
 - **Boundary:** the library knows no sectors, vertices or tiles. Objects showing them live in `irrtirer` and extend the base classes from here.
 - **World coordinates:** centimeters, with the Y axis pointing down.
-- **Base class of an object:** `TransformedObject` when the whole object scales with the world; `CanvasObject` when any part keeps its size in pixels, e.g. lines or handles.
+- **Object** (`...Object`): stands on the scene by itself and may react to the pointer.
+- **Part** (`...Part`): an element of the look shared by several objects, e.g. a text. It only draws; state such as hover stays in the object. Takes its style when created, its place and size in CSS px when drawn.
+- **Base class of an object:** `TransformedObject` when the whole object scales with the world; `CanvasObject` when anything in it keeps its size in pixels, e.g. lines or handles.
 - **Allocations:** code that runs every frame for every object (drawing, animation) creates no objects. Everywhere else vectors are immutable and operations return new ones.
 - **Input:** mouse and touchpad only; touch screens are not supported.
