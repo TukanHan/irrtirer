@@ -1,6 +1,6 @@
 import { CanvasRenderingContext, IVector, Transition, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { drawCaptionName, isReadable } from './caption-drawing';
+import { drawCaptionName } from './caption-drawing';
 import { drawFrame, toViewportRect } from './frame-drawing';
 import { TileObject } from './tile-object';
 
@@ -65,10 +65,8 @@ export class TrayTileObject extends TileObject {
     }
 
     private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, fontSize: number): void {
-        if (isReadable(fontSize)) {
-            const textY = y + height + fontSize * TEXT_CENTER_TO_FONT_RATIO;
-            drawCaptionName(ctx, this.name, { x, y: textY }, fontSize, width);
-        }
+        const textY = y + height + fontSize * TEXT_CENTER_TO_FONT_RATIO;
+        drawCaptionName(ctx, this.name, { x, y: textY }, fontSize, width);
     }
 
     private getFramePadding(): number {

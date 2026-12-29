@@ -87,6 +87,15 @@ describe('TransformedObject', () => {
         expectBounds(object.getBounds(), expected);
     });
 
+    it.each([
+        { description: 'long enough', scale: 5, expected: false },
+        { description: 'too short', scale: 4, expected: true },
+    ])('with the shorter side $description on the screen, is too small to react: $expected', ({ scale, expected }) => {
+        const object = new TestObject(Vector.zero, 0, scale);
+
+        expect(object.isTooSmallToReact(createViewport())).toBe(expected);
+    });
+
     it('has bounds that follow later changes of the object', () => {
         const object = new TestObject(Vector.zero);
         object.getBounds();

@@ -44,7 +44,11 @@ export class Scene {
     public findAt(position: IVector, viewport: Viewport): CanvasObject | null {
         this.sortObjectsWhenOutdated();
 
-        return this.objects.filter((object) => object.getVisibility() && object.isHit?.(position, viewport)).at(-1) ?? null;
+        return this.objects.filter((object) => Scene.isReactingAt(object, position, viewport)).at(-1) ?? null;
+    }
+
+    private static isReactingAt(object: CanvasObject, position: IVector, viewport: Viewport): boolean {
+        return object.getVisibility() && !object.isTooSmallToReact?.(viewport) && !!object.isHit?.(position, viewport);
     }
 
     public draw(canvasContext: CanvasRenderingContext, viewport: Viewport, gridColor: string): void {

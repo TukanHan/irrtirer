@@ -2,11 +2,6 @@ import { CanvasRenderingContext, IVector } from 'active-canvas';
 import { truncateText } from '../../../core/helpers/text-helper';
 
 const NAME_FONT_WEIGHT = 400;
-const MIN_READABLE_FONT_SIZE = 6;
-
-export function isReadable(fontSize: number): boolean {
-    return fontSize >= MIN_READABLE_FONT_SIZE;
-}
 
 /** Expects sizes in CSS px, `y` in the middle of the text. Shortens a name that does not fit and returns the width of the drawn text. */
 export function drawCaptionName(ctx: CanvasRenderingContext, name: string, { x, y }: IVector, fontSize: number, maxWidth: number): number {

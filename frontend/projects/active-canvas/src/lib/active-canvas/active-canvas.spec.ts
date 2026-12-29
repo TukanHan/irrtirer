@@ -575,6 +575,45 @@ describe('ActiveCanvas', () => {
                 expect(object.onHover).not.toHaveBeenCalled();
             });
 
+            it('passes over an object too small to react', async () => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const [small, large] = [new HitObject(2), new HitObject(1)];
+                small.isTooSmallToReact = (): boolean => true;
+                [small, large].forEach((object) => activeCanvas.addCanvasObject(object));
+
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                expect(small.onHover).not.toHaveBeenCalled();
+                expect(large.onHover).toHaveBeenCalledOnce();
+            });
+
+            it('leaves an object that gets too small when the view changes under a still pointer', async () => {
+                const { fixture, activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                object.isTooSmallToReact = (viewport): boolean => viewport.zoom < 1;
+                activeCanvas.addCanvasObject(object);
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                activeCanvas.setViewport(0.5);
+                await fixture.whenStable();
+
+                expect(object.onLeave).toHaveBeenCalledOnce();
+            });
+
+            it('points at no object when the view changes after the pointer left the canvas', async () => {
+                const { fixture, activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object);
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.mouseLeave(canvas);
+                object.onHover.mockClear();
+
+                activeCanvas.setViewport(2);
+                await fixture.whenStable();
+
+                expect(object.onHover).not.toHaveBeenCalled();
+            });
+
             it.each<{ way: string; leave: (canvas: HTMLCanvasElement, object: HitObject) => void }>([
                 {
                     way: 'moves off it',

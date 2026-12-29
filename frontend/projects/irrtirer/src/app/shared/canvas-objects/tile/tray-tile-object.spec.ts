@@ -24,12 +24,12 @@ describe('TrayTileObject', () => {
         vi.unstubAllGlobals();
     });
 
-    function drawAfterTransition(zoom: number = 1): { framesCount: number; texts: string[] } {
+    function drawAfterTransition(): { framesCount: number; texts: string[] } {
         vi.advanceTimersByTime(TRANSITION_TIME);
         const ctx = document.createElement('canvas').getContext('2d')!;
         ctx.roundRect = vi.fn();
         ctx.measureText = vi.fn(() => ({ width: 1 }) as TextMetrics);
-        tile.drawObject(ctx, new Viewport(new Vector(10, 20), zoom, { width: 800, height: 600 }));
+        tile.drawObject(ctx, viewport);
 
         return {
             framesCount: vi.mocked(ctx.roundRect).mock.calls.length,
@@ -52,12 +52,6 @@ describe('TrayTileObject', () => {
 
         tile.onLeave();
         expect(drawAfterTransition()).toEqual({ framesCount: 0, texts: [] });
-    });
-
-    it('hides the name when it is too small to read', () => {
-        tile.onHover();
-
-        expect(drawAfterTransition(0.1)).toEqual({ framesCount: 1, texts: [] });
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {

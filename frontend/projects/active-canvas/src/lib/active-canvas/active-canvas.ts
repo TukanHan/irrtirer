@@ -5,6 +5,7 @@ import {
     Component,
     computed,
     DestroyRef,
+    effect,
     ElementRef,
     inject,
     model,
@@ -12,6 +13,7 @@ import {
     OnInit,
     output,
     signal,
+    untracked,
     viewChild,
 } from '@angular/core';
 import { Bounds } from '../math/bounds.model';
@@ -53,16 +55,18 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
 
     private readonly input = new CanvasInput({
         onHover: (position) => this.hover(position),
-        onLeave: () => this.leaveHoveredObject(),
+        onLeave: () => this.leaveCanvas(),
         onPress: (position, button) => this.press(position, button),
         onClick: (position) => this.click(position),
         onDrag: (movement) => this.drag(movement),
-        onZoom: (position, zoomRatio) => this.camera.zoom(position, zoomRatio),
+        onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
     });
 
     private readonly hoveredObject = signal<CanvasObject | null>(null);
 
     private draggedObject: CanvasObject | null = null;
+
+    private pointerPosition: IVector | null = null;
 
     protected readonly cursor = computed<string>(() => {
         if (this.input.isDragging()) {
@@ -95,6 +99,11 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         this.redraw();
     });
 
+    protected readonly viewportChangeEffect = effect(() => {
+        this.viewport();
+        untracked(() => this.updateHoveredObject());
+    });
+
     constructor() {
         afterNextRender(() => this.updateCanvasSize());
     }
@@ -111,6 +120,16 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
     }
 
     private hover(position: IVector): void {
+        this.pointerPosition = position;
+        this.updateHoveredObject();
+    }
+
+    private updateHoveredObject(): void {
+        const position = this.pointerPosition;
+        if (!position || this.input.isDragging()) {
+            return;
+        }
+
         const object = this.scene.findAt(position, this.viewport());
         if (object !== this.hoveredObject()) {
             this.leaveHoveredObject();
@@ -120,9 +139,19 @@ export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
         object?.onHover?.(position, this.viewport());
     }
 
+    private leaveCanvas(): void {
+        this.pointerPosition = null;
+        this.leaveHoveredObject();
+    }
+
     private leaveHoveredObject(): void {
         this.hoveredObject()?.onLeave?.();
         this.hoveredObject.set(null);
+    }
+
+    private zoom(position: IVector, zoomRatio: number): void {
+        this.pointerPosition = position;
+        this.camera.zoom(position, zoomRatio);
     }
 
     private press(position: IVector, button: 'left' | 'middle'): void {

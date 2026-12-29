@@ -1,9 +1,10 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { drawCaptionName, isReadable } from './caption-drawing';
+import { drawCaptionName } from './caption-drawing';
 import { drawFrame, toViewportRect } from './frame-drawing';
 
 const COUNT_FONT_WEIGHT = 300;
+const MIN_READABLE_FONT_SIZE = 6;
 
 const CORNER_RADIUS_TO_CAPTION_RATIO = 0.15;
 const FONT_SIZE_TO_CAPTION_RATIO = 0.48;
@@ -41,7 +42,7 @@ export class TilesSetFrameObject extends CanvasObject {
 
         drawFrame(ctx, toViewportRect(this.frame, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
 
-        if (isReadable(fontSize)) {
+        if (fontSize >= MIN_READABLE_FONT_SIZE) {
             this.drawCaption(ctx, caption, fontSize);
         }
     }

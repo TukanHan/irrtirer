@@ -21,6 +21,9 @@ export abstract class CanvasObject {
         return Bounds.unlimited;
     }
 
+    /** Called by the canvas. An object too small on the screen does not react to the pointer. */
+    public isTooSmallToReact?(viewport: Viewport): boolean;
+
     /** Called by the canvas. Whether the object reacts to the pointer at the given canvas point (in CSS px). Of overlapping objects the topmost one gets the pointer. */
     public isHit?(position: IVector, viewport: Viewport): boolean;
 
