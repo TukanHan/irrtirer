@@ -1,37 +1,32 @@
-//Based on https://www.tutorialspoint.com/Check-if-a-given-point-lies-inside-a-Polygon
-
-import { Vector } from 'active-canvas';
+import { IVector, Vector } from 'active-canvas';
 import { Line } from '../../models/math/line.model';
 
 export class PresenceInPoligonHelper {
-    public static isPointInsidePolygon(vertices: Vector[], point: Vector): boolean {
-        // When polygon has less than 3 edge, it is not polygon
-        if (vertices.length < 3) {
+    public static isPointInsidePolygon(vertices: IVector[], point: IVector): boolean {
+        let isInside = false;
+        let previous = vertices.at(-1)!;
+
+        for (const current of vertices) {
+            if (this.isCrossedByRay(previous, current, point)) {
+                isInside = !isInside;
+            }
+            previous = current;
+        }
+
+        return isInside;
+    }
+
+    private static isCrossedByRay(start: IVector, end: IVector, rayStart: IVector): boolean {
+        const isStartBelow = start.y > rayStart.y;
+        const isEndBelow = end.y > rayStart.y;
+        if (isStartBelow === isEndBelow) {
             return false;
         }
 
-        // Create a point at infinity, y is same as point p
-        const pt: Vector = new Vector(Number.MAX_VALUE, point.y);
-        const exline: Line = new Line(point, pt);
-        let count: number = 0;
-        let i: number = 0;
-        do {
-            // Forming a line from two consecutive points of poly
-            const side: Line = new Line(vertices[i], vertices[(i + 1) % vertices.length]);
-            if (this.areLineIntersecting(side, exline)) {
-                // If side is intersects exline
-                if (this.getDirection(side.start, point, side.end) == 0) {
-                    return this.isPointOnLine(side, point);
-                }
+        const edgeProgress = (rayStart.y - start.y) / (end.y - start.y);
+        const crossingX = start.x + edgeProgress * (end.x - start.x);
 
-                count++;
-            }
-
-            i = (i + 1) % vertices.length;
-        } while (i != 0);
-
-        // When count is odd
-        return (count & 1) == 1;
+        return rayStart.x < crossingX;
     }
 
     public static areLineIntersecting(lineA: Line, lineB: Line): boolean {

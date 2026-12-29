@@ -43,8 +43,9 @@ describe('TrayTileObject', () => {
 
     it.each([
         { place: 'inside', worldPosition: new Vector(10, 20), expected: true },
-        { place: 'outside', worldPosition: new Vector(12, 20), expected: false },
-    ])('reacts to the pointer $place its area: $expected', ({ worldPosition, expected }) => {
+        { place: 'in an empty corner around', worldPosition: new Vector(10.9, 20.9), expected: false },
+        { place: 'far from', worldPosition: new Vector(12, 20), expected: false },
+    ])('reacts to the pointer $place its shape: $expected', ({ worldPosition, expected }) => {
         expect(tile.isHit(viewport.getViewportPosition(worldPosition), viewport)).toBe(expected);
     });
 

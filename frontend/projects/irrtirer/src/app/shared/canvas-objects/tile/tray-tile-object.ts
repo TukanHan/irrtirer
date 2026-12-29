@@ -1,4 +1,5 @@
-import { CanvasRenderingContext, FramePart, IVector, Rect, TextPart, Transition, Viewport } from 'active-canvas';
+import { CanvasRenderingContext, FramePart, IVector, Rect, TextPart, Transition, Vector, Viewport } from 'active-canvas';
+import { PresenceInPoligonHelper } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { CORNER_RADIUS, FONT_SIZE, FRAME_PADDING, TEXT_CENTER } from './frame-sizes';
 import { TileObject } from './tile-object';
 
@@ -12,7 +13,12 @@ export class TrayTileObject extends TileObject {
 
     private readonly frameScale: number;
 
-    constructor(name: string, vertices: IVector[], hexColor: string, position: IVector) {
+    constructor(
+        name: string,
+        private readonly vertices: IVector[],
+        hexColor: string,
+        position: IVector,
+    ) {
         super(vertices, hexColor, position);
         this.name = new TextPart(name, { weight: 400, color: '--color-canvas-caption' });
         this.frameScale = this.getShorterSide();
@@ -25,11 +31,21 @@ export class TrayTileObject extends TileObject {
     }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
+        const worldPosition = viewport.getWorldPosition(position);
+
+        return this.isInBounds(worldPosition) && this.isInShape(worldPosition);
+    }
+
+    private isInBounds({ x, y }: IVector): boolean {
         const { minX, minY, maxX, maxY } = this.getBounds();
-        const x = viewport.getWorldXPosition(position.x);
-        const y = viewport.getWorldYPosition(position.y);
 
         return x >= minX && x <= maxX && y >= minY && y <= maxY;
+    }
+
+    private isInShape(worldPosition: IVector): boolean {
+        const localPosition = Vector.sub(worldPosition, this.position);
+
+        return PresenceInPoligonHelper.isPointInsidePolygon(this.vertices, localPosition);
     }
 
     public override onHover(): void {
