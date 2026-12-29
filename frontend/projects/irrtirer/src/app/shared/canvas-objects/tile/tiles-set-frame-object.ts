@@ -1,10 +1,6 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, IVector, TextPart, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { drawCaptionName } from './caption-drawing';
 import { drawFrame, toViewportRect } from './frame-drawing';
-
-const COUNT_FONT_WEIGHT = 300;
-const MIN_READABLE_FONT_SIZE = 6;
 
 const CORNER_RADIUS_TO_CAPTION_RATIO = 0.15;
 const FONT_SIZE_TO_CAPTION_RATIO = 0.48;
@@ -15,13 +11,19 @@ const COUNT_GAP_TO_FONT_RATIO = 0.5;
 export class TilesSetFrameObject extends CanvasObject {
     private readonly bounds: Bounds;
 
+    private readonly name: TextPart;
+
+    private readonly count: TextPart;
+
     constructor(
-        private readonly name: string,
-        private readonly tilesCount: number,
+        name: string,
+        tilesCount: number,
         private readonly frame: Rect,
         private readonly caption: Rect,
     ) {
         super();
+        this.name = new TextPart(name, { weight: 400, color: '--color-canvas-caption' });
+        this.count = new TextPart(tilesCount.toString(), { weight: 300, color: '--color-canvas-caption-muted' });
         this.bounds = Bounds.ofPoints([frame, caption].flatMap(TilesSetFrameObject.getOppositeCorners));
     }
 
@@ -38,30 +40,20 @@ export class TilesSetFrameObject extends CanvasObject {
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const caption = toViewportRect(this.caption, viewport);
-        const fontSize = caption.height * FONT_SIZE_TO_CAPTION_RATIO;
 
         drawFrame(ctx, toViewportRect(this.frame, viewport), caption.height * CORNER_RADIUS_TO_CAPTION_RATIO);
-
-        if (fontSize >= MIN_READABLE_FONT_SIZE) {
-            this.drawCaption(ctx, caption, fontSize);
-        }
+        this.drawCaption(ctx, caption);
     }
 
-    private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, fontSize: number): void {
-        const styles = getComputedStyle(document.body);
-        const countFont = `${COUNT_FONT_WEIGHT} ${fontSize}px ${styles.fontFamily}`;
-        const count = this.tilesCount.toString();
-        const countGap = fontSize * COUNT_GAP_TO_FONT_RATIO;
+    private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect): void {
+        const fontSize = height * FONT_SIZE_TO_CAPTION_RATIO;
         const textY = y + height * TEXT_CENTER_TO_CAPTION_RATIO;
+        const countGap = fontSize * COUNT_GAP_TO_FONT_RATIO;
+        const maxNameWidth = width - countGap - this.count.getWidth(ctx, fontSize);
+        const nameWidth = this.name.getWidth(ctx, fontSize, maxNameWidth);
 
-        ctx.font = countFont;
-        const countWidth = ctx.measureText(count).width;
-
-        const nameWidth = drawCaptionName(ctx, this.name, { x, y: textY }, fontSize, width - countGap - countWidth);
-
-        ctx.font = countFont;
-        ctx.fillStyle = styles.getPropertyValue('--color-canvas-caption-muted');
-        ctx.fillText(count, x + nameWidth + countGap, textY);
+        this.name.draw(ctx, x, textY, fontSize, maxNameWidth);
+        this.count.draw(ctx, x + nameWidth + countGap, textY, fontSize);
     }
 
     public getOrder(): number {

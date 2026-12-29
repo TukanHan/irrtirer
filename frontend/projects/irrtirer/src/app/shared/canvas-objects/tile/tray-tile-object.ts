@@ -1,6 +1,5 @@
-import { CanvasRenderingContext, IVector, Transition, Viewport } from 'active-canvas';
+import { CanvasRenderingContext, IVector, TextPart, Transition, Viewport } from 'active-canvas';
 import { Rect } from '../../../core/models/math/rect.interface';
-import { drawCaptionName } from './caption-drawing';
 import { drawFrame, toViewportRect } from './frame-drawing';
 import { TileObject } from './tile-object';
 
@@ -12,13 +11,11 @@ const TEXT_CENTER_TO_FONT_RATIO = 0.8;
 export class TrayTileObject extends TileObject {
     private highlight: Transition | null = null;
 
-    constructor(
-        private readonly name: string,
-        vertices: IVector[],
-        hexColor: string,
-        position: IVector,
-    ) {
+    private readonly name: TextPart;
+
+    constructor(name: string, vertices: IVector[], hexColor: string, position: IVector) {
         super(vertices, hexColor, position);
+        this.name = new TextPart(name, { weight: 400, color: '--color-canvas-caption' });
     }
 
     public override isHit(position: IVector, viewport: Viewport): boolean {
@@ -66,7 +63,7 @@ export class TrayTileObject extends TileObject {
 
     private drawCaption(ctx: CanvasRenderingContext, { x, y, width, height }: Rect, fontSize: number): void {
         const textY = y + height + fontSize * TEXT_CENTER_TO_FONT_RATIO;
-        drawCaptionName(ctx, this.name, { x, y: textY }, fontSize, width);
+        this.name.draw(ctx, x, textY, fontSize, width);
     }
 
     private getFramePadding(): number {
