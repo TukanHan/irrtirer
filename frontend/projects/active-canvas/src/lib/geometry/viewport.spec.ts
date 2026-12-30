@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Bounds } from '../math/bounds';
-import { Vector } from '../math/vector';
+import { Bounds } from './bounds';
+import { Vector } from './vector';
 import { Viewport } from './viewport';
 
 const PIXELS_PER_CM = 96 / 2.54;

@@ -1,8 +1,8 @@
-import { CanvasApi } from '../active-canvas/canvas-api';
-import { Vector } from '../math/vector';
-import { Viewport } from '../view/viewport';
-import { CanvasObject } from './canvas-object';
-import { CanvasRenderingContext } from './canvas-rendering-context';
+import { Vector } from '../geometry/vector';
+import { Viewport } from '../geometry/viewport';
+import { CanvasObject } from '../objects/canvas-object';
+import { CanvasRenderingContext } from '../objects/canvas-rendering-context';
+import { CanvasApi } from './canvas-api';
 import { GridObject } from './grid-object';
 
 const DRAWING_MARGIN_PX = 50;

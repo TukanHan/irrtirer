@@ -16,17 +16,17 @@ import {
     untracked,
     viewChild,
 } from '@angular/core';
-import { Bounds } from '../math/bounds';
-import { Size } from '../math/size';
-import { Vector } from '../math/vector';
-import { CanvasObject } from '../scene/canvas-object';
-import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
-import { Scene } from '../scene/scene';
-import { Camera } from '../view/camera';
+import { Bounds } from '../geometry/bounds';
+import { Size } from '../geometry/size';
+import { Vector } from '../geometry/vector';
+import { CanvasObject } from '../objects/canvas-object';
+import { CanvasRenderingContext } from '../objects/canvas-rendering-context';
+import { Camera } from './camera';
 import { CanvasApi } from './canvas-api';
 import { CanvasInput } from './canvas-input';
 import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
 import { CanvasToImageOptions } from './canvas-to-image-options';
+import { Scene } from './scene';
 
 @Component({
     selector: 'ac-active-canvas',

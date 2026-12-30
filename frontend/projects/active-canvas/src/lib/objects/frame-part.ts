@@ -1,5 +1,5 @@
-import { Rect } from '../math/rect';
-import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
+import { Rect } from '../geometry/rect';
+import { CanvasRenderingContext } from './canvas-rendering-context';
 
 export interface FrameStyle {
     thickness: number;

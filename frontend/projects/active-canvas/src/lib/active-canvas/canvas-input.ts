@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { Vector } from '../math/vector';
+import { Vector } from '../geometry/vector';
 
 const LEFT_BUTTON = 0;
 
