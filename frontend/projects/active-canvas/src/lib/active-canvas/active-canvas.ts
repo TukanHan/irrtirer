@@ -32,7 +32,7 @@ import { Camera } from './view/camera';
     template: `<canvas #canvas></canvas>`,
     styleUrl: 'active-canvas.css',
     host: {
-        '[class.clickable]': 'currentOptions().isClickable',
+        '[class.picking-point]': 'currentOptions().isPickingPoint',
         '[class.over-clickable-object]': 'hoveredObject()?.onClick',
         '[class.dragging]': 'input.isDragging()',
     },

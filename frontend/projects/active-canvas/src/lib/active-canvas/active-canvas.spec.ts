@@ -673,11 +673,11 @@ describe('ActiveCanvas', () => {
         });
 
         it.each([
-            { state: 'clickable', isClickable: true, idleCursor: 'crosshair' },
-            { state: 'not clickable', isClickable: false, idleCursor: 'grab' },
-        ])('shows by the cursor that the canvas is $state or being dragged', async ({ isClickable, idleCursor }) => {
+            { state: 'for picking a point', isPickingPoint: true, idleCursor: 'crosshair' },
+            { state: 'not for picking a point', isPickingPoint: false, idleCursor: 'grab' },
+        ])('shows by the cursor that the canvas is $state or being dragged', async ({ isPickingPoint, idleCursor }) => {
             const { fixture, activeCanvas, canvas } = await renderWithSize();
-            activeCanvas.options.set({ isClickable });
+            activeCanvas.options.set({ isPickingPoint });
             await fixture.whenStable();
             expect(getComputedStyle(canvas).cursor).toBe(idleCursor);
 

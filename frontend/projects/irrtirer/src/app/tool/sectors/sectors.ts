@@ -115,19 +115,19 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
             (vertex) => this.service.emitVertexClicked(vertex),
             (movedVertex) => this.service.emitVertexMoved(movedVertex),
         );
-        this.setCanvasClickable(true);
+        this.setPointPicking(true);
         this.redrawSectors();
     }
 
     private finishContourEdition(): void {
         this.editedContour?.remove();
         this.editedContour = null;
-        this.setCanvasClickable(false);
+        this.setPointPicking(false);
         this.redrawSectors();
     }
 
-    private setCanvasClickable(isClickable: boolean): void {
-        this.activeCanvas.options.update((options) => ({ ...options, isClickable }));
+    private setPointPicking(isPickingPoint: boolean): void {
+        this.activeCanvas.options.update((options) => ({ ...options, isPickingPoint }));
     }
 
     private redrawSectors(): void {

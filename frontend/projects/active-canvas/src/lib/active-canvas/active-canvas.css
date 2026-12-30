@@ -15,7 +15,7 @@
     position: relative;
     cursor: grab;
 
-    &.clickable {
+    &.picking-point {
         cursor: crosshair;
     }
 

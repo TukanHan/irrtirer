@@ -112,15 +112,15 @@ describe('Sectors', () => {
     });
 
     it.each([{ destination: '' }, { destination: 'other' }])(
-        'makes the canvas clickable only until the contour edition is left for "$destination"',
+        'lets the user pick points on the canvas only until the contour edition is left for "$destination"',
         async ({ destination }) => {
             await finishImageLoading();
             await navigate('contour');
-            expect(activeCanvas.options().isClickable).toBe(true);
+            expect(activeCanvas.options().isPickingPoint).toBe(true);
 
             await navigate(destination);
 
-            expect(activeCanvas.options().isClickable).toBe(false);
+            expect(activeCanvas.options().isPickingPoint).toBe(false);
         },
     );
 
