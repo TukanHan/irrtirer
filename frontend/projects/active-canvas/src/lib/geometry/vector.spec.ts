@@ -38,16 +38,6 @@ describe('Vector', () => {
         });
     });
 
-    describe('magnitude', () => {
-        it.each([
-            { vector: { x: 3, y: 4 }, expected: 5 },
-            { vector: { x: -3, y: -4 }, expected: 5 },
-            { vector: zero, expected: 0 },
-        ])('of ($vector.x, $vector.y) is $expected', ({ vector, expected }) => {
-            expect(Vector.magnitude(vector)).toBe(expected);
-        });
-    });
-
     describe('sqrMagnitude', () => {
         it.each([
             { vector: { x: 3, y: 4 }, expected: 25 },
@@ -55,19 +45,6 @@ describe('Vector', () => {
             { vector: zero, expected: 0 },
         ])('of ($vector.x, $vector.y) is $expected', ({ vector, expected }) => {
             expect(Vector.sqrMagnitude(vector)).toBe(expected);
-        });
-    });
-
-    describe('normalized', () => {
-        it('returns a vector of length one in the same direction', () => {
-            const result: Vector = Vector.normalized({ x: 3, y: -4 });
-
-            expect(result.x).toBeCloseTo(0.6);
-            expect(result.y).toBeCloseTo(-0.8);
-        });
-
-        it('returns a zero vector for a zero vector', () => {
-            expect(Vector.normalized(zero)).toEqual(new Vector(0, 0));
         });
     });
 
@@ -82,17 +59,6 @@ describe('Vector', () => {
 
         it('is zero between equal points', () => {
             expect(Vector.distance({ x: 4, y: 5 }, { x: 4, y: 5 })).toBe(0);
-        });
-    });
-
-    describe('dot', () => {
-        it.each([
-            { name: 'any two vectors', a: { x: 1, y: 2 }, b: { x: 3, y: 4 }, expected: 11 },
-            { name: 'perpendicular vectors', a: { x: 1, y: 0 }, b: { x: 0, y: 1 }, expected: 0 },
-            { name: 'opposite vectors', a: { x: 1, y: 2 }, b: { x: -1, y: -2 }, expected: -5 },
-            { name: 'a zero vector', a: zero, b: { x: 3, y: 4 }, expected: 0 },
-        ])('of $name is $expected', ({ a, b, expected }) => {
-            expect(Vector.dot(a, b)).toBe(expected);
         });
     });
 
@@ -115,7 +81,6 @@ describe('Vector', () => {
             { name: 'add', operation: (a: Vector, b: Vector) => Vector.add(a, b) },
             { name: 'sub', operation: (a: Vector, b: Vector) => Vector.sub(a, b) },
             { name: 'multiply', operation: (a: Vector) => Vector.multiply(a, 2) },
-            { name: 'normalized', operation: (a: Vector) => Vector.normalized(a) },
         ])('$name returns a new Vector and leaves its inputs unchanged', ({ operation }) => {
             const a: Vector = { x: 3, y: 4 };
             const b: Vector = { x: 5, y: 6 };

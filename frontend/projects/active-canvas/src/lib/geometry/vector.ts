@@ -21,30 +21,12 @@ export class Vector {
         return new Vector(vector.x * scalar, vector.y * scalar);
     }
 
-    public static magnitude(vector: Vector): number {
-        return Math.hypot(vector.x, vector.y);
-    }
-
     public static sqrMagnitude(vector: Vector): number {
         return vector.x * vector.x + vector.y * vector.y;
     }
 
-    public static normalized(vector: Vector): Vector {
-        const magnitude: number = Vector.magnitude(vector);
-
-        if (magnitude === 0) {
-            return new Vector(0, 0);
-        }
-
-        return new Vector(vector.x / magnitude, vector.y / magnitude);
-    }
-
     public static distance(a: Vector, b: Vector): number {
         return Math.hypot(b.x - a.x, b.y - a.y);
-    }
-
-    public static dot(a: Vector, b: Vector): number {
-        return a.x * b.x + a.y * b.y;
     }
 
     public static areEqual(a: Vector, b: Vector): boolean {

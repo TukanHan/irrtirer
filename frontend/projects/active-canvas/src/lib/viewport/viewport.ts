@@ -14,6 +14,8 @@ export class Viewport {
     /** World position of the bottom right corner of the canvas, in cm */
     public readonly endWorldPos: Vector;
 
+    private readonly pxPerCm: number;
+
     constructor(
         /** World position of the canvas center, in cm */
         public readonly position: Vector,
@@ -22,29 +24,17 @@ export class Viewport {
         /** Size of canvas in CSS px */
         public readonly pxSize: Size,
     ) {
-        this.cmSize = this.calculateCmSize();
-        this.startWorldPos = this.calculateStartWorldPos();
-        this.endWorldPos = this.calculateEndWorldPos();
-    }
+        this.pxPerCm = zoom / pxToCm(1);
+        this.cmSize = { width: pxSize.width / this.pxPerCm, height: pxSize.height / this.pxPerCm };
 
-    private calculateCmSize(): Size {
-        return {
-            width: pxToCm(this.pxSize.width) / this.zoom,
-            height: pxToCm(this.pxSize.height) / this.zoom,
-        };
-    }
-
-    private calculateStartWorldPos(): Vector {
-        return new Vector(this.position.x - this.cmSize.width / 2, this.position.y - this.cmSize.height / 2);
-    }
-
-    private calculateEndWorldPos(): Vector {
-        return new Vector(this.position.x + this.cmSize.width / 2, this.position.y + this.cmSize.height / 2);
+        const distanceToCorner = new Vector(this.cmSize.width / 2, this.cmSize.height / 2);
+        this.startWorldPos = Vector.sub(position, distanceToCorner);
+        this.endWorldPos = Vector.add(position, distanceToCorner);
     }
 
     /** Whether any part of the given world area is in view enlarged on each side by the margin in CSS px. Touching the edge counts. */
     public isInView({ minX, minY, maxX, maxY }: Readonly<Bounds>, pxMargin: number = 0): boolean {
-        const margin = pxToCm(pxMargin) / this.zoom;
+        const margin = pxMargin / this.pxPerCm;
         const isInHorizontalRange = maxX >= this.startWorldPos.x - margin && minX <= this.endWorldPos.x + margin;
         const isInVerticalRange = maxY >= this.startWorldPos.y - margin && minY <= this.endWorldPos.y + margin;
 
@@ -86,7 +76,7 @@ export class Viewport {
     }
 
     public getWorldMovement(pxMovement: Vector): Vector {
-        return new Vector(pxToCm(pxMovement.x) / this.zoom, pxToCm(pxMovement.y) / this.zoom);
+        return Vector.multiply(pxMovement, 1 / this.pxPerCm);
     }
 
     public getViewportPosition(worldPos: Vector): Vector {
@@ -94,36 +84,28 @@ export class Viewport {
     }
 
     public getViewportRect({ x, y, width, height }: Rect): Rect {
-        const startX = this.getViewportXPosition(x);
-        const startY = this.getViewportYPosition(y);
-        const endX = this.getViewportXPosition(x + width);
-        const endY = this.getViewportYPosition(y + height);
-
-        return { x: startX, y: startY, width: endX - startX, height: endY - startY };
+        return {
+            x: this.getViewportXPosition(x),
+            y: this.getViewportYPosition(y),
+            width: this.getViewportLength(width),
+            height: this.getViewportLength(height),
+        };
     }
 
     /** Length in CSS px of the given length in cm. */
     public getViewportLength(worldLength: number): number {
-        return (worldLength / this.cmSize.width) * this.pxSize.width;
+        return worldLength * this.pxPerCm;
     }
 
     public getViewportXPosition(worldXPos: number): number {
-        return ((worldXPos - this.startWorldPos.x) / this.cmSize.width) * this.pxSize.width;
+        return this.getViewportLength(worldXPos - this.startWorldPos.x);
     }
 
     public getViewportYPosition(worldYPos: number): number {
-        return ((worldYPos - this.startWorldPos.y) / this.cmSize.height) * this.pxSize.height;
+        return this.getViewportLength(worldYPos - this.startWorldPos.y);
     }
 
     public getWorldPosition(viewportPos: Vector): Vector {
-        return new Vector(this.getWorldXPosition(viewportPos.x), this.getWorldYPosition(viewportPos.y));
-    }
-
-    public getWorldXPosition(viewportXPos: number): number {
-        return (viewportXPos / this.pxSize.width) * this.cmSize.width + this.startWorldPos.x;
-    }
-
-    public getWorldYPosition(viewportYPos: number): number {
-        return (viewportYPos / this.pxSize.height) * this.cmSize.height + this.startWorldPos.y;
+        return Vector.add(this.startWorldPos, this.getWorldMovement(viewportPos));
     }
 }
