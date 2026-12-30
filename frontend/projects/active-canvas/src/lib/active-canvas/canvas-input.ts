@@ -1,6 +1,5 @@
 import { signal } from '@angular/core';
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 
 const LEFT_BUTTON = 0;
 
@@ -12,18 +11,18 @@ const WHEEL_ZOOM_SPEED = 0.001;
 
 /** Positions and movements are in CSS px. */
 export interface CanvasGestures {
-    onHover: (position: IVector) => void;
+    onHover: (position: Vector) => void;
     onLeave: () => void;
-    onPress: (position: IVector, button: 'left' | 'middle') => void;
-    onClick: (position: IVector) => void;
-    onDrag: (movement: IVector) => void;
-    onZoom: (position: IVector, zoomRatio: number) => void;
+    onPress: (position: Vector, button: 'left' | 'middle') => void;
+    onClick: (position: Vector) => void;
+    onDrag: (movement: Vector) => void;
+    onZoom: (position: Vector, zoomRatio: number) => void;
 }
 
 interface Press {
     button: number;
-    canvasPosition: IVector;
-    lastPosition: IVector;
+    canvasPosition: Vector;
+    lastPosition: Vector;
 }
 
 export class CanvasInput {

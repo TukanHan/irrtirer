@@ -1,5 +1,5 @@
 import { Rect } from './rect.interface';
-import { IVector } from './vector.interface';
+import { Vector } from './vector';
 
 /** Rectangle with sides parallel to the axes. */
 export class Bounds {
@@ -13,7 +13,7 @@ export class Bounds {
     ) {}
 
     /** The smallest bounds containing all the points. */
-    public static ofPoints(points: IVector[]): Bounds {
+    public static ofPoints(points: Vector[]): Bounds {
         const xs = points.map(({ x }) => x);
         const ys = points.map(({ y }) => y);
 

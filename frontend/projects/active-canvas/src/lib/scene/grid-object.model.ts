@@ -1,12 +1,11 @@
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 import { Viewport } from '../view/viewport.model';
 import { CanvasObject } from './canvas-object.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 
 interface GridLine {
-    start: IVector;
-    end: IVector;
+    start: Vector;
+    end: Vector;
     depthLevel: number;
 }
 
@@ -23,15 +22,15 @@ export class GridObject extends CanvasObject {
 
         for (const y of GridObject.getLineCoordinates(start.y, end.y, gridLength)) {
             const horizontal = viewport.getViewportYPosition(y);
-            const startX: IVector = new Vector(0, horizontal);
-            const endX: IVector = new Vector(viewport.pxSize.width, horizontal);
+            const startX: Vector = new Vector(0, horizontal);
+            const endX: Vector = new Vector(viewport.pxSize.width, horizontal);
             lines.push({ start: startX, end: endX, depthLevel: GridObject.getLineDepthLevel(y, gridLength) });
         }
 
         for (const x of GridObject.getLineCoordinates(start.x, end.x, gridLength)) {
             const vertical = viewport.getViewportXPosition(x);
-            const startY: IVector = new Vector(vertical, 0);
-            const endY: IVector = new Vector(vertical, viewport.pxSize.height);
+            const startY: Vector = new Vector(vertical, 0);
+            const endY: Vector = new Vector(vertical, viewport.pxSize.height);
             lines.push({ start: startY, end: endY, depthLevel: GridObject.getLineDepthLevel(x, gridLength) });
         }
 
@@ -72,7 +71,7 @@ export class GridObject extends CanvasObject {
         }
     }
 
-    private drawLine(ctx: CanvasRenderingContext, start: IVector, end: IVector): void {
+    private drawLine(ctx: CanvasRenderingContext, start: Vector, end: Vector): void {
         ctx.beginPath();
         ctx.moveTo(start.x, start.y);
         ctx.lineTo(end.x, end.y);

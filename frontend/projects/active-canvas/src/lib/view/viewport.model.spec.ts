@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Bounds } from '../math/bounds.model';
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 import { Viewport } from './viewport.model';
 
 const PIXELS_PER_CM = 96 / 2.54;
@@ -70,9 +69,9 @@ describe('Viewport', () => {
 
     describe('navigation', () => {
         const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
-        const point: IVector = { x: 200, y: 450 };
+        const point: Vector = { x: 200, y: 450 };
 
-        function expectPosition(actual: IVector, expected: IVector): void {
+        function expectPosition(actual: Vector, expected: Vector): void {
             expect(actual.x).toBeCloseTo(expected.x);
             expect(actual.y).toBeCloseTo(expected.y);
         }
@@ -98,7 +97,7 @@ describe('Viewport', () => {
         it.each([{ zoom: 0.01 }, { zoom: 2 }, { zoom: 2.000_000_1 }, { zoom: 500 }])(
             'moves from its own view to the given one at zoom $zoom',
             ({ zoom }) => {
-                const position: IVector = { x: 40, y: 25 };
+                const position: Vector = { x: 40, y: 25 };
 
                 const start = viewport.movedTowards(position, zoom, 0);
                 const end = viewport.movedTowards(position, zoom, 1);

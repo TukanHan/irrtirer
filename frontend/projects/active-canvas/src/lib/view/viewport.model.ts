@@ -1,8 +1,7 @@
 import { Bounds } from '../math/bounds.model';
 import { Rect } from '../math/rect.interface';
 import { Size } from '../math/size.interface';
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 import { pxToCm } from './unit-converter';
 
 export class Viewport {
@@ -10,14 +9,14 @@ export class Viewport {
     public readonly cmSize: Size;
 
     /** World position of the top left corner of the canvas, in cm */
-    public readonly startWorldPos: IVector;
+    public readonly startWorldPos: Vector;
 
     /** World position of the bottom right corner of the canvas, in cm */
-    public readonly endWorldPos: IVector;
+    public readonly endWorldPos: Vector;
 
     constructor(
         /** World position of the canvas center, in cm */
-        public readonly position: IVector,
+        public readonly position: Vector,
         /** Magnification of the world: 1 is the natural size, a greater value means closer */
         public readonly zoom: number,
         /** Size of canvas in CSS px */
@@ -35,11 +34,11 @@ export class Viewport {
         };
     }
 
-    private calculateStartWorldPos(): IVector {
+    private calculateStartWorldPos(): Vector {
         return new Vector(this.position.x - this.cmSize.width / 2, this.position.y - this.cmSize.height / 2);
     }
 
-    private calculateEndWorldPos(): IVector {
+    private calculateEndWorldPos(): Vector {
         return new Vector(this.position.x + this.cmSize.width / 2, this.position.y + this.cmSize.height / 2);
     }
 
@@ -53,7 +52,7 @@ export class Viewport {
     }
 
     /** Viewport of the given zoom that keeps the world point under the given canvas point (in CSS px) in place. */
-    public zoomedAt(viewportPos: IVector, zoom: number): Viewport {
+    public zoomedAt(viewportPos: Vector, zoom: number): Viewport {
         const worldPos = this.getWorldPosition(viewportPos);
         const distanceRatio = this.zoom / zoom;
         const distanceToCenter = Vector.multiply(Vector.sub(worldPos, this.position), distanceRatio);
@@ -65,7 +64,7 @@ export class Viewport {
      * Viewport moved towards the given position and zoom by a part of the way: 0 is this viewport, 1 is the target.
      * The whole way looks like zooming around a single fixed point.
      */
-    public movedTowards(position: IVector, zoom: number, progress: number): Viewport {
+    public movedTowards(position: Vector, zoom: number, progress: number): Viewport {
         const zoomDistance = Math.log(zoom / this.zoom);
         const positionProgress = zoomDistance === 0 ? progress : Math.expm1(-zoomDistance * progress) / Math.expm1(-zoomDistance);
         const movement = Vector.multiply(Vector.sub(position, this.position), positionProgress);
@@ -82,15 +81,15 @@ export class Viewport {
     }
 
     /** Viewport after dragging the world by the given distance in CSS px. */
-    public movedBy(pxMovement: IVector): Viewport {
+    public movedBy(pxMovement: Vector): Viewport {
         return new Viewport(Vector.sub(this.position, this.getWorldMovement(pxMovement)), this.zoom, this.pxSize);
     }
 
-    public getWorldMovement(pxMovement: IVector): IVector {
+    public getWorldMovement(pxMovement: Vector): Vector {
         return new Vector(pxToCm(pxMovement.x) / this.zoom, pxToCm(pxMovement.y) / this.zoom);
     }
 
-    public getViewportPosition(worldPos: IVector): IVector {
+    public getViewportPosition(worldPos: Vector): Vector {
         return new Vector(this.getViewportXPosition(worldPos.x), this.getViewportYPosition(worldPos.y));
     }
 
@@ -116,7 +115,7 @@ export class Viewport {
         return ((worldYPos - this.startWorldPos.y) / this.cmSize.height) * this.pxSize.height;
     }
 
-    public getWorldPosition(viewportPos: IVector): IVector {
+    public getWorldPosition(viewportPos: Vector): Vector {
         return new Vector(this.getWorldXPosition(viewportPos.x), this.getWorldYPosition(viewportPos.y));
     }
 

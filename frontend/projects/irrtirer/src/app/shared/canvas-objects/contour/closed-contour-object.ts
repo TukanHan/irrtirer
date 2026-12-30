@@ -1,4 +1,4 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { CONTOUR_THICKNESS_PX, FILL_OPACITY } from './contour-look';
 
 const SELECTED_CONTOUR_THICKNESS_PX = 10;
@@ -7,7 +7,7 @@ export class ClosedContourObject extends CanvasObject {
     private readonly bounds: Bounds;
 
     constructor(
-        private readonly vertices: IVector[],
+        private readonly vertices: Vector[],
         private readonly hexColor: string,
         private readonly isSelected: boolean = false,
     ) {
@@ -25,7 +25,7 @@ export class ClosedContourObject extends CanvasObject {
         }
 
         ctx.beginPath();
-        let point: IVector = viewport.getViewportPosition(this.vertices[0]);
+        let point: Vector = viewport.getViewportPosition(this.vertices[0]);
         ctx.moveTo(point.x, point.y);
         for (let i = 1; i < this.vertices.length; ++i) {
             point = viewport.getViewportPosition(this.vertices[i]);

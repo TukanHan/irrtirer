@@ -2,8 +2,7 @@ import { signal, Signal } from '@angular/core';
 import { CanvasOptions } from '../active-canvas/canvas-options';
 import { Bounds } from '../math/bounds.model';
 import { Size } from '../math/size.interface';
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 import { isReducedMotionPreferred } from '../motion/reduced-motion';
 import { Viewport } from './viewport.model';
 
@@ -19,13 +18,13 @@ const SHOWN_AREA_MARGIN_RATIO = 1.1;
 
 interface ZoomAnimation {
     targetZoom: number;
-    cursorPosition: IVector;
+    cursorPosition: Vector;
     speed: number;
     lastStepTime: number;
 }
 
 interface Travel {
-    targetPosition: IVector;
+    targetPosition: Vector;
     targetZoom: number;
     remainingPart: number;
     speed: number;
@@ -72,13 +71,13 @@ export class Camera {
         this.advanceTravel();
     }
 
-    public pan(movement: IVector): void {
+    public pan(movement: Vector): void {
         this.stop();
         this._viewport.set(this._viewport().movedBy(movement));
         this.requestFrame();
     }
 
-    public zoom(cursorPosition: IVector, zoomRatio: number): void {
+    public zoom(cursorPosition: Vector, zoomRatio: number): void {
         const viewport = this._viewport();
         const previousTargetZoom = this.zoomAnimation?.targetZoom ?? viewport.zoom;
         const targetZoom = this.limitZoom(previousTargetZoom * zoomRatio);
@@ -149,7 +148,7 @@ export class Camera {
         return Math.min(Math.max(zoom, minZoom), maxZoom);
     }
 
-    public setView(zoom: number | null = null, position: IVector | null = null): void {
+    public setView(zoom: number | null = null, position: Vector | null = null): void {
         this.stop();
         const viewport = this._viewport();
         this._viewport.set(new Viewport(position ?? viewport.position, zoom ?? viewport.zoom, viewport.pxSize));
@@ -186,7 +185,7 @@ export class Camera {
         return this.limitZoom(isPoint ? viewport.zoom : viewport.getFittingZoom(sizeWithMargin));
     }
 
-    private startTravel(targetPosition: IVector, targetZoom: number): void {
+    private startTravel(targetPosition: Vector, targetZoom: number): void {
         this.stop();
 
         const { position, zoom } = this._viewport();

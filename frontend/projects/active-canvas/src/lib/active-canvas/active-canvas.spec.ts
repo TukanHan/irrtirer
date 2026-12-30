@@ -3,7 +3,7 @@ import { By } from '@angular/platform-browser';
 import { fireEvent, render } from '@testing-library/angular';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds } from '../math/bounds.model';
-import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector';
 import { CanvasObject } from '../scene/canvas-object.model';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
 import { Viewport } from '../view/viewport.model';
@@ -349,7 +349,7 @@ describe('ActiveCanvas', () => {
     });
 
     describe('navigation', () => {
-        const cursor: IVector = { x: 200, y: 450 };
+        const cursor: Vector = { x: 200, y: 450 };
 
         async function renderWithSize(): Promise<RenderedCanvas> {
             vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
@@ -370,7 +370,7 @@ describe('ActiveCanvas', () => {
             }
         }
 
-        function expectPosition(actual: IVector, expected: IVector): void {
+        function expectPosition(actual: Vector, expected: Vector): void {
             expect(actual.x).toBeCloseTo(expected.x);
             expect(actual.y).toBeCloseTo(expected.y);
         }
@@ -389,7 +389,7 @@ describe('ActiveCanvas', () => {
 
         it('returns to the same view after the same wheel steps back', async () => {
             const { activeCanvas, canvas } = await renderWithSize();
-            const position: IVector = { x: 3, y: -4 };
+            const position: Vector = { x: 3, y: -4 };
             activeCanvas.setViewport(2, position);
 
             [100, 100, 250, -250, -100, -100].forEach((deltaY) => {
@@ -780,7 +780,7 @@ describe('ActiveCanvas', () => {
 
         describe('showing an area', () => {
             const area = new Bounds(90, -31, 100, -29);
-            const areaCenter: IVector = { x: 95, y: -30 };
+            const areaCenter: Vector = { x: 95, y: -30 };
             const areaZoom = 800 / ((11 * 96) / 2.54);
 
             function expectAreaShown({ position, zoom }: Viewport): void {

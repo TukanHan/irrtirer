@@ -1,6 +1,6 @@
 import { CanvasApi } from '../active-canvas/canvas-api';
 import { Bounds } from '../math/bounds.model';
-import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector';
 import { Viewport } from '../view/viewport.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 
@@ -22,19 +22,19 @@ export abstract class CanvasObject {
     public isTooSmallToReact?(viewport: Viewport): boolean;
 
     /** Called by the canvas. Whether the object reacts to the pointer at the given canvas point (in CSS px). Of overlapping objects the topmost one gets the pointer. */
-    public isHit?(position: IVector, viewport: Viewport): boolean;
+    public isHit?(position: Vector, viewport: Viewport): boolean;
 
     /** Called by the canvas on every move of the pointer over the object. */
-    public onHover?(position: IVector, viewport: Viewport): void;
+    public onHover?(position: Vector, viewport: Viewport): void;
 
     /** Called by the canvas when the pointer leaves the object. */
     public onLeave?(): void;
 
     /** Called by the canvas when the object is clicked. */
-    public onClick?(position: IVector, viewport: Viewport): void;
+    public onClick?(position: Vector, viewport: Viewport): void;
 
     /** Called by the canvas on every move of a drag that started on the object, with the movement in world units. An object without it lets the drag move the view. */
-    public onDrag?(movement: IVector): void;
+    public onDrag?(movement: Vector): void;
 
     /** Called by the canvas when the object is added or removed. */
     public setParent(activeCanvas: CanvasApi | null): void {

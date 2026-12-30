@@ -1,5 +1,5 @@
 import { CanvasApi } from '../active-canvas/canvas-api';
-import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector';
 import { Viewport } from '../view/viewport.model';
 import { CanvasObject } from './canvas-object.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
@@ -54,7 +54,7 @@ export class Scene {
         this.isOrderOutdated = true;
     }
 
-    public findAt(position: IVector, viewport: Viewport): CanvasObject | null {
+    public findAt(position: Vector, viewport: Viewport): CanvasObject | null {
         this.sortObjectsWhenOutdated();
 
         const reactingObjects = this.placedObjects.filter(({ object }) => Scene.isReactingAt(object, position, viewport));
@@ -62,7 +62,7 @@ export class Scene {
         return reactingObjects.at(-1)?.object ?? null;
     }
 
-    private static isReactingAt(object: CanvasObject, position: IVector, viewport: Viewport): boolean {
+    private static isReactingAt(object: CanvasObject, position: Vector, viewport: Viewport): boolean {
         return object.getVisibility() && !object.isTooSmallToReact?.(viewport) && !!object.isHit?.(position, viewport);
     }
 

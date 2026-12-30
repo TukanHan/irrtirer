@@ -1,4 +1,4 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { Line } from '../../../core/models/math/line.model';
 import { Triangle } from '../../../core/models/math/triangle.model';
 import { CONTOUR_THICKNESS_PX, FILL_OPACITY } from './contour-look';
@@ -41,7 +41,7 @@ export class TriangulatedContourObject extends CanvasObject {
 
     private drawBorder(ctx: CanvasRenderingContext, viewport: Viewport): void {
         ctx.lineWidth = CONTOUR_THICKNESS_PX;
-        let point: IVector = viewport.getViewportPosition(this.outerContour[0]);
+        let point: Vector = viewport.getViewportPosition(this.outerContour[0]);
 
         ctx.beginPath();
         ctx.moveTo(point.x, point.y);
@@ -65,9 +65,9 @@ export class TriangulatedContourObject extends CanvasObject {
         for (const line of this.innerLines) {
             ctx.beginPath();
 
-            const start: IVector = viewport.getViewportPosition(line.start);
+            const start: Vector = viewport.getViewportPosition(line.start);
             ctx.moveTo(start.x, start.y);
-            const end: IVector = viewport.getViewportPosition(line.end);
+            const end: Vector = viewport.getViewportPosition(line.end);
             ctx.lineTo(end.x, end.y);
 
             ctx.stroke();

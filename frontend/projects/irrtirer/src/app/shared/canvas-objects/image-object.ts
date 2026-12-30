@@ -1,11 +1,11 @@
-import { Bounds, CanvasRenderingContext, IVector, Size, TransformedObject } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, Size, TransformedObject, Vector } from 'active-canvas';
 
 export class ImageObject extends TransformedObject {
     protected readonly localBounds: Bounds;
 
     constructor(
         private readonly image: HTMLImageElement,
-        position: IVector,
+        position: Vector,
         public readonly size: Size,
     ) {
         super(position);

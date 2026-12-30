@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { IVector } from './vector.interface';
-import { Vector } from './vector.model';
+import { Vector } from './vector';
 
 describe('Vector', () => {
-    const zero: IVector = { x: 0, y: 0 };
+    const zero: Vector = { x: 0, y: 0 };
 
     describe('add', () => {
         it('adds the coordinates of both vectors', () => {
@@ -113,13 +112,13 @@ describe('Vector', () => {
 
     describe('operations returning a vector', () => {
         it.each([
-            { name: 'add', operation: (a: IVector, b: IVector) => Vector.add(a, b) },
-            { name: 'sub', operation: (a: IVector, b: IVector) => Vector.sub(a, b) },
-            { name: 'multiply', operation: (a: IVector) => Vector.multiply(a, 2) },
-            { name: 'normalized', operation: (a: IVector) => Vector.normalized(a) },
+            { name: 'add', operation: (a: Vector, b: Vector) => Vector.add(a, b) },
+            { name: 'sub', operation: (a: Vector, b: Vector) => Vector.sub(a, b) },
+            { name: 'multiply', operation: (a: Vector) => Vector.multiply(a, 2) },
+            { name: 'normalized', operation: (a: Vector) => Vector.normalized(a) },
         ])('$name returns a new Vector and leaves its inputs unchanged', ({ operation }) => {
-            const a: IVector = { x: 3, y: 4 };
-            const b: IVector = { x: 5, y: 6 };
+            const a: Vector = { x: 3, y: 4 };
+            const b: Vector = { x: 5, y: 6 };
 
             const result: Vector = operation(a, b);
 

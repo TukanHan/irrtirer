@@ -1,4 +1,4 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 
 const LINE_THICKNESS_PX = 10;
 const LINE_OPACITY = 0.7;
@@ -41,7 +41,7 @@ export class OpenedContourObject extends CanvasObject {
 
         ctx.beginPath();
         ctx.globalAlpha = CLOSING_LINE_OPACITY;
-        let point: IVector = viewport.getViewportPosition(this.vertices.at(-1)!);
+        let point: Vector = viewport.getViewportPosition(this.vertices.at(-1)!);
         ctx.moveTo(point.x, point.y);
         point = viewport.getViewportPosition(this.vertices[0]);
         ctx.lineTo(point.x, point.y);

@@ -18,7 +18,7 @@ import {
 } from '@angular/core';
 import { Bounds } from '../math/bounds.model';
 import { Size } from '../math/size.interface';
-import { IVector } from '../math/vector.interface';
+import { Vector } from '../math/vector';
 import { CanvasObject } from '../scene/canvas-object.model';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
 import { Scene } from '../scene/scene';
@@ -34,7 +34,7 @@ import { CanvasToImageOptions } from './canvas-to-image-options';
     styleUrl: 'active-canvas.css',
 })
 export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
-    public readonly clicked = output<IVector>();
+    public readonly clicked = output<Vector>();
 
     public readonly options = model<CanvasOptions>({});
 
@@ -65,7 +65,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
     private draggedObject: CanvasObject | null = null;
 
-    private pointerPosition: IVector | null = null;
+    private pointerPosition: Vector | null = null;
 
     protected readonly cursor = computed<string>(() => {
         if (this.input.isDragging()) {
@@ -118,7 +118,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         this.cancelPendingFrame();
     }
 
-    private hover(position: IVector): void {
+    private hover(position: Vector): void {
         this.pointerPosition = position;
         this.updateHoveredObject();
     }
@@ -157,19 +157,19 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         this.hoveredObject.set(null);
     }
 
-    private zoom(position: IVector, zoomRatio: number): void {
+    private zoom(position: Vector, zoomRatio: number): void {
         this.pointerPosition = position;
         this.camera.zoom(position, zoomRatio);
     }
 
-    private press(position: IVector, button: 'left' | 'middle'): void {
+    private press(position: Vector, button: 'left' | 'middle'): void {
         this.camera.stop();
 
         const object = button === 'left' ? this.scene.findAt(position, this.viewport()) : null;
         this.draggedObject = object?.onDrag ? object : null;
     }
 
-    private drag(movement: IVector): void {
+    private drag(movement: Vector): void {
         if (this.draggedObject) {
             this.draggedObject.onDrag?.(this.viewport().getWorldMovement(movement));
         } else {
@@ -177,7 +177,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         }
     }
 
-    private click(position: IVector): void {
+    private click(position: Vector): void {
         const object = this.scene.findAt(position, this.viewport());
 
         if (object) {
@@ -199,7 +199,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         this.draw();
     }
 
-    public setViewport(zoom: number | null = null, position: IVector | null = null): void {
+    public setViewport(zoom: number | null = null, position: Vector | null = null): void {
         this.camera.setView(zoom, position);
     }
 

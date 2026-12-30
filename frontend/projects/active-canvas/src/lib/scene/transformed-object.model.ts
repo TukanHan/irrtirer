@@ -1,6 +1,5 @@
 import { Bounds } from '../math/bounds.model';
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 import { Viewport } from '../view/viewport.model';
 import { CanvasObject } from './canvas-object.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
@@ -10,22 +9,19 @@ const MIN_REACTING_SIZE_PX = 50;
 
 /** Object drawn in its own local coordinates and placed in the world by its position, rotation and scale. */
 export abstract class TransformedObject extends CanvasObject {
-    /** World position of the local origin. Belongs to this object only; change its coordinates to move the object. */
-    public readonly position: IVector;
-
     /** Area containing everything the object draws, in local coordinates. */
     protected abstract readonly localBounds: Readonly<Bounds>;
 
     private readonly worldBounds: Bounds = new Bounds(0, 0, 0, 0);
 
     constructor(
-        position: IVector,
+        /** World position of the local origin. */
+        public position: Vector,
         /** Clockwise rotation in degrees. */
         public rotation: number = 0,
         public scale: number = 1,
     ) {
         super();
-        this.position = { x: position.x, y: position.y };
     }
 
     /** Draws the object in local coordinates, in world units. */
@@ -65,7 +61,7 @@ export abstract class TransformedObject extends CanvasObject {
     }
 
     /** Converts a position in the local coordinates of the object to a world position. */
-    protected getWorldPosition(localPosition: IVector): IVector {
+    protected getWorldPosition(localPosition: Vector): Vector {
         const radians = this.rotation * DEGREES_TO_RADIANS;
         const cos = Math.cos(radians) * this.scale;
         const sin = Math.sin(radians) * this.scale;
@@ -77,7 +73,7 @@ export abstract class TransformedObject extends CanvasObject {
     }
 
     /** Converts a world position to the local coordinates of the object. */
-    protected getLocalPosition(worldPosition: IVector): IVector {
+    protected getLocalPosition(worldPosition: Vector): Vector {
         const { x, y } = Vector.sub(worldPosition, this.position);
         const radians = this.rotation * DEGREES_TO_RADIANS;
         const cos = Math.cos(radians) / this.scale;

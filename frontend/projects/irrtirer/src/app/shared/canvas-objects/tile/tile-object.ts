@@ -1,4 +1,4 @@
-import { Bounds, CanvasRenderingContext, FramePart, IVector, LabelPart, Rect, TransformedObject, Transition, Viewport } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, FramePart, LabelPart, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
@@ -26,7 +26,7 @@ export class TileObject extends TransformedObject {
 
     constructor(
         private readonly tile: TileModel,
-        position: IVector,
+        position: Vector,
         rotation: number = 0,
     ) {
         super(position, rotation);
@@ -41,7 +41,7 @@ export class TileObject extends TransformedObject {
         });
     }
 
-    private static createShape(vertices: IVector[]): Path2D {
+    private static createShape(vertices: Vector[]): Path2D {
         const shape = new Path2D();
         vertices.forEach(({ x, y }) => shape.lineTo(x, y));
         shape.closePath();
@@ -54,19 +54,19 @@ export class TileObject extends TransformedObject {
         this.requestRedraw();
     }
 
-    public override isHit(position: IVector, viewport: Viewport): boolean {
+    public override isHit(position: Vector, viewport: Viewport): boolean {
         const worldPosition = viewport.getWorldPosition(position);
 
         return this.isInBounds(worldPosition) && this.isInShape(worldPosition);
     }
 
-    private isInBounds({ x, y }: IVector): boolean {
+    private isInBounds({ x, y }: Vector): boolean {
         const { minX, minY, maxX, maxY } = this.getBounds();
 
         return x >= minX && x <= maxX && y >= minY && y <= maxY;
     }
 
-    private isInShape(worldPosition: IVector): boolean {
+    private isInShape(worldPosition: Vector): boolean {
         return isPointInsidePolygon(this.tile.vertices, this.getLocalPosition(worldPosition));
     }
 

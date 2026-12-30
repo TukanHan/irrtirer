@@ -1,4 +1,4 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, IVector, Transition, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, Transition, Vector, Viewport } from 'active-canvas';
 
 const RADIUS_PX = 7;
 const HIGHLIGHTED_RADIUS_PX = 10;
@@ -35,7 +35,7 @@ export class VertexObject extends CanvasObject {
         this.requestRedraw();
     }
 
-    public override isHit(position: IVector, viewport: Viewport): boolean {
+    public override isHit(position: Vector, viewport: Viewport): boolean {
         return Vector.distance(position, viewport.getViewportPosition(this.position)) <= HIT_RADIUS_PX;
     }
 
@@ -53,7 +53,7 @@ export class VertexObject extends CanvasObject {
         this.onClicked(this.position);
     }
 
-    public override onDrag(movement: IVector): void {
+    public override onDrag(movement: Vector): void {
         const previousPosition = this.position;
         this.position = Vector.add(previousPosition, movement);
         this.bounds = Bounds.ofPoints([this.position]);

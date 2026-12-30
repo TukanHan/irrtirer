@@ -1,25 +1,24 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Bounds } from '../math/bounds.model';
-import { IVector } from '../math/vector.interface';
-import { Vector } from '../math/vector.model';
+import { Vector } from '../math/vector';
 import { pxToCm } from '../view/unit-converter';
 import { Viewport } from '../view/viewport.model';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 import { TransformedObject } from './transformed-object.model';
 
 const PIXELS_PER_UNIT = 10;
-const LOCAL_POINT: IVector = { x: 2, y: 0 };
+const LOCAL_POINT: Vector = { x: 2, y: 0 };
 
 class TestObject extends TransformedObject {
     protected readonly localBounds = new Bounds(1, 0, 3, 1);
 
-    public drawnPoint?: IVector;
+    public drawnPoint?: Vector;
 
-    public toLocal(worldPosition: IVector): IVector {
+    public toLocal(worldPosition: Vector): Vector {
         return this.getLocalPosition(worldPosition);
     }
 
-    public toWorld(localPosition: IVector): IVector {
+    public toWorld(localPosition: Vector): Vector {
         return this.getWorldPosition(localPosition);
     }
 
@@ -45,7 +44,7 @@ describe('TransformedObject', () => {
         return new Viewport(Vector.zero, zoom, { width: 800, height: 600 });
     }
 
-    function expectDrawnAt(object: TestObject, expected: IVector): void {
+    function expectDrawnAt(object: TestObject, expected: Vector): void {
         expect(object.drawnPoint!.x).toBeCloseTo(expected.x);
         expect(object.drawnPoint!.y).toBeCloseTo(expected.y);
     }
@@ -121,21 +120,19 @@ describe('TransformedObject', () => {
         const object = new TestObject(Vector.zero);
         object.getBounds();
 
-        object.position.x = 10;
-        object.position.y = 20;
+        object.position = new Vector(10, 20);
         object.rotation = 90;
         object.scale = 2;
 
         expectBounds(object.getBounds(), new Bounds(8, 22, 10, 26));
     });
 
-    it('moves after its position changes, without changing the vector it was created with', () => {
+    it('moves after its position changes', () => {
         const object = new TestObject(Vector.zero);
 
-        object.position.x += 5;
+        object.position = new Vector(5, 0);
         object.drawObject(ctx, createViewport());
 
         expectDrawnAt(object, { x: 470, y: 300 });
-        expect(Vector.zero).toEqual({ x: 0, y: 0 });
     });
 });

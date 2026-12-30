@@ -1,6 +1,6 @@
 import { EventEmitter, signal } from '@angular/core';
 import { vi } from 'vitest';
-import { CanvasApi, CanvasOptions, IVector } from 'active-canvas';
+import { CanvasApi, CanvasOptions, Vector } from 'active-canvas';
 
 export const activeCanvas: CanvasApi = {
     options: signal<CanvasOptions>({}),
@@ -10,7 +10,7 @@ export const activeCanvas: CanvasApi = {
             height: 0,
         },
     })),
-    clicked: new EventEmitter<IVector>(),
+    clicked: new EventEmitter<Vector>(),
     canvasLoaded: new EventEmitter<void>(),
 
     redraw: vi.fn(),

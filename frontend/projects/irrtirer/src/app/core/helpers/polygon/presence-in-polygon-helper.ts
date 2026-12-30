@@ -1,7 +1,7 @@
-import { IVector, Vector } from 'active-canvas';
+import { Vector } from 'active-canvas';
 import { Line } from '../../models/math/line.model';
 
-export function isPointInsidePolygon(vertices: IVector[], point: IVector): boolean {
+export function isPointInsidePolygon(vertices: Vector[], point: Vector): boolean {
     let isInside = false;
     let previous = vertices.at(-1)!;
 
@@ -15,7 +15,7 @@ export function isPointInsidePolygon(vertices: IVector[], point: IVector): boole
     return isInside;
 }
 
-function isCrossedByRay(start: IVector, end: IVector, rayStart: IVector): boolean {
+function isCrossedByRay(start: Vector, end: Vector, rayStart: Vector): boolean {
     const isStartBelow = start.y > rayStart.y;
     const isEndBelow = end.y > rayStart.y;
     if (isStartBelow === isEndBelow) {
