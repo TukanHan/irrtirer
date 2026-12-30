@@ -3,7 +3,7 @@ import { outputToObservable, takeUntilDestroyed, toSignal } from '@angular/core/
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs';
-import { Bounds, CanvasObject, IActiveCanvas } from 'active-canvas';
+import { Bounds, CanvasApi, CanvasObject } from 'active-canvas';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ClosedContourObject } from '../../shared/canvas-objects/contour/closed-contour-object';
@@ -41,7 +41,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         requireSync: true,
     });
 
-    private activeCanvas!: IActiveCanvas;
+    private activeCanvas!: CanvasApi;
 
     private visualElements: CanvasObject[] = [];
 
@@ -177,7 +177,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         this.activeCanvas.addCanvasObject(object, layer);
     }
 
-    public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {
+    public sectionEntered(activeCanvas: CanvasApi, shouldFocusOnObject: boolean): ToolViewInitSetting {
         this.activeCanvas = activeCanvas;
 
         this.drawScene(shouldFocusOnObject);

@@ -3,7 +3,7 @@ import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-inter
 import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { IActiveCanvas } from 'active-canvas';
+import { CanvasApi } from 'active-canvas';
 import { TileModel, TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { Layer } from '../../shared/canvas-objects/layer';
@@ -40,7 +40,7 @@ export class Tray implements ToolView, AfterViewInit {
 
     private readonly tilesSets$: Observable<TilesSet[]> = this.store.select(selectTilesSets);
 
-    private activeCanvas!: IActiveCanvas;
+    private activeCanvas!: CanvasApi;
 
     private readonly tileObjects = new Map<string, TileObject>();
 
@@ -76,7 +76,7 @@ export class Tray implements ToolView, AfterViewInit {
         }
     }
 
-    public sectionEntered(activeCanvas: IActiveCanvas): ToolViewInitSetting {
+    public sectionEntered(activeCanvas: CanvasApi): ToolViewInitSetting {
         this.activeCanvas = activeCanvas;
         return {
             canvasActions: [

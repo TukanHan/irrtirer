@@ -1,4 +1,4 @@
-import { IActiveCanvas, Vector } from 'active-canvas';
+import { CanvasApi, Vector } from 'active-canvas';
 import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { Layer } from '../../shared/canvas-objects/layer';
@@ -11,7 +11,7 @@ export class EditedContour {
 
     private vertices: Vector[] = [];
 
-    private activeCanvas: IActiveCanvas | null = null;
+    private activeCanvas: CanvasApi | null = null;
 
     constructor(
         editedSector: EditedSectorContour,
@@ -21,7 +21,7 @@ export class EditedContour {
         this.update(editedSector);
     }
 
-    public addTo(activeCanvas: IActiveCanvas): void {
+    public addTo(activeCanvas: CanvasApi): void {
         this.activeCanvas = activeCanvas;
         activeCanvas.addCanvasObject(this.line, Layer.EditedSector);
         this.vertexObjects.forEach((vertexObject) => activeCanvas.addCanvasObject(vertexObject, Layer.Vertices));

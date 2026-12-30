@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { skip } from 'rxjs';
-import { IActiveCanvas } from 'active-canvas';
+import { CanvasApi } from 'active-canvas';
 import { MosaicConfig } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
@@ -50,9 +50,9 @@ export class Configuration implements ToolView {
         },
     ];
 
-    private activeCanvas!: IActiveCanvas;
+    private activeCanvas!: CanvasApi;
 
-    public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {
+    public sectionEntered(activeCanvas: CanvasApi, shouldFocusOnObject: boolean): ToolViewInitSetting {
         this.activeCanvas = activeCanvas;
 
         this.imageChanged$.pipe(takeUntilDestroyed(this.destroyRef), skip(1)).subscribe((imageChange) => {

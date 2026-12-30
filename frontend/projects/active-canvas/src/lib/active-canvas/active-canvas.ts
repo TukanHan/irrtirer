@@ -23,7 +23,7 @@ import { CanvasObject } from '../scene/canvas-object.model';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
 import { Scene } from '../scene/scene';
 import { Camera } from '../view/camera';
-import { IActiveCanvas } from './active-canvas.interface';
+import { CanvasApi } from './canvas-api';
 import { CanvasInput } from './canvas-input';
 import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
 import { CanvasToImageOptions } from './canvas-to-image-options';
@@ -33,7 +33,7 @@ import { CanvasToImageOptions } from './canvas-to-image-options';
     template: `<canvas #canvas [style.cursor]="cursor()"></canvas>`,
     styleUrl: 'active-canvas.css',
 })
-export class ActiveCanvas implements IActiveCanvas, OnInit, OnDestroy {
+export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     public readonly clicked = output<IVector>();
 
     public readonly options = model<CanvasOptions>({});

@@ -6,7 +6,7 @@ import { Viewport } from '../view/viewport.model';
 import { CanvasOptions } from './canvas-options';
 import { CanvasToImageOptions } from './canvas-to-image-options';
 
-export interface IActiveCanvas {
+export interface CanvasApi {
     options: ModelSignal<CanvasOptions>;
     viewport: Signal<Viewport>;
 

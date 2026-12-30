@@ -3,7 +3,7 @@
  */
 
 export * from './lib/active-canvas/active-canvas';
-export * from './lib/active-canvas/active-canvas.interface';
+export * from './lib/active-canvas/canvas-api';
 export type { CanvasOptions } from './lib/active-canvas/canvas-options';
 
 export * from './lib/view/viewport.model';

@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { IActiveCanvas, Size, Vector } from 'active-canvas';
+import { CanvasApi, Size, Vector } from 'active-canvas';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { saveAs } from '../core/helpers/download-helper';
 import { getImageObjectBySrc } from '../core/helpers/image-helper';
@@ -23,7 +23,7 @@ export class CanvasToolkit {
         return new ImageObject(image, Vector.zero, imageSize);
     }
 
-    public openTakeSnapshotDialog(activeCanvas: IActiveCanvas, fileName: string): void {
+    public openTakeSnapshotDialog(activeCanvas: CanvasApi, fileName: string): void {
         this.dialog.open<SnapshotOptions>(SnapshotOptionsDialog).closed.subscribe((result) => {
             if (!result) {
                 return;

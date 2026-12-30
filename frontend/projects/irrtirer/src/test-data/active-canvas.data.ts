@@ -1,8 +1,8 @@
 import { EventEmitter, signal } from '@angular/core';
 import { vi } from 'vitest';
-import { CanvasOptions, IActiveCanvas, IVector } from 'active-canvas';
+import { CanvasApi, CanvasOptions, IVector } from 'active-canvas';
 
-export const activeCanvas: IActiveCanvas = {
+export const activeCanvas: CanvasApi = {
     options: signal<CanvasOptions>({}),
     viewport: vi.fn(() => ({
         cmSize: {
@@ -18,4 +18,4 @@ export const activeCanvas: IActiveCanvas = {
     removeObjects: vi.fn(),
     setViewport: vi.fn(),
     showArea: vi.fn(),
-} as unknown as IActiveCanvas;
+} as unknown as CanvasApi;

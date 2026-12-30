@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { IActiveCanvas } from 'active-canvas';
+import { CanvasApi } from 'active-canvas';
 import { IdsFramedButton } from 'irr-design-system/action';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
@@ -81,7 +81,7 @@ export class MosaicGeneration implements ToolView {
         },
     ];
 
-    private activeCanvas!: IActiveCanvas;
+    private activeCanvas!: CanvasApi;
 
     private readonly store = inject(Store);
 
@@ -165,7 +165,7 @@ export class MosaicGeneration implements ToolView {
         this.isImageVisible.set(isVisible);
     }
 
-    public sectionEntered(activeCanvas: IActiveCanvas, shouldFocusOnObject: boolean): ToolViewInitSetting {
+    public sectionEntered(activeCanvas: CanvasApi, shouldFocusOnObject: boolean): ToolViewInitSetting {
         this.activeCanvas = activeCanvas;
 
         this.generator.loadSectorsWhenEmpty();

@@ -1,4 +1,4 @@
-import { IActiveCanvas } from '../active-canvas/active-canvas.interface';
+import { CanvasApi } from '../active-canvas/canvas-api';
 import { IVector } from '../math/vector.interface';
 import { Viewport } from '../view/viewport.model';
 import { CanvasObject } from './canvas-object.model';
@@ -19,7 +19,7 @@ export class Scene {
 
     private isOrderOutdated: boolean = false;
 
-    constructor(private readonly canvas: IActiveCanvas) {}
+    constructor(private readonly canvas: CanvasApi) {}
 
     public setGridVisibility(isVisible: boolean): void {
         this.grid.setVisibility(isVisible);

@@ -1,4 +1,4 @@
-import { IActiveCanvas } from '../active-canvas/active-canvas.interface';
+import { CanvasApi } from '../active-canvas/canvas-api';
 import { Bounds } from '../math/bounds.model';
 import { IVector } from '../math/vector.interface';
 import { Viewport } from '../view/viewport.model';
@@ -6,7 +6,7 @@ import { CanvasRenderingContext } from './canvas-rendering-context';
 
 /** Base of everything shown on the canvas. An object belongs to one canvas at a time. */
 export abstract class CanvasObject {
-    private parentCanvas: IActiveCanvas | null = null;
+    private parentCanvas: CanvasApi | null = null;
 
     private isVisible: boolean = true;
 
@@ -37,7 +37,7 @@ export abstract class CanvasObject {
     public onDrag?(movement: IVector): void;
 
     /** Called by the canvas when the object is added or removed. */
-    public setParent(activeCanvas: IActiveCanvas | null): void {
+    public setParent(activeCanvas: CanvasApi | null): void {
         this.parentCanvas = activeCanvas;
     }
 
