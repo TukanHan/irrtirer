@@ -4,7 +4,13 @@ import { Vector } from '../geometry/vector';
 import { Viewport } from '../geometry/viewport';
 import { CanvasObject } from '../objects/canvas-object';
 import { CanvasOptions } from './canvas-options';
-import { CanvasToImageOptions } from './canvas-to-image-options';
+
+export interface CanvasToImageOptions {
+    /** Optional scale factor for the output image. Default is 1 (original size). */
+    scaleFactor?: number;
+    /** Exports with a transparent background instead of the `--ac-snapshot-background` color. Default is false. */
+    transparentBackground?: boolean;
+}
 
 export interface CanvasApi {
     options: ModelSignal<CanvasOptions>;
