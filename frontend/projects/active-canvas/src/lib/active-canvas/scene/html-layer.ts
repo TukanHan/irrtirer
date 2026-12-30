@@ -58,7 +58,7 @@ export class HtmlLayer {
     private placeBox(box: HTMLElement, object: CanvasObject, viewport: Viewport): void {
         const { x, y, width, height } = object.getHtmlArea(viewport);
 
-        box.style.transform = `translate(${x}px, ${y}px)`;
+        box.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
         box.style.width = `${width}px`;
         box.style.height = `${height}px`;
         box.style.setProperty('--ac-object-opacity', object.getHtmlOpacity().toString());

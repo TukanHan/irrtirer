@@ -282,17 +282,17 @@ describe('ActiveCanvas', () => {
             const { transform, width: boxWidth, height: boxHeight } = getBox().style;
             const [boxX, boxY] = transform.match(/-?[\d.]+/g)!.map(Number);
 
-            expect(boxX).toBeCloseTo(x);
-            expect(boxY).toBeCloseTo(y);
+            expect(boxX).toBe(Math.round(x));
+            expect(boxY).toBe(Math.round(y));
             expect(parseFloat(boxWidth)).toBeCloseTo(width);
             expect(parseFloat(boxHeight)).toBeCloseTo(height);
         }
 
-        it('is in a box that covers the object also after the view changes', async () => {
+        it('is in a box that covers the object at whole pixels also after the view changes', async () => {
             const rendered = await renderWithHtml();
             expectBoxToCoverObject(rendered);
 
-            rendered.activeCanvas.setViewport(2, new Vector(1, 2));
+            rendered.activeCanvas.setViewport(2, new Vector(1.01, 2.02));
             vi.advanceTimersToNextFrame();
 
             expectBoxToCoverObject(rendered);
