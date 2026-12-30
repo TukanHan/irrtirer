@@ -492,12 +492,12 @@ describe('ActiveCanvas', () => {
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 await fixture.whenStable();
                 expect(object.onHover).toHaveBeenCalledOnce();
-                expect(canvas.style.cursor).toBe('pointer');
+                expect(getComputedStyle(canvas).cursor).toBe('pointer');
 
                 leave(canvas, object);
                 await fixture.whenStable();
                 expect(object.onLeave).toHaveBeenCalledOnce();
-                expect(canvas.style.cursor).toBe('grab');
+                expect(getComputedStyle(canvas).cursor).toBe('grab');
             });
 
             describe('dragging', () => {
@@ -560,7 +560,7 @@ describe('ActiveCanvas', () => {
                 await fixture.whenStable();
 
                 expect(object.onHover).toHaveBeenCalledOnce();
-                expect(canvas.style.cursor).toBe('grab');
+                expect(getComputedStyle(canvas).cursor).toBe('grab');
             });
         });
 
@@ -679,16 +679,16 @@ describe('ActiveCanvas', () => {
             const { fixture, activeCanvas, canvas } = await renderWithSize();
             activeCanvas.options.set({ isClickable });
             await fixture.whenStable();
-            expect(canvas.style.cursor).toBe(idleCursor);
+            expect(getComputedStyle(canvas).cursor).toBe(idleCursor);
 
             fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
             fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
             await fixture.whenStable();
-            expect(canvas.style.cursor).toBe('grabbing');
+            expect(getComputedStyle(canvas).cursor).toBe('grabbing');
 
             fireEvent.mouseUp(window);
             await fixture.whenStable();
-            expect(canvas.style.cursor).toBe(idleCursor);
+            expect(getComputedStyle(canvas).cursor).toBe(idleCursor);
         });
     });
 

@@ -29,8 +29,13 @@ import { Camera } from './view/camera';
 
 @Component({
     selector: 'ac-active-canvas',
-    template: `<canvas #canvas [style.cursor]="cursor()"></canvas>`,
+    template: `<canvas #canvas></canvas>`,
     styleUrl: 'active-canvas.css',
+    host: {
+        '[class.clickable]': 'currentOptions().isClickable',
+        '[class.over-clickable-object]': 'hoveredObject()?.onClick',
+        '[class.dragging]': 'input.isDragging()',
+    },
 })
 export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     public readonly clicked = output<Vector>();
@@ -39,7 +44,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
     private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
-    private readonly currentOptions = computed<Required<CanvasOptions>>(
+    protected readonly currentOptions = computed<Required<CanvasOptions>>(
         () =>
             ({
                 ...DEFAULT_CANVAS_OPTIONS,
@@ -51,7 +56,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
     public readonly viewport = this.camera.viewport;
 
-    private readonly input = new CanvasInput({
+    protected readonly input = new CanvasInput({
         onHover: (position) => this.hover(position),
         onLeave: () => this.leaveCanvas(),
         onPress: (position, button) => this.press(position, button),
@@ -60,23 +65,11 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
     });
 
-    private readonly hoveredObject = signal<CanvasObject | null>(null);
+    protected readonly hoveredObject = signal<CanvasObject | null>(null);
 
     private draggedObject: CanvasObject | null = null;
 
     private pointerPosition: Vector | null = null;
-
-    protected readonly cursor = computed<string>(() => {
-        if (this.input.isDragging()) {
-            return 'grabbing';
-        }
-
-        if (this.hoveredObject()?.onClick) {
-            return 'pointer';
-        }
-
-        return this.currentOptions().isClickable ? 'crosshair' : 'grab';
-    });
 
     private readonly ctx = computed<CanvasRenderingContext2D>(() => this.canvas().nativeElement.getContext('2d')!);
 

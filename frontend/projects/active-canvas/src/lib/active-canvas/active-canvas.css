@@ -13,6 +13,19 @@
 :host {
     display: block;
     position: relative;
+    cursor: grab;
+
+    &.clickable {
+        cursor: crosshair;
+    }
+
+    &.over-clickable-object {
+        cursor: pointer;
+    }
+
+    &.dragging {
+        cursor: grabbing;
+    }
 
     canvas {
         height: 100%;
