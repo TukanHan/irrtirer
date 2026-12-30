@@ -8,7 +8,6 @@ import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { Layer } from '../../shared/canvas-objects/layer';
-import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
 import { Configuration } from './configuration';
@@ -23,11 +22,10 @@ const initialState = {
 describe('Configuration', () => {
     let finishImageLoading: () => Promise<void>;
     let navigate: (path: string) => Promise<boolean>;
-    let canvasActions: CanvasAction[];
 
     const onActivate = (view: ToolView | OtherView): void => {
         if ('sectionEntered' in view) {
-            ({ canvasActions } = view.sectionEntered(activeCanvas, true));
+            view.sectionEntered(activeCanvas, true);
         }
     };
 
@@ -76,13 +74,9 @@ describe('Configuration', () => {
         expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
     });
 
-    it('shows the whole image at once when opened and travels to it on demand', async () => {
+    it('shows the whole image at once when opened', async () => {
         await finishImageLoading();
 
         expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds(), 'instant');
-
-        canvasActions.find(({ iconName }) => iconName === 'recenter')!.onClick();
-
-        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds());
     });
 });

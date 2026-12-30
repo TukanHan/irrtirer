@@ -223,7 +223,7 @@
         },
         "ribbon": {
             "takeSnapshot": "Zapisz jako obraz",
-            "focusOnImage": "Przenieś do obrazu",
+            "showAll": "Pokaż całość",
             "toggleMeshVisibility": "Przełącz widoczność sektorów",
             "toggleImageVisibility": "Przełącz widoczność obrazu"
         }

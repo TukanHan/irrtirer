@@ -16,7 +16,6 @@ import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-pro
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
 import { Layer } from '../../shared/canvas-objects/layer';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
-import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView } from '../tool-view.interface';
 import { MosaicGeneration } from './mosaic-generation';
@@ -30,11 +29,10 @@ describe('MosaicGeneration', () => {
     let hub: MosaicGenerationHubStub;
     let isConfirmed: boolean;
     let navigate: (path: string) => Promise<boolean>;
-    let canvasActions: CanvasAction[];
 
     const onActivate = (view: ToolView | OtherView): void => {
         if ('sectionEntered' in view) {
-            ({ canvasActions } = view.sectionEntered(activeCanvas, true));
+            view.sectionEntered(activeCanvas, true);
         }
     };
 
@@ -154,13 +152,9 @@ describe('MosaicGeneration', () => {
         expect(await screen.findByText('tool.generation.message.errorOnServerConnection')).toBeTruthy();
     });
 
-    it('shows the whole image at once when opened and travels to it on demand', async () => {
+    it('shows the whole image at once when opened', async () => {
         await findButton('tool.generation.generate');
 
         expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds(), 'instant');
-
-        canvasActions.find(({ iconName }) => iconName === 'recenter')!.onClick();
-
-        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(imageObjectMock.getBounds());
     });
 });

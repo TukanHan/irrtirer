@@ -867,6 +867,32 @@ describe('ActiveCanvas', () => {
                 expectAreaShown(viewport);
                 expect(object.drawObject).toHaveBeenCalledOnce();
             });
+
+            it('shows the area of all objects', async () => {
+                const { activeCanvas } = await renderWithSize();
+                activeCanvas.removeObjects();
+                for (const bounds of [new Bounds(90, -31, 92, -30), new Bounds(97, -30, 100, -29)]) {
+                    const object = new TestObject();
+                    vi.spyOn(object, 'getBounds').mockReturnValue(bounds);
+                    activeCanvas.addCanvasObject(object, 0);
+                }
+
+                activeCanvas.showArea(activeCanvas.getObjectsBounds());
+                finishMotion();
+
+                expectAreaShown(activeCanvas.viewport());
+            });
+
+            it('leaves the view as it is when there are no objects to show', async () => {
+                const { activeCanvas } = await renderWithSize();
+                activeCanvas.removeObjects();
+                const viewport = activeCanvas.viewport();
+
+                activeCanvas.showArea(activeCanvas.getObjectsBounds());
+                finishMotion();
+
+                expect(activeCanvas.viewport()).toBe(viewport);
+            });
         });
 
         it.each([

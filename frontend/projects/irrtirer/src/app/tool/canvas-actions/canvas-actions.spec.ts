@@ -3,6 +3,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { Bounds } from 'active-canvas';
 import { ActionVisibility, CanvasAction } from './canvas-action.interface';
 import { CanvasActions } from './canvas-actions';
 
@@ -14,11 +15,15 @@ function createAction(visibility: ActionVisibility, pressed?: boolean): CanvasAc
     return action;
 }
 
+const objectsBounds = new Bounds(-1, -2, 3, 4);
+
+const canvas = { focus: vi.fn(), showArea: vi.fn(), getObjectsBounds: () => objectsBounds };
+
 async function renderActions(actions: CanvasAction[]): Promise<void> {
     await render('<app-canvas-actions [actions]="actions" [canvas]="canvas" />', {
         imports: [CanvasActions],
         providers: [provideTranslateService({})],
-        componentProperties: { actions, canvas: { focus: vi.fn() } },
+        componentProperties: { actions, canvas },
     });
 }
 
@@ -31,6 +36,15 @@ describe('CanvasActions', () => {
         await user.click(screen.getByRole('button', { name: 'lorem' }));
 
         expect(action.onClick).toHaveBeenCalledOnce();
+    });
+
+    it('shows everything on the canvas', async () => {
+        const user = userEvent.setup();
+        await renderActions([]);
+
+        await user.click(screen.getByRole('button', { name: 'tool.ribbon.showAll' }));
+
+        expect(canvas.showArea).toHaveBeenCalledExactlyOnceWith(objectsBounds);
     });
 
     it('disables an action with disabled visibility', async () => {

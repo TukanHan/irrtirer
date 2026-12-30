@@ -222,6 +222,10 @@ export class ActiveCanvas implements CanvasApi {
         this.camera.showArea(area, motion);
     }
 
+    public getObjectsBounds(): Bounds {
+        return this.scene.getBounds();
+    }
+
     public addCanvasObject(addedObject: CanvasObject, layer: number): void {
         this.scene.add(addedObject, layer);
         this.redraw();

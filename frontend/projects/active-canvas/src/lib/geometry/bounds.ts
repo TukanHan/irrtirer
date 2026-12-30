@@ -20,6 +20,20 @@ export class Bounds {
         return new Bounds(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
     }
 
+    /** The smallest bounds containing all the areas. */
+    public static ofAreas(areas: Readonly<Bounds>[]): Bounds {
+        const bounds = new Bounds(Infinity, Infinity, -Infinity, -Infinity);
+
+        for (const { minX, minY, maxX, maxY } of areas) {
+            bounds.minX = Math.min(bounds.minX, minX);
+            bounds.minY = Math.min(bounds.minY, minY);
+            bounds.maxX = Math.max(bounds.maxX, maxX);
+            bounds.maxY = Math.max(bounds.maxY, maxY);
+        }
+
+        return bounds;
+    }
+
     /** Bounds with the same center and sides multiplied by the ratio. */
     public scaledBy(ratio: number): Bounds {
         const horizontalChange = ((this.maxX - this.minX) * (ratio - 1)) / 2;

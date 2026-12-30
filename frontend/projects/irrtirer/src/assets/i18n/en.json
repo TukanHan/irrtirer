@@ -223,7 +223,7 @@
         },
         "ribbon": {
             "takeSnapshot": "Save as image",
-            "focusOnImage": "Focus on image",
+            "showAll": "Show everything",
             "toggleMeshVisibility": "Toggle sectors visibility",
             "toggleImageVisibility": "Toggle image visibility"
         }

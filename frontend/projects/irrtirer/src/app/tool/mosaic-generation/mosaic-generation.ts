@@ -60,12 +60,6 @@ export class MosaicGeneration implements ToolView {
             onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'generating_snapshot.png'),
         },
         {
-            iconName: 'recenter',
-            visibility: signal('enabled'),
-            tooltipKey: 'tool.ribbon.focusOnImage',
-            onClick: () => this.focusOnImage(),
-        },
-        {
             iconName: 'graph_3',
             tooltipKey: 'tool.ribbon.toggleMeshVisibility',
             onClick: () => this.toggleMeshVisibility(),
@@ -172,9 +166,5 @@ export class MosaicGeneration implements ToolView {
         this.onCanvasReady(shouldFocusOnObject);
 
         return { canvasActions: this.canvasActions };
-    }
-
-    private focusOnImage(): void {
-        this.activeCanvas.showArea(this.imageObject!.getBounds());
     }
 }

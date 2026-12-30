@@ -12,6 +12,12 @@ describe('Bounds', () => {
         expect(Bounds.ofPoints(points)).toEqual(new Bounds(-3, -2, 1, 7));
     });
 
+    it('contains all the given areas', () => {
+        const areas = [new Bounds(0, 0, 2, 3), new Bounds(-4, 1, 1, 9)];
+
+        expect(Bounds.ofAreas(areas)).toEqual(new Bounds(-4, 0, 2, 9));
+    });
+
     it.each([
         { ratio: 3, expected: new Bounds(-2, 4, 10, 10) },
         { ratio: 0.5, expected: new Bounds(3, 6.5, 5, 7.5) },

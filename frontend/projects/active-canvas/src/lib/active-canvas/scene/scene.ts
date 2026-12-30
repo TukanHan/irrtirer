@@ -1,3 +1,4 @@
+import { Bounds } from '../../geometry/bounds';
 import { Vector } from '../../geometry/vector';
 import { CanvasObject } from '../../objects/base/canvas-object';
 import { CanvasRenderingContext } from '../../objects/base/canvas-rendering-context';
@@ -44,6 +45,11 @@ export class Scene {
     public clear(): void {
         this.placedObjects.forEach(({ object }) => object.setParent(null));
         this.placedObjects = [];
+    }
+
+    /** World area of all objects, also the hidden ones. */
+    public getBounds(): Bounds {
+        return Bounds.ofAreas(this.placedObjects.map(({ object }) => object.getBounds()));
     }
 
     /** Draws the object above the others of its layer. */

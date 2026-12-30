@@ -8,7 +8,7 @@ Remove an item once done.
 
 ## Open: Canvas controls
 
-- [ ] Shift+1 to fit everything while the canvas has focus; a fit button also in the tray
+- [ ] Shift+1 to show everything while the canvas has focus
 
 ## Open: Styles
 

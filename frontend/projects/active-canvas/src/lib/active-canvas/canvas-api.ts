@@ -35,6 +35,8 @@ export interface CanvasApi {
      * A single point is centered at the current zoom. An empty or unlimited area leaves the view as it is.
      */
     showArea(area: Readonly<Bounds>, motion?: 'smooth' | 'instant'): void;
+    /** World area of all objects, also the hidden ones. The area of an empty canvas is ignored by `showArea`. */
+    getObjectsBounds(): Bounds;
     /**
      * Requests a draw in the next animation frame; any number of requests gives a single draw.
      * Methods of the canvas and its objects request it themselves. Call it after a change they do not make, e.g. of CSS colors.

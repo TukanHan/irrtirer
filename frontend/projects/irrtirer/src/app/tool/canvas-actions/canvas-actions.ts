@@ -32,6 +32,15 @@ import { CanvasAction } from './canvas-action.interface';
             }
             <ids-flat-button
                 class="button-size-8 button-content-fg"
+                (clicked)="canvas().showArea(canvas().getObjectsBounds())"
+                [ariaLabel]="translate.instant('tool.ribbon.showAll')"
+                [idsTooltip]="translate.instant('tool.ribbon.showAll')"
+                idsTooltipPosition="bottom"
+            >
+                <ids-icon class="icon-weight-200" name="recenter" />
+            </ids-flat-button>
+            <ids-flat-button
+                class="button-size-8 button-content-fg"
                 [ariaLabel]="translate.instant('tool.controls.label')"
                 [idsTooltip]="translate.instant('tool.controls.label')"
                 idsTooltipPosition="bottom"

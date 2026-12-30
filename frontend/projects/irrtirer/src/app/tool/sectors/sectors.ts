@@ -56,12 +56,6 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
             tooltipKey: 'tool.ribbon.takeSnapshot',
             onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'sectors_snapshot.png'),
         },
-        {
-            iconName: 'recenter',
-            visibility: signal('enabled'),
-            tooltipKey: 'tool.ribbon.focusOnImage',
-            onClick: () => this.focusOnImage(),
-        },
     ];
 
     public ngOnInit(): void {
@@ -202,9 +196,5 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         }
 
         this.subscribeOnSectorOpened();
-    }
-
-    private focusOnImage(): void {
-        this.activeCanvas.showArea(this.imageObject!.getBounds());
     }
 }

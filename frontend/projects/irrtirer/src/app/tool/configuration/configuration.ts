@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -6,7 +6,6 @@ import { skip } from 'rxjs';
 import { CanvasApi } from 'active-canvas';
 import { MosaicConfig } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig } from '../../core/state/mosaic-project/mosaic-project.selectors';
-import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { Layer } from '../../shared/canvas-objects/layer';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
@@ -31,8 +30,6 @@ export class Configuration implements ToolView {
 
     protected readonly mosaicConfig = this.store.selectSignal(selectMosaicConfig);
 
-    private readonly imageObject = signal<ImageObject | null>(null);
-
     private readonly imageChanged$ = toObservable(this.configEventBus.imageChange);
 
     protected readonly canvasActions: CanvasAction[] = [
@@ -41,12 +38,6 @@ export class Configuration implements ToolView {
             tooltipKey: 'tool.ribbon.takeSnapshot',
             visibility: signal('enabled'),
             onClick: () => this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'configuration_snapshot.png'),
-        },
-        {
-            iconName: 'recenter',
-            tooltipKey: 'tool.ribbon.focusOnImage',
-            visibility: computed(() => (this.imageObject() ? 'enabled' : 'disabled')),
-            onClick: () => this.focusOnImage(this.imageObject()!),
         },
     ];
 
@@ -70,7 +61,6 @@ export class Configuration implements ToolView {
         }
 
         this.activeCanvas.removeObjects();
-        this.imageObject.set(imageObject);
 
         if (imageObject) {
             this.activeCanvas.addCanvasObject(imageObject, Layer.Image);
@@ -79,10 +69,6 @@ export class Configuration implements ToolView {
                 this.activeCanvas.showArea(imageObject.getBounds(), 'instant');
             }
         }
-    }
-
-    private focusOnImage(imageObject: ImageObject): void {
-        this.activeCanvas.showArea(imageObject.getBounds());
     }
 
     protected onRouterChange(): void {
