@@ -4,7 +4,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { DOCUMENT } from '@angular/common';
 import { afterRenderEffect, ComponentRef, DestroyRef, Directive, ElementRef, inject, input, untracked, ViewContainerRef } from '@angular/core';
 import { getOverlaySide, IdentityCounter, IDS_OVERLAY_ANCHOR_HOST, OVERLAY_SPACING } from 'irr-design-system/internal';
-import { IdsTooltipPanel } from './tooltip-panel/tooltip-panel';
+import { IdsTooltipContainer } from './tooltip-container/tooltip-container';
 
 export type IdsTooltipPosition = 'auto' | 'top' | 'right' | 'bottom' | 'left';
 
@@ -62,7 +62,7 @@ export class IdsTooltip {
     private overlayRef: OverlayRef | undefined;
     private leavingOverlayRef: OverlayRef | undefined;
     private positionStrategy: FlexibleConnectedPositionStrategy | undefined;
-    private panel: ComponentRef<IdsTooltipPanel> | undefined;
+    private container: ComponentRef<IdsTooltipContainer> | undefined;
     private focusedElement: Element | undefined;
     private describedElement: Element | undefined;
     private anchorPositionAtOpen = { top: 0, left: 0 };
@@ -125,14 +125,14 @@ export class IdsTooltip {
             .withPush(true)
             .withViewportMargin(OVERLAY_SPACING);
         this.positionStrategy.positionChanges.subscribe((change) => {
-            this.panel?.setInput('side', getOverlaySide(change.connectionPair));
-            this.panel?.changeDetectorRef.detectChanges();
+            this.container?.setInput('side', getOverlaySide(change.connectionPair));
+            this.container?.changeDetectorRef.detectChanges();
         });
 
         this.overlayRef = this.overlay.create({ positionStrategy: this.positionStrategy, hasBackdrop: false });
 
-        const portal = new ComponentPortal(IdsTooltipPanel, this.viewContainerRef);
-        this.panel = this.overlayRef.attach(portal);
+        const portal = new ComponentPortal(IdsTooltipContainer, this.viewContainerRef);
+        this.container = this.overlayRef.attach(portal);
         this.renderPanel();
 
         this.overlayRef.overlayElement.addEventListener('mouseout', (event) => this.closeUnlessPointerStays(event.relatedTarget));
@@ -145,10 +145,10 @@ export class IdsTooltip {
     }
 
     private renderPanel(): void {
-        this.panel?.setInput('panelId', this.panelId);
-        this.panel?.setInput('text', this.idsTooltip());
-        this.panel?.setInput('panelClass', this.idsTooltipPanelClass());
-        this.panel?.changeDetectorRef.detectChanges();
+        this.container?.setInput('panelId', this.panelId);
+        this.container?.setInput('text', this.idsTooltip());
+        this.container?.setInput('panelClass', this.idsTooltipPanelClass());
+        this.container?.changeDetectorRef.detectChanges();
     }
 
     private refreshPanel(): void {
@@ -194,7 +194,7 @@ export class IdsTooltip {
         this.leavingOverlayRef = this.overlayRef ?? this.leavingOverlayRef;
         this.overlayRef = undefined;
         this.positionStrategy = undefined;
-        this.panel = undefined;
+        this.container = undefined;
     }
 
     private describe(element: Element): void {

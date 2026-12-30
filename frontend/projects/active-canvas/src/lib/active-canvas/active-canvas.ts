@@ -11,6 +11,7 @@ import {
     output,
     signal,
     viewChild,
+    ViewContainerRef,
 } from '@angular/core';
 import { Bounds } from '../geometry/bounds';
 import { Size } from '../geometry/size';
@@ -86,7 +87,9 @@ export class ActiveCanvas implements CanvasApi {
 
     private readonly scene = new Scene(this);
 
-    private readonly htmlLayer = computed(() => new HtmlLayer(this.htmlContainer().nativeElement));
+    private readonly viewContainer = inject(ViewContainerRef);
+
+    private readonly htmlLayer = computed(() => new HtmlLayer(this.htmlContainer().nativeElement, this.viewContainer));
 
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 

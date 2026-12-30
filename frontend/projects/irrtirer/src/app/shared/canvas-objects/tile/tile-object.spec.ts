@@ -8,7 +8,7 @@ const TRANSITION_TIME = 1000;
 
 interface DrawnDetails {
     isFrameDrawn: boolean;
-    label: string | null;
+    isLabelShown: boolean;
 }
 
 describe('TileObject', () => {
@@ -50,7 +50,7 @@ describe('TileObject', () => {
 
         return {
             isFrameDrawn: vi.mocked(ctx.roundRect).mock.calls.length > 0,
-            label: tile.getHtmlOpacity() > 0 ? tile.getAttachedHtml()!.textContent : null,
+            isLabelShown: tile.getAttachedHtml() !== null && tile.getHtmlOpacity() > 0,
         };
     }
 
@@ -79,24 +79,24 @@ describe('TileObject', () => {
         expect(rotatedTile.isHit(viewport.getViewportPosition(worldPosition), viewport)).toBe(expected);
     });
 
-    it('has a frame with its shortened name only while the pointer is over it', () => {
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, label: null });
+    it('has a frame with its name only while the pointer is over it', () => {
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, isLabelShown: false });
 
         tile.onHover();
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, label: 'a1b2c3d4' });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, isLabelShown: true });
 
         tile.onLeave();
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, label: null });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, isLabelShown: false });
     });
 
     it('has a frame without its name while it is selected', () => {
         tile.setSelected(true);
         drawAfter(0, closeViewport);
-        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: true, label: null });
+        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: true, isLabelShown: false });
 
         tile.setSelected(false);
         drawAfter(0, closeViewport);
-        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: false, label: null });
+        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: false, isLabelShown: false });
     });
 
     it('fades out the frame of the selection when it gets too small for details and brings it back when it grows', () => {
@@ -147,8 +147,8 @@ describe('TileObject', () => {
 
         tile.onLeave();
 
-        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ isFrameDrawn: true, label: 'a1b2c3d4' });
-        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ isFrameDrawn: false, label: null });
+        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ isFrameDrawn: true, isLabelShown: true });
+        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ isFrameDrawn: false, isLabelShown: false });
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {

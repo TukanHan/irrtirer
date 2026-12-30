@@ -1,42 +1,58 @@
-import { CanvasObject } from '../../objects/base/canvas-object';
+import { ComponentRef, ViewContainerRef } from '@angular/core';
+import { AttachedHtml, CanvasObject } from '../../objects/base/canvas-object';
 import { Viewport } from '../../viewport/viewport';
 
-/** Shows the HTML attached to objects above the canvas, each element in a box covering its object. */
+interface ShownHtml {
+    box: HTMLElement;
+    component: ComponentRef<unknown>;
+}
+
+/** Shows the components attached to objects above the canvas, each in a box covering its object. */
 export class HtmlLayer {
-    private readonly boxesByElement = new Map<HTMLElement, HTMLElement>();
+    private readonly shownHtml = new Map<AttachedHtml, ShownHtml>();
 
-    constructor(private readonly container: HTMLElement) {}
+    constructor(
+        private readonly container: HTMLElement,
+        private readonly viewContainer: ViewContainerRef,
+    ) {}
 
-    /** Shows the HTML of the given objects only. */
+    /** Shows the components of the given objects only. */
     public update(objects: CanvasObject[], viewport: Viewport): void {
         const objectsWithHtml = objects.filter((object) => object.getAttachedHtml() && object.getHtmlOpacity() > 0);
 
-        this.removeOtherElements(objectsWithHtml.map((object) => object.getAttachedHtml()!));
+        this.removeOthers(objectsWithHtml.map((object) => object.getAttachedHtml()!));
         objectsWithHtml.forEach((object) => this.placeBox(this.getBox(object.getAttachedHtml()!), object, viewport));
     }
 
-    private removeOtherElements(keptElements: HTMLElement[]): void {
-        for (const [element, box] of this.boxesByElement) {
-            if (!keptElements.includes(element)) {
+    private removeOthers(keptHtml: AttachedHtml[]): void {
+        for (const [html, { box, component }] of this.shownHtml) {
+            if (!keptHtml.includes(html)) {
+                component.destroy();
                 box.remove();
-                this.boxesByElement.delete(element);
+                this.shownHtml.delete(html);
             }
         }
     }
 
-    private getBox(element: HTMLElement): HTMLElement {
-        return this.boxesByElement.get(element) ?? this.createBox(element);
-    }
-
-    private createBox(element: HTMLElement): HTMLElement {
-        const box = document.createElement('div');
-        box.style.position = 'absolute';
-        box.append(element);
-
-        this.container.append(box);
-        this.boxesByElement.set(element, box);
+    private getBox(html: AttachedHtml): HTMLElement {
+        const { box } = this.shownHtml.get(html) ?? this.show(html);
 
         return box;
+    }
+
+    private show(html: AttachedHtml): ShownHtml {
+        const component = this.viewContainer.createComponent(html.component, { bindings: html.bindings });
+        component.changeDetectorRef.detectChanges();
+
+        const box = document.createElement('div');
+        box.style.position = 'absolute';
+        box.append(component.location.nativeElement);
+        this.container.append(box);
+
+        const shownHtml = { box, component };
+        this.shownHtml.set(html, shownHtml);
+
+        return shownHtml;
     }
 
     private placeBox(box: HTMLElement, object: CanvasObject, viewport: Viewport): void {
@@ -45,6 +61,6 @@ export class HtmlLayer {
         box.style.transform = `translate(${x}px, ${y}px)`;
         box.style.width = `${width}px`;
         box.style.height = `${height}px`;
-        box.style.opacity = object.getHtmlOpacity().toString();
+        box.style.setProperty('--ac-object-opacity', object.getHtmlOpacity().toString());
     }
 }

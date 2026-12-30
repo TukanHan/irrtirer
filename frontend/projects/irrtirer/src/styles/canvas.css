@@ -34,6 +34,4 @@
     --color-canvas-tile-frame-selected: var(--ids-color-indicator);
     --color-canvas-caption: var(--ids-color-text-secondary);
     --color-canvas-caption-muted: var(--ids-color-text-muted);
-    --color-canvas-label: oklch(from var(--ids-color-surface-floating) l c h / 0.95);
-    --color-canvas-label-border: oklch(from var(--ids-color-surface-floating) calc(l + var(--ids-theme-sign) * var(--ids-shift-hairline)) c h);
 }

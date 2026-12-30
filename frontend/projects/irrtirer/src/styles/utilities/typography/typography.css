@@ -56,10 +56,6 @@
     @apply text-sm text-fg-muted;
 }
 
-@utility canvas-label {
-    @apply text-xs text-fg-secondary;
-}
-
 @utility empty-state {
     @apply text-sm text-fg-muted;
 }

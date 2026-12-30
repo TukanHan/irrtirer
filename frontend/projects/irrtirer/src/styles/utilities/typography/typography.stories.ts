@@ -99,16 +99,6 @@ export const Readout: StoryObj = {
     },
 };
 
-export const CanvasLabel: StoryObj = {
-    render: () => ({
-        template: `<span class="canvas-label">Lorem ipsum</span>`,
-    }),
-    parameters: {
-        controls: { disable: true },
-        docs: { description: { story: 'Name of an object on the canvas, shown next to it.' } },
-    },
-};
-
 export const EmptyState: StoryObj = {
     render: () => ({
         template: `<span class="empty-state">Lorem ipsum</span>`,

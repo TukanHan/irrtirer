@@ -1,0 +1,19 @@
+:host {
+    display: flex;
+}
+
+:host([data-side='top']) {
+    padding-block-end: var(--ids-space-sm);
+}
+
+:host([data-side='bottom']) {
+    padding-block-start: var(--ids-space-sm);
+}
+
+:host([data-side='left']) {
+    padding-inline-end: var(--ids-space-sm);
+}
+
+:host([data-side='right']) {
+    padding-inline-start: var(--ids-space-sm);
+}

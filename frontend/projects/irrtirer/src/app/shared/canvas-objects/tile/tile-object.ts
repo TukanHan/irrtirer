@@ -1,12 +1,11 @@
+import { inputBinding } from '@angular/core';
 import { Bounds, CanvasRenderingContext, FramePart, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
+import { TileLabel } from './tile-label';
 
-const NAME_LENGTH = 8;
 const FRAME_MARGIN_PX = 8;
 const FRAME_CORNER_RADIUS_PX = 6;
-const LABEL_CLASSES =
-    'canvas-label absolute top-full left-1/2 mt-2 flex h-6 -translate-x-1/2 items-center whitespace-nowrap rounded-lg border border-(--color-canvas-label-border) bg-(--color-canvas-label) px-2 [box-shadow:var(--ids-shadow-floating)]';
 
 /** Tile that gets a frame with a label with its name underneath while the pointer is over it. */
 export class TileObject extends TransformedObject {
@@ -71,18 +70,10 @@ export class TileObject extends TransformedObject {
     public override onHover(): void {
         if (!this.highlight) {
             this.highlight = new Transition(() => this.requestRedraw());
-            this.attachHtml(this.createLabel());
+            this.attachHtml(TileLabel, [inputBinding('tileId', () => this.tile.id)]);
         }
 
         this.highlight.switchTo(true);
-    }
-
-    private createLabel(): HTMLElement {
-        const label = document.createElement('div');
-        label.className = LABEL_CLASSES;
-        label.textContent = this.tile.id.slice(0, NAME_LENGTH);
-
-        return label;
     }
 
     public override onLeave(): void {

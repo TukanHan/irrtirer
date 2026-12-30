@@ -2,6 +2,7 @@ import { type Meta, type StoryObj, componentWrapperDecorator, moduleMetadata } f
 import { IdsFlatButton } from 'irr-design-system/action';
 import { elem } from 'storybook-doc/template-builder';
 import { IdsTooltip, type IdsTooltipPosition } from './tooltip';
+import { IdsTooltipPanel } from './tooltip-panel/tooltip-panel';
 
 type TooltipStoryArgs = IdsTooltip & {
     buttonPosition: 'left' | 'center' | 'right';
@@ -13,7 +14,7 @@ const meta: Meta<TooltipStoryArgs> = {
     tags: ['autodocs', 'archetype:floating-layer'],
     decorators: [
         moduleMetadata({
-            imports: [IdsFlatButton, IdsTooltip],
+            imports: [IdsFlatButton, IdsTooltip, IdsTooltipPanel],
         }),
         // The wrapper only moves the button around to test the auto position, so it stays out of the code snippet.
         componentWrapperDecorator(
@@ -83,4 +84,17 @@ export const Default: Story = {
     play: async ({ userEvent }) => {
         await userEvent.tab();
     },
+};
+
+export const Panel: StoryObj<IdsTooltipPanel> = {
+    args: {
+        text: 'Lorem ipsum dolor',
+    },
+    parameters: {
+        controls: { include: ['text'] },
+    },
+    render: (args) => ({
+        props: args,
+        template: elem('ids-tooltip-panel').withInput('text', args.text).build(),
+    }),
 };

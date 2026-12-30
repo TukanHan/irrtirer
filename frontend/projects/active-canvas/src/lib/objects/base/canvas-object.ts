@@ -1,3 +1,4 @@
+import { Binding, Type } from '@angular/core';
 import { Bounds } from '../../geometry/bounds';
 import { Rect } from '../../geometry/rect';
 import { Vector } from '../../geometry/vector';
@@ -10,13 +11,18 @@ export interface ParentCanvas {
     redraw(): void;
 }
 
+export interface AttachedHtml {
+    component: Type<unknown>;
+    bindings: Binding[];
+}
+
 /** Base of everything shown on the canvas. An object belongs to one canvas at a time. */
 export abstract class CanvasObject {
     private parentCanvas: ParentCanvas | null = null;
 
     private isVisible: boolean = true;
 
-    private attachedHtml: HTMLElement | null = null;
+    private attachedHtml: AttachedHtml | null = null;
 
     /** Called by the canvas. Implement it to draw the object in CSS pixels. The canvas restores the state of the context afterwards. */
     public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
@@ -62,27 +68,24 @@ export abstract class CanvasObject {
         this.requestRedraw();
     }
 
-    /**
-     * Shows the element in a box that covers the object and follows it on the screen. The element places itself in relation to the box with CSS.
-     * It stays above the whole canvas, does not react to the pointer and is not part of a saved image.
-     */
-    public attachHtml(element: HTMLElement): void {
-        this.attachedHtml = element;
+    /** Shows the component above the canvas, in a box covering the object. Place it with CSS and fade it with `--ac-object-opacity`. */
+    public attachHtml(component: Type<unknown>, bindings: Binding[] = []): void {
+        this.attachedHtml = { component, bindings };
         this.requestRedraw();
     }
 
-    public getAttachedHtml(): HTMLElement | null {
+    public getAttachedHtml(): AttachedHtml | null {
         return this.attachedHtml;
     }
 
-    /** Called by the canvas on every draw. Area in CSS px covered by the box with the attached element. */
+    /** Called by the canvas on every draw. Area in CSS px covered by the box with the attached component. */
     public getHtmlArea(viewport: Viewport): Rect {
         const { minX, minY, maxX, maxY } = this.getBounds();
 
         return viewport.getViewportRect({ x: minX, y: minY, width: maxX - minX, height: maxY - minY });
     }
 
-    /** Called by the canvas on every draw. From 0 to 1, lets the attached element fade together with the object. */
+    /** Called by the canvas on every draw. Value of `--ac-object-opacity` for the attached component, from 0 to 1. At 0 the component is removed. */
     public getHtmlOpacity(): number {
         return 1;
     }

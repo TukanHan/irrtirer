@@ -14,5 +14,5 @@ Extends `../../AGENTS.md`.
 ## Running for agents
 
 - Start it through the `storybook` configuration in `.claude/launch.json` (port 6016).
-- Open a single story without the manager UI: `iframe.html?id=<story-id>` (e.g. `design-system-tooltip--default`); set args with `&args=<name>:<value>`.
+- Open a single story without the manager UI: `iframe.html?id=<story-id>` (e.g. `design-system-tooltip-tooltip--default`); set args with `&args=<name>:<value>`.
 - Stop the server when done.

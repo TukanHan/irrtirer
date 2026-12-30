@@ -1,3 +1,4 @@
+import { Component, input, inputBinding } from '@angular/core';
 import { ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { fireEvent, render, screen } from '@testing-library/angular';
@@ -12,6 +13,11 @@ import { ActiveCanvas } from './active-canvas';
 
 class TestObject extends CanvasObject {
     public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
+}
+
+@Component({ selector: 'ac-test-label', template: `{{ text() }}` })
+class TestLabel {
+    public readonly text = input.required<string>();
 }
 
 interface RenderedCanvas {
@@ -261,9 +267,7 @@ describe('ActiveCanvas', () => {
             const rendered = await renderWithObject();
             vi.spyOn(rendered.object, 'getBounds').mockReturnValue(bounds);
 
-            const label = document.createElement('div');
-            label.textContent = 'Lorem ipsum';
-            rendered.object.attachHtml(label);
+            rendered.object.attachHtml(TestLabel, [inputBinding('text', () => 'Lorem ipsum')]);
             vi.advanceTimersToNextFrame();
 
             return rendered;
@@ -300,7 +304,7 @@ describe('ActiveCanvas', () => {
 
             activeCanvas.redraw();
             vi.advanceTimersToNextFrame();
-            expect(getBox().style.opacity).toBe('0.5');
+            expect(getBox().style.getPropertyValue('--ac-object-opacity')).toBe('0.5');
 
             getHtmlOpacity.mockReturnValue(0);
             activeCanvas.redraw();
