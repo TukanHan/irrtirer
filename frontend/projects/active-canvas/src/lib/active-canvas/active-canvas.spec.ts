@@ -449,20 +449,50 @@ describe('ActiveCanvas', () => {
             });
 
             it('leaves an object that gets too small when the view changes under a still pointer', async () => {
-                const { fixture, activeCanvas, canvas } = await renderWithSize();
+                const { activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
                 object.isTooSmallToReact = (viewport): boolean => viewport.zoom < 1;
                 activeCanvas.addCanvasObject(object, 0);
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 activeCanvas.setViewport(0.5);
-                await fixture.whenStable();
+                vi.advanceTimersToNextFrame();
 
                 expect(object.onLeave).toHaveBeenCalledOnce();
             });
 
-            it('points at no object when the view changes after the pointer left the canvas', async () => {
+            it('points at an object added under a still pointer', async () => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object, 0);
+                vi.advanceTimersToNextFrame();
+                await fixture.whenStable();
+
+                expect(object.onHover).toHaveBeenCalledOnce();
+                expect(getComputedStyle(canvas).cursor).toBe('pointer');
+            });
+
+            it.each<{ change: string; disappear: (object: HitObject) => void }>([
+                { change: 'removed', disappear: (object) => object.removeObject() },
+                { change: 'hidden', disappear: (object) => object.setVisibility(false) },
+            ])('leaves an object $change under a still pointer', async ({ disappear }) => {
+                const { fixture, activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object, 0);
+                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                disappear(object);
+                vi.advanceTimersToNextFrame();
+                await fixture.whenStable();
+
+                expect(object.onLeave).toHaveBeenCalledOnce();
+                expect(getComputedStyle(canvas).cursor).toBe('grab');
+            });
+
+            it('points at no object when the view changes after the pointer left the canvas', async () => {
+                const { activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
                 activeCanvas.addCanvasObject(object, 0);
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
@@ -470,7 +500,7 @@ describe('ActiveCanvas', () => {
                 object.onHover.mockClear();
 
                 activeCanvas.setViewport(2);
-                await fixture.whenStable();
+                vi.advanceTimersToNextFrame();
 
                 expect(object.onHover).not.toHaveBeenCalled();
             });

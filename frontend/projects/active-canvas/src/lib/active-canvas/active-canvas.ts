@@ -5,7 +5,6 @@ import {
     Component,
     computed,
     DestroyRef,
-    effect,
     ElementRef,
     inject,
     model,
@@ -13,7 +12,6 @@ import {
     OnInit,
     output,
     signal,
-    untracked,
     viewChild,
 } from '@angular/core';
 import { Bounds } from '../geometry/bounds';
@@ -88,11 +86,6 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     protected readonly configChangeEffect = afterRenderEffect(() => {
         this.scene.setGridVisibility(this.currentOptions().showGrid);
         this.redraw();
-    });
-
-    protected readonly viewportChangeEffect = effect(() => {
-        this.viewport();
-        untracked(() => this.updateHoveredObject());
     });
 
     constructor() {
@@ -229,6 +222,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     }
 
     private draw(): void {
+        this.updateHoveredObject();
         this.cancelPendingFrame();
 
         const canvasContext = this.ctx();
