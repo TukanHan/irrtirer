@@ -45,6 +45,14 @@
         "content": "Coming soon"
     },
     "tool": {
+        "canvas": "Canvas",
+        "controls": {
+            "label": "Controls",
+            "useKeyboard": "Use the keyboard",
+            "showAll": "Show everything",
+            "pan": "Panning",
+            "zoom": "Zooming"
+        },
         "nav": {
             "project": "Project management",
             "tileTrey": "Tile tray",
@@ -216,7 +224,6 @@
         },
         "ribbon": {
             "takeSnapshot": "Save as image",
-            "focusOnImage": "Focus on image",
             "toggleMeshVisibility": "Toggle sectors visibility",
             "toggleImageVisibility": "Toggle image visibility"
         }

@@ -45,6 +45,14 @@
         "content": "Wkrótce"
     },
     "tool": {
+        "canvas": "Płótno",
+        "controls": {
+            "label": "Sterowanie",
+            "useKeyboard": "Steruj klawiaturą",
+            "showAll": "Pokaż całość",
+            "pan": "Przesuwanie",
+            "zoom": "Przybliżanie i oddalanie"
+        },
         "nav": {
             "project": "Zarządzanie projektem",
             "tileTrey": "Zasobnik kafelków",
@@ -216,7 +224,6 @@
         },
         "ribbon": {
             "takeSnapshot": "Zapisz jako obraz",
-            "focusOnImage": "Przenieś do obrazu",
             "toggleMeshVisibility": "Przełącz widoczność sektorów",
             "toggleImageVisibility": "Przełącz widoczność obrazu"
         }
