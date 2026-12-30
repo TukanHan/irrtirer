@@ -4,7 +4,7 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { render, RenderResult, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, MockInstance, vi } from 'vitest';
 import { Bounds, Vector } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { tilesSetMock } from '../../../test-data/tiles-set.data';
@@ -62,6 +62,13 @@ describe('Tray', () => {
         return new TileObject(tile, position).getBounds().scaledBy(2);
     }
 
+    function getMarkedAreas(setSelected: MockInstance<TileObject['setSelected']>): Bounds[] {
+        const marks = new Map(setSelected.mock.contexts.map((tile, index) => [tile as TileObject, setSelected.mock.calls[index][0]]));
+        const markedTiles = [...marks.keys()].filter((tile) => marks.get(tile));
+
+        return markedTiles.map((tile) => tile.getBounds().scaledBy(2));
+    }
+
     it('draws all the tiles and does not move the view', async () => {
         await renderTray('tray');
 
@@ -78,8 +85,34 @@ describe('Tray', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Select' }));
         await view.fixture.whenStable();
 
-        const markedTiles = setSelected.mock.contexts.filter((_, index) => setSelected.mock.calls[index][0]);
-        expect(markedTiles.map((tile) => (tile as TileObject).getBounds().scaledBy(2))).toEqual([getPreviewedArea(tilesSetMock.tiles[1].id)]);
+        expect(getMarkedAreas(setSelected)).toEqual([getPreviewedArea(tilesSetMock.tiles[1].id)]);
+    });
+
+    it('moves the mark to the tile whose details are opened and keeps it after returning to the list', async () => {
+        const [{ id }] = tilesSetMock.tiles;
+        const setSelected = vi.spyOn(TileObject.prototype, 'setSelected').mockClear();
+        const { navigate, fixture } = await renderTray('tray');
+        await userEvent.click(screen.getByRole('button', { name: 'Select' }));
+        await fixture.whenStable();
+
+        await navigate(`tray/tile/${id}`);
+        await fixture.whenStable();
+        expect(getMarkedAreas(setSelected)).toEqual([getPreviewedArea(id)]);
+
+        await navigate('tray');
+        await fixture.whenStable();
+        expect(getMarkedAreas(setSelected)).toEqual([getPreviewedArea(id)]);
+    });
+
+    it('keeps the mark when an empty place on the canvas is clicked while the details are shown', async () => {
+        const [{ id }] = tilesSetMock.tiles;
+        const setSelected = vi.spyOn(TileObject.prototype, 'setSelected').mockClear();
+        const { fixture } = await renderTray(`tray/tile/${id}`);
+
+        activeCanvas.clicked.emit(Vector.zero);
+        await fixture.whenStable();
+
+        expect(getMarkedAreas(setSelected)).toEqual([getPreviewedArea(id)]);
     });
 
     it.each([

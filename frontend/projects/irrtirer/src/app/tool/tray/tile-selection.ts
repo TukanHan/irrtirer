@@ -6,6 +6,10 @@ export class TileSelection {
 
     public readonly selectedTileId = this.tileId.asReadonly();
 
+    public select(tileId: string): void {
+        this.tileId.set(tileId);
+    }
+
     public toggle(tileId: string): void {
         this.tileId.update((selectedTileId) => (selectedTileId === tileId ? null : tileId));
     }

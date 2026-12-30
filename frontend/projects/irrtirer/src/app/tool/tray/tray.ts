@@ -65,7 +65,17 @@ export class Tray implements ToolView, AfterViewInit {
     private subscribeOnEmptyCanvasClick(): void {
         outputToObservable(this.activeCanvas.clicked)
             .pipe(takeUntilDestroyed(this.destroyRef))
-            .subscribe(() => this.selection.clear());
+            .subscribe(() => this.clearSelectionOnList());
+    }
+
+    private clearSelectionOnList(): void {
+        if (this.isListShown()) {
+            this.selection.clear();
+        }
+    }
+
+    private isListShown(): boolean {
+        return this.route.firstChild?.routeConfig?.path === '';
     }
 
     private travelToTile({ id }: TileModel): void {
@@ -113,9 +123,7 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private selectClickedTile({ id }: TileModel): void {
-        const isListShown = this.route.firstChild?.routeConfig?.path === '';
-
-        if (isListShown) {
+        if (this.isListShown()) {
             this.selection.toggle(id);
         }
     }

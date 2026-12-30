@@ -10,6 +10,7 @@ import { TileModel } from '../../../core/models/mosaic-project.model';
 import { SizeDisplayPipe } from '../../../core/pipes/size-display.pipe';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
+import { TileSelection } from '../tile-selection';
 import { TrayEventBus } from '../tray-event-bus';
 
 @Component({
@@ -50,6 +51,8 @@ export class TileDetail implements OnInit {
 
     private readonly eventBus = inject(TrayEventBus);
 
+    private readonly selection = inject(TileSelection);
+
     protected readonly translate = inject(TranslateService);
 
     public ngOnInit(): void {
@@ -58,6 +61,7 @@ export class TileDetail implements OnInit {
             const tileModel = this.getTileModel(tileId);
             if (tileModel) {
                 this.tile.set(tileModel);
+                this.selection.select(tileId);
                 this.eventBus.emitTilePreviewed(tileModel);
             }
         }
