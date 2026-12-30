@@ -78,7 +78,7 @@ export class GridObject extends CanvasObject {
         ctx.stroke();
     }
 
-    public static calculateGridAlphasForZoom(gridLength: number, zoom: number): number[] {
+    private static calculateGridAlphasForZoom(gridLength: number, zoom: number): number[] {
         const interpolationValue = (1 / zoom - gridLength) / (gridLength * 10 - gridLength);
 
         return [

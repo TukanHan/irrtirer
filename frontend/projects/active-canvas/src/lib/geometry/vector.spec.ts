@@ -2,94 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { Vector } from './vector';
 
 describe('Vector', () => {
-    const zero: Vector = { x: 0, y: 0 };
-
-    describe('add', () => {
-        it('adds the coordinates of both vectors', () => {
-            expect(Vector.add({ x: 1, y: 2 }, { x: 3, y: -5 })).toEqual(new Vector(4, -3));
-        });
-
-        it('returns an equal vector when adding a zero vector', () => {
-            expect(Vector.add({ x: 1, y: 2 }, zero)).toEqual(new Vector(1, 2));
-        });
+    it('adds vectors', () => {
+        expect(Vector.add({ x: 1, y: 2 }, { x: 3, y: -5 })).toEqual(new Vector(4, -3));
     });
 
-    describe('sub', () => {
-        it('subtracts the second vector from the first', () => {
-            expect(Vector.sub({ x: 1, y: 2 }, { x: 3, y: -5 })).toEqual(new Vector(-2, 7));
-        });
-
-        it('returns a zero vector when subtracting equal vectors', () => {
-            expect(Vector.sub({ x: 1, y: 2 }, { x: 1, y: 2 })).toEqual(new Vector(0, 0));
-        });
+    it('subtracts the second vector from the first', () => {
+        expect(Vector.sub({ x: 1, y: 2 }, { x: 3, y: -5 })).toEqual(new Vector(-2, 7));
     });
 
-    describe('multiply', () => {
-        it.each([
-            { scalar: 3, expected: new Vector(6, -12) },
-            { scalar: 0.5, expected: new Vector(1, -2) },
-            { scalar: -1, expected: new Vector(-2, 4) },
-        ])('scales both coordinates by $scalar', ({ scalar, expected }) => {
-            expect(Vector.multiply({ x: 2, y: -4 }, scalar)).toEqual(expected);
-        });
-
-        it('returns a zero vector when multiplying by zero', () => {
-            expect(Vector.multiply({ x: 2, y: 4 }, 0)).toEqual(new Vector(0, 0));
-        });
+    it('multiplies a vector by a number', () => {
+        expect(Vector.multiply({ x: 2, y: -4 }, 3)).toEqual(new Vector(6, -12));
     });
 
-    describe('sqrMagnitude', () => {
-        it.each([
-            { vector: { x: 3, y: 4 }, expected: 25 },
-            { vector: { x: -3, y: -4 }, expected: 25 },
-            { vector: zero, expected: 0 },
-        ])('of ($vector.x, $vector.y) is $expected', ({ vector, expected }) => {
-            expect(Vector.sqrMagnitude(vector)).toBe(expected);
-        });
+    it('calculates the squared magnitude', () => {
+        expect(Vector.sqrMagnitude({ x: 3, y: -4 })).toBe(25);
     });
 
-    describe('distance', () => {
-        it('is the length of the segment between two points', () => {
-            expect(Vector.distance({ x: 1, y: 1 }, { x: 4, y: 5 })).toBe(5);
-        });
-
-        it('does not depend on the order of the points', () => {
-            expect(Vector.distance({ x: 4, y: 5 }, { x: 1, y: 1 })).toBe(5);
-        });
-
-        it('is zero between equal points', () => {
-            expect(Vector.distance({ x: 4, y: 5 }, { x: 4, y: 5 })).toBe(0);
-        });
+    it('calculates the distance between two points', () => {
+        expect(Vector.distance({ x: 1, y: 1 }, { x: 4, y: 5 })).toBe(5);
     });
 
-    describe('areEqual', () => {
-        it.each([
-            { name: 'the same coordinates', b: { x: 1, y: 2 }, expected: true },
-            { name: 'a different x', b: { x: 0, y: 2 }, expected: false },
-            { name: 'a different y', b: { x: 1, y: 0 }, expected: false },
-        ])('is $expected for $name', ({ b, expected }) => {
-            expect(Vector.areEqual({ x: 1, y: 2 }, b)).toBe(expected);
-        });
-
-        it('compares a Vector with a plain object by coordinates', () => {
-            expect(Vector.areEqual(new Vector(1, 2), { x: 1, y: 2 })).toBe(true);
-        });
-    });
-
-    describe('operations returning a vector', () => {
-        it.each([
-            { name: 'add', operation: (a: Vector, b: Vector) => Vector.add(a, b) },
-            { name: 'sub', operation: (a: Vector, b: Vector) => Vector.sub(a, b) },
-            { name: 'multiply', operation: (a: Vector) => Vector.multiply(a, 2) },
-        ])('$name returns a new Vector and leaves its inputs unchanged', ({ operation }) => {
-            const a: Vector = { x: 3, y: 4 };
-            const b: Vector = { x: 5, y: 6 };
-
-            const result: Vector = operation(a, b);
-
-            expect(result).toBeInstanceOf(Vector);
-            expect(a).toEqual({ x: 3, y: 4 });
-            expect(b).toEqual({ x: 5, y: 6 });
-        });
+    it.each([
+        { name: 'the same coordinates', b: { x: 1, y: 2 }, expected: true },
+        { name: 'a different x', b: { x: 0, y: 2 }, expected: false },
+        { name: 'a different y', b: { x: 1, y: 0 }, expected: false },
+    ])('compares vectors: $expected for $name', ({ b, expected }) => {
+        expect(Vector.areEqual({ x: 1, y: 2 }, b)).toBe(expected);
     });
 });

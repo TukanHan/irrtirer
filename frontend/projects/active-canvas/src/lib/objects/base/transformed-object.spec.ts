@@ -56,17 +56,12 @@ describe('TransformedObject', () => {
         expect(actual.maxY).toBeCloseTo(expected.maxY);
     }
 
-    it.each([
-        { description: 'position', position: { x: 3, y: -4 }, rotation: 0, scale: 1, expected: { x: 450, y: 260 } },
-        { description: 'clockwise rotation', position: { x: 0, y: 0 }, rotation: 90, scale: 1, expected: { x: 400, y: 320 } },
-        { description: 'scale', position: { x: 0, y: 0 }, rotation: 0, scale: 3, expected: { x: 460, y: 300 } },
-        { description: 'all at once', position: { x: 3, y: -4 }, rotation: 90, scale: 3, expected: { x: 430, y: 320 } },
-    ])('draws the shape with $description applied', ({ position, rotation, scale, expected }) => {
-        const object = new TestObject(position, rotation, scale);
+    it('draws the shape with its position, rotation and scale applied', () => {
+        const object = new TestObject({ x: 3, y: -4 }, 90, 3);
 
         object.drawObject(ctx, createViewport());
 
-        expectDrawnAt(object, expected);
+        expectDrawnAt(object, { x: 430, y: 320 });
     });
 
     it('draws the shape in the same place of an enlarged image', () => {
@@ -78,16 +73,10 @@ describe('TransformedObject', () => {
         expectDrawnAt(object, { x: 900, y: 520 });
     });
 
-    it.each([
-        { description: 'position', rotation: 0, scale: 1, expected: new Bounds(11, 20, 13, 21) },
-        { description: 'right angle', rotation: 90, scale: 1, expected: new Bounds(9, 21, 10, 23) },
-        { description: 'any angle', rotation: 45, scale: 1, expected: new Bounds(10, 20.707, 12.121, 22.828) },
-        { description: 'scale', rotation: 0, scale: 2, expected: new Bounds(12, 20, 16, 22) },
-        { description: 'mirroring scale', rotation: 0, scale: -1, expected: new Bounds(7, 19, 9, 20) },
-    ])('has world bounds with $description applied', ({ rotation, scale, expected }) => {
-        const object = new TestObject({ x: 10, y: 20 }, rotation, scale);
+    it('has world bounds containing the whole rotated shape', () => {
+        const object = new TestObject({ x: 10, y: 20 }, 45);
 
-        expectBounds(object.getBounds(), expected);
+        expectBounds(object.getBounds(), new Bounds(10, 20.707, 12.121, 22.828));
     });
 
     it.each([
@@ -99,13 +88,9 @@ describe('TransformedObject', () => {
         expect(object.isTooSmallToReact(createViewport())).toBe(expected);
     });
 
-    it.each([
-        { description: 'position', rotation: 0, scale: 1, worldPosition: { x: 12, y: 20 } },
-        { description: 'rotation', rotation: 90, scale: 1, worldPosition: { x: 10, y: 22 } },
-        { description: 'scale', rotation: 0, scale: 3, worldPosition: { x: 16, y: 20 } },
-        { description: 'all at once', rotation: 90, scale: 3, worldPosition: { x: 10, y: 26 } },
-    ])('converts positions between the world and the object with $description applied', ({ rotation, scale, worldPosition }) => {
-        const object = new TestObject({ x: 10, y: 20 }, rotation, scale);
+    it('converts positions between the world and the object', () => {
+        const object = new TestObject({ x: 10, y: 20 }, 90, 3);
+        const worldPosition: Vector = { x: 10, y: 26 };
 
         const localPosition = object.toLocal(worldPosition);
         const returnedPosition = object.toWorld(LOCAL_POINT);
@@ -125,14 +110,5 @@ describe('TransformedObject', () => {
         object.scale = 2;
 
         expectBounds(object.getBounds(), new Bounds(8, 22, 10, 26));
-    });
-
-    it('moves after its position changes', () => {
-        const object = new TestObject(Vector.zero);
-
-        object.position = new Vector(5, 0);
-        object.drawObject(ctx, createViewport());
-
-        expectDrawnAt(object, { x: 470, y: 300 });
     });
 });

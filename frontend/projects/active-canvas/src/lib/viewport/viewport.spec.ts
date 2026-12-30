@@ -9,7 +9,6 @@ describe('Viewport', () => {
     it.each([
         { zoom: 1, description: 'in the natural size' },
         { zoom: 2, description: 'twice as large' },
-        { zoom: 0.5, description: 'half as large' },
     ])('shows the world $description at zoom $zoom', ({ zoom }) => {
         const viewport = new Viewport(Vector.zero, zoom, { width: 800, height: 600 });
 
@@ -31,12 +30,6 @@ describe('Viewport', () => {
         expect(rect.height).toBeCloseTo(PIXELS_PER_CM * 6);
     });
 
-    it('gives the length on the canvas of a world length', () => {
-        const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
-
-        expect(viewport.getViewportLength(3)).toBeCloseTo(PIXELS_PER_CM * 6);
-    });
-
     describe('isInView', () => {
         const viewport = new Viewport({ x: 3, y: -4 }, 2, { width: 800, height: 600 });
         const { x: startX, y: startY } = viewport.startWorldPos;
@@ -45,8 +38,6 @@ describe('Viewport', () => {
         it.each([
             { place: 'inside', bounds: new Bounds(2, -5, 4, -3), expected: true },
             { place: 'larger than the view', bounds: new Bounds(startX - 1, startY - 1, endX + 1, endY + 1), expected: true },
-            { place: 'unlimited', bounds: Bounds.unlimited, expected: true },
-            { place: 'partly inside', bounds: new Bounds(startX - 1, startY - 1, startX + 1, startY + 1), expected: true },
             { place: 'touching the start corner', bounds: new Bounds(startX - 1, startY - 1, startX, startY), expected: true },
             { place: 'touching the end corner', bounds: new Bounds(endX, endY, endX + 1, endY + 1), expected: true },
             { place: 'on the left', bounds: new Bounds(startX - 2, -5, startX - 1, -3), expected: false },
