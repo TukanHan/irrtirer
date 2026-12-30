@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { DestroyRef, signal } from '@angular/core';
 import { Vector } from '../../geometry/vector';
 
 const LEFT_BUTTON = 0;
@@ -56,28 +56,21 @@ export class CanvasInput {
 
     constructor(private readonly gestures: CanvasGestures) {}
 
-    public connect(host: HTMLElement, canvas: HTMLCanvasElement): void {
-        host.addEventListener('keydown', this.handleKeyDown);
-        host.addEventListener('keyup', this.handleKeyUp);
-        host.addEventListener('blur', this.handleBlur);
-        canvas.addEventListener('wheel', this.handleWheel);
-        canvas.addEventListener('mousedown', this.handleMouseDown);
-        canvas.addEventListener('mousemove', this.handleCanvasMouseMove);
-        canvas.addEventListener('mouseleave', this.gestures.onLeave);
-        window.addEventListener('mousemove', this.handleMouseMove);
-        window.addEventListener('mouseup', this.handleMouseUp);
-    }
+    public connect(host: HTMLElement, canvas: HTMLCanvasElement, destroyRef: DestroyRef): void {
+        const abortController = new AbortController();
+        const options = { signal: abortController.signal };
 
-    public disconnect(host: HTMLElement, canvas: HTMLCanvasElement): void {
-        host.removeEventListener('keydown', this.handleKeyDown);
-        host.removeEventListener('keyup', this.handleKeyUp);
-        host.removeEventListener('blur', this.handleBlur);
-        canvas.removeEventListener('wheel', this.handleWheel);
-        canvas.removeEventListener('mousedown', this.handleMouseDown);
-        canvas.removeEventListener('mousemove', this.handleCanvasMouseMove);
-        canvas.removeEventListener('mouseleave', this.gestures.onLeave);
-        window.removeEventListener('mousemove', this.handleMouseMove);
-        window.removeEventListener('mouseup', this.handleMouseUp);
+        host.addEventListener('keydown', this.handleKeyDown, options);
+        host.addEventListener('keyup', this.handleKeyUp, options);
+        host.addEventListener('blur', this.handleBlur, options);
+        canvas.addEventListener('wheel', this.handleWheel, options);
+        canvas.addEventListener('mousedown', this.handleMouseDown, options);
+        canvas.addEventListener('mousemove', this.handleCanvasMouseMove, options);
+        canvas.addEventListener('mouseleave', this.gestures.onLeave, options);
+        window.addEventListener('mousemove', this.handleMouseMove, options);
+        window.addEventListener('mouseup', this.handleMouseUp, options);
+
+        destroyRef.onDestroy(() => abortController.abort());
     }
 
     private readonly handleKeyDown = (event: KeyboardEvent): void => {

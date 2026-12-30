@@ -372,6 +372,17 @@ describe('ActiveCanvas', () => {
             expect(activeCanvas.viewport().zoom).toBeCloseTo(expectedZoom, 10);
         });
 
+        it('no longer follows the mouse after being destroyed', async () => {
+            const { fixture, activeCanvas, canvas } = await renderWithSize();
+            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            const viewport = activeCanvas.viewport();
+
+            fixture.destroy();
+            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
+
+            expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
         it('keeps the zoom within the limits given in the options', async () => {
             const { activeCanvas, canvas } = await renderWithSize();
             activeCanvas.options.set({ maxZoom: 5 });

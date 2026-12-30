@@ -102,12 +102,11 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     }
 
     public ngOnInit(): void {
-        this.input.connect(this.host.nativeElement, this.canvas().nativeElement);
+        this.input.connect(this.host.nativeElement, this.canvas().nativeElement, this.destroyRef);
         this.resizeObserver.observe(this.canvas().nativeElement);
     }
 
     public ngOnDestroy(): void {
-        this.input.disconnect(this.host.nativeElement, this.canvas().nativeElement);
         this.resizeObserver.unobserve(this.canvas().nativeElement);
         this.cancelPendingFrame();
     }
