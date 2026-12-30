@@ -57,9 +57,9 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
     public readonly viewport = this.camera.viewport;
 
-    private readonly steering = new Steering((movement, zoomRatio) => {
+    private readonly steering = new Steering((movement, zoomRatio, zoomPoint) => {
         this.camera.pan(movement);
-        this.camera.zoomAtCenter(zoomRatio);
+        this.camera.zoom(zoomPoint, zoomRatio);
     });
 
     protected readonly input = new CanvasInput({
@@ -153,11 +153,15 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
     private zoom(position: Vector, zoomRatio: number): void {
         this.pointerPosition = position;
-        this.camera.zoom(position, zoomRatio);
+        this.steering.pushZoom(position, zoomRatio);
+        this.redraw();
     }
 
     private steer(panDirection: Vector, zoomDirection: number): void {
-        this.steering.steer(panDirection, zoomDirection);
+        const { width, height } = this.viewport().pxSize;
+        const center = new Vector(width / 2, height / 2);
+
+        this.steering.steer(panDirection, zoomDirection, center);
         this.redraw();
     }
 

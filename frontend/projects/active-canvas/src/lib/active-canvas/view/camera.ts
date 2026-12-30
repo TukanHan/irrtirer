@@ -2,26 +2,16 @@ import { signal, Signal } from '@angular/core';
 import { Bounds } from '../../geometry/bounds';
 import { Size } from '../../geometry/size';
 import { Vector } from '../../geometry/vector';
+import { approachTarget, isTargetReached } from '../../motion/approach';
 import { isReducedMotionPreferred } from '../../motion/reduced-motion';
 import { Viewport } from '../../viewport/viewport';
 import { CanvasOptions } from '../canvas-options';
-
-const ZOOM_SMOOTHING_TIME_MS = 45;
-
-const ZOOM_PRECISION = 0.001;
 
 const TRAVEL_SMOOTHING_TIME_MS = 45;
 
 const TRAVEL_PRECISION = 0.0001;
 
 const SHOWN_AREA_MARGIN_RATIO = 1.1;
-
-interface ZoomAnimation {
-    targetZoom: number;
-    cursorPosition: Vector;
-    speed: number;
-    lastStepTime: number;
-}
 
 interface Travel {
     targetPosition: Vector;
@@ -31,19 +21,12 @@ interface Travel {
     lastStepTime: number;
 }
 
-interface MotionStep {
-    distance: number;
-    speed: number;
-}
-
 type ZoomLimits = Required<Pick<CanvasOptions, 'minZoom' | 'maxZoom'>>;
 
 export class Camera {
     private readonly _viewport = signal<Viewport>(new Viewport(Vector.zero, 1, { width: 0, height: 0 }));
 
     public readonly viewport = this._viewport.asReadonly();
-
-    private zoomAnimation: ZoomAnimation | null = null;
 
     private travel: Travel | null = null;
 
@@ -53,11 +36,10 @@ export class Camera {
     ) {}
 
     public isMoving(): boolean {
-        return this.zoomAnimation !== null || this.travel !== null;
+        return this.travel !== null;
     }
 
     public stop(): void {
-        this.zoomAnimation = null;
         this.travel = null;
     }
 
@@ -66,65 +48,22 @@ export class Camera {
         this._viewport.set(new Viewport(position, zoom, pxSize));
     }
 
-    public advance(): void {
-        this.advanceZoomAnimation();
-        this.advanceTravel();
-    }
-
     public pan(movement: Vector): void {
         this.travel = null;
         this._viewport.set(this._viewport().movedBy(movement));
         this.requestFrame();
     }
 
-    /** Unlike `zoom`, it takes effect at once. An ongoing zoom animation goes on, with its target changed by the same ratio. */
-    public zoomAtCenter(zoomRatio: number): void {
-        const { position, zoom, pxSize } = this._viewport();
+    /** The world point under the given canvas point (in CSS px) stays in place. */
+    public zoom(position: Vector, zoomRatio: number): void {
+        const viewport = this._viewport();
 
         this.travel = null;
-        if (this.zoomAnimation) {
-            const targetZoom = this.limitZoom(this.zoomAnimation.targetZoom * zoomRatio);
-            this.zoomAnimation = { ...this.zoomAnimation, targetZoom };
-        }
-        this._viewport.set(new Viewport(position, this.limitZoom(zoom * zoomRatio), pxSize));
+        this._viewport.set(viewport.zoomedAt(position, this.limitZoom(viewport.zoom * zoomRatio)));
         this.requestFrame();
     }
 
-    public zoom(cursorPosition: Vector, zoomRatio: number): void {
-        const viewport = this._viewport();
-        const previousTargetZoom = this.zoomAnimation?.targetZoom ?? viewport.zoom;
-        const targetZoom = this.limitZoom(previousTargetZoom * zoomRatio);
-
-        this.travel = null;
-        if (isReducedMotionPreferred()) {
-            this.zoomAnimation = null;
-            this._viewport.set(viewport.zoomedAt(cursorPosition, targetZoom));
-        } else {
-            const { speed, lastStepTime } = this.zoomAnimation ?? { speed: 0, lastStepTime: performance.now() };
-            this.zoomAnimation = { targetZoom, cursorPosition, speed, lastStepTime };
-        }
-
-        this.requestFrame();
-    }
-
-    private advanceZoomAnimation(): void {
-        if (!this.zoomAnimation) {
-            return;
-        }
-
-        const { targetZoom, cursorPosition, speed, lastStepTime } = this.zoomAnimation;
-        const viewport = this._viewport();
-        const currentTime = performance.now();
-        const elapsed = (currentTime - lastStepTime) / ZOOM_SMOOTHING_TIME_MS;
-        const step = Camera.stepTowardsTarget({ distance: Math.log(viewport.zoom / targetZoom), speed }, elapsed);
-        const isFinished = Camera.isTargetReached(step, ZOOM_PRECISION);
-
-        const zoom = isFinished ? targetZoom : targetZoom * Math.exp(step.distance);
-        this._viewport.set(viewport.zoomedAt(cursorPosition, zoom));
-        this.zoomAnimation = isFinished ? null : { targetZoom, cursorPosition, speed: step.speed, lastStepTime: currentTime };
-    }
-
-    private advanceTravel(): void {
+    public advance(): void {
         if (!this.travel) {
             return;
         }
@@ -133,9 +72,9 @@ export class Camera {
         const viewport = this._viewport();
         const currentTime = performance.now();
         const elapsed = (currentTime - lastStepTime) / TRAVEL_SMOOTHING_TIME_MS;
-        const step = Camera.stepTowardsTarget({ distance: remainingPart, speed }, elapsed);
+        const step = approachTarget({ distance: remainingPart, speed }, elapsed);
 
-        if (Camera.isTargetReached(step, TRAVEL_PRECISION)) {
+        if (isTargetReached(step, TRAVEL_PRECISION)) {
             this.travel = null;
             this._viewport.set(new Viewport(targetPosition, targetZoom, viewport.pxSize));
         } else {
@@ -143,17 +82,6 @@ export class Camera {
             this.travel = { targetPosition, targetZoom, remainingPart: step.distance, speed: step.speed, lastStepTime: currentTime };
             this._viewport.set(viewport.movedTowards(targetPosition, targetZoom, progress));
         }
-    }
-
-    private static stepTowardsTarget({ distance, speed }: MotionStep, elapsed: number): MotionStep {
-        const damping = Math.exp(-elapsed);
-        const speedChange = (speed + distance) * elapsed;
-
-        return { distance: (distance + speedChange) * damping, speed: (speed - speedChange) * damping };
-    }
-
-    private static isTargetReached({ distance, speed }: MotionStep, precision: number): boolean {
-        return Math.abs(distance) < precision && Math.abs(speed) < precision;
     }
 
     private limitZoom(zoom: number): number {
