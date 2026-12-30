@@ -10,14 +10,6 @@ const ZOOM_SMOOTHING_TIME_MS = 45;
 
 const ZOOM_PRECISION = 0.001;
 
-const CONTINUOUS_PAN_PX_PER_MS = 1;
-
-const CONTINUOUS_ZOOM_PER_MS = 0.0012;
-
-const CONTINUOUS_MOTION_SMOOTHING_TIME_MS = 45;
-
-const CONTINUOUS_MOTION_PRECISION = 0.005;
-
 const TRAVEL_SMOOTHING_TIME_MS = 45;
 
 const TRAVEL_PRECISION = 0.0001;
@@ -28,15 +20,6 @@ interface ZoomAnimation {
     targetZoom: number;
     cursorPosition: Vector;
     speed: number;
-    lastStepTime: number;
-}
-
-/** Speeds are relative: 1 is the full speed in a direction. */
-interface ContinuousMotion {
-    panDirection: Vector;
-    panSpeed: Vector;
-    zoomDirection: number;
-    zoomSpeed: number;
     lastStepTime: number;
 }
 
@@ -62,8 +45,6 @@ export class Camera {
 
     private zoomAnimation: ZoomAnimation | null = null;
 
-    private continuousMotion: ContinuousMotion | null = null;
-
     private travel: Travel | null = null;
 
     constructor(
@@ -72,12 +53,11 @@ export class Camera {
     ) {}
 
     public isMoving(): boolean {
-        return this.zoomAnimation !== null || this.continuousMotion !== null || this.travel !== null;
+        return this.zoomAnimation !== null || this.travel !== null;
     }
 
     public stop(): void {
         this.zoomAnimation = null;
-        this.continuousMotion = null;
         this.travel = null;
     }
 
@@ -88,74 +68,26 @@ export class Camera {
 
     public advance(): void {
         this.advanceZoomAnimation();
-        this.advanceContinuousMotion();
         this.advanceTravel();
     }
 
     public pan(movement: Vector): void {
-        this.stop();
+        this.travel = null;
         this._viewport.set(this._viewport().movedBy(movement));
         this.requestFrame();
     }
 
-    /**
-     * Keeps panning in the given direction and zooming around the center until both directions are zero.
-     * @param zoomDirection positive brings the view closer
-     */
-    public moveTowards(panDirection: Vector, zoomDirection: number): void {
-        this.advanceContinuousMotion();
-        const { panSpeed, zoomSpeed, lastStepTime } = this.continuousMotion ?? {
-            panSpeed: Vector.zero,
-            zoomSpeed: 0,
-            lastStepTime: performance.now(),
-        };
+    /** Unlike `zoom`, it takes effect at once. An ongoing zoom animation goes on, with its target changed by the same ratio. */
+    public zoomAtCenter(zoomRatio: number): void {
+        const { position, zoom, pxSize } = this._viewport();
 
         this.travel = null;
-        if (zoomDirection !== 0) {
-            this.zoomAnimation = null;
+        if (this.zoomAnimation) {
+            const targetZoom = this.limitZoom(this.zoomAnimation.targetZoom * zoomRatio);
+            this.zoomAnimation = { ...this.zoomAnimation, targetZoom };
         }
-        this.continuousMotion = { panDirection, panSpeed, zoomDirection, zoomSpeed, lastStepTime };
+        this._viewport.set(new Viewport(position, this.limitZoom(zoom * zoomRatio), pxSize));
         this.requestFrame();
-    }
-
-    private advanceContinuousMotion(): void {
-        if (!this.continuousMotion) {
-            return;
-        }
-
-        const { panDirection, panSpeed, zoomDirection, zoomSpeed, lastStepTime } = this.continuousMotion;
-        const currentTime = performance.now();
-        const elapsedMs = currentTime - lastStepTime;
-        const stepX = Camera.stepTowardsSpeed(panSpeed.x, panDirection.x, elapsedMs);
-        const stepY = Camera.stepTowardsSpeed(panSpeed.y, panDirection.y, elapsedMs);
-        const zoomStep = Camera.stepTowardsSpeed(zoomSpeed, zoomDirection, elapsedMs);
-
-        const viewMovement = new Vector(stepX.distance, stepY.distance);
-        const { position, zoom, pxSize } = this._viewport().movedBy(Vector.multiply(viewMovement, -CONTINUOUS_PAN_PX_PER_MS));
-        const nextZoom = this.limitZoom(zoom * Math.exp(zoomStep.distance * CONTINUOUS_ZOOM_PER_MS));
-        this._viewport.set(new Viewport(position, nextZoom, pxSize));
-
-        const isReleased = Vector.areEqual(panDirection, Vector.zero) && zoomDirection === 0;
-        const isStill = [stepX, stepY, zoomStep].every(({ speed }) => Math.abs(speed) < CONTINUOUS_MOTION_PRECISION);
-        this.continuousMotion =
-            isReleased && isStill
-                ? null
-                : {
-                      panDirection,
-                      panSpeed: new Vector(stepX.speed, stepY.speed),
-                      zoomDirection,
-                      zoomSpeed: zoomStep.speed,
-                      lastStepTime: currentTime,
-                  };
-    }
-
-    private static stepTowardsSpeed(speed: number, targetSpeed: number, elapsedMs: number): MotionStep {
-        const damping = Math.exp(-elapsedMs / CONTINUOUS_MOTION_SMOOTHING_TIME_MS);
-        const speedDifference = speed - targetSpeed;
-        const steadyDistance = targetSpeed * elapsedMs;
-        const speedChangeDistance = speedDifference * CONTINUOUS_MOTION_SMOOTHING_TIME_MS * (1 - damping);
-
-        return { distance: steadyDistance + speedChangeDistance, speed: targetSpeed + speedDifference * damping };
     }
 
     public zoom(cursorPosition: Vector, zoomRatio: number): void {

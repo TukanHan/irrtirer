@@ -447,6 +447,53 @@ describe('ActiveCanvas', () => {
                 expect(activeCanvas.viewport().position.y).toBeCloseTo(position.y);
             });
 
+            it('moves by the same distance on the screen at any zoom', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                await user.tab();
+
+                async function getMovementInPx(zoom: number): Promise<number> {
+                    activeCanvas.setViewport(zoom, Vector.zero);
+                    await user.keyboard('{ArrowRight>}');
+                    vi.advanceTimersByTime(160);
+                    await user.keyboard('{/ArrowRight}');
+                    finishMotion();
+
+                    return activeCanvas.viewport().getViewportLength(activeCanvas.viewport().position.x);
+                }
+
+                const movement = await getMovementInPx(1);
+
+                expect(movement).toBeGreaterThan(0);
+                expect(await getMovementInPx(5)).toBeCloseTo(movement);
+            });
+
+            it('goes on moving while the wheel zooms', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas, canvas } = await renderWithSize();
+                await user.tab();
+
+                await user.keyboard('{ArrowDown>}');
+                fireEvent.wheel(canvas, { deltaY: -300, clientX: 400, clientY: 300 });
+                vi.advanceTimersByTime(1000);
+
+                expect(activeCanvas.viewport().zoom).toBeCloseTo(Math.exp(0.3));
+                expect(activeCanvas.viewport().position.y).toBeGreaterThan(0);
+            });
+
+            it('gives way to showing an area', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                await user.tab();
+                await user.keyboard('{ArrowLeft>}');
+                vi.advanceTimersByTime(200);
+
+                activeCanvas.showArea(new Bounds(90, -31, 100, -29));
+                finishMotion();
+
+                expectPosition(activeCanvas.viewport().position, { x: 95, y: -30 });
+            });
+
             it('stops moving when the canvas loses focus with an arrow held', async () => {
                 const user = userEvent.setup();
                 const { activeCanvas } = await renderWithSize();

@@ -136,94 +136,36 @@ describe('Camera', () => {
         });
     });
 
-    describe('continuous motion', () => {
-        const right: Vector = { x: 1, y: 0 };
-
-        function getMovementInPx(): number {
-            return camera.viewport().getViewportLength(camera.viewport().position.x);
-        }
-
-        function panForFrames(frameCount: number, frameDuration: number): number {
-            camera.setView(1, Vector.zero);
-            camera.moveTowards(right, 0);
-            advanceFrames(frameCount, frameDuration);
-
-            return getMovementInPx();
-        }
-
-        it('moves the view until the direction is zero', () => {
-            camera.moveTowards(right, 0);
-            advanceFrames(20);
-            const movementWhenReleased = getMovementInPx();
-
-            camera.moveTowards(Vector.zero, 0);
-            finishMotion();
-
-            expect(movementWhenReleased).toBeGreaterThan(0);
-            expect(getMovementInPx()).toBeGreaterThan(movementWhenReleased);
-        });
-
-        it('has the same pace regardless of the frame rate', () => {
-            expect(panForFrames(32, 6)).toBeCloseTo(panForFrames(12, 16));
-        });
-
-        it('has the same pace on the screen at any zoom', () => {
-            const movement = panForFrames(12, 16);
-
-            camera.setView(5, Vector.zero);
-            camera.moveTowards(right, 0);
-            advanceFrames(12);
-
-            expect(getMovementInPx()).toBeCloseTo(movement);
-        });
-
-        it('moves the view also when the direction is given for less than a frame', () => {
-            camera.moveTowards(right, 0);
-            vi.advanceTimersByTime(10);
-            camera.moveTowards(Vector.zero, 0);
-            finishMotion();
-
-            expect(getMovementInPx()).toBeCloseTo(10, 0);
-        });
-
-        it('zooms around the center by about a tenth in a short tap', () => {
+    describe('zooming at the center', () => {
+        it('happens at once and keeps the position', () => {
             camera.setView(2, { x: 3, y: -4 });
 
-            camera.moveTowards(Vector.zero, 1);
-            vi.advanceTimersByTime(80);
-            camera.moveTowards(Vector.zero, 0);
-            finishMotion();
+            camera.zoomAtCenter(1.5);
 
-            expect(camera.viewport().zoom / 2).toBeCloseTo(1.1, 2);
+            expect(camera.viewport().zoom).toBe(3);
             expectPosition(camera.viewport().position, { x: 3, y: -4 });
+            expect(camera.isMoving()).toBe(false);
         });
 
-        it('zooms no further than the limit', () => {
+        it.each([
+            { limit: 'maximum', zoomRatio: 1000, expected: 5 },
+            { limit: 'minimum', zoomRatio: 0.001, expected: 0.5 },
+        ])('stops at the $limit', ({ zoomRatio, expected }) => {
             zoomLimits.set({ minZoom: 0.5, maxZoom: 5 });
 
-            camera.moveTowards(Vector.zero, 1);
-            advanceFrames(200);
+            camera.zoomAtCenter(zoomRatio);
 
-            expect(camera.viewport().zoom).toBe(5);
+            expect(camera.viewport().zoom).toBe(expected);
         });
 
-        it('goes on during zooming', () => {
-            camera.moveTowards(right, 0);
-            camera.zoom({ x: 400, y: 300 }, 1.5);
-            advanceFrames(100);
-
-            expect(camera.viewport().zoom).toBe(1.5);
-            expect(camera.viewport().position.x).toBeGreaterThan(0);
-            expect(camera.isMoving()).toBe(true);
-        });
-
-        it('ends when the camera is stopped', () => {
-            camera.moveTowards(right, 0);
+        it('adds up with an ongoing zoom animation', () => {
+            camera.zoom(cursor, 1.5);
             advanceFrames(1);
 
-            camera.stop();
+            camera.zoomAtCenter(2);
+            finishMotion();
 
-            expect(camera.isMoving()).toBe(false);
+            expect(camera.viewport().zoom).toBeCloseTo(3, 10);
         });
     });
 
@@ -327,6 +269,18 @@ describe('Camera', () => {
             expectPosition(camera.viewport().getWorldPosition(cursor), pointedPosition);
         });
 
+        it.each<{ change: string; apply: () => void }>([
+            { change: 'panned', apply: () => camera.pan({ x: 10, y: 0 }) },
+            { change: 'zoomed at the center', apply: () => camera.zoomAtCenter(1.5) },
+        ])('ends when the camera is $change', ({ apply }) => {
+            camera.showArea(area);
+            advanceFrames(1);
+
+            apply();
+
+            expect(camera.isMoving()).toBe(false);
+        });
+
         it('takes over from zooming', () => {
             camera.zoom(cursor, 1.5);
             advanceFrames(1);
@@ -349,7 +303,6 @@ describe('Camera', () => {
 
         it.each<{ interruption: string; interrupt: () => void }>([
             { interruption: 'stopped', interrupt: () => camera.stop() },
-            { interruption: 'panned', interrupt: () => camera.pan({ x: 10, y: 0 }) },
             { interruption: 'given a view', interrupt: () => camera.setView(2, { x: 3, y: -4 }) },
         ])('ends when the camera is $interruption', ({ interrupt }) => {
             interrupt();

@@ -22,6 +22,7 @@ import { CanvasRenderingContext } from '../objects/base/canvas-rendering-context
 import { CanvasApi, CanvasToImageOptions } from './canvas-api';
 import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
 import { CanvasInput } from './input/canvas-input';
+import { Steering } from './input/steering';
 import { Scene } from './scene/scene';
 import { Camera } from './view/camera';
 
@@ -56,6 +57,11 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
     public readonly viewport = this.camera.viewport;
 
+    private readonly steering = new Steering((movement, zoomRatio) => {
+        this.camera.pan(movement);
+        this.camera.zoomAtCenter(zoomRatio);
+    });
+
     protected readonly input = new CanvasInput({
         onHover: (position) => this.hover(position),
         onLeave: () => this.leaveCanvas(),
@@ -63,7 +69,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         onClick: (position) => this.click(position),
         onDrag: (movement) => this.drag(movement),
         onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
-        onKeyMove: (panDirection, zoomDirection) => this.camera.moveTowards(panDirection, zoomDirection),
+        onSteer: (panDirection, zoomDirection) => this.steer(panDirection, zoomDirection),
     });
 
     protected readonly hoveredObject = signal<CanvasObject | null>(null);
@@ -150,8 +156,18 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         this.camera.zoom(position, zoomRatio);
     }
 
-    private press(position: Vector, button: 'left' | 'middle'): void {
+    private steer(panDirection: Vector, zoomDirection: number): void {
+        this.steering.steer(panDirection, zoomDirection);
+        this.redraw();
+    }
+
+    private stopMotion(): void {
         this.camera.stop();
+        this.steering.stop();
+    }
+
+    private press(position: Vector, button: 'left' | 'middle'): void {
+        this.stopMotion();
 
         const object = button === 'left' ? this.scene.findAt(position, this.viewport()) : null;
         this.draggedObject = object?.onDrag ? object : null;
@@ -161,6 +177,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         if (this.draggedObject) {
             this.draggedObject.onDrag?.(this.viewport().getWorldMovement(movement));
         } else {
+            this.stopMotion();
             this.camera.pan(movement);
         }
     }
@@ -188,10 +205,12 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     }
 
     public setViewport(zoom: number | null = null, position: Vector | null = null): void {
+        this.steering.stop();
         this.camera.setView(zoom, position);
     }
 
     public showArea(area: Readonly<Bounds>, motion: 'smooth' | 'instant' = 'smooth'): void {
+        this.steering.stop();
         this.camera.showArea(area, motion);
     }
 
@@ -219,6 +238,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
 
         this.pendingFrameId = requestAnimationFrame(() => {
             this.camera.advance();
+            this.steering.advance();
             this.draw();
         });
         this.cd.markForCheck();
@@ -233,7 +253,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         canvasContext.clearRect(0, 0, width, height);
         this.drawScene(canvasContext);
 
-        if (this.camera.isMoving()) {
+        if (this.camera.isMoving() || this.steering.isMoving()) {
             this.redraw();
         }
     }

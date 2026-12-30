@@ -31,7 +31,7 @@ export interface CanvasGestures {
     onDrag: (movement: Vector) => void;
     onZoom: (position: Vector, zoomRatio: number) => void;
     /** Directions summed over all held keys, zero when none is held. A positive zoom direction brings the view closer. */
-    onKeyMove: (panDirection: Vector, zoomDirection: number) => void;
+    onSteer: (panDirection: Vector, zoomDirection: number) => void;
 }
 
 interface Press {
@@ -85,24 +85,24 @@ export class CanvasInput {
         if (PAN_DIRECTIONS_BY_KEY.has(event.key) || ZOOM_DIRECTIONS_BY_KEY.has(event.key)) {
             event.preventDefault();
             this.heldKeysByCode.set(event.code, event.key);
-            this.moveTowardsHeldKeys();
+            this.steerWithHeldKeys();
         }
     };
 
     private readonly handleKeyUp = (event: KeyboardEvent): void => {
         if (this.heldKeysByCode.delete(event.code)) {
-            this.moveTowardsHeldKeys();
+            this.steerWithHeldKeys();
         }
     };
 
     private readonly handleBlur = (): void => {
         if (this.heldKeysByCode.size > 0) {
             this.heldKeysByCode.clear();
-            this.moveTowardsHeldKeys();
+            this.steerWithHeldKeys();
         }
     };
 
-    private moveTowardsHeldKeys(): void {
+    private steerWithHeldKeys(): void {
         let panDirection = Vector.zero;
         let zoomDirection = 0;
 
@@ -111,7 +111,7 @@ export class CanvasInput {
             zoomDirection += ZOOM_DIRECTIONS_BY_KEY.get(key) ?? 0;
         }
 
-        this.gestures.onKeyMove(panDirection, zoomDirection);
+        this.gestures.onSteer(panDirection, zoomDirection);
     }
 
     private readonly handleWheel = (event: WheelEvent): void => {
