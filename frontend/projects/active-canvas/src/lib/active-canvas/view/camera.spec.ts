@@ -136,6 +136,97 @@ describe('Camera', () => {
         });
     });
 
+    describe('continuous motion', () => {
+        const right: Vector = { x: 1, y: 0 };
+
+        function getMovementInPx(): number {
+            return camera.viewport().getViewportLength(camera.viewport().position.x);
+        }
+
+        function panForFrames(frameCount: number, frameDuration: number): number {
+            camera.setView(1, Vector.zero);
+            camera.moveTowards(right, 0);
+            advanceFrames(frameCount, frameDuration);
+
+            return getMovementInPx();
+        }
+
+        it('moves the view until the direction is zero', () => {
+            camera.moveTowards(right, 0);
+            advanceFrames(20);
+            const movementWhenReleased = getMovementInPx();
+
+            camera.moveTowards(Vector.zero, 0);
+            finishMotion();
+
+            expect(movementWhenReleased).toBeGreaterThan(0);
+            expect(getMovementInPx()).toBeGreaterThan(movementWhenReleased);
+        });
+
+        it('has the same pace regardless of the frame rate', () => {
+            expect(panForFrames(32, 6)).toBeCloseTo(panForFrames(12, 16));
+        });
+
+        it('has the same pace on the screen at any zoom', () => {
+            const movement = panForFrames(12, 16);
+
+            camera.setView(5, Vector.zero);
+            camera.moveTowards(right, 0);
+            advanceFrames(12);
+
+            expect(getMovementInPx()).toBeCloseTo(movement);
+        });
+
+        it('moves the view also when the direction is given for less than a frame', () => {
+            camera.moveTowards(right, 0);
+            vi.advanceTimersByTime(10);
+            camera.moveTowards(Vector.zero, 0);
+            finishMotion();
+
+            expect(getMovementInPx()).toBeCloseTo(10, 0);
+        });
+
+        it('zooms around the center by about a tenth in a short tap', () => {
+            camera.setView(2, { x: 3, y: -4 });
+
+            camera.moveTowards(Vector.zero, 1);
+            vi.advanceTimersByTime(80);
+            camera.moveTowards(Vector.zero, 0);
+            finishMotion();
+
+            expect(camera.viewport().zoom / 2).toBeCloseTo(1.1, 2);
+            expectPosition(camera.viewport().position, { x: 3, y: -4 });
+        });
+
+        it('zooms no further than the limit', () => {
+            zoomLimits.set({ minZoom: 0.5, maxZoom: 5 });
+
+            camera.moveTowards(Vector.zero, 1);
+            advanceFrames(200);
+
+            expect(camera.viewport().zoom).toBe(5);
+        });
+
+        it('goes on during zooming', () => {
+            camera.moveTowards(right, 0);
+            camera.zoom({ x: 400, y: 300 }, 1.5);
+            advanceFrames(100);
+
+            expect(camera.viewport().zoom).toBe(1.5);
+            expect(camera.viewport().position.x).toBeGreaterThan(0);
+            expect(camera.isMoving()).toBe(true);
+        });
+
+        it('ends when the camera is stopped', () => {
+            camera.moveTowards(right, 0);
+            advanceFrames(1);
+
+            camera.stop();
+
+            expect(camera.isMoving()).toBe(false);
+        });
+    });
+
     describe('showing an area', () => {
         it('has the same pace regardless of the frame rate', () => {
             function travelForFrames(frameCount: number, frameDuration: number): Viewport {

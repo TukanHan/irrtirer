@@ -9,6 +9,19 @@ const DRAG_THRESHOLD_PX = 4;
 
 const WHEEL_ZOOM_SPEED = 0.001;
 
+const ZOOM_DIRECTIONS_BY_KEY: ReadonlyMap<string, number> = new Map([
+    ['+', 1],
+    ['=', 1],
+    ['-', -1],
+]);
+
+const PAN_DIRECTIONS_BY_KEY: ReadonlyMap<string, Vector> = new Map([
+    ['ArrowLeft', new Vector(-1, 0)],
+    ['ArrowRight', new Vector(1, 0)],
+    ['ArrowUp', new Vector(0, -1)],
+    ['ArrowDown', new Vector(0, 1)],
+]);
+
 /** Positions and movements are in CSS px. */
 export interface CanvasGestures {
     onHover: (position: Vector) => void;
@@ -17,6 +30,8 @@ export interface CanvasGestures {
     onClick: (position: Vector) => void;
     onDrag: (movement: Vector) => void;
     onZoom: (position: Vector, zoomRatio: number) => void;
+    /** Directions summed over all held keys, zero when none is held. A positive zoom direction brings the view closer. */
+    onKeyMove: (panDirection: Vector, zoomDirection: number) => void;
 }
 
 interface Press {
@@ -32,9 +47,15 @@ export class CanvasInput {
 
     private press: Press | null = null;
 
+    /** By code, as the key of a held button changes with Shift. */
+    private readonly heldKeysByCode = new Map<string, string>();
+
     constructor(private readonly gestures: CanvasGestures) {}
 
-    public connect(canvas: HTMLCanvasElement): void {
+    public connect(host: HTMLElement, canvas: HTMLCanvasElement): void {
+        host.addEventListener('keydown', this.handleKeyDown);
+        host.addEventListener('keyup', this.handleKeyUp);
+        host.addEventListener('blur', this.handleBlur);
         canvas.addEventListener('wheel', this.handleWheel);
         canvas.addEventListener('mousedown', this.handleMouseDown);
         canvas.addEventListener('mousemove', this.handleCanvasMouseMove);
@@ -43,13 +64,54 @@ export class CanvasInput {
         window.addEventListener('mouseup', this.handleMouseUp);
     }
 
-    public disconnect(canvas: HTMLCanvasElement): void {
+    public disconnect(host: HTMLElement, canvas: HTMLCanvasElement): void {
+        host.removeEventListener('keydown', this.handleKeyDown);
+        host.removeEventListener('keyup', this.handleKeyUp);
+        host.removeEventListener('blur', this.handleBlur);
         canvas.removeEventListener('wheel', this.handleWheel);
         canvas.removeEventListener('mousedown', this.handleMouseDown);
         canvas.removeEventListener('mousemove', this.handleCanvasMouseMove);
         canvas.removeEventListener('mouseleave', this.gestures.onLeave);
         window.removeEventListener('mousemove', this.handleMouseMove);
         window.removeEventListener('mouseup', this.handleMouseUp);
+    }
+
+    private readonly handleKeyDown = (event: KeyboardEvent): void => {
+        const isBrowserShortcut = event.ctrlKey || event.metaKey || event.altKey;
+        if (isBrowserShortcut || this.press) {
+            return;
+        }
+
+        if (PAN_DIRECTIONS_BY_KEY.has(event.key) || ZOOM_DIRECTIONS_BY_KEY.has(event.key)) {
+            event.preventDefault();
+            this.heldKeysByCode.set(event.code, event.key);
+            this.moveTowardsHeldKeys();
+        }
+    };
+
+    private readonly handleKeyUp = (event: KeyboardEvent): void => {
+        if (this.heldKeysByCode.delete(event.code)) {
+            this.moveTowardsHeldKeys();
+        }
+    };
+
+    private readonly handleBlur = (): void => {
+        if (this.heldKeysByCode.size > 0) {
+            this.heldKeysByCode.clear();
+            this.moveTowardsHeldKeys();
+        }
+    };
+
+    private moveTowardsHeldKeys(): void {
+        let panDirection = Vector.zero;
+        let zoomDirection = 0;
+
+        for (const key of this.heldKeysByCode.values()) {
+            panDirection = Vector.add(panDirection, PAN_DIRECTIONS_BY_KEY.get(key) ?? Vector.zero);
+            zoomDirection += ZOOM_DIRECTIONS_BY_KEY.get(key) ?? 0;
+        }
+
+        this.gestures.onKeyMove(panDirection, zoomDirection);
     }
 
     private readonly handleWheel = (event: WheelEvent): void => {

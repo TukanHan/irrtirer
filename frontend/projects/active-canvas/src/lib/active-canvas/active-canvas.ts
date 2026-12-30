@@ -30,6 +30,8 @@ import { Camera } from './view/camera';
     template: `<canvas #canvas></canvas>`,
     styleUrl: 'active-canvas.css',
     host: {
+        role: 'application',
+        tabindex: '0',
         '[class.picking-point]': 'currentOptions().isPickingPoint',
         '[class.over-clickable-object]': 'hoveredObject()?.onClick',
         '[class.dragging]': 'input.isDragging()',
@@ -61,6 +63,7 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
         onClick: (position) => this.click(position),
         onDrag: (movement) => this.drag(movement),
         onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
+        onKeyMove: (panDirection, zoomDirection) => this.camera.moveTowards(panDirection, zoomDirection),
     });
 
     protected readonly hoveredObject = signal<CanvasObject | null>(null);
@@ -93,12 +96,12 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     }
 
     public ngOnInit(): void {
-        this.input.connect(this.canvas().nativeElement);
+        this.input.connect(this.host.nativeElement, this.canvas().nativeElement);
         this.resizeObserver.observe(this.canvas().nativeElement);
     }
 
     public ngOnDestroy(): void {
-        this.input.disconnect(this.canvas().nativeElement);
+        this.input.disconnect(this.host.nativeElement, this.canvas().nativeElement);
         this.resizeObserver.unobserve(this.canvas().nativeElement);
         this.cancelPendingFrame();
     }

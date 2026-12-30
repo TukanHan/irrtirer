@@ -45,6 +45,7 @@
         "content": "Wkrótce"
     },
     "tool": {
+        "canvas": "Płótno",
         "nav": {
             "project": "Zarządzanie projektem",
             "tileTrey": "Zasobnik kafelków",

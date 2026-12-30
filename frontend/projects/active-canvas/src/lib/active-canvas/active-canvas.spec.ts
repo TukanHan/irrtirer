@@ -1,6 +1,7 @@
 import { ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { fireEvent, render } from '@testing-library/angular';
+import { fireEvent, render, screen } from '@testing-library/angular';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds } from '../geometry/bounds';
 import { Vector } from '../geometry/vector';
@@ -379,6 +380,124 @@ describe('ActiveCanvas', () => {
             fireEvent.mouseUp(window);
 
             expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        describe('with the keyboard', () => {
+            it.each([
+                { key: '+', zoomDirection: 1 },
+                { key: '=', zoomDirection: 1 },
+                { key: '-', zoomDirection: -1 },
+            ])('zooms around the center of the focused canvas while $key is held', async ({ key, zoomDirection }) => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                const { position } = activeCanvas.viewport();
+
+                await user.tab();
+                await user.keyboard(`{${key}>}`);
+                vi.advanceTimersByTime(200);
+
+                expect(Math.sign(Math.log(activeCanvas.viewport().zoom))).toBe(zoomDirection);
+                expectPosition(activeCanvas.viewport().position, position);
+            });
+
+            it('stops zooming when Shift is released before the plus key', async () => {
+                const { activeCanvas } = await renderWithSize();
+                const host = screen.getByRole('application');
+
+                fireEvent.keyDown(host, { key: '+', code: 'Equal' });
+                vi.advanceTimersByTime(200);
+                fireEvent.keyUp(host, { key: '=', code: 'Equal' });
+                finishMotion();
+
+                expect(activeCanvas.viewport().zoom).toBeGreaterThan(1);
+            });
+
+            it.each([
+                { keys: ['ArrowLeft'], x: -1, y: 0 },
+                { keys: ['ArrowRight'], x: 1, y: 0 },
+                { keys: ['ArrowUp'], x: 0, y: -1 },
+                { keys: ['ArrowDown'], x: 0, y: 1 },
+                { keys: ['ArrowUp', 'ArrowLeft'], x: -1, y: -1 },
+                { keys: ['ArrowLeft', 'ArrowRight'], x: 0, y: 0 },
+            ])('moves the view in the direction ($x, $y) while $keys are held', async ({ keys, x, y }) => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+
+                await user.tab();
+                await user.keyboard(keys.map((key) => `{${key}>}`).join(''));
+                vi.advanceTimersByTime(200);
+
+                const { position } = activeCanvas.viewport();
+                expect([Math.sign(position.x), Math.sign(position.y)]).toEqual([x, y]);
+            });
+
+            it('keeps moving towards the arrow still held after another is released', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                await user.tab();
+                await user.keyboard('{ArrowUp>}{ArrowLeft>}');
+                vi.advanceTimersByTime(200);
+
+                await user.keyboard('{/ArrowUp}');
+                vi.advanceTimersByTime(1000);
+                const { position } = activeCanvas.viewport();
+                vi.advanceTimersByTime(200);
+
+                expect(activeCanvas.viewport().position.x).toBeLessThan(position.x);
+                expect(activeCanvas.viewport().position.y).toBeCloseTo(position.y);
+            });
+
+            it('stops moving when the canvas loses focus with an arrow held', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                await user.tab();
+                await user.keyboard('{ArrowLeft>}');
+                vi.advanceTimersByTime(200);
+
+                screen.getByRole('application').blur();
+                finishMotion();
+                const viewport = activeCanvas.viewport();
+                vi.advanceTimersByTime(200);
+
+                expect(activeCanvas.viewport()).toBe(viewport);
+            });
+
+            it('ignores the keys when the canvas has no focus', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                const viewport = activeCanvas.viewport();
+
+                await user.keyboard('{+>}');
+                vi.advanceTimersByTime(200);
+
+                expect(activeCanvas.viewport()).toBe(viewport);
+            });
+
+            it('leaves the zoom of the page to the browser', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                const viewport = activeCanvas.viewport();
+
+                await user.tab();
+                await user.keyboard('{Control>}{+>}');
+                vi.advanceTimersByTime(200);
+
+                expect(activeCanvas.viewport()).toBe(viewport);
+            });
+
+            it('ignores the keys while a mouse button is pressed', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas, canvas } = await renderWithSize();
+                const viewport = activeCanvas.viewport();
+                screen.getByRole('application').focus();
+
+                fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                await user.keyboard('{+>}');
+                vi.advanceTimersByTime(200);
+                fireEvent.mouseUp(window);
+
+                expect(activeCanvas.viewport()).toBe(viewport);
+            });
         });
 
         describe('pointing at an object', () => {

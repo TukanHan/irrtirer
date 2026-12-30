@@ -10,10 +10,21 @@
     initial-value: transparent;
 }
 
+@property --ac-focus-ring-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #4c8dff;
+}
+
 :host {
     display: block;
     position: relative;
     cursor: grab;
+
+    &:focus-visible {
+        outline: 2px solid var(--ac-focus-ring-color);
+        outline-offset: -2px;
+    }
 
     &.picking-point {
         cursor: crosshair;

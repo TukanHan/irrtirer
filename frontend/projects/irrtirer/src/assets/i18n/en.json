@@ -45,6 +45,7 @@
         "content": "Coming soon"
     },
     "tool": {
+        "canvas": "Canvas",
         "nav": {
             "project": "Project management",
             "tileTrey": "Tile tray",
