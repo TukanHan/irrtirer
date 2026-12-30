@@ -2,11 +2,11 @@ import { ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { fireEvent, render } from '@testing-library/angular';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Bounds } from '../math/bounds.model';
+import { Bounds } from '../math/bounds';
 import { Vector } from '../math/vector';
-import { CanvasObject } from '../scene/canvas-object.model';
+import { CanvasObject } from '../scene/canvas-object';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
-import { Viewport } from '../view/viewport.model';
+import { Viewport } from '../view/viewport';
 import { ActiveCanvas } from './active-canvas';
 
 class TestObject extends CanvasObject {

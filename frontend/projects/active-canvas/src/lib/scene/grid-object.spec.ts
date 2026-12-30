@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Viewport } from '../view/viewport.model';
-import { GridObject } from './grid-object.model';
+import { Viewport } from '../view/viewport';
+import { GridObject } from './grid-object';
 
 describe('GridObject', () => {
     it.each([

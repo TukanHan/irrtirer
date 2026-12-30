@@ -1,10 +1,10 @@
 import { signal, Signal } from '@angular/core';
 import { CanvasOptions } from '../active-canvas/canvas-options';
-import { Bounds } from '../math/bounds.model';
-import { Size } from '../math/size.interface';
+import { Bounds } from '../math/bounds';
+import { Size } from '../math/size';
 import { Vector } from '../math/vector';
 import { isReducedMotionPreferred } from '../motion/reduced-motion';
-import { Viewport } from './viewport.model';
+import { Viewport } from './viewport';
 
 const ZOOM_SMOOTHING_TIME_MS = 45;
 

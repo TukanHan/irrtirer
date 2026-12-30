@@ -1,4 +1,4 @@
-import { Rect } from './rect.interface';
+import { Rect } from './rect';
 import { Vector } from './vector';
 
 /** Rectangle with sides parallel to the axes. */

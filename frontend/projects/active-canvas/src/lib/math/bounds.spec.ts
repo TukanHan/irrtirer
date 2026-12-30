@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Bounds } from './bounds.model';
+import { Bounds } from './bounds';
 
 describe('Bounds', () => {
     it('contains all the given points', () => {

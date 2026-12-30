@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Bounds } from '../math/bounds.model';
+import { Bounds } from '../math/bounds';
 import { Vector } from '../math/vector';
 import { pxToCm } from '../view/unit-converter';
-import { Viewport } from '../view/viewport.model';
+import { Viewport } from '../view/viewport';
 import { CanvasRenderingContext } from './canvas-rendering-context';
-import { TransformedObject } from './transformed-object.model';
+import { TransformedObject } from './transformed-object';
 
 const PIXELS_PER_UNIT = 10;
 const LOCAL_POINT: Vector = { x: 2, y: 0 };

@@ -1,7 +1,7 @@
-import { Bounds } from '../math/bounds.model';
+import { Bounds } from '../math/bounds';
 import { Vector } from '../math/vector';
-import { Viewport } from '../view/viewport.model';
-import { CanvasObject } from './canvas-object.model';
+import { Viewport } from '../view/viewport';
+import { CanvasObject } from './canvas-object';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 
 const DEGREES_TO_RADIANS = Math.PI / 180;

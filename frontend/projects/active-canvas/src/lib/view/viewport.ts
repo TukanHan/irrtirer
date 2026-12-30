@@ -1,6 +1,6 @@
-import { Bounds } from '../math/bounds.model';
-import { Rect } from '../math/rect.interface';
-import { Size } from '../math/size.interface';
+import { Bounds } from '../math/bounds';
+import { Rect } from '../math/rect';
+import { Size } from '../math/size';
 import { Vector } from '../math/vector';
 import { pxToCm } from './unit-converter';
 

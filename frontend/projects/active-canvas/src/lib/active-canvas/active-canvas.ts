@@ -16,10 +16,10 @@ import {
     untracked,
     viewChild,
 } from '@angular/core';
-import { Bounds } from '../math/bounds.model';
-import { Size } from '../math/size.interface';
+import { Bounds } from '../math/bounds';
+import { Size } from '../math/size';
 import { Vector } from '../math/vector';
-import { CanvasObject } from '../scene/canvas-object.model';
+import { CanvasObject } from '../scene/canvas-object';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
 import { Scene } from '../scene/scene';
 import { Camera } from '../view/camera';

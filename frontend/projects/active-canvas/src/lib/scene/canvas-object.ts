@@ -1,7 +1,7 @@
 import { CanvasApi } from '../active-canvas/canvas-api';
-import { Bounds } from '../math/bounds.model';
+import { Bounds } from '../math/bounds';
 import { Vector } from '../math/vector';
-import { Viewport } from '../view/viewport.model';
+import { Viewport } from '../view/viewport';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 
 /** Base of everything shown on the canvas. An object belongs to one canvas at a time. */

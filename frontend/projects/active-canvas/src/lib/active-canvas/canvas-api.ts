@@ -1,8 +1,8 @@
 import { ModelSignal, OutputEmitterRef, Signal } from '@angular/core';
-import { Bounds } from '../math/bounds.model';
+import { Bounds } from '../math/bounds';
 import { Vector } from '../math/vector';
-import { CanvasObject } from '../scene/canvas-object.model';
-import { Viewport } from '../view/viewport.model';
+import { CanvasObject } from '../scene/canvas-object';
+import { Viewport } from '../view/viewport';
 import { CanvasOptions } from './canvas-options';
 import { CanvasToImageOptions } from './canvas-to-image-options';
 

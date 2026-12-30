@@ -1,4 +1,4 @@
-import { Rect } from '../math/rect.interface';
+import { Rect } from '../math/rect';
 import { CanvasRenderingContext } from '../scene/canvas-rendering-context';
 
 export interface FrameStyle {

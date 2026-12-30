@@ -1,4 +1,4 @@
-import { Size } from './size.interface';
+import { Size } from './size';
 import { Vector } from './vector';
 
 /** The position is the top left corner. */
