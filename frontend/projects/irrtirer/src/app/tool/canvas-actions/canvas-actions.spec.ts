@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds } from 'active-canvas';
 import { ActionVisibility, CanvasAction } from './canvas-action.interface';
 import { CanvasActions } from './canvas-actions';
@@ -20,7 +20,7 @@ const objectsBounds = new Bounds(-1, -2, 3, 4);
 const canvas = { focus: vi.fn(), showArea: vi.fn(), getObjectsBounds: () => objectsBounds };
 
 async function renderActions(actions: CanvasAction[]): Promise<void> {
-    await render('<app-canvas-actions [actions]="actions" [canvas]="canvas" />', {
+    await render('<app-canvas-actions [actions]="actions" [canvas]="canvas" /><input aria-label="Lorem ipsum" />', {
         imports: [CanvasActions],
         providers: [provideTranslateService({})],
         componentProperties: { actions, canvas },
@@ -28,6 +28,8 @@ async function renderActions(actions: CanvasAction[]): Promise<void> {
 }
 
 describe('CanvasActions', () => {
+    beforeEach(() => vi.clearAllMocks());
+
     it('runs the action when clicked', async () => {
         const user = userEvent.setup();
         const action = createAction('enabled');
@@ -38,13 +40,33 @@ describe('CanvasActions', () => {
         expect(action.onClick).toHaveBeenCalledOnce();
     });
 
-    it('shows everything on the canvas', async () => {
+    it('shows everything on the canvas from the controls menu', async () => {
         const user = userEvent.setup();
         await renderActions([]);
 
-        await user.click(screen.getByRole('button', { name: 'tool.ribbon.showAll' }));
+        await user.click(screen.getByRole('button', { name: 'tool.controls.label' }));
+        await user.click(await screen.findByRole('menuitem', { name: 'tool.controls.showAll' }));
 
         expect(canvas.showArea).toHaveBeenCalledExactlyOnceWith(objectsBounds);
+    });
+
+    it('shows everything on the canvas with Shift + 1', async () => {
+        const user = userEvent.setup();
+        await renderActions([]);
+
+        await user.keyboard('{Shift>}[Digit1]{/Shift}');
+
+        expect(canvas.showArea).toHaveBeenCalledExactlyOnceWith(objectsBounds);
+    });
+
+    it('ignores Shift + 1 while typing in a field', async () => {
+        const user = userEvent.setup();
+        await renderActions([]);
+        await user.click(screen.getByRole('textbox'));
+
+        await user.keyboard('{Shift>}[Digit1]{/Shift}');
+
+        expect(canvas.showArea).not.toHaveBeenCalled();
     });
 
     it('disables an action with disabled visibility', async () => {

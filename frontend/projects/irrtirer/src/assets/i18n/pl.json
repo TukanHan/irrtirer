@@ -49,6 +49,7 @@
         "controls": {
             "label": "Sterowanie",
             "useKeyboard": "Steruj klawiaturą",
+            "showAll": "Pokaż całość",
             "pan": "Przesuwanie",
             "zoom": "Przybliżanie i oddalanie"
         },
@@ -223,7 +224,6 @@
         },
         "ribbon": {
             "takeSnapshot": "Zapisz jako obraz",
-            "showAll": "Pokaż całość",
             "toggleMeshVisibility": "Przełącz widoczność sektorów",
             "toggleImageVisibility": "Przełącz widoczność obrazu"
         }

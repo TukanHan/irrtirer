@@ -6,10 +6,6 @@ Remove an item once done.
 
 - [ ] Leaving the sectors or configuration view before its image loads can draw that image in the next view
 
-## Open: Canvas controls
-
-- [ ] Shift+1 to show everything while the canvas has focus
-
 ## Open: Styles
 
 - [ ] Clean up `src/styles/tailwind.css`

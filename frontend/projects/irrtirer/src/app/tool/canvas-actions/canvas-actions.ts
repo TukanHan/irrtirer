@@ -12,7 +12,10 @@ import { CanvasAction } from './canvas-action.interface';
 @Component({
     selector: 'app-canvas-actions',
     imports: [IdsIcon, IdsFlatButton, IdsTooltip, IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger, FloatingBar],
-    host: { '(document:keydown.control.space)': 'onFocusShortcut($event)' },
+    host: {
+        '(document:keydown.control.space)': 'onFocusShortcut($event)',
+        '(document:keydown.code.shift.digit1)': 'onShowAllShortcut($event)',
+    },
     template: `
         <app-floating-bar>
             @for (action of actions(); track action.iconName) {
@@ -32,15 +35,6 @@ import { CanvasAction } from './canvas-action.interface';
             }
             <ids-flat-button
                 class="button-size-8 button-content-fg"
-                (clicked)="canvas().showArea(canvas().getObjectsBounds())"
-                [ariaLabel]="translate.instant('tool.ribbon.showAll')"
-                [idsTooltip]="translate.instant('tool.ribbon.showAll')"
-                idsTooltipPosition="bottom"
-            >
-                <ids-icon class="icon-weight-200" name="recenter" />
-            </ids-flat-button>
-            <ids-flat-button
-                class="button-size-8 button-content-fg"
                 [ariaLabel]="translate.instant('tool.controls.label')"
                 [idsTooltip]="translate.instant('tool.controls.label')"
                 idsTooltipPosition="bottom"
@@ -52,6 +46,9 @@ import { CanvasAction } from './canvas-action.interface';
         <ids-menu #controlsMenu>
             <ids-menu-item shortcut="Control+Space" (clicked)="focusCanvasAfterMenuCloses()">
                 {{ translate.instant('tool.controls.useKeyboard') }}
+            </ids-menu-item>
+            <ids-menu-item shortcut="Shift+1" (clicked)="showAll()">
+                {{ translate.instant('tool.controls.showAll') }}
             </ids-menu-item>
             <ids-menu-separator />
             <div class="caption flex justify-between gap-4 px-3 py-1">
@@ -79,14 +76,28 @@ export class CanvasActions {
     protected onFocusShortcut(event: Event): void {
         event.preventDefault();
 
-        const isDialogOpen = this.dialog.openDialogs.length > 0;
-        if (!isDialogOpen) {
+        if (!this.isDialogOpen()) {
             this.controlsMenu().close();
             this.canvas().focus();
         }
     }
 
+    protected onShowAllShortcut(event: Event): void {
+        const isTyping = event.target instanceof HTMLInputElement;
+        if (!isTyping && !this.isDialogOpen()) {
+            this.showAll();
+        }
+    }
+
+    protected showAll(): void {
+        this.canvas().showArea(this.canvas().getObjectsBounds());
+    }
+
     protected focusCanvasAfterMenuCloses(): void {
         queueMicrotask(() => this.canvas().focus());
+    }
+
+    private isDialogOpen(): boolean {
+        return this.dialog.openDialogs.length > 0;
     }
 }
