@@ -63,7 +63,7 @@ export class CanvasInput {
         host.addEventListener('keydown', this.handleKeyDown, options);
         host.addEventListener('keyup', this.handleKeyUp, options);
         host.addEventListener('blur', this.handleBlur, options);
-        host.addEventListener('mousedown', this.replaceAutoscrollWithFocus, options);
+        host.addEventListener('mousedown', this.handleMouseDown, options);
         canvas.addEventListener('wheel', this.handleWheel, options);
         canvas.addEventListener('pointerdown', this.handlePointerDown, options);
         canvas.addEventListener('pointermove', this.handlePointerMove, options);
@@ -128,12 +128,16 @@ export class CanvasInput {
         return Math.exp(-deltaY * WHEEL_ZOOM_SPEED);
     }
 
-    private readonly replaceAutoscrollWithFocus = (event: MouseEvent): void => {
-        if (event.button === MIDDLE_BUTTON) {
-            event.preventDefault();
-            (event.currentTarget as HTMLElement).focus();
-        }
+    private readonly handleMouseDown = (event: MouseEvent): void => {
+        event.preventDefault();
+        CanvasInput.releaseFocus();
     };
+
+    private static releaseFocus(): void {
+        if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+        }
+    }
 
     private readonly handlePointerDown = (event: PointerEvent): void => {
         const isPressStart = this.press === null && (event.button === LEFT_BUTTON || event.button === MIDDLE_BUTTON);

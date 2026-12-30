@@ -15,10 +15,10 @@ function createAction(visibility: ActionVisibility, pressed?: boolean): CanvasAc
 }
 
 async function renderActions(actions: CanvasAction[]): Promise<void> {
-    await render('<app-canvas-actions [actions]="actions" />', {
+    await render('<app-canvas-actions [actions]="actions" [canvas]="canvas" />', {
         imports: [CanvasActions],
         providers: [provideTranslateService({})],
-        componentProperties: { actions },
+        componentProperties: { actions, canvas: { focus: vi.fn() } },
     });
 }
 

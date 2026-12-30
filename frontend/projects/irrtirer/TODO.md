@@ -9,7 +9,6 @@ Remove an item once done.
 ## Open: Canvas controls
 
 - [ ] Shift+1 to fit everything while the canvas has focus; a fit button also in the tray
-- [ ] Discreet icon on the canvas that opens a short list of the controls of the current view
 
 ## Open: Styles
 

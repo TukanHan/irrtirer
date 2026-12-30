@@ -46,6 +46,12 @@
     },
     "tool": {
         "canvas": "Canvas",
+        "controls": {
+            "label": "Controls",
+            "useKeyboard": "Use the keyboard",
+            "pan": "Panning",
+            "zoom": "Zooming"
+        },
         "nav": {
             "project": "Project management",
             "tileTrey": "Tile tray",

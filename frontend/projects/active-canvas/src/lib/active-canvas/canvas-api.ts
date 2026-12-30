@@ -19,6 +19,9 @@ export interface CanvasApi {
     /** World point of a click that hit no object. */
     clicked: OutputEmitterRef<Vector>;
 
+    /** Lets the keyboard steer the view and shows the focus ring. */
+    focus(): void;
+
     /**
      * @param addedObject goes to the top of its layer, also when added again
      * @param layer a higher one is drawn above the others

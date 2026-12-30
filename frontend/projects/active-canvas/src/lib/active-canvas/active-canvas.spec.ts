@@ -406,12 +406,16 @@ describe('ActiveCanvas', () => {
             expect(onClicked).not.toHaveBeenCalled();
         });
 
-        it('takes focus also when pressed with the middle button', async () => {
+        it.each([
+            { button: 'left', code: 0 },
+            { button: 'middle', code: 1 },
+        ])('takes no focus and releases the current one when pressed with the $button button', async ({ code }) => {
             const { canvas } = await renderWithSize();
+            screen.getByRole('application').focus();
 
-            const isDefaultKept = fireEvent.mouseDown(canvas, { button: 1 });
+            const isDefaultKept = fireEvent.mouseDown(canvas, { button: code });
 
-            expect(document.activeElement).toBe(screen.getByRole('application'));
+            expect(document.activeElement).toBe(document.body);
             expect(isDefaultKept).toBe(false);
         });
 
@@ -548,6 +552,18 @@ describe('ActiveCanvas', () => {
                 finishMotion();
 
                 expectPosition(activeCanvas.viewport().position, { x: 95, y: -30 });
+            });
+
+            it('steers the view after focus is requested in code', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas } = await renderWithSize();
+                const { zoom } = activeCanvas.viewport();
+
+                activeCanvas.focus();
+                await user.keyboard('{+>}');
+                vi.advanceTimersByTime(200);
+
+                expect(activeCanvas.viewport().zoom).toBeGreaterThan(zoom);
             });
 
             it('stops moving when the canvas loses focus with an arrow held', async () => {

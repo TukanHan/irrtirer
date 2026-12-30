@@ -50,11 +50,10 @@ import { ViewportSize } from './viewport-size/viewport-size';
                     <ac-active-canvas
                         #activeCanvas
                         class="flex flex-1 [--ac-snapshot-background:var(--color-canvas)] [--ac-grid-color:var(--color-canvas-grid)] [--ac-focus-ring-color:var(--ids-color-focus)]"
+                        aria-keyshortcuts="Control+Space"
                         [attr.aria-label]="translate.instant('tool.canvas')"
                     />
-                    @if (canvasActions().length) {
-                        <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" />
-                    }
+                    <app-canvas-actions class="absolute top-5 left-5" [actions]="canvasActions()" [canvas]="activeCanvas" />
                     <app-viewport-size class="absolute bottom-5 left-5" [size]="viewportSize()" />
                 </div>
                 <div

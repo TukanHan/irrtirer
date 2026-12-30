@@ -46,6 +46,12 @@
     },
     "tool": {
         "canvas": "Płótno",
+        "controls": {
+            "label": "Sterowanie",
+            "useKeyboard": "Steruj klawiaturą",
+            "pan": "Przesuwanie",
+            "zoom": "Przybliżanie i oddalanie"
+        },
         "nav": {
             "project": "Zarządzanie projektem",
             "tileTrey": "Zasobnik kafelków",

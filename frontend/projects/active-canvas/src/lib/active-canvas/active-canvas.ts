@@ -208,6 +208,10 @@ export class ActiveCanvas implements CanvasApi {
         this.draw();
     }
 
+    public focus(): void {
+        this.host.nativeElement.focus({ focusVisible: true });
+    }
+
     public setViewport(zoom: number | null = null, position: Vector | null = null): void {
         this.steering.stop();
         this.camera.setView(zoom, position);
