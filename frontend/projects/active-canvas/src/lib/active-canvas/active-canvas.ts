@@ -8,8 +8,6 @@ import {
     ElementRef,
     inject,
     model,
-    OnDestroy,
-    OnInit,
     output,
     signal,
     viewChild,
@@ -38,7 +36,7 @@ import { Camera } from './view/camera';
         '[class.dragging]': 'input.isDragging()',
     },
 })
-export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
+export class ActiveCanvas implements CanvasApi {
     public readonly clicked = output<Vector>();
 
     public readonly options = model<CanvasOptions>({});
@@ -98,17 +96,20 @@ export class ActiveCanvas implements CanvasApi, OnInit, OnDestroy {
     });
 
     constructor() {
-        afterNextRender(() => this.updateCanvasSize());
+        afterNextRender(() => this.connectCanvas());
     }
 
-    public ngOnInit(): void {
-        this.input.connect(this.host.nativeElement, this.canvas().nativeElement, this.destroyRef);
-        this.resizeObserver.observe(this.canvas().nativeElement);
-    }
+    private connectCanvas(): void {
+        const canvas = this.canvas().nativeElement;
 
-    public ngOnDestroy(): void {
-        this.resizeObserver.unobserve(this.canvas().nativeElement);
-        this.cancelPendingFrame();
+        this.input.connect(this.host.nativeElement, canvas, this.destroyRef);
+        this.resizeObserver.observe(canvas);
+        this.updateCanvasSize();
+
+        this.destroyRef.onDestroy(() => {
+            this.resizeObserver.disconnect();
+            this.cancelPendingFrame();
+        });
     }
 
     private hover(position: Vector): void {

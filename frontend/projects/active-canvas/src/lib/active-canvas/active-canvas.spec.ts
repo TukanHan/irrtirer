@@ -32,7 +32,7 @@ describe('ActiveCanvas', () => {
             'ResizeObserver',
             class {
                 public readonly observe = vi.fn();
-                public readonly unobserve = vi.fn();
+                public readonly disconnect = vi.fn();
 
                 constructor(callback: () => void) {
                     triggerResize = callback;
