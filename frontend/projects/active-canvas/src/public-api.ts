@@ -2,22 +2,22 @@
  * Public API Surface of active-canvas
  */
 
-export * from './lib/active-canvas/active-canvas';
-export * from './lib/active-canvas/canvas-api';
-export type { CanvasOptions } from './lib/active-canvas/canvas-options';
+export { ActiveCanvas } from './lib/active-canvas/active-canvas';
+export { type CanvasApi, type CanvasToImageOptions } from './lib/active-canvas/canvas-api';
+export { type CanvasOptions } from './lib/active-canvas/canvas-options';
 
-export * from './lib/objects/base/canvas-object';
-export * from './lib/objects/base/canvas-rendering-context';
-export * from './lib/objects/base/transformed-object';
-export * from './lib/objects/parts/frame-part';
-export * from './lib/objects/parts/label-part';
-export * from './lib/objects/parts/text-part';
+export { CanvasObject } from './lib/objects/base/canvas-object';
+export { type CanvasRenderingContext } from './lib/objects/base/canvas-rendering-context';
+export { TransformedObject } from './lib/objects/base/transformed-object';
+export { FramePart, type FrameStyle } from './lib/objects/parts/frame-part';
+export { LabelPart, type LabelStyle } from './lib/objects/parts/label-part';
+export { TextPart, type TextStyle } from './lib/objects/parts/text-part';
 
-export * from './lib/motion/transition';
+export { Transition } from './lib/motion/transition';
 
-export * from './lib/geometry/bounds';
-export * from './lib/geometry/rect';
-export * from './lib/geometry/size';
-export * from './lib/geometry/vector';
+export { Bounds } from './lib/geometry/bounds';
+export { type Rect } from './lib/geometry/rect';
+export { type Size } from './lib/geometry/size';
+export { Vector } from './lib/geometry/vector';
 
-export * from './lib/viewport/viewport';
+export { Viewport } from './lib/viewport/viewport';
