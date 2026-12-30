@@ -21,11 +21,11 @@ import { Size } from '../geometry/size';
 import { Vector } from '../geometry/vector';
 import { CanvasObject } from '../objects/canvas-object';
 import { CanvasRenderingContext } from '../objects/canvas-rendering-context';
-import { Camera } from './camera';
 import { CanvasApi, CanvasToImageOptions } from './canvas-api';
-import { CanvasInput } from './canvas-input';
 import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
-import { Scene } from './scene';
+import { CanvasInput } from './input/canvas-input';
+import { Scene } from './scene/scene';
+import { Camera } from './view/camera';
 
 @Component({
     selector: 'ac-active-canvas',

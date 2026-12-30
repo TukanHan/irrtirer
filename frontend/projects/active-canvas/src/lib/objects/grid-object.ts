@@ -1,7 +1,7 @@
 import { Vector } from '../geometry/vector';
 import { Viewport } from '../geometry/viewport';
-import { CanvasObject } from '../objects/canvas-object';
-import { CanvasRenderingContext } from '../objects/canvas-rendering-context';
+import { CanvasObject } from './canvas-object';
+import { CanvasRenderingContext } from './canvas-rendering-context';
 
 interface GridLine {
     start: Vector;
