@@ -130,12 +130,13 @@ export class CanvasInput {
 
     private readonly handleMouseDown = (event: MouseEvent): void => {
         event.preventDefault();
-        CanvasInput.releaseFocus();
+        CanvasInput.releaseFocusOutside(event.currentTarget as HTMLElement);
     };
 
-    private static releaseFocus(): void {
-        if (document.activeElement instanceof HTMLElement) {
-            document.activeElement.blur();
+    private static releaseFocusOutside(host: HTMLElement): void {
+        const focusedElement = document.activeElement;
+        if (focusedElement instanceof HTMLElement && focusedElement !== host) {
+            focusedElement.blur();
         }
     }
 
@@ -146,6 +147,7 @@ export class CanvasInput {
         }
 
         (event.currentTarget as HTMLCanvasElement).setPointerCapture(event.pointerId);
+        this.heldKeysByCode.clear();
 
         const canvasPosition = new Vector(event.offsetX, event.offsetY);
         this.press = {

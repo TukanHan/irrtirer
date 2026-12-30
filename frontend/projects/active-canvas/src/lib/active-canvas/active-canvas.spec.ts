@@ -409,14 +409,25 @@ describe('ActiveCanvas', () => {
         it.each([
             { button: 'left', code: 0 },
             { button: 'middle', code: 1 },
-        ])('takes no focus and releases the current one when pressed with the $button button', async ({ code }) => {
+        ])('keeps its focus when pressed with the $button button', async ({ code }) => {
             const { canvas } = await renderWithSize();
             screen.getByRole('application').focus();
 
             const isDefaultKept = fireEvent.mouseDown(canvas, { button: code });
 
-            expect(document.activeElement).toBe(document.body);
+            expect(document.activeElement).toBe(screen.getByRole('application'));
             expect(isDefaultKept).toBe(false);
+        });
+
+        it('takes no focus and releases the one of another element when pressed', async () => {
+            const { canvas } = await renderWithSize();
+            const button = document.body.appendChild(document.createElement('button'));
+            button.focus();
+
+            fireEvent.mouseDown(canvas);
+
+            expect(document.activeElement).toBe(document.body);
+            button.remove();
         });
 
         it('keeps the zoom within the limits given in the options', async () => {
@@ -602,6 +613,21 @@ describe('ActiveCanvas', () => {
                 vi.advanceTimersByTime(200);
 
                 expect(activeCanvas.viewport()).toBe(viewport);
+            });
+
+            it('forgets the held arrows when the canvas is grabbed', async () => {
+                const user = userEvent.setup();
+                const { activeCanvas, canvas } = await renderWithSize();
+                await user.tab();
+                await user.keyboard('{ArrowUp>}{ArrowLeft>}');
+                vi.advanceTimersByTime(200);
+
+                fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                const viewport = activeCanvas.viewport();
+                await user.keyboard('{/ArrowUp}');
+                vi.advanceTimersByTime(200);
+
+                expect(activeCanvas.viewport().position).toEqual(viewport.position);
             });
 
             it('ignores the keys while a mouse button is pressed', async () => {
