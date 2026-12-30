@@ -80,12 +80,20 @@ export class Scene {
         this.placedObjects.forEach(({ object }) => Scene.drawWhenVisible(object, canvasContext, viewport));
     }
 
+    public getObjectsInView(viewport: Viewport): CanvasObject[] {
+        return this.placedObjects.map(({ object }) => object).filter((object) => Scene.isVisible(object, viewport));
+    }
+
     private static drawWhenVisible(object: CanvasObject, canvasContext: CanvasRenderingContext, viewport: Viewport): void {
-        if (object.getVisibility() && viewport.isInView(object.getBounds(), DRAWING_MARGIN_PX)) {
+        if (Scene.isVisible(object, viewport)) {
             canvasContext.save();
             object.drawObject(canvasContext, viewport);
             canvasContext.restore();
         }
+    }
+
+    private static isVisible(object: CanvasObject, viewport: Viewport): boolean {
+        return object.getVisibility() && viewport.isInView(object.getBounds(), DRAWING_MARGIN_PX);
     }
 
     private sortObjectsWhenOutdated(): void {

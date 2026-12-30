@@ -6,6 +6,11 @@ import { TileObject } from './tile-object';
 
 const TRANSITION_TIME = 1000;
 
+interface DrawnDetails {
+    isFrameDrawn: boolean;
+    label: string | null;
+}
+
 describe('TileObject', () => {
     const viewport = new Viewport(new Vector(10, 20), 1, { width: 800, height: 600 });
     const closeViewport = new Viewport(new Vector(10, 20), 3, { width: 800, height: 600 });
@@ -34,23 +39,22 @@ describe('TileObject', () => {
     function createContext(): CanvasRenderingContext2D {
         const ctx = document.createElement('canvas').getContext('2d')!;
         ctx.roundRect = vi.fn();
-        ctx.measureText = vi.fn(() => ({ width: 1 }) as TextMetrics);
 
         return ctx;
     }
 
-    function drawAfter(time: number, currentViewport: Viewport = viewport): { isFrameDrawn: boolean; texts: string[] } {
+    function drawAfter(time: number, currentViewport: Viewport = viewport): DrawnDetails {
         vi.advanceTimersByTime(time);
         const ctx = createContext();
         tile.drawObject(ctx, currentViewport);
 
         return {
             isFrameDrawn: vi.mocked(ctx.roundRect).mock.calls.length > 0,
-            texts: vi.mocked(ctx.fillText).mock.calls.map(([text]) => text),
+            label: tile.getHtmlOpacity() > 0 ? tile.getAttachedHtml()!.textContent : null,
         };
     }
 
-    function drawAfterTransition(): { isFrameDrawn: boolean; texts: string[] } {
+    function drawAfterTransition(): DrawnDetails {
         return drawAfter(TRANSITION_TIME);
     }
 
@@ -76,23 +80,23 @@ describe('TileObject', () => {
     });
 
     it('has a frame with its shortened name only while the pointer is over it', () => {
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, label: null });
 
         tile.onHover();
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, texts: ['a1b2c3d4'] });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, label: 'a1b2c3d4' });
 
         tile.onLeave();
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
+        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, label: null });
     });
 
     it('has a frame without its name while it is selected', () => {
         tile.setSelected(true);
         drawAfter(0, closeViewport);
-        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: true, texts: [] });
+        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: true, label: null });
 
         tile.setSelected(false);
         drawAfter(0, closeViewport);
-        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: false, texts: [] });
+        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: false, label: null });
     });
 
     it('fades out the frame of the selection when it gets too small for details and brings it back when it grows', () => {
@@ -125,16 +129,15 @@ describe('TileObject', () => {
         expect(cornerRadius).toBe(6);
     });
 
-    it('has its name in the middle under the frame', () => {
+    it('places its name in relation to the frame', () => {
         const ctx = createContext();
 
         tile.onHover();
         vi.advanceTimersByTime(TRANSITION_TIME);
         tile.drawObject(ctx, viewport);
 
-        const [[frameX, frameY, frameWidth, frameHeight], [labelX, labelY, labelWidth]] = vi.mocked(ctx.roundRect).mock.calls;
-        expect(labelX + labelWidth / 2).toBeCloseTo(frameX + frameWidth / 2);
-        expect(labelY).toBeCloseTo(frameY + frameHeight + 8);
+        const [x, y, width, height] = vi.mocked(ctx.roundRect).mock.calls[0];
+        expect(tile.getHtmlArea(viewport)).toEqual({ x, y, width, height });
     });
 
     it('fades out its name together with the frame when it gets too small for details', () => {
@@ -144,14 +147,17 @@ describe('TileObject', () => {
 
         tile.onLeave();
 
-        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ isFrameDrawn: true, texts: ['a1b2c3d4'] });
-        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ isFrameDrawn: false, texts: [] });
+        expect(drawAfter(TRANSITION_TIME / 10, distantViewport)).toEqual({ isFrameDrawn: true, label: 'a1b2c3d4' });
+        expect(drawAfter(TRANSITION_TIME, distantViewport)).toEqual({ isFrameDrawn: false, label: null });
     });
 
     it('requests a redraw when the pointer enters it, not on every move', () => {
         tile.onHover();
+        expect(activeCanvas.redraw).toHaveBeenCalled();
+        vi.mocked(activeCanvas.redraw).mockClear();
+
         tile.onHover();
 
-        expect(activeCanvas.redraw).toHaveBeenCalledOnce();
+        expect(activeCanvas.redraw).not.toHaveBeenCalled();
     });
 });

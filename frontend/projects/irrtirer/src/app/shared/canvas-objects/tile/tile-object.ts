@@ -1,12 +1,12 @@
-import { Bounds, CanvasRenderingContext, FramePart, LabelPart, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, FramePart, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 
 const NAME_LENGTH = 8;
 const FRAME_MARGIN_PX = 8;
 const FRAME_CORNER_RADIUS_PX = 6;
-const LABEL_GAP_PX = 8;
-const LABEL_CORNER_RADIUS_PX = 8;
+const LABEL_CLASSES =
+    'canvas-label absolute top-full left-1/2 mt-2 flex h-6 -translate-x-1/2 items-center whitespace-nowrap rounded-lg border border-(--color-canvas-label-border) bg-(--color-canvas-label) px-2 [box-shadow:var(--ids-shadow-floating)]';
 
 /** Tile that gets a frame with a label with its name underneath while the pointer is over it. */
 export class TileObject extends TransformedObject {
@@ -17,8 +17,6 @@ export class TileObject extends TransformedObject {
     private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame' });
 
     private readonly selectedFrame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame-selected' });
-
-    private readonly label: LabelPart;
 
     private highlight: Transition | null = null;
 
@@ -34,13 +32,6 @@ export class TileObject extends TransformedObject {
         super(position, rotation);
         this.localBounds = Bounds.ofPoints(tile.vertices);
         this.shape = TileObject.createShape(tile.vertices);
-        this.label = new LabelPart(tile.id.slice(0, NAME_LENGTH), {
-            textColor: '--color-canvas-caption',
-            backgroundColor: '--color-canvas-label',
-            borderColor: '--color-canvas-label-border',
-            shadowColor: '--color-canvas-label-shadow',
-            cornerRadius: LABEL_CORNER_RADIUS_PX,
-        });
     }
 
     private static createShape(vertices: Vector[]): Path2D {
@@ -78,12 +69,32 @@ export class TileObject extends TransformedObject {
     }
 
     public override onHover(): void {
-        this.highlight ??= new Transition(() => this.requestRedraw());
+        if (!this.highlight) {
+            this.highlight = new Transition(() => this.requestRedraw());
+            this.attachHtml(this.createLabel());
+        }
+
         this.highlight.switchTo(true);
+    }
+
+    private createLabel(): HTMLElement {
+        const label = document.createElement('div');
+        label.className = LABEL_CLASSES;
+        label.textContent = this.tile.id.slice(0, NAME_LENGTH);
+
+        return label;
     }
 
     public override onLeave(): void {
         this.highlight?.switchTo(false);
+    }
+
+    public override getHtmlArea(viewport: Viewport): Rect {
+        return this.getFrameRect(viewport);
+    }
+
+    public override getHtmlOpacity(): number {
+        return this.highlight?.getStrength() ?? 0;
     }
 
     public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -99,7 +110,9 @@ export class TileObject extends TransformedObject {
     }
 
     private drawHighlight(ctx: CanvasRenderingContext, viewport: Viewport, highlight: Transition): void {
-        this.drawWithTransition(ctx, highlight, () => this.drawFrame(ctx, viewport));
+        this.drawWithTransition(ctx, highlight, () => {
+            this.frame.draw(ctx, this.getFrameRect(viewport), FRAME_CORNER_RADIUS_PX);
+        });
     }
 
     private drawSelection(ctx: CanvasRenderingContext, viewport: Viewport, selection: Transition): void {
@@ -121,13 +134,6 @@ export class TileObject extends TransformedObject {
             draw();
             ctx.globalAlpha = 1;
         }
-    }
-
-    private drawFrame(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const frame = this.getFrameRect(viewport);
-
-        this.frame.draw(ctx, frame, FRAME_CORNER_RADIUS_PX);
-        this.label.draw(ctx, frame.x + frame.width / 2, frame.y + frame.height + LABEL_GAP_PX);
     }
 
     private getFrameRect(viewport: Viewport): Rect {

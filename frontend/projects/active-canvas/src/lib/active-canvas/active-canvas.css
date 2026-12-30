@@ -42,4 +42,11 @@
         height: 100%;
         width: 100%;
     }
+
+    .html-container {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
 }

@@ -1,4 +1,5 @@
 import { Bounds } from '../../geometry/bounds';
+import { Rect } from '../../geometry/rect';
 import { Vector } from '../../geometry/vector';
 import { Viewport } from '../../viewport/viewport';
 import { CanvasRenderingContext } from './canvas-rendering-context';
@@ -14,6 +15,8 @@ export abstract class CanvasObject {
     private parentCanvas: ParentCanvas | null = null;
 
     private isVisible: boolean = true;
+
+    private attachedHtml: HTMLElement | null = null;
 
     /** Called by the canvas. Implement it to draw the object in CSS pixels. The canvas restores the state of the context afterwards. */
     public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
@@ -57,6 +60,31 @@ export abstract class CanvasObject {
     public setVisibility(visibility: boolean): void {
         this.isVisible = visibility;
         this.requestRedraw();
+    }
+
+    /**
+     * Shows the element in a box that covers the object and follows it on the screen. The element places itself in relation to the box with CSS.
+     * It stays above the whole canvas, does not react to the pointer and is not part of a saved image.
+     */
+    public attachHtml(element: HTMLElement): void {
+        this.attachedHtml = element;
+        this.requestRedraw();
+    }
+
+    public getAttachedHtml(): HTMLElement | null {
+        return this.attachedHtml;
+    }
+
+    /** Called by the canvas on every draw. Area in CSS px covered by the box with the attached element. */
+    public getHtmlArea(viewport: Viewport): Rect {
+        const { minX, minY, maxX, maxY } = this.getBounds();
+
+        return viewport.getViewportRect({ x: minX, y: minY, width: maxX - minX, height: maxY - minY });
+    }
+
+    /** Called by the canvas on every draw. From 0 to 1, lets the attached element fade together with the object. */
+    public getHtmlOpacity(): number {
+        return 1;
     }
 
     /** Call it after a change of the object that should be seen. */

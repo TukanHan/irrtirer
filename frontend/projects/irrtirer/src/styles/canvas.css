@@ -28,24 +28,6 @@
     initial-value: transparent;
 }
 
-@property --color-canvas-label {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --color-canvas-label-border {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --color-canvas-label-shadow {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
 :root {
     --color-canvas-frame: oklch(from var(--color-canvas) calc(l + var(--ids-theme-sign) * 0.12) c h);
     --color-canvas-tile-frame: var(--color-canvas-frame);
@@ -54,5 +36,4 @@
     --color-canvas-caption-muted: var(--ids-color-text-muted);
     --color-canvas-label: oklch(from var(--ids-color-surface-floating) l c h / 0.95);
     --color-canvas-label-border: oklch(from var(--ids-color-surface-floating) calc(l + var(--ids-theme-sign) * var(--ids-shift-hairline)) c h);
-    --color-canvas-label-shadow: var(--ids-color-shadow);
 }

@@ -253,6 +253,75 @@ describe('ActiveCanvas', () => {
         });
     });
 
+    describe('HTML attached to an object', () => {
+        const bounds = new Bounds(-1, -1, 1, 1);
+
+        async function renderWithHtml(): Promise<RenderedCanvas> {
+            vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
+            const rendered = await renderWithObject();
+            vi.spyOn(rendered.object, 'getBounds').mockReturnValue(bounds);
+
+            const label = document.createElement('div');
+            label.textContent = 'Lorem ipsum';
+            rendered.object.attachHtml(label);
+            vi.advanceTimersToNextFrame();
+
+            return rendered;
+        }
+
+        function getBox(): HTMLElement {
+            return screen.getByText('Lorem ipsum').parentElement!;
+        }
+
+        function expectBoxToCoverObject({ activeCanvas }: RenderedCanvas): void {
+            const { x, y, width, height } = activeCanvas.viewport().getViewportRect(bounds.toRect());
+            const { transform, width: boxWidth, height: boxHeight } = getBox().style;
+            const [boxX, boxY] = transform.match(/-?[\d.]+/g)!.map(Number);
+
+            expect(boxX).toBeCloseTo(x);
+            expect(boxY).toBeCloseTo(y);
+            expect(parseFloat(boxWidth)).toBeCloseTo(width);
+            expect(parseFloat(boxHeight)).toBeCloseTo(height);
+        }
+
+        it('is in a box that covers the object also after the view changes', async () => {
+            const rendered = await renderWithHtml();
+            expectBoxToCoverObject(rendered);
+
+            rendered.activeCanvas.setViewport(2, new Vector(1, 2));
+            vi.advanceTimersToNextFrame();
+
+            expectBoxToCoverObject(rendered);
+        });
+
+        it('fades with the object and disappears once fully transparent', async () => {
+            const { activeCanvas, object } = await renderWithHtml();
+            const getHtmlOpacity = vi.spyOn(object, 'getHtmlOpacity').mockReturnValue(0.5);
+
+            activeCanvas.redraw();
+            vi.advanceTimersToNextFrame();
+            expect(getBox().style.opacity).toBe('0.5');
+
+            getHtmlOpacity.mockReturnValue(0);
+            activeCanvas.redraw();
+            vi.advanceTimersToNextFrame();
+            expect(screen.queryByText('Lorem ipsum')).toBeNull();
+        });
+
+        it.each<{ change: string; apply: (rendered: RenderedCanvas) => void }>([
+            { change: 'removed', apply: ({ object }) => object.removeObject() },
+            { change: 'hidden', apply: ({ object }) => object.setVisibility(false) },
+            { change: 'outside the view', apply: ({ activeCanvas }) => activeCanvas.setViewport(1, new Vector(1000, 0)) },
+        ])('disappears when the object is $change', async ({ apply }) => {
+            const rendered = await renderWithHtml();
+
+            apply(rendered);
+            vi.advanceTimersToNextFrame();
+
+            expect(screen.queryByText('Lorem ipsum')).toBeNull();
+        });
+    });
+
     describe('context given to objects', () => {
         interface DrawnState {
             scale: number;

@@ -10,7 +10,6 @@ export { CanvasObject } from './lib/objects/base/canvas-object';
 export { type CanvasRenderingContext } from './lib/objects/base/canvas-rendering-context';
 export { TransformedObject } from './lib/objects/base/transformed-object';
 export { FramePart, type FrameStyle } from './lib/objects/parts/frame-part';
-export { LabelPart, type LabelStyle } from './lib/objects/parts/label-part';
 export { TextPart, type TextStyle } from './lib/objects/parts/text-part';
 
 export { Transition } from './lib/motion/transition';

@@ -21,12 +21,16 @@ import { CanvasApi, CanvasToImageOptions } from './canvas-api';
 import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
 import { CanvasInput } from './input/canvas-input';
 import { Steering } from './input/steering';
+import { HtmlLayer } from './scene/html-layer';
 import { Scene } from './scene/scene';
 import { Camera } from './view/camera';
 
 @Component({
     selector: 'ac-active-canvas',
-    template: `<canvas #canvas></canvas>`,
+    template: `
+        <canvas #canvas></canvas>
+        <div #htmlContainer class="html-container"></div>
+    `,
     styleUrl: 'active-canvas.css',
     host: {
         role: 'application',
@@ -42,6 +46,8 @@ export class ActiveCanvas implements CanvasApi {
     public readonly options = model<CanvasOptions>({});
 
     private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+
+    private readonly htmlContainer = viewChild.required<ElementRef<HTMLElement>>('htmlContainer');
 
     protected readonly currentOptions = computed<Required<CanvasOptions>>(
         () =>
@@ -79,6 +85,8 @@ export class ActiveCanvas implements CanvasApi {
     private readonly ctx = computed<CanvasRenderingContext2D>(() => this.canvas().nativeElement.getContext('2d')!);
 
     private readonly scene = new Scene(this);
+
+    private readonly htmlLayer = computed(() => new HtmlLayer(this.htmlContainer().nativeElement));
 
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
@@ -264,6 +272,7 @@ export class ActiveCanvas implements CanvasApi {
         const { width, height } = this.viewport().pxSize;
         canvasContext.clearRect(0, 0, width, height);
         this.drawScene(canvasContext);
+        this.htmlLayer().update(this.scene.getObjectsInView(this.viewport()), this.viewport());
 
         if (this.camera.isMoving() || this.steering.isMoving()) {
             this.redraw();
