@@ -6,12 +6,12 @@ export * from './lib/active-canvas/active-canvas';
 export * from './lib/active-canvas/canvas-api';
 export type { CanvasOptions } from './lib/active-canvas/canvas-options';
 
-export * from './lib/objects/canvas-object';
-export * from './lib/objects/canvas-rendering-context';
-export * from './lib/objects/frame-part';
-export * from './lib/objects/label-part';
-export * from './lib/objects/text-part';
-export * from './lib/objects/transformed-object';
+export * from './lib/objects/base/canvas-object';
+export * from './lib/objects/base/canvas-rendering-context';
+export * from './lib/objects/base/transformed-object';
+export * from './lib/objects/parts/frame-part';
+export * from './lib/objects/parts/label-part';
+export * from './lib/objects/parts/text-part';
 
 export * from './lib/motion/transition';
 

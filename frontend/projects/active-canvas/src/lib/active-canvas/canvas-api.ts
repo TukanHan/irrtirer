@@ -2,7 +2,7 @@ import { ModelSignal, OutputEmitterRef, Signal } from '@angular/core';
 import { Bounds } from '../geometry/bounds';
 import { Vector } from '../geometry/vector';
 import { Viewport } from '../geometry/viewport';
-import { CanvasObject } from '../objects/canvas-object';
+import { CanvasObject } from '../objects/base/canvas-object';
 import { CanvasOptions } from './canvas-options';
 
 export interface CanvasToImageOptions {

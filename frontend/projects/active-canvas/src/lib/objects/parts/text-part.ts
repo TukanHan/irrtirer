@@ -1,4 +1,4 @@
-import { CanvasRenderingContext } from './canvas-rendering-context';
+import { CanvasRenderingContext } from '../base/canvas-rendering-context';
 
 const ELLIPSIS = '…';
 

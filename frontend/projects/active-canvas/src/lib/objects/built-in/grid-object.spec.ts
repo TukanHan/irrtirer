@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Viewport } from '../geometry/viewport';
+import { Viewport } from '../../geometry/viewport';
 import { GridObject } from './grid-object';
 
 describe('GridObject', () => {

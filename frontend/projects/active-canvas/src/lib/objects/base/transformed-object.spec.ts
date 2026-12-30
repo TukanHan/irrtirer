@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { Bounds } from '../geometry/bounds';
-import { pxToCm } from '../geometry/unit-converter';
-import { Vector } from '../geometry/vector';
-import { Viewport } from '../geometry/viewport';
+import { Bounds } from '../../geometry/bounds';
+import { pxToCm } from '../../geometry/unit-converter';
+import { Vector } from '../../geometry/vector';
+import { Viewport } from '../../geometry/viewport';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 import { TransformedObject } from './transformed-object';
 

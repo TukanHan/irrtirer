@@ -19,8 +19,8 @@ import {
 import { Bounds } from '../geometry/bounds';
 import { Size } from '../geometry/size';
 import { Vector } from '../geometry/vector';
-import { CanvasObject } from '../objects/canvas-object';
-import { CanvasRenderingContext } from '../objects/canvas-rendering-context';
+import { CanvasObject } from '../objects/base/canvas-object';
+import { CanvasRenderingContext } from '../objects/base/canvas-rendering-context';
 import { CanvasApi, CanvasToImageOptions } from './canvas-api';
 import { CanvasOptions, DEFAULT_CANVAS_OPTIONS } from './canvas-options';
 import { CanvasInput } from './input/canvas-input';
