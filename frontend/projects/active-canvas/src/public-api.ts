@@ -19,4 +19,5 @@ export * from './lib/geometry/bounds';
 export * from './lib/geometry/rect';
 export * from './lib/geometry/size';
 export * from './lib/geometry/vector';
-export * from './lib/geometry/viewport';
+
+export * from './lib/viewport/viewport';

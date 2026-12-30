@@ -1,5 +1,5 @@
 import { Vector } from '../../geometry/vector';
-import { Viewport } from '../../geometry/viewport';
+import { Viewport } from '../../viewport/viewport';
 import { CanvasObject } from '../base/canvas-object';
 import { CanvasRenderingContext } from '../base/canvas-rendering-context';
 

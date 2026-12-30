@@ -4,9 +4,9 @@ import { fireEvent, render } from '@testing-library/angular';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds } from '../geometry/bounds';
 import { Vector } from '../geometry/vector';
-import { Viewport } from '../geometry/viewport';
 import { CanvasObject } from '../objects/base/canvas-object';
 import { CanvasRenderingContext } from '../objects/base/canvas-rendering-context';
+import { Viewport } from '../viewport/viewport';
 import { ActiveCanvas } from './active-canvas';
 
 class TestObject extends CanvasObject {

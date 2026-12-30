@@ -1,6 +1,6 @@
 import { Bounds } from '../../geometry/bounds';
 import { Vector } from '../../geometry/vector';
-import { Viewport } from '../../geometry/viewport';
+import { Viewport } from '../../viewport/viewport';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 
 /** What an object needs from the canvas it belongs to. */

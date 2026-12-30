@@ -1,8 +1,8 @@
-import { Bounds } from './bounds';
-import { Rect } from './rect';
-import { Size } from './size';
+import { Bounds } from '../geometry/bounds';
+import { Rect } from '../geometry/rect';
+import { Size } from '../geometry/size';
+import { Vector } from '../geometry/vector';
 import { pxToCm } from './unit-converter';
-import { Vector } from './vector';
 
 export class Viewport {
     /** Size of the visible world area in cm */
