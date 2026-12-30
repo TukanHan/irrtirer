@@ -22,6 +22,8 @@ export class TileObject extends TransformedObject {
 
     private highlight: Transition | null = null;
 
+    private selection: Transition | null = null;
+
     private isSelected: boolean = false;
 
     constructor(
@@ -51,6 +53,11 @@ export class TileObject extends TransformedObject {
 
     public setSelected(isSelected: boolean): void {
         this.isSelected = isSelected;
+
+        if (isSelected) {
+            this.selection ??= new Transition(() => this.requestRedraw());
+        }
+
         this.requestRedraw();
     }
 
@@ -84,22 +91,34 @@ export class TileObject extends TransformedObject {
             this.drawHighlight(ctx, viewport, this.highlight);
         }
 
-        if (this.isSelected) {
-            this.selectedFrame.draw(ctx, this.getFrameRect(viewport), FRAME_CORNER_RADIUS_PX);
+        if (this.selection) {
+            this.drawSelection(ctx, viewport, this.selection);
         }
 
         super.drawObject(ctx, viewport);
     }
 
     private drawHighlight(ctx: CanvasRenderingContext, viewport: Viewport, highlight: Transition): void {
-        if (highlight.isRunning()) {
+        this.drawWithTransition(ctx, highlight, () => this.drawFrame(ctx, viewport));
+    }
+
+    private drawSelection(ctx: CanvasRenderingContext, viewport: Viewport, selection: Transition): void {
+        selection.switchTo(this.isSelected && !this.isTooSmallForDetails(viewport));
+
+        this.drawWithTransition(ctx, selection, () => {
+            this.selectedFrame.draw(ctx, this.getFrameRect(viewport), FRAME_CORNER_RADIUS_PX);
+        });
+    }
+
+    private drawWithTransition(ctx: CanvasRenderingContext, transition: Transition, draw: () => void): void {
+        if (transition.isRunning()) {
             this.requestRedraw();
         }
 
-        const strength = highlight.getStrength();
+        const strength = transition.getStrength();
         if (strength > 0) {
             ctx.globalAlpha = strength;
-            this.drawFrame(ctx, viewport);
+            draw();
             ctx.globalAlpha = 1;
         }
     }

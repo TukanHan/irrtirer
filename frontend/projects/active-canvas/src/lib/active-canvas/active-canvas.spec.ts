@@ -435,10 +435,10 @@ describe('ActiveCanvas', () => {
                 expect(object.onHover).not.toHaveBeenCalled();
             });
 
-            it('passes over an object too small to react', async () => {
+            it('passes over an object too small for details', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
                 const [small, large] = [new HitObject(), new HitObject()];
-                small.isTooSmallToReact = (): boolean => true;
+                small.isTooSmallForDetails = (): boolean => true;
                 activeCanvas.addCanvasObject(small, 2);
                 activeCanvas.addCanvasObject(large, 1);
 
@@ -451,7 +451,7 @@ describe('ActiveCanvas', () => {
             it('leaves an object that gets too small when the view changes under a still pointer', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
-                object.isTooSmallToReact = (viewport): boolean => viewport.zoom < 1;
+                object.isTooSmallForDetails = (viewport): boolean => viewport.zoom < 1;
                 activeCanvas.addCanvasObject(object, 0);
                 fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 

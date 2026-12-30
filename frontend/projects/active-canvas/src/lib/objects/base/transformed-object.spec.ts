@@ -82,10 +82,10 @@ describe('TransformedObject', () => {
     it.each([
         { description: 'long enough', scale: 5, expected: false },
         { description: 'too short', scale: 4, expected: true },
-    ])('with the shorter side $description on the screen, is too small to react: $expected', ({ scale, expected }) => {
+    ])('with the shorter side $description on the screen, is too small for details: $expected', ({ scale, expected }) => {
         const object = new TestObject(Vector.zero, 0, scale);
 
-        expect(object.isTooSmallToReact(createViewport())).toBe(expected);
+        expect(object.isTooSmallForDetails(createViewport())).toBe(expected);
     });
 
     it('converts positions between the world and the object', () => {

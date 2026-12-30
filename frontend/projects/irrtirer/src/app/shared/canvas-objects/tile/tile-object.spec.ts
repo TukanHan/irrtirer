@@ -8,6 +8,8 @@ const TRANSITION_TIME = 1000;
 
 describe('TileObject', () => {
     const viewport = new Viewport(new Vector(10, 20), 1, { width: 800, height: 600 });
+    const closeViewport = new Viewport(new Vector(10, 20), 3, { width: 800, height: 600 });
+    const distantViewport = new Viewport(new Vector(10, 20), 0.5, { width: 800, height: 600 });
     const tileModel: TileModel = {
         id: 'a1b2c3d4-e5f6',
         vertices: [new Vector(-1, -1), new Vector(1, -1), new Vector(0, 1)],
@@ -85,10 +87,25 @@ describe('TileObject', () => {
 
     it('has a frame without its name while it is selected', () => {
         tile.setSelected(true);
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: true, texts: [] });
+        drawAfter(0, closeViewport);
+        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: true, texts: [] });
 
         tile.setSelected(false);
-        expect(drawAfterTransition()).toEqual({ isFrameDrawn: false, texts: [] });
+        drawAfter(0, closeViewport);
+        expect(drawAfter(TRANSITION_TIME, closeViewport)).toEqual({ isFrameDrawn: false, texts: [] });
+    });
+
+    it('fades out the frame of the selection when it gets too small for details and brings it back when it grows', () => {
+        tile.setSelected(true);
+        drawAfter(0, closeViewport);
+        drawAfter(TRANSITION_TIME, closeViewport);
+
+        drawAfter(0, distantViewport);
+        expect(drawAfter(TRANSITION_TIME / 10, distantViewport).isFrameDrawn).toBe(true);
+        expect(drawAfter(TRANSITION_TIME, distantViewport).isFrameDrawn).toBe(false);
+
+        drawAfter(0, closeViewport);
+        expect(drawAfter(TRANSITION_TIME, closeViewport).isFrameDrawn).toBe(true);
     });
 
     it.each([{ zoom: 1 }, { zoom: 3 }])('has a frame 8 px away from its rotated shape, with the same corners, at zoom $zoom', ({ zoom }) => {
@@ -120,9 +137,8 @@ describe('TileObject', () => {
         expect(labelY).toBeCloseTo(frameY + frameHeight + 8);
     });
 
-    it('fades out its name together with the frame when it gets too small to react', () => {
-        const distantViewport = new Viewport(new Vector(10, 20), 0.5, { width: 800, height: 600 });
-        expect(tile.isTooSmallToReact(distantViewport)).toBe(true);
+    it('fades out its name together with the frame when it gets too small for details', () => {
+        expect(tile.isTooSmallForDetails(distantViewport)).toBe(true);
         tile.onHover();
         drawAfterTransition();
 

@@ -63,7 +63,7 @@ export class Scene {
     }
 
     private static isReactingAt(object: CanvasObject, position: Vector, viewport: Viewport): boolean {
-        return object.getVisibility() && !object.isTooSmallToReact?.(viewport) && !!object.isHit?.(position, viewport);
+        return object.getVisibility() && !object.isTooSmallForDetails?.(viewport) && !!object.isHit?.(position, viewport);
     }
 
     public draw(canvasContext: CanvasRenderingContext, viewport: Viewport, gridColor: string): void {
