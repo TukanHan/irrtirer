@@ -359,6 +359,19 @@ describe('ActiveCanvas', () => {
             },
         );
 
+        it.each([
+            { gesture: 'spreading fingers on a touchpad', deltaY: -5, expectedZoom: Math.exp(0.05) },
+            { gesture: 'pinching fingers on a touchpad', deltaY: 5, expectedZoom: Math.exp(-0.05) },
+            { gesture: 'the wheel with Ctrl, as much as without it', deltaY: -100, expectedZoom: Math.exp(0.1) },
+        ])('zooms by $gesture', async ({ deltaY, expectedZoom }) => {
+            const { activeCanvas, canvas } = await renderWithSize();
+
+            fireEvent.wheel(canvas, { deltaY, ctrlKey: true, clientX: cursor.x, clientY: cursor.y });
+            finishMotion();
+
+            expect(activeCanvas.viewport().zoom).toBeCloseTo(expectedZoom, 10);
+        });
+
         it('keeps the zoom within the limits given in the options', async () => {
             const { activeCanvas, canvas } = await renderWithSize();
             activeCanvas.options.set({ maxZoom: 5 });

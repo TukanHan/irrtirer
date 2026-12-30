@@ -2,12 +2,6 @@
 
 Direction for the library: tailored to what the editor needs, neither a patchwork nor an all-purpose engine. Sections are in the order of work. Remove an item once done.
 
-## Open: Interaction
-
-One behavior in every view: a click acts, a drag moves what is under the pointer (a vertex of the edited contour, otherwise the view), the wheel zooms.
-
-- [ ] Even pace of pinch zoom on a touchpad
-
 ## Open: Canvas objects
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change

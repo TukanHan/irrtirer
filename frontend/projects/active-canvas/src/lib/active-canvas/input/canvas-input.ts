@@ -9,6 +9,10 @@ const DRAG_THRESHOLD_PX = 4;
 
 const WHEEL_ZOOM_SPEED = 0.001;
 
+const PINCH_ZOOM_SPEED = 0.01;
+
+const MAX_PINCH_DELTA = 10;
+
 const ZOOM_DIRECTIONS_BY_KEY: ReadonlyMap<string, number> = new Map([
     ['+', 1],
     ['=', 1],
@@ -116,11 +120,19 @@ export class CanvasInput {
 
     private readonly handleWheel = (event: WheelEvent): void => {
         const position = new Vector(event.offsetX, event.offsetY);
-        const zoomRatio = Math.exp(-event.deltaY * WHEEL_ZOOM_SPEED);
 
         event.preventDefault();
-        this.gestures.onZoom(position, zoomRatio);
+        this.gestures.onZoom(position, CanvasInput.getZoomRatio(event));
     };
+
+    private static getZoomRatio({ deltaY, ctrlKey: isPinch }: WheelEvent): number {
+        if (isPinch) {
+            const pinchDelta = Math.min(Math.max(deltaY, -MAX_PINCH_DELTA), MAX_PINCH_DELTA);
+            return Math.exp(-pinchDelta * PINCH_ZOOM_SPEED);
+        }
+
+        return Math.exp(-deltaY * WHEEL_ZOOM_SPEED);
+    }
 
     private readonly handleMouseDown = (event: MouseEvent): void => {
         const isPressStart = this.press === null && (event.button === LEFT_BUTTON || event.button === MIDDLE_BUTTON);
