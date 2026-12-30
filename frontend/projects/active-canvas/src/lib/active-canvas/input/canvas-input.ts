@@ -63,12 +63,13 @@ export class CanvasInput {
         host.addEventListener('keydown', this.handleKeyDown, options);
         host.addEventListener('keyup', this.handleKeyUp, options);
         host.addEventListener('blur', this.handleBlur, options);
+        host.addEventListener('mousedown', this.replaceAutoscrollWithFocus, options);
         canvas.addEventListener('wheel', this.handleWheel, options);
-        canvas.addEventListener('mousedown', this.handleMouseDown, options);
-        canvas.addEventListener('mousemove', this.handleCanvasMouseMove, options);
-        canvas.addEventListener('mouseleave', this.gestures.onLeave, options);
-        window.addEventListener('mousemove', this.handleMouseMove, options);
-        window.addEventListener('mouseup', this.handleMouseUp, options);
+        canvas.addEventListener('pointerdown', this.handlePointerDown, options);
+        canvas.addEventListener('pointermove', this.handlePointerMove, options);
+        canvas.addEventListener('pointerup', this.handlePointerUp, options);
+        canvas.addEventListener('pointercancel', this.handlePointerCancel, options);
+        canvas.addEventListener('pointerleave', this.gestures.onLeave, options);
 
         destroyRef.onDestroy(() => abortController.abort());
     }
@@ -127,15 +128,20 @@ export class CanvasInput {
         return Math.exp(-deltaY * WHEEL_ZOOM_SPEED);
     }
 
-    private readonly handleMouseDown = (event: MouseEvent): void => {
+    private readonly replaceAutoscrollWithFocus = (event: MouseEvent): void => {
+        if (event.button === MIDDLE_BUTTON) {
+            event.preventDefault();
+            (event.currentTarget as HTMLElement).focus();
+        }
+    };
+
+    private readonly handlePointerDown = (event: PointerEvent): void => {
         const isPressStart = this.press === null && (event.button === LEFT_BUTTON || event.button === MIDDLE_BUTTON);
         if (!isPressStart) {
             return;
         }
 
-        if (event.button === MIDDLE_BUTTON) {
-            event.preventDefault();
-        }
+        (event.currentTarget as HTMLCanvasElement).setPointerCapture(event.pointerId);
 
         const canvasPosition = new Vector(event.offsetX, event.offsetY);
         this.press = {
@@ -146,40 +152,39 @@ export class CanvasInput {
         this.gestures.onPress(canvasPosition, event.button === LEFT_BUTTON ? 'left' : 'middle');
     };
 
-    private readonly handleCanvasMouseMove = (event: MouseEvent): void => {
-        if (!this.press) {
+    private readonly handlePointerMove = (event: PointerEvent): void => {
+        if (this.press) {
+            this.drag(this.press, new Vector(event.clientX, event.clientY));
+        } else {
             this.gestures.onHover(new Vector(event.offsetX, event.offsetY));
         }
     };
 
-    private readonly handleMouseMove = (event: MouseEvent): void => {
-        if (!this.press) {
-            return;
-        }
-
-        const position = new Vector(event.clientX, event.clientY);
-        const movement = Vector.sub(position, this.press.lastPosition);
+    private drag(press: Press, position: Vector): void {
+        const movement = Vector.sub(position, press.lastPosition);
         if (!this.isDragging() && Math.hypot(movement.x, movement.y) < DRAG_THRESHOLD_PX) {
             return;
         }
 
-        this.press.lastPosition = position;
+        press.lastPosition = position;
         this._isDragging.set(true);
         this.gestures.onDrag(movement);
-    };
+    }
 
-    private readonly handleMouseUp = (event: MouseEvent): void => {
-        if (this.press?.button !== event.button) {
-            return;
-        }
-
-        const { button, canvasPosition } = this.press;
-        const isClick = button === LEFT_BUTTON && !this.isDragging();
-        this.press = null;
-        this._isDragging.set(false);
+    private readonly handlePointerUp = (): void => {
+        const press = this.press;
+        const isClick = press?.button === LEFT_BUTTON && !this.isDragging();
+        this.endPress();
 
         if (isClick) {
-            this.gestures.onClick(canvasPosition);
+            this.gestures.onClick(press.canvasPosition);
         }
     };
+
+    private readonly handlePointerCancel = (): void => this.endPress();
+
+    private endPress(): void {
+        this.press = null;
+        this._isDragging.set(false);
+    }
 }

@@ -27,6 +27,7 @@ describe('ActiveCanvas', () => {
     beforeEach(() => {
         vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
         vi.stubGlobal('matchMedia', () => ({ matches: false }));
+        vi.spyOn(HTMLCanvasElement.prototype, 'setPointerCapture').mockReturnValue();
         vi.stubGlobal(
             'ResizeObserver',
             class {
@@ -374,13 +375,44 @@ describe('ActiveCanvas', () => {
 
         it('no longer follows the mouse after being destroyed', async () => {
             const { fixture, activeCanvas, canvas } = await renderWithSize();
-            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
             const viewport = activeCanvas.viewport();
 
             fixture.destroy();
-            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
 
             expect(activeCanvas.viewport()).toBe(viewport);
+        });
+
+        it('captures the pressed pointer to follow it outside the canvas', async () => {
+            const { canvas } = await renderWithSize();
+
+            fireEvent.pointerDown(canvas, { pointerId: 7 });
+
+            expect(canvas.setPointerCapture).toHaveBeenCalledExactlyOnceWith(7);
+        });
+
+        it('ends the drag without a click when the system takes the pointer over', async () => {
+            const { activeCanvas, canvas } = await renderWithSize();
+            const onClicked = vi.fn();
+            activeCanvas.clicked.subscribe(onClicked);
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+            fireEvent.pointerCancel(canvas);
+            const viewport = activeCanvas.viewport();
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
+
+            expect(activeCanvas.viewport()).toBe(viewport);
+            expect(onClicked).not.toHaveBeenCalled();
+        });
+
+        it('takes focus also when pressed with the middle button', async () => {
+            const { canvas } = await renderWithSize();
+
+            const isDefaultKept = fireEvent.mouseDown(canvas, { button: 1 });
+
+            expect(document.activeElement).toBe(screen.getByRole('application'));
+            expect(isDefaultKept).toBe(false);
         });
 
         it('keeps the zoom within the limits given in the options', async () => {
@@ -398,10 +430,10 @@ describe('ActiveCanvas', () => {
             moveWheel(canvas, -300);
             vi.advanceTimersToNextFrame();
 
-            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
             const viewport = activeCanvas.viewport();
             finishMotion();
-            fireEvent.mouseUp(window);
+            fireEvent.pointerUp(canvas);
 
             expect(activeCanvas.viewport()).toBe(viewport);
         });
@@ -562,10 +594,10 @@ describe('ActiveCanvas', () => {
                 const viewport = activeCanvas.viewport();
                 screen.getByRole('application').focus();
 
-                fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
                 await user.keyboard('{+>}');
                 vi.advanceTimersByTime(200);
-                fireEvent.mouseUp(window);
+                fireEvent.pointerUp(canvas);
 
                 expect(activeCanvas.viewport()).toBe(viewport);
             });
@@ -587,8 +619,8 @@ describe('ActiveCanvas', () => {
                 const onClicked = vi.fn();
                 activeCanvas.clicked.subscribe(onClicked);
 
-                fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
-                fireEvent.mouseUp(window);
+                fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerUp(canvas);
 
                 expect(top.onClick).toHaveBeenCalledOnce();
                 expect(bottom.onClick).not.toHaveBeenCalled();
@@ -608,7 +640,7 @@ describe('ActiveCanvas', () => {
                 vi.advanceTimersToNextFrame();
                 drawn.length = 0;
 
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 vi.advanceTimersToNextFrame();
 
                 expect(drawn).toEqual([neighbor, hovered, higher]);
@@ -620,7 +652,7 @@ describe('ActiveCanvas', () => {
                 activeCanvas.addCanvasObject(object, 0);
                 object.setVisibility(false);
 
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 expect(object.onHover).not.toHaveBeenCalled();
             });
@@ -632,7 +664,7 @@ describe('ActiveCanvas', () => {
                 activeCanvas.addCanvasObject(small, 2);
                 activeCanvas.addCanvasObject(large, 1);
 
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 expect(small.onHover).not.toHaveBeenCalled();
                 expect(large.onHover).toHaveBeenCalledOnce();
@@ -643,7 +675,7 @@ describe('ActiveCanvas', () => {
                 const object = new HitObject();
                 object.isTooSmallForDetails = (viewport): boolean => viewport.zoom < 1;
                 activeCanvas.addCanvasObject(object, 0);
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 activeCanvas.setViewport(0.5);
                 vi.advanceTimersToNextFrame();
@@ -653,7 +685,7 @@ describe('ActiveCanvas', () => {
 
             it('points at an object added under a still pointer', async () => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 const object = new HitObject();
                 activeCanvas.addCanvasObject(object, 0);
@@ -671,7 +703,7 @@ describe('ActiveCanvas', () => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
                 activeCanvas.addCanvasObject(object, 0);
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
 
                 disappear(object);
                 vi.advanceTimersToNextFrame();
@@ -685,8 +717,8 @@ describe('ActiveCanvas', () => {
                 const { activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
                 activeCanvas.addCanvasObject(object, 0);
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
-                fireEvent.mouseLeave(canvas);
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerLeave(canvas);
                 object.onHover.mockClear();
 
                 activeCanvas.setViewport(2);
@@ -700,16 +732,16 @@ describe('ActiveCanvas', () => {
                     way: 'moves off it',
                     leave: (canvas, object) => {
                         object.isHit.mockReturnValue(false);
-                        fireEvent.mouseMove(canvas);
+                        fireEvent.pointerMove(canvas);
                     },
                 },
-                { way: 'leaves the canvas', leave: (canvas) => fireEvent.mouseLeave(canvas) },
+                { way: 'leaves the canvas', leave: (canvas) => fireEvent.pointerLeave(canvas) },
             ])('shows a pointer over the object until the pointer $way', async ({ leave }) => {
                 const { fixture, activeCanvas, canvas } = await renderWithSize();
                 const object = new HitObject();
                 activeCanvas.addCanvasObject(object, 0);
 
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 await fixture.whenStable();
                 expect(object.onHover).toHaveBeenCalledOnce();
                 expect(getComputedStyle(canvas).cursor).toBe('pointer');
@@ -727,9 +759,9 @@ describe('ActiveCanvas', () => {
                 }
 
                 function drag(canvas: HTMLCanvasElement, button: number = 0): void {
-                    fireEvent.mouseDown(canvas, { button, clientX: cursor.x, clientY: cursor.y });
-                    fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y - 10 });
-                    fireEvent.mouseUp(window, { button });
+                    fireEvent.pointerDown(canvas, { button, clientX: cursor.x, clientY: cursor.y });
+                    fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y - 10 });
+                    fireEvent.pointerUp(canvas, { button });
                 }
 
                 it('gives the drag in world units to the object it started on and leaves the view', async () => {
@@ -776,7 +808,7 @@ describe('ActiveCanvas', () => {
                 const object = new HoveredObject();
                 activeCanvas.addCanvasObject(object, 0);
 
-                fireEvent.mouseMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 await fixture.whenStable();
 
                 expect(object.onHover).toHaveBeenCalledOnce();
@@ -830,9 +862,9 @@ describe('ActiveCanvas', () => {
             activeCanvas.clicked.subscribe(onClicked);
             const grabbedPosition = activeCanvas.viewport().getWorldPosition(cursor);
 
-            fireEvent.mouseDown(canvas, { button: code, clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
-            fireEvent.mouseUp(window, { button: code });
+            fireEvent.pointerDown(canvas, { button: code, clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.pointerUp(canvas, { button: code });
 
             expectPosition(activeCanvas.viewport().getWorldPosition({ x: cursor.x + 30, y: cursor.y }), grabbedPosition);
             expect(onClicked).not.toHaveBeenCalled();
@@ -840,12 +872,12 @@ describe('ActiveCanvas', () => {
 
         it('stops panning when the button is released', async () => {
             const { activeCanvas, canvas } = await renderWithSize();
-            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
-            fireEvent.mouseUp(window);
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.pointerUp(canvas);
             const viewport = activeCanvas.viewport();
 
-            fireEvent.mouseMove(window, { clientX: cursor.x + 60, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 60, clientY: cursor.y });
 
             expect(activeCanvas.viewport()).toBe(viewport);
         });
@@ -856,10 +888,10 @@ describe('ActiveCanvas', () => {
             activeCanvas.clicked.subscribe(onClicked);
             const viewport = activeCanvas.viewport();
 
-            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseMove(window, { clientX: cursor.x + 2, clientY: cursor.y + 2 });
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 2, clientY: cursor.y + 2 });
             expect(onClicked).not.toHaveBeenCalled();
-            fireEvent.mouseUp(window);
+            fireEvent.pointerUp(canvas);
 
             expect(onClicked).toHaveBeenCalledExactlyOnceWith(viewport.getWorldPosition(cursor));
             expect(activeCanvas.viewport()).toBe(viewport);
@@ -870,10 +902,10 @@ describe('ActiveCanvas', () => {
             const onClicked = vi.fn();
             activeCanvas.clicked.subscribe(onClicked);
 
-            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
-            fireEvent.mouseMove(window, { clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseUp(window);
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerUp(canvas);
 
             expect(onClicked).not.toHaveBeenCalled();
         });
@@ -886,8 +918,8 @@ describe('ActiveCanvas', () => {
             const onClicked = vi.fn();
             activeCanvas.clicked.subscribe(onClicked);
 
-            fireEvent.mouseDown(canvas, { button: code, clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseUp(window, { button: code });
+            fireEvent.pointerDown(canvas, { button: code, clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerUp(canvas, { button: code });
 
             expect(onClicked).not.toHaveBeenCalled();
         });
@@ -901,12 +933,12 @@ describe('ActiveCanvas', () => {
             await fixture.whenStable();
             expect(getComputedStyle(canvas).cursor).toBe(idleCursor);
 
-            fireEvent.mouseDown(canvas, { clientX: cursor.x, clientY: cursor.y });
-            fireEvent.mouseMove(window, { clientX: cursor.x + 30, clientY: cursor.y });
+            fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+            fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
             await fixture.whenStable();
             expect(getComputedStyle(canvas).cursor).toBe('grabbing');
 
-            fireEvent.mouseUp(window);
+            fireEvent.pointerUp(canvas);
             await fixture.whenStable();
             expect(getComputedStyle(canvas).cursor).toBe(idleCursor);
         });
