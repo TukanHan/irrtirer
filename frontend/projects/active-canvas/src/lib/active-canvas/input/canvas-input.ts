@@ -178,10 +178,11 @@ export class CanvasInput {
         this.gestures.onDrag(movement);
     }
 
-    private readonly handlePointerUp = (): void => {
+    private readonly handlePointerUp = (event: PointerEvent): void => {
         const press = this.press;
         const isClick = press?.button === LEFT_BUTTON && !this.isDragging();
         this.endPress();
+        this.gestures.onHover(new Vector(event.offsetX, event.offsetY));
 
         if (isClick) {
             this.gestures.onClick(press.canvasPosition);

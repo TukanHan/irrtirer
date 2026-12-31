@@ -56,6 +56,7 @@ describe('Contour objects', () => {
     it.each<{ change: string; apply: (object: OpenedContourObject) => void }>([
         { change: 'vertices', apply: (object) => object.setVertices([]) },
         { change: 'insertion index', apply: (object) => object.setInsertionIndex(1) },
+        { change: 'point to insert', apply: (object) => object.setPointToInsert(new Vector(9, 9)) },
         { change: 'color', apply: (object) => object.setColor('#000000') },
     ])('OpenedContourObject is redrawn when its $change changes', ({ apply }) => {
         const object = new OpenedContourObject(vertices, '#ffffff');
@@ -83,7 +84,39 @@ describe('Contour objects', () => {
         ]);
     });
 
-    it.each([{ vertices: [] }, { vertices: [first] }])('OpenedContourObject draws no edges of $vertices.length vertices', ({ vertices }) => {
-        expect(drawLines(new OpenedContourObject(vertices, '#ffffff'))).toEqual([]);
+    it.each([
+        { name: 'one vertex', vertices: [first], insertionIndex: 1, neighbors: [first, first] },
+        { name: 'two vertices', vertices: [first, second], insertionIndex: 2, neighbors: [second, first] },
+        { name: 'the middle of many vertices', vertices, insertionIndex: 2, neighbors: [second, third] },
+        { name: 'the end of many vertices', vertices, insertionIndex: 3, neighbors: [third, first] },
+    ])('OpenedContourObject leads the open edge through the point to insert after $name', ({ vertices, insertionIndex, neighbors }) => {
+        const point = new Vector(9, 9);
+        const object = new OpenedContourObject(vertices, '#ffffff');
+
+        object.setInsertionIndex(insertionIndex);
+        object.setPointToInsert(point);
+
+        const [previous, next] = neighbors;
+        const dashedLines = drawLines(object).filter(({ isDashed }) => isDashed);
+        expect(dashedLines).toEqual([{ points: toViewport([previous, point, next, point]), isDashed: true }]);
+    });
+
+    it('OpenedContourObject has bounds containing the point to insert as long as there is one', () => {
+        const object = new OpenedContourObject(vertices, '#ffffff');
+
+        object.setPointToInsert(new Vector(9, 9));
+        expect(object.getBounds()).toEqual(new Bounds(1, -2, 9, 9));
+
+        object.setPointToInsert(null);
+
+        expect(object.getBounds()).toEqual(new Bounds(1, -2, 5, 7));
+    });
+
+    it('OpenedContourObject draws nothing without vertices', () => {
+        const object = new OpenedContourObject([], '#ffffff');
+
+        object.setPointToInsert(first);
+
+        expect(drawLines(object)).toEqual([]);
     });
 });

@@ -48,6 +48,10 @@ export class EditedContour {
         });
     }
 
+    public setPointToInsert(pointToInsert: Vector | null): void {
+        this.line.setPointToInsert(pointToInsert);
+    }
+
     private moveVertex(previous: Vector, current: Vector): void {
         const vertexObject = this.vertexObjects.get(previous)!;
         this.vertexObjects.delete(previous);

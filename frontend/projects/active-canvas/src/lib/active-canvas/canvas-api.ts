@@ -19,6 +19,9 @@ export interface CanvasApi {
     /** World point of a click that hit no object. */
     clicked: OutputEmitterRef<Vector>;
 
+    /** World point under a pointer that is over no object, also when the view moves under a still pointer. Null over an object, during a drag and outside the canvas. */
+    hovered: OutputEmitterRef<Vector | null>;
+
     /** Lets the keyboard steer the view and shows the focus ring. */
     focus(): void;
 

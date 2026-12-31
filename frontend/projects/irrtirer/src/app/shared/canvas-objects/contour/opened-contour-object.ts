@@ -8,6 +8,8 @@ const OPEN_EDGE_DASH_PX = [LINE_THICKNESS_PX];
 export class OpenedContourObject extends CanvasObject {
     private bounds: Bounds;
 
+    private pointToInsert: Vector | null = null;
+
     private insertionIndex: number = 0;
 
     constructor(
@@ -20,8 +22,20 @@ export class OpenedContourObject extends CanvasObject {
 
     public setVertices(vertices: Vector[]): void {
         this.vertices = vertices;
-        this.bounds = Bounds.ofPoints(vertices);
+        this.updateBounds();
         this.requestRedraw();
+    }
+
+    /** The open edge leads through this point, showing the contour after its insertion. */
+    public setPointToInsert(pointToInsert: Vector | null): void {
+        this.pointToInsert = pointToInsert;
+        this.updateBounds();
+        this.requestRedraw();
+    }
+
+    private updateBounds(): void {
+        const points = this.pointToInsert ? [...this.vertices, this.pointToInsert] : this.vertices;
+        this.bounds = Bounds.ofPoints(points);
     }
 
     /** The edge that a vertex inserted at the given index would split is dashed. Both 0 and the number of vertices mean the closing edge. */
@@ -40,7 +54,7 @@ export class OpenedContourObject extends CanvasObject {
     }
 
     public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        if (this.vertices.length < 2) {
+        if (this.vertices.length === 0) {
             return;
         }
 
@@ -55,30 +69,43 @@ export class OpenedContourObject extends CanvasObject {
         ctx.globalAlpha = LINE_OPACITY;
 
         ctx.beginPath();
-        let point: Vector = viewport.getViewportPosition(this.getVertexAfterInsertion(0));
-        ctx.moveTo(point.x, point.y);
+        OpenedContourObject.moveTo(ctx, viewport, this.getVertexAfterInsertion(0));
         for (let i = 1; i < this.vertices.length; ++i) {
-            point = viewport.getViewportPosition(this.getVertexAfterInsertion(i));
-            ctx.lineTo(point.x, point.y);
+            OpenedContourObject.lineTo(ctx, viewport, this.getVertexAfterInsertion(i));
         }
 
         ctx.stroke();
     }
 
     private drawOpenEdge(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        const start: Vector = viewport.getViewportPosition(this.vertices.at(this.insertionIndex - 1)!);
-        const end: Vector = viewport.getViewportPosition(this.getVertexAfterInsertion(0));
+        const start: Vector = this.vertices.at(this.insertionIndex - 1)!;
+        const end: Vector = this.getVertexAfterInsertion(0);
 
         ctx.globalAlpha = OPEN_EDGE_OPACITY;
         ctx.setLineDash(OPEN_EDGE_DASH_PX);
 
         ctx.beginPath();
-        ctx.moveTo(start.x, start.y);
-        ctx.lineTo(end.x, end.y);
+        OpenedContourObject.moveTo(ctx, viewport, start);
+        if (this.pointToInsert) {
+            OpenedContourObject.lineTo(ctx, viewport, this.pointToInsert);
+            OpenedContourObject.moveTo(ctx, viewport, end);
+            OpenedContourObject.lineTo(ctx, viewport, this.pointToInsert);
+        } else {
+            OpenedContourObject.lineTo(ctx, viewport, end);
+        }
+
         ctx.stroke();
     }
 
     private getVertexAfterInsertion(offset: number): Vector {
         return this.vertices[(this.insertionIndex + offset) % this.vertices.length];
+    }
+
+    private static moveTo(ctx: CanvasRenderingContext, viewport: Viewport, { x, y }: Vector): void {
+        ctx.moveTo(viewport.getViewportXPosition(x), viewport.getViewportYPosition(y));
+    }
+
+    private static lineTo(ctx: CanvasRenderingContext, viewport: Viewport, { x, y }: Vector): void {
+        ctx.lineTo(viewport.getViewportXPosition(x), viewport.getViewportYPosition(y));
     }
 }

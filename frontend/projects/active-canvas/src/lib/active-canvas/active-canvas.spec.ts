@@ -3,7 +3,7 @@ import { ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { fireEvent, render, screen } from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 import { Bounds } from '../geometry/bounds';
 import { Vector } from '../geometry/vector';
 import { CanvasObject, ObjectHtml } from '../objects/base/canvas-object';
@@ -1132,6 +1132,72 @@ describe('ActiveCanvas', () => {
             fireEvent.pointerUp(canvas);
             await fixture.whenStable();
             expect(getComputedStyle(canvas).cursor).toBe(idleCursor);
+        });
+
+        describe('hovering over an empty place', () => {
+            class HitObject extends TestObject {
+                public override readonly isHit = vi.fn(() => true);
+            }
+
+            async function renderWithPointer(): Promise<RenderedCanvas & { onHovered: Mock<(point: Vector | null) => void> }> {
+                const rendered = await renderWithSize();
+                const onHovered = vi.fn<(point: Vector | null) => void>();
+                rendered.activeCanvas.hovered.subscribe(onHovered);
+                fireEvent.pointerMove(rendered.canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                return { ...rendered, onHovered };
+            }
+
+            it('reports the point that a click reports', async () => {
+                const { activeCanvas, canvas, onHovered } = await renderWithPointer();
+                const onClicked = vi.fn();
+                activeCanvas.clicked.subscribe(onClicked);
+
+                fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerUp(canvas, { clientX: cursor.x, clientY: cursor.y });
+
+                expect(onHovered.mock.lastCall![0]).not.toBeNull();
+                expect(onClicked).toHaveBeenCalledExactlyOnceWith(onHovered.mock.lastCall![0]);
+            });
+
+            it.each<{ change: string; apply: (rendered: RenderedCanvas) => void }>([
+                { change: 'zoomed', apply: ({ canvas }) => moveWheel(canvas, -300) },
+                { change: 'moved', apply: ({ activeCanvas }) => activeCanvas.setViewport(1, new Vector(5, 7)) },
+            ])('reports the point under a still pointer when the view is $change', async ({ apply }) => {
+                const { onHovered, ...rendered } = await renderWithPointer();
+
+                apply(rendered);
+                finishMotion();
+
+                const point = onHovered.mock.lastCall![0]!;
+                expectPosition(rendered.activeCanvas.viewport().getViewportPosition(point), cursor);
+            });
+
+            it.each<{ reason: string; apply: (rendered: RenderedCanvas) => void }>([
+                { reason: 'the pointer leaves the canvas', apply: ({ canvas }) => fireEvent.pointerLeave(canvas) },
+                { reason: 'an object appears under the pointer', apply: ({ activeCanvas }) => activeCanvas.addCanvasObject(new HitObject(), 0) },
+            ])('reports no point when $reason', async ({ apply }) => {
+                const { onHovered, ...rendered } = await renderWithPointer();
+
+                apply(rendered);
+                finishMotion();
+
+                expect(onHovered).toHaveBeenLastCalledWith(null);
+            });
+
+            it('reports no point during a drag and the one under the pointer right after it', async () => {
+                const { activeCanvas, canvas, onHovered } = await renderWithPointer();
+                const target = { clientX: cursor.x + 30, clientY: cursor.y - 10 };
+
+                fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerMove(canvas, target);
+                finishMotion();
+                expect(onHovered).toHaveBeenLastCalledWith(null);
+
+                fireEvent.pointerUp(canvas, target);
+                const position = activeCanvas.viewport().getViewportPosition(onHovered.mock.lastCall![0]!);
+                expectPosition(position, new Vector(target.clientX, target.clientY));
+            });
         });
     });
 

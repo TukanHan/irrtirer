@@ -11,6 +11,7 @@ export const activeCanvas: CanvasApi = {
         },
     })),
     clicked: new EventEmitter<Vector>(),
+    hovered: new EventEmitter<Vector | null>(),
     canvasLoaded: new EventEmitter<void>(),
 
     redraw: vi.fn(),

@@ -45,6 +45,8 @@ import { Camera } from './view/camera';
 export class ActiveCanvas implements CanvasApi {
     public readonly clicked = output<Vector>();
 
+    public readonly hovered = output<Vector | null>();
+
     public readonly options = model<CanvasOptions>({});
 
     private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
@@ -139,6 +141,7 @@ export class ActiveCanvas implements CanvasApi {
         }
 
         object?.onHover?.(position, this.viewport());
+        this.hovered.emit(object ? null : this.viewport().getWorldPosition(position));
     }
 
     private enterObject(object: CanvasObject | null): void {
@@ -153,6 +156,7 @@ export class ActiveCanvas implements CanvasApi {
     private leaveCanvas(): void {
         this.pointerPosition = null;
         this.leaveHoveredObject();
+        this.hovered.emit(null);
     }
 
     private leaveHoveredObject(): void {
@@ -192,6 +196,8 @@ export class ActiveCanvas implements CanvasApi {
     }
 
     private drag(movement: Vector): void {
+        this.hovered.emit(null);
+
         if (this.pressedObject?.onDrag) {
             this.pressedObject.onDrag(this.viewport().getWorldMovement(movement));
         } else {

@@ -71,6 +71,10 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         outputToObservable(this.activeCanvas.clicked)
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((click) => this.service.emitCanvasClicked(click));
+
+        outputToObservable(this.activeCanvas.hovered)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe((point) => this.editedContour?.setPointToInsert(point));
     }
 
     private subscribeOnEditedSectorChange(): void {

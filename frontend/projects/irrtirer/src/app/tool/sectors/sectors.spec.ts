@@ -7,11 +7,12 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Bounds } from 'active-canvas';
+import { Bounds, Vector } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { faceSector } from '../../../test-data/sector.data';
 import { ClosedContourObject } from '../../shared/canvas-objects/contour/closed-contour-object';
+import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { ImageObject } from '../../shared/canvas-objects/image-object';
 import { Layer } from '../../shared/canvas-objects/layer';
@@ -127,6 +128,17 @@ describe('Sectors', () => {
         await screen.findByText('(1.00, 2.00)');
 
         expect(activeCanvas.addCanvasObject).toHaveBeenCalledExactlyOnceWith(expect.any(VertexObject), Layer.Vertices);
+    });
+
+    it('shows in the edited contour the point under the pointer', async () => {
+        const setPointToInsert = vi.spyOn(OpenedContourObject.prototype, 'setPointToInsert');
+        const point = new Vector(1, 2);
+        await finishImageLoading();
+        await navigate('contour');
+
+        activeCanvas.hovered.emit(point);
+
+        expect(setPointToInsert).toHaveBeenCalledExactlyOnceWith(point);
     });
 
     it('adds a new vertex after the one clicked on the canvas', async () => {
