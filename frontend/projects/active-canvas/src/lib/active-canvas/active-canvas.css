@@ -46,6 +46,7 @@
     .html-container {
         position: absolute;
         inset: 0;
+        isolation: isolate;
         overflow: hidden;
         pointer-events: none;
     }

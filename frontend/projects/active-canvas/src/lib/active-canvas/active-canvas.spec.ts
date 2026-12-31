@@ -273,13 +273,13 @@ describe('ActiveCanvas', () => {
             return rendered;
         }
 
-        function getBox(): HTMLElement {
-            return screen.getByText('Lorem ipsum').parentElement!;
+        function getStackOrder(text: string): number {
+            return Number(screen.getByText(text).style.zIndex);
         }
 
-        function expectBoxToCoverObject({ activeCanvas }: RenderedCanvas): void {
+        function expectHtmlToCoverObject({ activeCanvas }: RenderedCanvas): void {
             const { x, y, width, height } = activeCanvas.viewport().getViewportRect(bounds.toRect());
-            const { transform, width: boxWidth, height: boxHeight } = getBox().style;
+            const { transform, width: boxWidth, height: boxHeight } = screen.getByText('Lorem ipsum').style;
             const [boxX, boxY] = transform.match(/-?[\d.]+/g)!.map(Number);
 
             expect(boxX).toBe(Math.round(x));
@@ -288,14 +288,29 @@ describe('ActiveCanvas', () => {
             expect(parseFloat(boxHeight)).toBeCloseTo(height);
         }
 
-        it('is in a box that covers the object at whole pixels also after the view changes', async () => {
+        it('covers the object at whole pixels also after the view changes', async () => {
             const rendered = await renderWithHtml();
-            expectBoxToCoverObject(rendered);
+            expectHtmlToCoverObject(rendered);
 
             rendered.activeCanvas.setViewport(2, new Vector(1.01, 2.02));
             vi.advanceTimersToNextFrame();
 
-            expectBoxToCoverObject(rendered);
+            expectHtmlToCoverObject(rendered);
+        });
+
+        it('is stacked in the order of the objects also after the order changes', async () => {
+            const { activeCanvas, object } = await renderWithHtml();
+            const nextObject = new TestObject();
+            nextObject.attachHtml(TestLabel, [inputBinding('text', () => 'Dolor sit')]);
+            vi.spyOn(nextObject, 'getBounds').mockReturnValue(bounds);
+
+            activeCanvas.addCanvasObject(nextObject, 0);
+            vi.advanceTimersToNextFrame();
+            expect(getStackOrder('Dolor sit')).toBeGreaterThan(getStackOrder('Lorem ipsum'));
+
+            activeCanvas.addCanvasObject(object, 0);
+            vi.advanceTimersToNextFrame();
+            expect(getStackOrder('Lorem ipsum')).toBeGreaterThan(getStackOrder('Dolor sit'));
         });
 
         it.each<{ change: string; apply: (rendered: RenderedCanvas) => void }>([

@@ -2,64 +2,72 @@ import { ComponentRef, ViewContainerRef } from '@angular/core';
 import { AttachedHtml, CanvasObject } from '../../objects/base/canvas-object';
 import { Viewport } from '../../viewport/viewport';
 
-interface ShownHtml {
-    box: HTMLElement;
-    component: ComponentRef<unknown>;
-}
-
-/** Shows the components attached to objects above the canvas, each in a box covering its object. */
+/** Shows the components attached to objects above the canvas, each covering its object. */
 export class HtmlLayer {
-    private readonly shownHtml = new Map<AttachedHtml, ShownHtml>();
+    private readonly components = new Map<AttachedHtml, ComponentRef<unknown>>();
 
-    constructor(
-        private readonly container: HTMLElement,
-        private readonly viewContainer: ViewContainerRef,
-    ) {}
+    constructor(private readonly outlet: ViewContainerRef) {}
 
-    /** Shows the components of the given objects only. */
+    /** Shows the components of the given objects only, stacked in the order of the objects. */
     public update(objects: CanvasObject[], viewport: Viewport): void {
-        const objectsWithHtml = objects.filter((object) => object.getAttachedHtml() && object.isHtmlShown());
+        const objectsByHtml = HtmlLayer.getObjectsByShownHtml(objects);
 
-        this.removeOthers(objectsWithHtml.map((object) => object.getAttachedHtml()!));
-        objectsWithHtml.forEach((object) => this.placeBox(this.getBox(object.getAttachedHtml()!), object, viewport));
+        this.removeOthers(objectsByHtml);
+
+        [...objectsByHtml].forEach(([html, object], order) => {
+            const { style } = this.getElement(html);
+            HtmlLayer.placeOverObject(style, object, viewport);
+            style.zIndex = `${order}`;
+        });
     }
 
-    private removeOthers(keptHtml: AttachedHtml[]): void {
-        for (const [html, { box, component }] of this.shownHtml) {
-            if (!keptHtml.includes(html)) {
+    private static getObjectsByShownHtml(objects: CanvasObject[]): Map<AttachedHtml, CanvasObject> {
+        const objectsByHtml = new Map<AttachedHtml, CanvasObject>();
+
+        for (const object of objects) {
+            const html = object.getAttachedHtml();
+            if (html && object.isHtmlShown()) {
+                objectsByHtml.set(html, object);
+            }
+        }
+
+        return objectsByHtml;
+    }
+
+    private removeOthers(keptHtml: ReadonlyMap<AttachedHtml, CanvasObject>): void {
+        for (const [html, component] of this.components) {
+            if (!keptHtml.has(html)) {
                 component.destroy();
-                box.remove();
-                this.shownHtml.delete(html);
+                this.components.delete(html);
             }
         }
     }
 
-    private getBox(html: AttachedHtml): HTMLElement {
-        const { box } = this.shownHtml.get(html) ?? this.show(html);
+    private getElement(html: AttachedHtml): HTMLElement {
+        const component = this.components.get(html) ?? this.create(html);
 
-        return box;
+        return component.location.nativeElement;
     }
 
-    private show(html: AttachedHtml): ShownHtml {
-        const component = this.viewContainer.createComponent(html.component, { bindings: html.bindings });
+    private create(html: AttachedHtml): ComponentRef<unknown> {
+        const component = this.outlet.createComponent(html.component, { bindings: html.bindings });
         component.changeDetectorRef.detectChanges();
 
-        const box = document.createElement('div');
-        box.style.position = 'absolute';
-        box.append(component.location.nativeElement);
-        this.container.append(box);
+        const { style } = component.location.nativeElement as HTMLElement;
+        style.position = 'absolute';
+        style.top = '0';
+        style.left = '0';
 
-        const shownHtml = { box, component };
-        this.shownHtml.set(html, shownHtml);
+        this.components.set(html, component);
 
-        return shownHtml;
+        return component;
     }
 
-    private placeBox(box: HTMLElement, object: CanvasObject, viewport: Viewport): void {
+    private static placeOverObject(style: CSSStyleDeclaration, object: CanvasObject, viewport: Viewport): void {
         const { x, y, width, height } = object.getHtmlArea(viewport);
 
-        box.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-        box.style.width = `${width}px`;
-        box.style.height = `${height}px`;
+        style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        style.width = `${width}px`;
+        style.height = `${height}px`;
     }
 }

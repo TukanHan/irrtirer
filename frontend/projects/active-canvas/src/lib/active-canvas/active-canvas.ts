@@ -30,7 +30,9 @@ import { Camera } from './view/camera';
     selector: 'ac-active-canvas',
     template: `
         <canvas #canvas></canvas>
-        <div #htmlContainer class="html-container"></div>
+        <div class="html-container">
+            <ng-container #htmlOutlet />
+        </div>
     `,
     styleUrl: 'active-canvas.css',
     host: {
@@ -48,7 +50,7 @@ export class ActiveCanvas implements CanvasApi {
 
     private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
 
-    private readonly htmlContainer = viewChild.required<ElementRef<HTMLElement>>('htmlContainer');
+    private readonly htmlOutlet = viewChild.required('htmlOutlet', { read: ViewContainerRef });
 
     protected readonly currentOptions = computed<Required<CanvasOptions>>(
         () =>
@@ -87,9 +89,7 @@ export class ActiveCanvas implements CanvasApi {
 
     private readonly scene = new Scene(this);
 
-    private readonly viewContainer = inject(ViewContainerRef);
-
-    private readonly htmlLayer = computed(() => new HtmlLayer(this.htmlContainer().nativeElement, this.viewContainer));
+    private readonly htmlLayer = computed(() => new HtmlLayer(this.htmlOutlet()));
 
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
