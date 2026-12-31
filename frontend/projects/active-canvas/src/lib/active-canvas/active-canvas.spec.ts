@@ -298,21 +298,14 @@ describe('ActiveCanvas', () => {
             expectBoxToCoverObject(rendered);
         });
 
-        it('fades with the object and disappears once fully transparent', async () => {
-            const { activeCanvas, object } = await renderWithHtml();
-            const getHtmlOpacity = vi.spyOn(object, 'getHtmlOpacity').mockReturnValue(0.5);
-
-            activeCanvas.redraw();
-            vi.advanceTimersToNextFrame();
-            expect(getBox().style.getPropertyValue('--ac-object-opacity')).toBe('0.5');
-
-            getHtmlOpacity.mockReturnValue(0);
-            activeCanvas.redraw();
-            vi.advanceTimersToNextFrame();
-            expect(screen.queryByText('Lorem ipsum')).toBeNull();
-        });
-
         it.each<{ change: string; apply: (rendered: RenderedCanvas) => void }>([
+            {
+                change: 'no longer showing it',
+                apply: ({ activeCanvas, object }) => {
+                    vi.spyOn(object, 'isHtmlShown').mockReturnValue(false);
+                    activeCanvas.redraw();
+                },
+            },
             { change: 'removed', apply: ({ object }) => object.removeObject() },
             { change: 'hidden', apply: ({ object }) => object.setVisibility(false) },
             { change: 'outside the view', apply: ({ activeCanvas }) => activeCanvas.setViewport(1, new Vector(1000, 0)) },

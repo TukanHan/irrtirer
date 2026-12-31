@@ -103,8 +103,8 @@ export class TileObject extends TransformedObject {
         };
     }
 
-    public override getHtmlOpacity(): number {
-        return Math.max(this.highlightStrength(), this.selectionStrength());
+    public override isHtmlShown(): boolean {
+        return this.highlightStrength() > 0 || this.selectionStrength() > 0;
     }
 
     public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {

@@ -18,7 +18,7 @@ export class HtmlLayer {
 
     /** Shows the components of the given objects only. */
     public update(objects: CanvasObject[], viewport: Viewport): void {
-        const objectsWithHtml = objects.filter((object) => object.getAttachedHtml() && object.getHtmlOpacity() > 0);
+        const objectsWithHtml = objects.filter((object) => object.getAttachedHtml() && object.isHtmlShown());
 
         this.removeOthers(objectsWithHtml.map((object) => object.getAttachedHtml()!));
         objectsWithHtml.forEach((object) => this.placeBox(this.getBox(object.getAttachedHtml()!), object, viewport));
@@ -61,6 +61,5 @@ export class HtmlLayer {
         box.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
         box.style.width = `${width}px`;
         box.style.height = `${height}px`;
-        box.style.setProperty('--ac-object-opacity', object.getHtmlOpacity().toString());
     }
 }

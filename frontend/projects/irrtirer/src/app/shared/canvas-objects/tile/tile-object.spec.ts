@@ -43,7 +43,7 @@ describe('TileObject', () => {
     }
 
     function isHighlightShown(): boolean {
-        return tile.getAttachedHtml() !== null && tile.getHtmlOpacity() > 0;
+        return tile.getAttachedHtml() !== null && tile.isHtmlShown();
     }
 
     it('has bounds containing all its vertices around its position', () => {
