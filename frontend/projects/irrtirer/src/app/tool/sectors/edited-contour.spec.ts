@@ -61,6 +61,18 @@ describe('EditedContour', () => {
         expect(removeObject).not.toHaveBeenCalled();
     });
 
+    it.each([
+        { name: 'no vertex', selectedVertex: null, expected: 0 },
+        { name: 'a middle vertex', selectedVertex: second, expected: 2 },
+        { name: 'the last vertex', selectedVertex: third, expected: 3 },
+    ])('opens the edge at index $expected when $name is selected', ({ selectedVertex, expected }) => {
+        const setInsertionIndex = vi.spyOn(OpenedContourObject.prototype, 'setInsertionIndex');
+
+        contour.update(createEditedSector([first, second, third], selectedVertex));
+
+        expect(setInsertionIndex).toHaveBeenLastCalledWith(expected);
+    });
+
     it('moves the line with the dragged vertex and keeps the same objects', () => {
         const setLineVertices = vi.spyOn(OpenedContourObject.prototype, 'setVertices');
         const secondVertexObject = getAddedObjects()[2] as VertexObject;

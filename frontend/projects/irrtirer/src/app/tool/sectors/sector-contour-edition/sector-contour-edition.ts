@@ -19,6 +19,7 @@ import { selectSectors } from '../../../core/state/mosaic-project/mosaic-project
 import { nonUniqueValueValidator } from '../../../core/validators/unique-value.validator';
 import { ListItem } from '../../../shared/list-item/list-item';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
+import { getInsertionIndex } from '../insertion-index';
 import { MovedVertex } from '../sectors-contours.interfaces';
 import { SectorsEventBus } from '../sectors-event-bus';
 import { polygonValidator } from './polygon.validator';
@@ -175,8 +176,7 @@ export class SectorContourEdition implements OnInit, OnDestroy {
 
     private addVertex(vertex: Vector): void {
         const vertices: Vector[] = [...this.form.vertices().value()];
-        const indexOfSelectedVertex: number = vertices.indexOf(this.selectedVertex()!);
-        vertices.splice(indexOfSelectedVertex + 1, 0, vertex);
+        vertices.splice(getInsertionIndex(vertices, this.selectedVertex()), 0, vertex);
 
         this.form.vertices().controlValue.set(vertices);
         this.selectedVertex.set(vertex);
@@ -242,7 +242,7 @@ export class SectorContourEdition implements OnInit, OnDestroy {
     }
 
     protected dropVertexBox(event: CdkDragDrop<string[]>): void {
-        const vertices: Vector[] = this.form.vertices().value();
+        const vertices: Vector[] = [...this.form.vertices().value()];
         moveItemInArray(vertices, event.previousIndex, event.currentIndex);
         this.form.vertices().controlValue.set(vertices);
     }

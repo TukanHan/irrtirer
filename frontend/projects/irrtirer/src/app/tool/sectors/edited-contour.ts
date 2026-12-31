@@ -2,6 +2,7 @@ import { CanvasApi, Vector } from 'active-canvas';
 import { OpenedContourObject } from '../../shared/canvas-objects/contour/opened-contour-object';
 import { VertexObject } from '../../shared/canvas-objects/contour/vertex-object';
 import { Layer } from '../../shared/canvas-objects/layer';
+import { getInsertionIndex } from './insertion-index';
 import { EditedSectorContour, MovedVertex } from './sectors-contours.interfaces';
 
 export class EditedContour {
@@ -36,6 +37,7 @@ export class EditedContour {
     public update({ sector, selectedVertex }: EditedSectorContour): void {
         this.vertices = sector.vertices;
         this.line.setVertices(sector.vertices);
+        this.line.setInsertionIndex(getInsertionIndex(sector.vertices, selectedVertex));
         this.line.setColor(sector.color);
 
         this.removeMissingVertices(sector.vertices);
