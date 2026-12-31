@@ -101,7 +101,6 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private takeSnapshot(): void {
-        this.selection.clear();
         this.canvasToolkit.openTakeSnapshotDialog(this.activeCanvas, 'sectors_snapshot.png');
     }
 
