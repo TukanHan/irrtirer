@@ -43,7 +43,7 @@ describe('TileObject', () => {
     }
 
     function isHighlightShown(): boolean {
-        return tile.getAttachedHtml() !== null && tile.isHtmlShown();
+        return tile.isHtmlShown();
     }
 
     it('has bounds containing all its vertices around its position', () => {
@@ -93,7 +93,7 @@ describe('TileObject', () => {
     it('shows its name only while the pointer is over it, also when it is selected', async () => {
         tile.setSelected(true);
         drawAfterTransition(closeViewport);
-        const { component, bindings } = tile.getAttachedHtml()!;
+        const { component, bindings } = tile.createHtml();
         const { fixture } = await render(component, { bindings });
         const name = screen.getByText('a1b2c3d4');
         expect(name.style.opacity).toBe('0');
@@ -119,16 +119,16 @@ describe('TileObject', () => {
         expect(isHighlightShown()).toBe(true);
     });
 
-    it.each([{ zoom: 1 }, { zoom: 3 }])('places the highlight 8 px away from its rotated shape at zoom $zoom', ({ zoom }) => {
+    it.each([{ zoom: 1 }, { zoom: 3 }])('places the highlight exactly over its rotated shape at zoom $zoom', ({ zoom }) => {
         const currentViewport = new Viewport(new Vector(10, 20), zoom, { width: 800, height: 600 });
         const rotatedTile = new TileObject(tileModel, new Vector(10, 20), 45);
 
         const { x, y, width, height } = rotatedTile.getHtmlArea(currentViewport);
 
-        expect(x).toBeCloseTo(currentViewport.getViewportXPosition(10 - Math.SQRT1_2) - 8);
-        expect(y).toBeCloseTo(currentViewport.getViewportYPosition(20 - Math.SQRT2) - 8);
-        expect(width).toBeCloseTo(currentViewport.getViewportLength(Math.SQRT2 + Math.SQRT1_2) + 16);
-        expect(height).toBeCloseTo(currentViewport.getViewportLength(Math.SQRT2 + Math.SQRT1_2) + 16);
+        expect(x).toBeCloseTo(currentViewport.getViewportXPosition(10 - Math.SQRT1_2));
+        expect(y).toBeCloseTo(currentViewport.getViewportYPosition(20 - Math.SQRT2));
+        expect(width).toBeCloseTo(currentViewport.getViewportLength(Math.SQRT2 + Math.SQRT1_2));
+        expect(height).toBeCloseTo(currentViewport.getViewportLength(Math.SQRT2 + Math.SQRT1_2));
     });
 
     it('fades out the highlight also when it is too small for details', () => {

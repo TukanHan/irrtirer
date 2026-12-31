@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Bounds } from '../geometry/bounds';
 import { Vector } from '../geometry/vector';
-import { CanvasObject } from '../objects/base/canvas-object';
+import { CanvasObject, ObjectHtml } from '../objects/base/canvas-object';
 import { CanvasRenderingContext } from '../objects/base/canvas-rendering-context';
 import { Viewport } from '../viewport/viewport';
 import { ActiveCanvas } from './active-canvas';
@@ -259,15 +259,20 @@ describe('ActiveCanvas', () => {
         });
     });
 
-    describe('HTML attached to an object', () => {
+    describe('HTML of an object', () => {
         const bounds = new Bounds(-1, -1, 1, 1);
+
+        function createLabel(text: string): ObjectHtml {
+            return { component: TestLabel, bindings: [inputBinding('text', () => text)] };
+        }
 
         async function renderWithHtml(): Promise<RenderedCanvas> {
             vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
             const rendered = await renderWithObject();
             vi.spyOn(rendered.object, 'getBounds').mockReturnValue(bounds);
 
-            rendered.object.attachHtml(TestLabel, [inputBinding('text', () => 'Lorem ipsum')]);
+            rendered.object.createHtml = () => createLabel('Lorem ipsum');
+            rendered.activeCanvas.redraw();
             vi.advanceTimersToNextFrame();
 
             return rendered;
@@ -301,7 +306,7 @@ describe('ActiveCanvas', () => {
         it('is stacked in the order of the objects also after the order changes', async () => {
             const { activeCanvas, object } = await renderWithHtml();
             const nextObject = new TestObject();
-            nextObject.attachHtml(TestLabel, [inputBinding('text', () => 'Dolor sit')]);
+            nextObject.createHtml = () => createLabel('Dolor sit');
             vi.spyOn(nextObject, 'getBounds').mockReturnValue(bounds);
 
             activeCanvas.addCanvasObject(nextObject, 0);

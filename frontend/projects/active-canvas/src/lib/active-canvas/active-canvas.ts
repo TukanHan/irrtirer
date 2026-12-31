@@ -1,7 +1,6 @@
 import {
     afterNextRender,
     afterRenderEffect,
-    ChangeDetectorRef,
     Component,
     computed,
     DestroyRef,
@@ -94,8 +93,6 @@ export class ActiveCanvas implements CanvasApi {
     private readonly resizeObserver = new ResizeObserver(() => this.updateCanvasSize());
 
     private pendingFrameId: number | null = null;
-
-    private readonly cd = inject(ChangeDetectorRef);
 
     private readonly destroyRef = inject(DestroyRef);
 
@@ -264,7 +261,6 @@ export class ActiveCanvas implements CanvasApi {
             this.steering.advance();
             this.draw();
         });
-        this.cd.markForCheck();
     }
 
     private draw(): void {
@@ -274,8 +270,8 @@ export class ActiveCanvas implements CanvasApi {
         const canvasContext = this.ctx();
         const { width, height } = this.viewport().pxSize;
         canvasContext.clearRect(0, 0, width, height);
-        this.drawScene(canvasContext);
-        this.htmlLayer().update(this.scene.getObjectsInView(this.viewport()), this.viewport());
+        const drawnObjects = this.drawScene(canvasContext);
+        this.htmlLayer().update(drawnObjects, this.viewport());
 
         if (this.camera.isMoving() || this.steering.isMoving()) {
             this.redraw();
@@ -308,8 +304,8 @@ export class ActiveCanvas implements CanvasApi {
         return getComputedStyle(this.host.nativeElement).getPropertyValue(propertyName);
     }
 
-    private drawScene(canvasContext: CanvasRenderingContext): void {
-        this.scene.draw(canvasContext, this.viewport(), this.readHostColor('--ac-grid-color'));
+    private drawScene(canvasContext: CanvasRenderingContext): CanvasObject[] {
+        return this.scene.draw(canvasContext, this.viewport(), this.readHostColor('--ac-grid-color'));
     }
 
     private static drawBackground(canvasContext: CanvasRenderingContext, pxSize: Size, backgroundColor: string): void {

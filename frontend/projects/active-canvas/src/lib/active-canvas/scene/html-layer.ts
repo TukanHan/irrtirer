@@ -1,56 +1,44 @@
 import { ComponentRef, ViewContainerRef } from '@angular/core';
-import { AttachedHtml, CanvasObject } from '../../objects/base/canvas-object';
+import { CanvasObject } from '../../objects/base/canvas-object';
 import { Viewport } from '../../viewport/viewport';
 
-/** Shows the components attached to objects above the canvas, each covering its object. */
+/** Shows the HTML of objects above the canvas, each component covering its object. */
 export class HtmlLayer {
-    private readonly components = new Map<AttachedHtml, ComponentRef<unknown>>();
+    private readonly components = new Map<CanvasObject, ComponentRef<unknown>>();
 
     constructor(private readonly outlet: ViewContainerRef) {}
 
-    /** Shows the components of the given objects only, stacked in the order of the objects. */
+    /** Shows the HTML of the given objects only, stacked in the order of the objects. */
     public update(objects: CanvasObject[], viewport: Viewport): void {
-        const objectsByHtml = HtmlLayer.getObjectsByShownHtml(objects);
+        const objectsWithHtml = objects.filter((object) => object.createHtml && object.isHtmlShown());
 
-        this.removeOthers(objectsByHtml);
+        this.removeOthers(new Set(objectsWithHtml));
 
-        [...objectsByHtml].forEach(([html, object], order) => {
-            const { style } = this.getElement(html);
+        objectsWithHtml.forEach((object, order) => {
+            const { style } = this.getElement(object);
             HtmlLayer.placeOverObject(style, object, viewport);
             style.zIndex = `${order}`;
         });
     }
 
-    private static getObjectsByShownHtml(objects: CanvasObject[]): Map<AttachedHtml, CanvasObject> {
-        const objectsByHtml = new Map<AttachedHtml, CanvasObject>();
-
-        for (const object of objects) {
-            const html = object.getAttachedHtml();
-            if (html && object.isHtmlShown()) {
-                objectsByHtml.set(html, object);
-            }
-        }
-
-        return objectsByHtml;
-    }
-
-    private removeOthers(keptHtml: ReadonlyMap<AttachedHtml, CanvasObject>): void {
-        for (const [html, component] of this.components) {
-            if (!keptHtml.has(html)) {
+    private removeOthers(keptObjects: ReadonlySet<CanvasObject>): void {
+        for (const [object, component] of this.components) {
+            if (!keptObjects.has(object)) {
                 component.destroy();
-                this.components.delete(html);
+                this.components.delete(object);
             }
         }
     }
 
-    private getElement(html: AttachedHtml): HTMLElement {
-        const component = this.components.get(html) ?? this.create(html);
+    private getElement(object: CanvasObject): HTMLElement {
+        const component = this.components.get(object) ?? this.createComponent(object);
 
         return component.location.nativeElement;
     }
 
-    private create(html: AttachedHtml): ComponentRef<unknown> {
-        const component = this.outlet.createComponent(html.component, { bindings: html.bindings });
+    private createComponent(object: CanvasObject): ComponentRef<unknown> {
+        const { component: type, bindings } = object.createHtml!();
+        const component = this.outlet.createComponent(type, { bindings });
         component.changeDetectorRef.detectChanges();
 
         const { style } = component.location.nativeElement as HTMLElement;
@@ -58,7 +46,7 @@ export class HtmlLayer {
         style.top = '0';
         style.left = '0';
 
-        this.components.set(html, component);
+        this.components.set(object, component);
 
         return component;
     }

@@ -11,7 +11,8 @@ export interface ParentCanvas {
     redraw(): void;
 }
 
-export interface AttachedHtml {
+/** Component shown above the canvas for an object. */
+export interface ObjectHtml {
     component: Type<unknown>;
     bindings: Binding[];
 }
@@ -21,8 +22,6 @@ export abstract class CanvasObject {
     private parentCanvas: ParentCanvas | null = null;
 
     private isVisible: boolean = true;
-
-    private attachedHtml: AttachedHtml | null = null;
 
     /** Called by the canvas. Implement it to draw the object in CSS pixels. The canvas restores the state of the context afterwards. */
     public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
@@ -68,24 +67,15 @@ export abstract class CanvasObject {
         this.requestRedraw();
     }
 
-    /** Shows the component above the canvas, in a box covering the object. */
-    public attachHtml(component: Type<unknown>, bindings: Binding[] = []): void {
-        this.attachedHtml = { component, bindings };
-        this.requestRedraw();
-    }
+    /** Called by the canvas every time the HTML of the object appears. The component exists only while it is shown. */
+    public createHtml?(): ObjectHtml;
 
-    public getAttachedHtml(): AttachedHtml | null {
-        return this.attachedHtml;
-    }
-
-    /** Called by the canvas on every draw. Area in CSS px covered by the box with the attached component. */
+    /** Called by the canvas on every draw. Area in CSS px covered by the HTML of the object. */
     public getHtmlArea(viewport: Viewport): Rect {
-        const { minX, minY, maxX, maxY } = this.getBounds();
-
-        return viewport.getViewportRect({ x: minX, y: minY, width: maxX - minX, height: maxY - minY });
+        return viewport.getViewportRect(this.getBounds().toRect());
     }
 
-    /** Called by the canvas on every draw. The attached component exists only while it is shown. */
+    /** Called by the canvas on every draw. */
     public isHtmlShown(): boolean {
         return true;
     }

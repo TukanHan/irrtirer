@@ -1,6 +1,10 @@
+:host {
+    --frame-margin: 8px;
+}
+
 .hover-frame,
 .selection-frame {
-    inset: -1px;
+    inset: calc(-1px - var(--frame-margin));
     border-radius: 7px;
 }
 
@@ -18,7 +22,7 @@
 .name {
     position: absolute;
     inset-inline: 0;
-    top: 100%;
+    top: calc(100% + var(--frame-margin));
     display: flex;
     justify-content: center;
     translate: 0 -50%;

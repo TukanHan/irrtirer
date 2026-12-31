@@ -1,10 +1,8 @@
 import { inputBinding, signal, WritableSignal } from '@angular/core';
-import { Bounds, CanvasRenderingContext, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, ObjectHtml, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { TileHighlight } from './tile-highlight';
-
-const FRAME_MARGIN_PX = 8;
 
 /** Tile that gets a frame while it is selected or the pointer is over it, in the latter case with its name underneath. */
 export class TileObject extends TransformedObject {
@@ -45,7 +43,6 @@ export class TileObject extends TransformedObject {
 
         if (isSelected && !this.selection) {
             this.selection = new Transition(() => this.requestRedraw());
-            this.attachHighlight();
         }
 
         this.requestRedraw();
@@ -68,39 +65,27 @@ export class TileObject extends TransformedObject {
     }
 
     public override onHover(): void {
-        if (!this.highlight) {
-            this.highlight = new Transition(() => this.requestRedraw());
-            this.attachHighlight();
-        }
-
+        this.highlight ??= new Transition(() => this.requestRedraw());
         this.highlight.switchTo(true);
-    }
-
-    private attachHighlight(): void {
-        if (this.getAttachedHtml()) {
-            return;
-        }
-
-        this.attachHtml(TileHighlight, [
-            inputBinding('tileId', () => this.tile.id),
-            inputBinding('highlightStrength', this.highlightStrength),
-            inputBinding('selectionStrength', this.selectionStrength),
-        ]);
     }
 
     public override onLeave(): void {
         this.highlight?.switchTo(false);
     }
 
-    public override getHtmlArea(viewport: Viewport): Rect {
-        const { x, y, width, height } = viewport.getViewportRect(this.getShapeArea());
-
+    public override createHtml(): ObjectHtml {
         return {
-            x: x - FRAME_MARGIN_PX,
-            y: y - FRAME_MARGIN_PX,
-            width: width + 2 * FRAME_MARGIN_PX,
-            height: height + 2 * FRAME_MARGIN_PX,
+            component: TileHighlight,
+            bindings: [
+                inputBinding('tileId', () => this.tile.id),
+                inputBinding('highlightStrength', this.highlightStrength),
+                inputBinding('selectionStrength', this.selectionStrength),
+            ],
         };
+    }
+
+    public override getHtmlArea(viewport: Viewport): Rect {
+        return viewport.getViewportRect(this.getShapeArea());
     }
 
     public override isHtmlShown(): boolean {

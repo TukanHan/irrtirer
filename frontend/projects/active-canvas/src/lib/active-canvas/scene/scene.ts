@@ -72,24 +72,37 @@ export class Scene {
         return object.getVisibility() && !object.isTooSmallForDetails?.(viewport) && !!object.isHit?.(position, viewport);
     }
 
-    public draw(canvasContext: CanvasRenderingContext, viewport: Viewport, gridColor: string): void {
+    /** Draws the grid and the visible objects. Returns the drawn objects from the bottom to the top. */
+    public draw(canvasContext: CanvasRenderingContext, viewport: Viewport, gridColor: string): CanvasObject[] {
         this.sortObjectsWhenOutdated();
         this.grid.gridBaseColor = gridColor;
 
-        Scene.drawWhenVisible(this.grid, canvasContext, viewport);
-        this.placedObjects.forEach(({ object }) => Scene.drawWhenVisible(object, canvasContext, viewport));
-    }
-
-    public getObjectsInView(viewport: Viewport): CanvasObject[] {
-        return this.placedObjects.map(({ object }) => object).filter((object) => Scene.isVisible(object, viewport));
-    }
-
-    private static drawWhenVisible(object: CanvasObject, canvasContext: CanvasRenderingContext, viewport: Viewport): void {
-        if (Scene.isVisible(object, viewport)) {
-            canvasContext.save();
-            object.drawObject(canvasContext, viewport);
-            canvasContext.restore();
+        if (this.grid.getVisibility()) {
+            Scene.drawObject(this.grid, canvasContext, viewport);
         }
+
+        const visibleObjects = this.getVisibleObjects(viewport);
+        visibleObjects.forEach((object) => Scene.drawObject(object, canvasContext, viewport));
+
+        return visibleObjects;
+    }
+
+    private getVisibleObjects(viewport: Viewport): CanvasObject[] {
+        const visibleObjects: CanvasObject[] = [];
+
+        for (const { object } of this.placedObjects) {
+            if (Scene.isVisible(object, viewport)) {
+                visibleObjects.push(object);
+            }
+        }
+
+        return visibleObjects;
+    }
+
+    private static drawObject(object: CanvasObject, canvasContext: CanvasRenderingContext, viewport: Viewport): void {
+        canvasContext.save();
+        object.drawObject(canvasContext, viewport);
+        canvasContext.restore();
     }
 
     private static isVisible(object: CanvasObject, viewport: Viewport): boolean {
