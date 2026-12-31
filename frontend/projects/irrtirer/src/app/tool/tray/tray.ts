@@ -16,8 +16,6 @@ import { PlacedTile } from './tiles-layout/tile-rows';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-layout/tiles-sets-layout';
 import { TrayEventBus } from './tray-event-bus';
 
-const PREVIEWED_AREA_RATIO = 2;
-
 @Component({
     selector: 'app-tray',
     imports: [RouterOutlet],
@@ -82,7 +80,7 @@ export class Tray implements ToolView, AfterViewInit {
         const tileObject = this.tileObjects.get(id);
 
         if (tileObject) {
-            this.activeCanvas.showArea(tileObject.getBounds().scaledBy(PREVIEWED_AREA_RATIO));
+            this.activeCanvas.showArea(tileObject.getPreviewedArea());
         }
     }
 

@@ -1,5 +1,5 @@
 import { SlicePipe } from '@angular/common';
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
@@ -42,7 +42,12 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
                 <app-paged-list class="mt-1.5" [items]="tiles" [shownItem]="selectedTile()">
                     <ng-template #element let-generatedTile>
                         @let isSelected = generatedTile === selectedTile();
-                        <app-list-item class="py-2! pl-6!" [selected]="isSelected" [appScrollIntoViewWhen]="isSelected">
+                        <app-list-item
+                            class="cursor-pointer py-2! pl-6!"
+                            [selected]="isSelected"
+                            [appScrollIntoViewWhen]="isSelected"
+                            (mousedown)="toggleSelection(generatedTile)"
+                        >
                             <span class="flex items-center gap-3">
                                 <app-tile-thumbnail [tile]="generatedTile.tile" />
                                 {{ generatedTile.tile.id | slice: 0 : 8 }}
@@ -59,6 +64,8 @@ import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generatio
 export class SectorListElem {
     public readonly sector = input.required<GeneratedSectorModel>();
 
+    public readonly tilePreviewed = output<GeneratedTileModel>();
+
     private readonly selection = inject(TileSelection);
 
     protected readonly selectedTile = computed(() => {
@@ -74,6 +81,15 @@ export class SectorListElem {
     });
 
     protected readonly areTilesVisible = computed(() => this.sector().areTilesVisible());
+
+    protected toggleSelection(generatedTile: GeneratedTileModel): void {
+        this.selection.toggle(generatedTile.tile.id);
+
+        if (this.selectedTile() === generatedTile) {
+            this.sector().setTilesVisibility(true);
+            this.tilePreviewed.emit(generatedTile);
+        }
+    }
 
     protected toggleTilesList(): void {
         this.isOpen.update((value) => !value);

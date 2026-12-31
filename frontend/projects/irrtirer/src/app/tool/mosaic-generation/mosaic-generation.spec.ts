@@ -164,6 +164,17 @@ describe('MosaicGeneration', () => {
         expect(await isSectorExpanded()).toBe(true);
     });
 
+    it('marks the tile clicked on the list and travels to it', async () => {
+        const tile = await generateTile();
+        const setSelected = vi.spyOn(tile, 'setSelected');
+        await user.click(await findButton(faceSector.name));
+
+        await user.click(screen.getByText(tileMock.id.slice(0, 8)));
+
+        await vi.waitFor(() => expect(setSelected).toHaveBeenLastCalledWith(true));
+        expect(activeCanvas.showArea).toHaveBeenLastCalledWith(tile.getPreviewedArea());
+    });
+
     it('clears the mark when an empty place on the canvas is clicked', async () => {
         const tile = await generateTile();
         const setSelected = vi.spyOn(tile, 'setSelected');

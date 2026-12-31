@@ -4,6 +4,8 @@ import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-
 import { TileModel } from '../../../core/models/mosaic-project.model';
 import { TileHighlight } from './tile-highlight';
 
+const PREVIEWED_AREA_RATIO = 2;
+
 /** Tile that gets a frame while it is selected or the pointer is over it, in the latter case with its name underneath. */
 export class TileObject extends TransformedObject {
     protected readonly localBounds: Bounds;
@@ -46,6 +48,11 @@ export class TileObject extends TransformedObject {
         }
 
         this.requestRedraw();
+    }
+
+    /** World area to show when the view travels to the tile. */
+    public getPreviewedArea(): Bounds {
+        return this.getBounds().scaledBy(PREVIEWED_AREA_RATIO);
     }
 
     public override isHit(position: Vector, viewport: Viewport): boolean {

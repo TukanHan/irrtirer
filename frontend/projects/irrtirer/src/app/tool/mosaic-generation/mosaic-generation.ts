@@ -41,7 +41,7 @@ import { ProgressInfo } from './progress-info/progress-info';
             <app-progress-info [infoState]="progress" [isOutdated]="generator.isOutdated()" />
         }
 
-        <app-mosaic-hierarchy />
+        <app-mosaic-hierarchy (tilePreviewed)="travelToTile($event)" />
     `,
     host: { class: 'flex flex-col gap-5' },
 })
@@ -144,6 +144,10 @@ export class MosaicGeneration implements ToolView {
             tileObject.onClick = () => this.selection.toggle(tile.id);
             this.activeCanvas.addCanvasObject(tileObject, Layer.Tiles);
         });
+    }
+
+    protected travelToTile({ tileObject }: GeneratedTileModel): void {
+        this.activeCanvas.showArea(tileObject.getPreviewedArea());
     }
 
     protected requestGeneration(): void {
