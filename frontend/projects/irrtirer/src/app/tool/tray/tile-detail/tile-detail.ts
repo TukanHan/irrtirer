@@ -10,7 +10,7 @@ import { TileModel } from '../../../core/models/mosaic-project.model';
 import { SizeDisplayPipe } from '../../../core/pipes/size-display.pipe';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
-import { TileSelection } from '../tile-selection';
+import { TileSelection } from '../../../shared/tile-selection/tile-selection';
 import { TrayEventBus } from '../tray-event-bus';
 
 @Component({

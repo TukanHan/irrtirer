@@ -3,7 +3,7 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { tilesSetMock } from '../../../../test-data/tiles-set.data';
-import { TileSelection } from '../tile-selection';
+import { TileSelection } from '../../../shared/tile-selection/tile-selection';
 import { TrayEventBus } from '../tray-event-bus';
 import { TrayMenu } from './tray-menu';
 

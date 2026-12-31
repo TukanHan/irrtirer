@@ -9,9 +9,9 @@ import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.
 import { Layer } from '../../shared/canvas-objects/layer';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
 import { TilesSetFrameObject } from '../../shared/canvas-objects/tile/tiles-set-frame-object';
+import { TileSelection } from '../../shared/tile-selection/tile-selection';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
-import { TileSelection } from './tile-selection';
 import { PlacedTile } from './tiles-layout/tile-rows';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-layout/tiles-sets-layout';
 import { TrayEventBus } from './tray-event-bus';

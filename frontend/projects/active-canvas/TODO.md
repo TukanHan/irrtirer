@@ -6,7 +6,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
 - [ ] React to the pointer in the remaining objects: hover, click
-- [ ] Clicking a tile in the mosaic selects it on the list in the editor panel, as in the tray
 - [ ] Look of the selected tile closer to the focus in the app, if tiles are to have such a mark at all
 - [ ] `ContourPart`: one shared look of sector contours, with common drawing, thicknesses and opacities for the closed, triangulated and edited contour
 

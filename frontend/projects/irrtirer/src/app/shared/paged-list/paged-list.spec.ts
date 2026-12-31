@@ -81,6 +81,17 @@ describe('PagedList', () => {
         expect(visibleItems()).toEqual(['Item 5']);
     });
 
+    it('stays on the page chosen by the user when items are added', async () => {
+        const user = userEvent.setup();
+        const { rerender } = await renderPagedList(5);
+        await rerender({ componentProperties: { shownItem: 'Item 4' }, partialUpdate: true });
+        await user.click(screen.getByRole('button', { name: 'common.previousElements 1-2' }));
+
+        await rerender({ componentProperties: { items: ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6'] }, partialUpdate: true });
+
+        expect(visibleItems()).toEqual(['Item 1', 'Item 2']);
+    });
+
     it('shows no buttons when all items fit on one page', async () => {
         await renderPagedList(2);
 

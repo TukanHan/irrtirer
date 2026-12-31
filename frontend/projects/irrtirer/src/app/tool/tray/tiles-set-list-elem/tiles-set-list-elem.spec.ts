@@ -4,7 +4,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { tilesSetMock } from '../../../../test-data/tiles-set.data';
-import { TileSelection } from '../tile-selection';
+import { TileSelection } from '../../../shared/tile-selection/tile-selection';
 import { TrayEventBus } from '../tray-event-bus';
 import { TilesSetListElem } from './tiles-set-list-elem';
 

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, contentChild, input, linkedSignal, TemplateRef } from '@angular/core';
+import { Component, computed, contentChild, input, linkedSignal, TemplateRef, untracked } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 
@@ -51,7 +51,7 @@ export class PagedList<T> {
 
     private readonly page = linkedSignal<T | null, number>({
         source: this.shownItem,
-        computation: (item, previous) => this.findPageOf(item) ?? previous?.value ?? 1,
+        computation: (item, previous) => untracked(() => this.findPageOf(item)) ?? previous?.value ?? 1,
     });
 
     protected readonly itemsToShow = computed<T[]>(() => {

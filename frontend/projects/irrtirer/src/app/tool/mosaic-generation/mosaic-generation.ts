@@ -1,5 +1,5 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { outputToObservable, takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CanvasApi } from 'active-canvas';
@@ -11,6 +11,7 @@ import { Layer } from '../../shared/canvas-objects/layer';
 import { Dialog } from '../../shared/dialog/dialog';
 import { DialogData } from '../../shared/dialog/dialog-data.interface';
 import { PanelHeader } from '../../shared/panel-header/panel-header';
+import { TileSelection } from '../../shared/tile-selection/tile-selection';
 import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
@@ -23,6 +24,7 @@ import { ProgressInfo } from './progress-info/progress-info';
 @Component({
     selector: 'app-mosaic-generation',
     imports: [IdsFramedButton, MosaicHierarchy, PanelHeader, ProgressInfo, TranslatePipe],
+    providers: [TileSelection],
     template: `
         <app-panel-header [title]="'tool.nav.generation' | translate" [description]="'tool.generation.description' | translate" />
 
@@ -89,7 +91,11 @@ export class MosaicGeneration implements ToolView {
 
     private readonly generationState = inject(MosaicGenerationState);
 
+    private readonly selection = inject(TileSelection);
+
     private readonly sectors$ = toObservable(this.generationState.sectors);
+
+    protected readonly selectionChangeEffect = effect(() => this.markSelectedTile());
 
     private async onCanvasReady(shouldFocusOnObject: boolean): Promise<void> {
         const mosaicConfig = this.store.selectSignal(selectMosaicConfig)()!;
@@ -106,6 +112,20 @@ export class MosaicGeneration implements ToolView {
 
         this.sectors$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sectors) => this.drawScene(sectors));
         this.generator.tilesAdded$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tiles) => this.addTilesToCanvas(tiles));
+        this.subscribeOnEmptyCanvasClick();
+    }
+
+    private subscribeOnEmptyCanvasClick(): void {
+        outputToObservable(this.activeCanvas.clicked)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(() => this.selection.clear());
+    }
+
+    private markSelectedTile(): void {
+        const selectedTileId = this.selection.selectedTileId();
+        const tiles = this.generationState.sectors().flatMap((sector) => sector.tiles());
+
+        tiles.forEach(({ tile, tileObject }) => tileObject.setSelected(tile.id === selectedTileId));
     }
 
     private drawScene(sectors: GeneratedSectorModel[]): void {
@@ -120,15 +140,23 @@ export class MosaicGeneration implements ToolView {
     }
 
     private addTilesToCanvas(tiles: GeneratedTileModel[]): void {
-        tiles.forEach((tile) => this.activeCanvas.addCanvasObject(tile.tileObject, Layer.Tiles));
+        tiles.forEach(({ tile, tileObject }) => {
+            tileObject.onClick = () => this.selection.toggle(tile.id);
+            this.activeCanvas.addCanvasObject(tileObject, Layer.Tiles);
+        });
     }
 
     protected requestGeneration(): void {
         if (this.generationState.hasTiles()) {
             this.confirmAndGenerateAgain();
         } else {
-            this.generator.start();
+            this.startGeneration();
         }
+    }
+
+    private startGeneration(): void {
+        this.selection.clear();
+        this.generator.start();
     }
 
     private confirmAndGenerateAgain(): void {
@@ -142,7 +170,7 @@ export class MosaicGeneration implements ToolView {
             .closed.pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {
                 if (result) {
-                    this.generator.start();
+                    this.startGeneration();
                 }
             });
     }

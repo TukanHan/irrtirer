@@ -9,9 +9,9 @@ import { Bounds, Vector } from 'active-canvas';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { tilesSetMock } from '../../../test-data/tiles-set.data';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
+import { TileSelection } from '../../shared/tile-selection/tile-selection';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { TileDetail } from './tile-detail/tile-detail';
-import { TileSelection } from './tile-selection';
 import { layoutTilesSets } from './tiles-layout/tiles-sets-layout';
 import { Tray } from './tray';
 

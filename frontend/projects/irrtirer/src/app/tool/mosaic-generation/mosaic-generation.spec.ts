@@ -7,11 +7,14 @@ import { render, screen } from '@testing-library/angular';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Vector } from 'active-canvas';
 import { IdsDialog } from 'irr-design-system/dialog';
 import { activeCanvas } from '../../../test-data/active-canvas.data';
 import { imageObjectMock } from '../../../test-data/image-object.data';
 import { MosaicGenerationHubStub } from '../../../test-data/mosaic-generation-hub.stub';
 import { singleTileProject, singleTileSection } from '../../../test-data/mosaic-generation.data';
+import { faceSector } from '../../../test-data/sector.data';
+import { tileMock } from '../../../test-data/tiles-set.data';
 import { MosaicProjectActions } from '../../core/state/mosaic-project/mosaic-project.actions';
 import { mosaicProjectReducer } from '../../core/state/mosaic-project/mosaic-project.reducer';
 import { Layer } from '../../shared/canvas-objects/layer';
@@ -43,7 +46,31 @@ describe('MosaicGeneration', () => {
         await findButton('tool.generation.stop');
     };
 
+    const generateTile = async (): Promise<TileObject> => {
+        await startGeneration();
+        hub.sectionGenerated$.next(singleTileSection);
+        await screen.findByText(tileMock.id.slice(0, 8));
+
+        return getDrawnTile();
+    };
+
+    const getDrawnTile = (): TileObject => {
+        const drawnObjects = vi.mocked(activeCanvas.addCanvasObject).mock.calls.map(([object]) => object);
+
+        return drawnObjects.findLast((object) => object instanceof TileObject)!;
+    };
+
+    const clickTile = (tile: TileObject): void => tile.onClick!(Vector.zero, activeCanvas.viewport());
+
+    const isSectorExpanded = async (): Promise<boolean> => {
+        const expandButton = await findButton(faceSector.name);
+
+        return expandButton.getAttribute('aria-expanded') === 'true';
+    };
+
     beforeEach(async () => {
+        Element.prototype.scrollIntoView = vi.fn();
+        Element.prototype.getAnimations = vi.fn(() => []);
         vi.mocked(activeCanvas.addCanvasObject).mockClear();
         hub = new MosaicGenerationHubStub();
         isConfirmed = true;
@@ -124,6 +151,41 @@ describe('MosaicGeneration', () => {
         expect(await screen.findByText('tool.generation.progress.done')).toBeTruthy();
         expect(await findButton('tool.generation.generateAgain')).toBeTruthy();
         await vi.waitFor(() => expect(activeCanvas.addCanvasObject).toHaveBeenCalledWith(expect.any(TileObject), Layer.Tiles));
+    });
+
+    it('marks the clicked tile and expands its sector on the list', async () => {
+        const tile = await generateTile();
+        const setSelected = vi.spyOn(tile, 'setSelected');
+        expect(await isSectorExpanded()).toBe(false);
+
+        clickTile(tile);
+
+        await vi.waitFor(() => expect(setSelected).toHaveBeenLastCalledWith(true));
+        expect(await isSectorExpanded()).toBe(true);
+    });
+
+    it('clears the mark when an empty place on the canvas is clicked', async () => {
+        const tile = await generateTile();
+        const setSelected = vi.spyOn(tile, 'setSelected');
+        clickTile(tile);
+        await vi.waitFor(() => expect(setSelected).toHaveBeenLastCalledWith(true));
+
+        activeCanvas.clicked.emit(Vector.zero);
+
+        await vi.waitFor(() => expect(setSelected).toHaveBeenLastCalledWith(false));
+    });
+
+    it('does not mark the tile placed again by another generation', async () => {
+        const setSelected = vi.spyOn(TileObject.prototype, 'setSelected');
+        clickTile(await generateTile());
+        await vi.waitFor(() => expect(setSelected).toHaveBeenLastCalledWith(true));
+        hub.generationFinished$.next();
+
+        await user.click(await findButton('tool.generation.generateAgain'));
+        setSelected.mockClear();
+        hub.sectionGenerated$.next(singleTileSection);
+
+        await vi.waitFor(() => expect(setSelected).toHaveBeenLastCalledWith(false));
     });
 
     it('tells that the project changed since the generation', async () => {

@@ -1,17 +1,19 @@
 import { SlicePipe } from '@angular/common';
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IdsFlatButton } from 'irr-design-system/action';
 import { IdsIcon } from 'irr-design-system/icon';
 import { ExpandablePanel } from '../../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../../shared/list-item/list-item';
 import { PagedList } from '../../../../shared/paged-list/paged-list';
+import { ScrollIntoViewWhen } from '../../../../shared/scroll-into-view-when/scroll-into-view-when';
+import { TileSelection } from '../../../../shared/tile-selection/tile-selection';
 import { TileThumbnail } from '../../../../shared/tile-thumbnail/tile-thumbnail';
-import { GeneratedSectorModel } from '../../mosaic-generation.interface';
+import { GeneratedSectorModel, GeneratedTileModel } from '../../mosaic-generation.interface';
 
 @Component({
     selector: 'app-sector-list-elem',
-    imports: [IdsIcon, IdsFlatButton, ExpandablePanel, TranslatePipe, PagedList, ListItem, SlicePipe, TileThumbnail],
+    imports: [IdsIcon, IdsFlatButton, ExpandablePanel, TranslatePipe, PagedList, ListItem, ScrollIntoViewWhen, SlicePipe, TileThumbnail],
     template: `
         <app-list-item class="pl-6!">
             <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector().schema.color"></span>
@@ -37,9 +39,10 @@ import { GeneratedSectorModel } from '../../mosaic-generation.interface';
         <app-expandable-panel class="gap-1.5" [isOpen]="isOpen()">
             @let tiles = sector().tiles();
             @if (tiles.length) {
-                <app-paged-list class="mt-1.5" [items]="tiles">
+                <app-paged-list class="mt-1.5" [items]="tiles" [shownItem]="selectedTile()">
                     <ng-template #element let-generatedTile>
-                        <app-list-item class="py-2! pl-6!">
+                        @let isSelected = generatedTile === selectedTile();
+                        <app-list-item class="py-2! pl-6!" [selected]="isSelected" [appScrollIntoViewWhen]="isSelected">
                             <span class="flex items-center gap-3">
                                 <app-tile-thumbnail [tile]="generatedTile.tile" />
                                 {{ generatedTile.tile.id | slice: 0 : 8 }}
@@ -56,7 +59,19 @@ import { GeneratedSectorModel } from '../../mosaic-generation.interface';
 export class SectorListElem {
     public readonly sector = input.required<GeneratedSectorModel>();
 
-    protected readonly isOpen = signal<boolean>(false);
+    private readonly selection = inject(TileSelection);
+
+    protected readonly selectedTile = computed(() => {
+        const tiles = this.sector().tiles();
+        const selectedTileId = this.selection.selectedTileId();
+
+        return tiles.find(({ tile }) => tile.id === selectedTileId) ?? null;
+    });
+
+    protected readonly isOpen = linkedSignal<GeneratedTileModel | null, boolean>({
+        source: this.selectedTile,
+        computation: (tile, previous) => tile !== null || (previous?.value ?? false),
+    });
 
     protected readonly areTilesVisible = computed(() => this.sector().areTilesVisible());
 

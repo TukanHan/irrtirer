@@ -15,7 +15,7 @@ import { DialogData } from '../../../shared/dialog/dialog-data.interface';
 import { ExpandablePanel } from '../../../shared/expandable-panel/expandable-panel';
 import { ListItem } from '../../../shared/list-item/list-item';
 import { PagedList } from '../../../shared/paged-list/paged-list';
-import { TileSelection } from '../tile-selection';
+import { TileSelection } from '../../../shared/tile-selection/tile-selection';
 import { TileListElem } from './tile-list-elem/tile-list-elem';
 
 @Component({
