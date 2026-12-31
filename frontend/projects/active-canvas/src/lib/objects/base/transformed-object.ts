@@ -5,7 +5,7 @@ import { CanvasObject } from './canvas-object';
 import { CanvasRenderingContext } from './canvas-rendering-context';
 
 const DEGREES_TO_RADIANS = Math.PI / 180;
-const MIN_DETAILED_SIZE_PX = 50;
+const MIN_DETAILED_SIZE_PX = 40;
 
 /** Object drawn in its own local coordinates and placed in the world by its position, rotation and scale. */
 export abstract class TransformedObject extends CanvasObject {

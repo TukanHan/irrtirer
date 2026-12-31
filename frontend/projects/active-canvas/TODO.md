@@ -9,7 +9,6 @@ Direction for the library: tailored to what the editor needs, neither a patchwor
 - [ ] Clicking a tile in the mosaic selects it on the list in the editor panel, as in the tray
 - [ ] Look of the selected tile closer to the focus in the app, if tiles are to have such a mark at all
 - [ ] `ContourPart`: one shared look of sector contours, with common drawing, thicknesses and opacities for the closed, triangulated and edited contour
-- [ ] Final look of the frame around the tile under the pointer in the tray
 
 ## Open: Motion
 

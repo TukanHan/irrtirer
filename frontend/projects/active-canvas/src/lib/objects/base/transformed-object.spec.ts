@@ -81,7 +81,7 @@ describe('TransformedObject', () => {
 
     it.each([
         { description: 'long enough', scale: 5, expected: false },
-        { description: 'too short', scale: 4, expected: true },
+        { description: 'too short', scale: 3, expected: true },
     ])('with the shorter side $description on the screen, is too small for details: $expected', ({ scale, expected }) => {
         const object = new TestObject(Vector.zero, 0, scale);
 
