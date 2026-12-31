@@ -23,6 +23,12 @@ A recipe exposes what a component may change as custom properties. A component s
 
 **Check (review):** component stylesheets do not repeat recipe selectors; order of `styleUrls`.
 
+## public-recipes · MUST
+
+Every recipe ships in `dist`, and its class and knobs are part of the public API. A consumer that needs its look on an element of its own includes it through `styleUrls`, puts its class on that element and changes it only through the knobs.
+
+**Check (review):** consumer stylesheets have no selectors into recipe classes.
+
 ## class-naming · MUST
 
 Classes describe template structure only and are named `ids-<component>[-<part>]` (`ids-form-field-label`), without BEM `__`/`--`. Every class has the `ids-` prefix.

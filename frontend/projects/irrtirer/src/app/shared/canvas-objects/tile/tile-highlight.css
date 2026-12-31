@@ -1,0 +1,34 @@
+:host {
+    position: absolute;
+    inset: 0;
+}
+
+.hover-frame,
+.selection-frame {
+    inset: -1px;
+    border-radius: 7px;
+}
+
+.hover-frame {
+    position: absolute;
+    border: 2px solid var(--color-canvas-tile-frame);
+}
+
+.selection-frame {
+    --ids-focus-ring-position: absolute;
+    --ids-focus-ring-inset: 0;
+    --ids-focus-ring-opacity: 1;
+}
+
+.name {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: var(--ids-space-sm);
+
+    ids-tooltip-panel {
+        flex-shrink: 0;
+    }
+}

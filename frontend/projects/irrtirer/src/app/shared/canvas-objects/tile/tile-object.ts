@@ -1,27 +1,26 @@
-import { inputBinding } from '@angular/core';
-import { Bounds, CanvasRenderingContext, FramePart, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
+import { inputBinding, signal, WritableSignal } from '@angular/core';
+import { Bounds, CanvasRenderingContext, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
-import { TileLabel } from './tile-label';
+import { TileHighlight } from './tile-highlight';
 
 const FRAME_MARGIN_PX = 8;
-const FRAME_CORNER_RADIUS_PX = 6;
 
-/** Tile that gets a frame with a label with its name underneath while the pointer is over it. */
+/** Tile that gets a frame while it is selected or the pointer is over it, in the latter case with its name underneath. */
 export class TileObject extends TransformedObject {
     protected readonly localBounds: Bounds;
 
     private readonly shape: Path2D;
-
-    private readonly frame = new FramePart({ thickness: 2, color: '--color-canvas-tile-frame' });
-
-    private readonly selectedFrame = new FramePart({ thickness: 2, color: '--color-canvas-tile-frame-selected' });
 
     private highlight: Transition | null = null;
 
     private selection: Transition | null = null;
 
     private isSelected: boolean = false;
+
+    private readonly highlightStrength = signal(0);
+
+    private readonly selectionStrength = signal(0);
 
     constructor(
         private readonly tile: TileModel,
@@ -44,8 +43,9 @@ export class TileObject extends TransformedObject {
     public setSelected(isSelected: boolean): void {
         this.isSelected = isSelected;
 
-        if (isSelected) {
-            this.selection ??= new Transition(() => this.requestRedraw());
+        if (isSelected && !this.selection) {
+            this.selection = new Transition(() => this.requestRedraw());
+            this.attachHighlight();
         }
 
         this.requestRedraw();
@@ -70,10 +70,22 @@ export class TileObject extends TransformedObject {
     public override onHover(): void {
         if (!this.highlight) {
             this.highlight = new Transition(() => this.requestRedraw());
-            this.attachHtml(TileLabel, [inputBinding('tileId', () => this.tile.id)]);
+            this.attachHighlight();
         }
 
         this.highlight.switchTo(true);
+    }
+
+    private attachHighlight(): void {
+        if (this.getAttachedHtml()) {
+            return;
+        }
+
+        this.attachHtml(TileHighlight, [
+            inputBinding('tileId', () => this.tile.id),
+            inputBinding('highlightStrength', this.highlightStrength),
+            inputBinding('selectionStrength', this.selectionStrength),
+        ]);
     }
 
     public override onLeave(): void {
@@ -81,53 +93,6 @@ export class TileObject extends TransformedObject {
     }
 
     public override getHtmlArea(viewport: Viewport): Rect {
-        return this.getFrameRect(viewport);
-    }
-
-    public override getHtmlOpacity(): number {
-        return this.highlight?.getStrength() ?? 0;
-    }
-
-    public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        if (this.highlight) {
-            this.drawHighlight(ctx, viewport, this.highlight);
-        }
-
-        if (this.selection) {
-            this.drawSelection(ctx, viewport, this.selection);
-        }
-
-        super.drawObject(ctx, viewport);
-    }
-
-    private drawHighlight(ctx: CanvasRenderingContext, viewport: Viewport, highlight: Transition): void {
-        this.drawWithTransition(ctx, highlight, () => {
-            this.frame.draw(ctx, this.getFrameRect(viewport), FRAME_CORNER_RADIUS_PX);
-        });
-    }
-
-    private drawSelection(ctx: CanvasRenderingContext, viewport: Viewport, selection: Transition): void {
-        selection.switchTo(this.isSelected && !this.isTooSmallForDetails(viewport));
-
-        this.drawWithTransition(ctx, selection, () => {
-            this.selectedFrame.draw(ctx, this.getFrameRect(viewport), FRAME_CORNER_RADIUS_PX);
-        });
-    }
-
-    private drawWithTransition(ctx: CanvasRenderingContext, transition: Transition, draw: () => void): void {
-        if (transition.isRunning()) {
-            this.requestRedraw();
-        }
-
-        const strength = transition.getStrength();
-        if (strength > 0) {
-            ctx.globalAlpha = strength;
-            draw();
-            ctx.globalAlpha = 1;
-        }
-    }
-
-    private getFrameRect(viewport: Viewport): Rect {
         const { x, y, width, height } = viewport.getViewportRect(this.getShapeArea());
 
         return {
@@ -136,6 +101,31 @@ export class TileObject extends TransformedObject {
             width: width + 2 * FRAME_MARGIN_PX,
             height: height + 2 * FRAME_MARGIN_PX,
         };
+    }
+
+    public override getHtmlOpacity(): number {
+        return Math.max(this.highlightStrength(), this.selectionStrength());
+    }
+
+    public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+        if (this.highlight) {
+            this.updateStrength(this.highlightStrength, this.highlight);
+        }
+
+        if (this.selection) {
+            this.selection.switchTo(this.isSelected && !this.isTooSmallForDetails(viewport));
+            this.updateStrength(this.selectionStrength, this.selection);
+        }
+
+        super.drawObject(ctx, viewport);
+    }
+
+    private updateStrength(strength: WritableSignal<number>, transition: Transition): void {
+        if (transition.isRunning()) {
+            this.requestRedraw();
+        }
+
+        strength.set(transition.getStrength());
     }
 
     private getShapeArea(): Rect {

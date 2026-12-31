@@ -65,7 +65,7 @@ A component token lives in its component's `:host`. Only a token shared by sever
 
 ## theme-file · MUST
 
-The library publishes one self-contained theme file with the tokens of both themes and no `@import`; it is the only stylesheet shipped in `dist`. It defines only custom properties and `color-scheme`: no classes, no element selectors.
+The library publishes one self-contained theme file with the tokens of both themes and no `@import`. It defines only custom properties and `color-scheme`: no classes, no element selectors.
 
 **Check (review):** `ng-package.json` assets; the theme file has no `@import` and only `:root` and `[data-theme]` blocks.
 
@@ -86,6 +86,6 @@ A theme difference lives where its meaning lives:
 
 ## public-tokens · MUST
 
-Consumers change the look only through custom properties: semantic tokens globally, public component tokens locally (on an element or its ancestor). Public component tokens are the ones listed in the component's Storybook docs; classes and all other custom properties are internal and may change without notice. The component only reads its public tokens, with a default (`var(--ids-flat-button-size, var(--ids-size-control))`), and never declares them. A component may set public tokens of a component it contains (`--ids-icon-size` in `menu-item`); when consumers need to change that value, it exposes a public token of its own and passes it on.
+Consumers change the look of components only through custom properties: semantic tokens globally, public component tokens locally (on an element or its ancestor). On their own elements they may also use the shared recipes (`styles/public-recipes`). Public component tokens are the ones listed in the component's Storybook docs. All other classes and custom properties are internal and may change without notice. The component only reads its public tokens, with a default (`var(--ids-flat-button-size, var(--ids-size-control))`), and never declares them. A component may set public tokens of a component it contains (`--ids-icon-size` in `menu-item`); when consumers need to change that value, it exposes a public token of its own and passes it on.
 
 **Check (review):** every custom property a component reads from outside is in its docs; component styles declare no public tokens of their own.

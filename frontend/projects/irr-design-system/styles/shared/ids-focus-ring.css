@@ -17,7 +17,7 @@
         color: var(--ids-color-focus);
         --ids-focus-ring-gradient: var(--ids-gradient-accent);
         filter: var(--ids-glow-line);
-        opacity: 0;
+        opacity: var(--ids-focus-ring-opacity, 0);
         pointer-events: none;
         transition: opacity var(--ids-duration-exit) var(--ids-easing-fade);
     }
