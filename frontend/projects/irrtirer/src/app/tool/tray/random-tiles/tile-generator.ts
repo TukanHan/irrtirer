@@ -95,12 +95,14 @@ export class TileGenerator {
 
         const angle: number = Math.atan2(vertexB.y - vertexA.y, vertexB.x - vertexA.x);
 
-        return vertices.map((point) => {
-            const x = point.x - vertexA.x;
-            const y = point.y - vertexA.y;
-            const rotatedX = x * Math.cos(-angle) - y * Math.sin(-angle);
-            const rotatedY = x * Math.sin(-angle) + y * Math.cos(-angle);
-            return new Vector(rotatedX + vertexA.x, rotatedY + vertexA.y);
-        });
+        return vertices.map((vertex) => this.rotatePointAroundPoint(vertex, vertexA, -angle));
+    }
+
+    private rotatePointAroundPoint(point: Vector, center: Vector, radians: number): Vector {
+        const offset = Vector.sub(point, center);
+        const rotatedX = offset.x * Math.cos(radians) - offset.y * Math.sin(radians);
+        const rotatedY = offset.x * Math.sin(radians) + offset.y * Math.cos(radians);
+
+        return new Vector(rotatedX + center.x, rotatedY + center.y);
     }
 }
