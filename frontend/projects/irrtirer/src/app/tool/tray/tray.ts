@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { CanvasApi } from 'active-canvas';
-import { TileModel, TilesSet } from '../../core/models/mosaic-project.model';
+import { TilesSet } from '../../core/models/mosaic-project.model';
 import { selectTilesSets } from '../../core/state/mosaic-project/mosaic-project.selectors';
 import { Layer } from '../../shared/canvas-objects/layer';
 import { TileObject } from '../../shared/canvas-objects/tile/tile-object';
@@ -14,12 +14,11 @@ import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { PlacedTile } from './tiles-layout/tile-rows';
 import { layoutTilesSets, PlacedTilesSet } from './tiles-layout/tiles-sets-layout';
-import { TrayEventBus } from './tray-event-bus';
 
 @Component({
     selector: 'app-tray',
     imports: [RouterOutlet],
-    providers: [TrayEventBus, TileSelection],
+    providers: [TileSelection],
     template: `<router-outlet />`,
     host: { class: 'flex flex-col min-h-full' },
 })
@@ -31,8 +30,6 @@ export class Tray implements ToolView, AfterViewInit {
     private readonly destroyRef = inject(DestroyRef);
 
     private readonly canvasToolkit = inject(CanvasToolkit);
-
-    private readonly eventBus = inject(TrayEventBus);
 
     private readonly selection = inject(TileSelection);
 
@@ -57,7 +54,7 @@ export class Tray implements ToolView, AfterViewInit {
     }
 
     private subscribeOnTilePreview(): void {
-        this.eventBus.tilePreviewed$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tile) => this.travelToTile(tile));
+        this.selection.tilePreviewed$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tileId) => this.travelToTile(tileId));
     }
 
     private subscribeOnEmptyCanvasClick(): void {
@@ -76,8 +73,8 @@ export class Tray implements ToolView, AfterViewInit {
         return this.route.firstChild?.routeConfig?.path === '';
     }
 
-    private travelToTile({ id }: TileModel): void {
-        const tileObject = this.tileObjects.get(id);
+    private travelToTile(tileId: string): void {
+        const tileObject = this.tileObjects.get(tileId);
 
         if (tileObject) {
             this.activeCanvas.showArea(tileObject.getPreviewedArea());
@@ -119,9 +116,9 @@ export class Tray implements ToolView, AfterViewInit {
         this.tileObjects.forEach((tileObject, tileId) => tileObject.setSelected(tileId === selectedTileId));
     }
 
-    private selectClickedTile({ id }: TileModel): void {
+    private selectClickedTile(tileId: string): void {
         if (this.isListShown()) {
-            this.selection.toggle(id);
+            this.selection.toggle(tileId);
         }
     }
 
@@ -132,7 +129,7 @@ export class Tray implements ToolView, AfterViewInit {
 
     private drawTile({ tile, position }: PlacedTile): void {
         const tileObject = new TileObject(tile, position);
-        tileObject.onClick = () => this.selectClickedTile(tile);
+        tileObject.onClick = () => this.selectClickedTile(tile.id);
         this.tileObjects.set(tile.id, tileObject);
         this.activeCanvas.addCanvasObject(tileObject, Layer.Tiles);
     }

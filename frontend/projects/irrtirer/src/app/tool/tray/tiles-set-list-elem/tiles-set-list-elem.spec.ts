@@ -1,35 +1,38 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { render, screen } from '@testing-library/angular';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { userEvent } from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { tilesSetMock } from '../../../../test-data/tiles-set.data';
 import { TileSelection } from '../../../shared/tile-selection/tile-selection';
-import { TrayEventBus } from '../tray-event-bus';
 import { TilesSetListElem } from './tiles-set-list-elem';
 
-describe('TilesSetListElem', () => {
-    beforeEach(() => {
-        Element.prototype.scrollIntoView = vi.fn();
-        Element.prototype.getAnimations = vi.fn(() => []);
-    });
+@Component({ template: '' })
+class Details {}
 
-    it('expands and stays expanded when one of its tiles is selected and cleared', async () => {
-        const { fixture } = await render('<app-tiles-set-list-elem [tilesSet]="tilesSet" />', {
+describe('TilesSetListElem', () => {
+    it('opens the details of a tile from its menu without selecting the tile', async () => {
+        const user = userEvent.setup();
+        await render('<app-tiles-set-list-elem [tilesSet]="tilesSet" />', {
             imports: [TilesSetListElem],
-            providers: [TileSelection, TrayEventBus, provideMockStore(), provideTranslateService({})],
+            providers: [
+                TileSelection,
+                provideMockStore(),
+                provideTranslateService({}),
+                provideRouter([{ path: 'tool/tray/tile/:id', component: Details }]),
+            ],
             componentProperties: { tilesSet: tilesSetMock },
         });
-        const selection = TestBed.inject(TileSelection);
-        const expandButton = screen.getByRole('button', { name: tilesSetMock.name });
-        expect(expandButton.getAttribute('aria-expanded')).toBe('false');
+        await user.click(screen.getByRole('button', { name: tilesSetMock.name }));
+        const [, firstTileMenuButton] = screen.getAllByRole('button', { name: 'common.moreActions' });
 
-        selection.toggle(tilesSetMock.tiles[1].id);
-        await fixture.whenStable();
-        expect(expandButton.getAttribute('aria-expanded')).toBe('true');
+        await user.click(firstTileMenuButton);
+        await user.click(await screen.findByRole('menuitem', { name: /common.details/ }));
 
-        selection.clear();
-        await fixture.whenStable();
-        expect(expandButton.getAttribute('aria-expanded')).toBe('true');
+        await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe(`/tool/tray/tile/${tilesSetMock.tiles[0].id}`));
+        expect(TestBed.inject(TileSelection).selectedTileId()).toBeNull();
     });
 });

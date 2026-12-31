@@ -41,7 +41,7 @@ import { ProgressInfo } from './progress-info/progress-info';
             <app-progress-info [infoState]="progress" [isOutdated]="generator.isOutdated()" />
         }
 
-        <app-mosaic-hierarchy (tilePreviewed)="travelToTile($event)" />
+        <app-mosaic-hierarchy />
     `,
     host: { class: 'flex flex-col gap-5' },
 })
@@ -112,7 +112,23 @@ export class MosaicGeneration implements ToolView {
 
         this.sectors$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sectors) => this.drawScene(sectors));
         this.generator.tilesAdded$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tiles) => this.addTilesToCanvas(tiles));
+        this.subscribeOnTilePreview();
         this.subscribeOnEmptyCanvasClick();
+    }
+
+    private subscribeOnTilePreview(): void {
+        this.selection.tilePreviewed$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((tileId) => this.travelToTile(tileId));
+    }
+
+    private travelToTile(tileId: string): void {
+        for (const sector of this.generationState.sectors()) {
+            const generatedTile = sector.findTile(tileId);
+
+            if (generatedTile) {
+                sector.setTilesVisibility(true);
+                this.activeCanvas.showArea(generatedTile.tileObject.getPreviewedArea());
+            }
+        }
     }
 
     private subscribeOnEmptyCanvasClick(): void {
@@ -144,10 +160,6 @@ export class MosaicGeneration implements ToolView {
             tileObject.onClick = () => this.selection.toggle(tile.id);
             this.activeCanvas.addCanvasObject(tileObject, Layer.Tiles);
         });
-    }
-
-    protected travelToTile({ tileObject }: GeneratedTileModel): void {
-        this.activeCanvas.showArea(tileObject.getPreviewedArea());
     }
 
     protected requestGeneration(): void {

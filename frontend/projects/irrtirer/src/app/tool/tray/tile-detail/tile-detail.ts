@@ -11,7 +11,6 @@ import { SizeDisplayPipe } from '../../../core/pipes/size-display.pipe';
 import { selectTilesSets } from '../../../core/state/mosaic-project/mosaic-project.selectors';
 import { PanelHeader } from '../../../shared/panel-header/panel-header';
 import { TileSelection } from '../../../shared/tile-selection/tile-selection';
-import { TrayEventBus } from '../tray-event-bus';
 
 @Component({
     selector: 'app-tile-detail',
@@ -49,8 +48,6 @@ export class TileDetail implements OnInit {
 
     private readonly router = inject(Router);
 
-    private readonly eventBus = inject(TrayEventBus);
-
     private readonly selection = inject(TileSelection);
 
     protected readonly translate = inject(TranslateService);
@@ -61,8 +58,7 @@ export class TileDetail implements OnInit {
             const tileModel = this.getTileModel(tileId);
             if (tileModel) {
                 this.tile.set(tileModel);
-                this.selection.select(tileId);
-                this.eventBus.emitTilePreviewed(tileModel);
+                this.selection.preview(tileId);
             }
         }
     }

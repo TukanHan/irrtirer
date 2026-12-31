@@ -175,6 +175,17 @@ describe('MosaicGeneration', () => {
         expect(activeCanvas.showArea).toHaveBeenLastCalledWith(tile.getPreviewedArea());
     });
 
+    it('shows the hidden tiles of the sector when one of them is clicked on the list', async () => {
+        const tile = await generateTile();
+        await user.click(await findButton('tool.generation.sectorList.hideTiles'));
+        expect(tile.getVisibility()).toBe(false);
+        await user.click(await findButton(faceSector.name));
+
+        await user.click(screen.getByText(tileMock.id.slice(0, 8)));
+
+        expect(tile.getVisibility()).toBe(true);
+    });
+
     it('clears the mark when an empty place on the canvas is clicked', async () => {
         const tile = await generateTile();
         const setSelected = vi.spyOn(tile, 'setSelected');

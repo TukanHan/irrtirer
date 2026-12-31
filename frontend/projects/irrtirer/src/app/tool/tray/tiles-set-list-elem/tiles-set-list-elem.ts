@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, input, linkedSignal } from '@angular/core';
+import { Component, DestroyRef, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -12,51 +12,26 @@ import { TileModel, TilesSet } from '../../../core/models/mosaic-project.model';
 import { MosaicProjectActions } from '../../../core/state/mosaic-project/mosaic-project.actions';
 import { Dialog } from '../../../shared/dialog/dialog';
 import { DialogData } from '../../../shared/dialog/dialog-data.interface';
-import { ExpandablePanel } from '../../../shared/expandable-panel/expandable-panel';
-import { ListItem } from '../../../shared/list-item/list-item';
-import { PagedList } from '../../../shared/paged-list/paged-list';
-import { TileSelection } from '../../../shared/tile-selection/tile-selection';
-import { TileListElem } from './tile-list-elem/tile-list-elem';
+import { TilesGroup } from '../../../shared/tiles-group/tiles-group';
 
 @Component({
     selector: 'app-tiles-set-list-elem',
-    imports: [
-        ExpandablePanel,
-        IdsFlatButton,
-        IdsMenu,
-        IdsMenuTrigger,
-        IdsMenuItem,
-        IdsMenuSeparator,
-        TileListElem,
-        TranslatePipe,
-        PagedList,
-        IdsIcon,
-        ListItem,
-    ],
+    imports: [IdsFlatButton, IdsIcon, IdsMenu, IdsMenuItem, IdsMenuSeparator, IdsMenuTrigger, TilesGroup, TranslatePipe],
     template: `
         @let tilesSetValue = tilesSet();
-        <app-list-item>
+        <app-tiles-group [name]="tilesSetValue.name" [tiles]="tilesSetValue.tiles">
             {{ tilesSetValue.name }}
             <span class="block caption">{{ 'tool.tiles.menu.tilesCount' | translate: { count: tilesSetValue.tiles.length } }}</span>
             <ids-flat-button
                 actions
                 class="button-size-8 button-content-fg-muted"
                 [ariaLabel]="'common.moreActions' | translate"
-                [idsMenuTriggerFor]="menu"
+                [idsMenuTriggerFor]="tilesSetMenu"
             >
                 <ids-icon class="icon-weight-400" name="more_vert" />
             </ids-flat-button>
-            <ids-flat-button
-                actions
-                class="button-size-8 button-content-fg-muted"
-                [ariaLabel]="tilesSetValue.name"
-                [expanded]="isOpen()"
-                (clicked)="toggleTilesList()"
-            >
-                <ids-icon class="chevron icon-weight-400" name="keyboard_arrow_up" [class.closed]="!isOpen()" />
-            </ids-flat-button>
 
-            <ids-menu #menu>
+            <ids-menu #tilesSetMenu>
                 @if (tilesSetValue.source === 'generated') {
                     <ids-menu-item (clicked)="navigateToRandomSetAgain()">
                         <ids-icon name="shuffle" />
@@ -69,27 +44,28 @@ import { TileListElem } from './tile-list-elem/tile-list-elem';
                     {{ 'tool.tiles.menu.removeTilesSet' | translate }}
                 </ids-menu-item>
             </ids-menu>
-        </app-list-item>
-        <app-expandable-panel [isOpen]="isOpen()">
-            <app-paged-list class="mt-1.5" [items]="tilesSetValue.tiles" [shownItem]="selectedTile()">
-                <ng-template #element let-tile>
-                    <app-tile-list-elem [tile]="tile" />
-                </ng-template>
-            </app-paged-list>
-        </app-expandable-panel>
+
+            <ng-template #tileActions let-tile>
+                <ids-flat-button
+                    class="button-size-8 button-content-fg-muted"
+                    [ariaLabel]="'common.moreActions' | translate"
+                    [idsMenuTriggerFor]="tileMenu"
+                >
+                    <ids-icon class="icon-weight-400" name="more_vert" />
+                </ids-flat-button>
+
+                <ids-menu #tileMenu>
+                    <ids-menu-item (clicked)="navigateToTileDetails(tile)">
+                        <ids-icon name="page_info" />
+                        {{ 'common.details' | translate }}
+                    </ids-menu-item>
+                </ids-menu>
+            </ng-template>
+        </app-tiles-group>
     `,
 })
 export class TilesSetListElem {
     public readonly tilesSet = input.required<TilesSet>();
-
-    private readonly selection = inject(TileSelection);
-
-    protected readonly selectedTile = computed(() => this.tilesSet().tiles.find((tile) => tile.id === this.selection.selectedTileId()) ?? null);
-
-    protected readonly isOpen = linkedSignal<TileModel | null, boolean>({
-        source: this.selectedTile,
-        computation: (tile, previous) => tile !== null || (previous?.value ?? false),
-    });
 
     private readonly store = inject(Store);
 
@@ -100,10 +76,6 @@ export class TilesSetListElem {
     private readonly destroyRef = inject(DestroyRef);
 
     private readonly router = inject(Router);
-
-    protected toggleTilesList(): void {
-        this.isOpen.update((value) => !value);
-    }
 
     protected removeTilesSet(): void {
         this.showRemoveTilesSetWarning()
@@ -126,5 +98,9 @@ export class TilesSetListElem {
 
     protected navigateToRandomSetAgain(): void {
         this.router.navigate([`/tool/tray/random/${this.tilesSet().id}`]);
+    }
+
+    protected navigateToTileDetails({ id }: TileModel): void {
+        this.router.navigate([`/tool/tray/tile/${id}`]);
     }
 }

@@ -24,6 +24,10 @@ export class GeneratedSectorModel {
         this.tilesState.update((tiles) => [...tiles, ...sectionTiles]);
     }
 
+    public findTile(tileId: string): GeneratedTileModel | null {
+        return this.tiles().find(({ tile }) => tile.id === tileId) ?? null;
+    }
+
     public setSectorMeshVisibility(isVisible: boolean): void {
         this.visualObjects.forEach((visualObject) => visualObject.setVisibility(isVisible));
     }
