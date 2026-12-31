@@ -7,7 +7,7 @@ const MIN_READABLE_FONT_SIZE_PX = 6;
 export class TilesSetFrameObject extends CanvasObject {
     private readonly bounds: Bounds;
 
-    private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-frame' });
+    private readonly frame = new FramePart({ thickness: 2, color: '--color-canvas-frame' });
 
     private readonly name: TextPart;
 

@@ -13,9 +13,9 @@ export class TileObject extends TransformedObject {
 
     private readonly shape: Path2D;
 
-    private readonly frame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame' });
+    private readonly frame = new FramePart({ thickness: 2, color: '--color-canvas-tile-frame' });
 
-    private readonly selectedFrame = new FramePart({ thickness: 1.5, color: '--color-canvas-tile-frame-selected' });
+    private readonly selectedFrame = new FramePart({ thickness: 2, color: '--color-canvas-tile-frame-selected' });
 
     private highlight: Transition | null = null;
 
