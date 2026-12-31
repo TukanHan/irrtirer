@@ -43,6 +43,12 @@ export abstract class CanvasObject {
     /** Called by the canvas when the pointer leaves the object. */
     public onLeave?(): void;
 
+    /** Called by the canvas when the left button is pressed over the object. */
+    public onPress?(): void;
+
+    /** Called by the canvas when the button pressed over the object is released, also after a drag. */
+    public onRelease?(): void;
+
     /** Called by the canvas when the object is clicked. */
     public onClick?(position: Vector, viewport: Viewport): void;
 

@@ -24,7 +24,7 @@ const NATIVE_MAX = 100;
         <div class="ids-slider-body" [style.--ids-slider-progress]="progress()">
             <input
                 type="range"
-                class="ids-slider-control"
+                class="ids-slider-control ids-thumb"
                 [id]="identifier()"
                 [min]="range().min"
                 [max]="range().max"
@@ -54,6 +54,7 @@ const NATIVE_MAX = 100;
         '../styles/shared/typography/ids-type-field-label.css',
         '../styles/shared/ids-hideable-label.css',
         '../styles/shared/ids-focus-ring.css',
+        '../styles/shared/ids-thumb.css',
         './slider.css',
     ],
 })

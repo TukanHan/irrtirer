@@ -1,23 +1,20 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, Transition, Vector, Viewport } from 'active-canvas';
+import { inputBinding, signal } from '@angular/core';
+import { Bounds, CanvasObject, ObjectHtml, Vector, Viewport } from 'active-canvas';
+import { VertexHandle } from './vertex-handle';
 
-const RADIUS_PX = 7;
-const HIGHLIGHTED_RADIUS_PX = 10;
-const GLOW_RADIUS_PX = 16;
-const GLOW_OPACITY = 0.35;
 const HIT_RADIUS_PX = 12;
 
 export class VertexObject extends CanvasObject {
     private bounds: Bounds;
 
-    private readonly highlight = new Transition(() => this.requestRedraw());
+    private readonly isSelected = signal(false);
 
-    private isSelected: boolean = false;
+    private readonly isHovered = signal(false);
 
-    private isHovered: boolean = false;
+    private readonly isPressed = signal(false);
 
     constructor(
         private position: Vector,
-        private hexColor: string,
         private readonly onClicked: (position: Vector) => void,
         private readonly onMoved: (previousPosition: Vector, position: Vector) => void,
     ) {
@@ -26,13 +23,7 @@ export class VertexObject extends CanvasObject {
     }
 
     public setSelected(isSelected: boolean): void {
-        this.isSelected = isSelected;
-        this.updateHighlight();
-    }
-
-    public setColor(hexColor: string): void {
-        this.hexColor = hexColor;
-        this.requestRedraw();
+        this.isSelected.set(isSelected);
     }
 
     public override isHit(position: Vector, viewport: Viewport): boolean {
@@ -40,13 +31,19 @@ export class VertexObject extends CanvasObject {
     }
 
     public override onHover(): void {
-        this.isHovered = true;
-        this.updateHighlight();
+        this.isHovered.set(true);
     }
 
     public override onLeave(): void {
-        this.isHovered = false;
-        this.updateHighlight();
+        this.isHovered.set(false);
+    }
+
+    public override onPress(): void {
+        this.isPressed.set(true);
+    }
+
+    public override onRelease(): void {
+        this.isPressed.set(false);
     }
 
     public override onClick(): void {
@@ -61,37 +58,16 @@ export class VertexObject extends CanvasObject {
         this.onMoved(previousPosition, this.position);
     }
 
-    private updateHighlight(): void {
-        this.highlight.switchTo(this.isSelected || this.isHovered);
-    }
-
     public override getBounds(): Readonly<Bounds> {
         return this.bounds;
     }
 
-    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        if (this.highlight.isRunning()) {
-            this.requestRedraw();
-        }
-
-        const strength = this.highlight.getStrength();
-        ctx.fillStyle = this.hexColor;
-
-        if (strength > 0) {
-            ctx.globalAlpha = GLOW_OPACITY * strength;
-            this.fillCircle(ctx, viewport, RADIUS_PX + (GLOW_RADIUS_PX - RADIUS_PX) * strength);
-            ctx.globalAlpha = 1;
-        }
-
-        this.fillCircle(ctx, viewport, RADIUS_PX + (HIGHLIGHTED_RADIUS_PX - RADIUS_PX) * strength);
+    public override createHtml(): ObjectHtml {
+        return {
+            component: VertexHandle,
+            bindings: [inputBinding('selected', this.isSelected), inputBinding('hovered', this.isHovered), inputBinding('pressed', this.isPressed)],
+        };
     }
 
-    private fillCircle(ctx: CanvasRenderingContext, viewport: Viewport, radius: number): void {
-        const x = viewport.getViewportXPosition(this.position.x);
-        const y = viewport.getViewportYPosition(this.position.y);
-
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, 2 * Math.PI);
-        ctx.fill();
-    }
+    public drawObject(): void {}
 }

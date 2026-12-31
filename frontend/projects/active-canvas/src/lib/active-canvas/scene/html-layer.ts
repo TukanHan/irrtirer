@@ -45,6 +45,7 @@ export class HtmlLayer {
         style.position = 'absolute';
         style.top = '0';
         style.left = '0';
+        style.transformOrigin = '0 0';
 
         this.components.set(object, component);
 
@@ -54,8 +55,17 @@ export class HtmlLayer {
     private static placeOverObject(style: CSSStyleDeclaration, object: CanvasObject, viewport: Viewport): void {
         const { x, y, width, height } = object.getHtmlArea(viewport);
 
-        style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-        style.width = `${width}px`;
-        style.height = `${height}px`;
+        const wholeWidth = Math.ceil(width);
+        const wholeHeight = Math.ceil(height);
+        const scaleX = HtmlLayer.getScale(width, wholeWidth);
+        const scaleY = HtmlLayer.getScale(height, wholeHeight);
+
+        style.width = `${wholeWidth}px`;
+        style.height = `${wholeHeight}px`;
+        style.transform = `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`;
+    }
+
+    private static getScale(length: number, wholeLength: number): number {
+        return wholeLength > 0 ? length / wholeLength : 1;
     }
 }

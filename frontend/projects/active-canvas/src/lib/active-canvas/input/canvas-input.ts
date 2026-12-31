@@ -31,6 +31,7 @@ export interface CanvasGestures {
     onHover: (position: Vector) => void;
     onLeave: () => void;
     onPress: (position: Vector, button: 'left' | 'middle') => void;
+    onRelease: () => void;
     onClick: (position: Vector) => void;
     onDrag: (movement: Vector) => void;
     onZoom: (position: Vector, zoomRatio: number) => void;
@@ -192,5 +193,6 @@ export class CanvasInput {
     private endPress(): void {
         this.press = null;
         this._isDragging.set(false);
+        this.gestures.onRelease();
     }
 }

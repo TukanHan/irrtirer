@@ -72,6 +72,7 @@ export class ActiveCanvas implements CanvasApi {
         onHover: (position) => this.hover(position),
         onLeave: () => this.leaveCanvas(),
         onPress: (position, button) => this.press(position, button),
+        onRelease: () => this.release(),
         onClick: (position) => this.click(position),
         onDrag: (movement) => this.drag(movement),
         onZoom: (position, zoomRatio) => this.zoom(position, zoomRatio),
@@ -80,7 +81,7 @@ export class ActiveCanvas implements CanvasApi {
 
     protected readonly hoveredObject = signal<CanvasObject | null>(null);
 
-    private draggedObject: CanvasObject | null = null;
+    private pressedObject: CanvasObject | null = null;
 
     private pointerPosition: Vector | null = null;
 
@@ -181,13 +182,18 @@ export class ActiveCanvas implements CanvasApi {
     private press(position: Vector, button: 'left' | 'middle'): void {
         this.stopMotion();
 
-        const object = button === 'left' ? this.scene.findAt(position, this.viewport()) : null;
-        this.draggedObject = object?.onDrag ? object : null;
+        this.pressedObject = button === 'left' ? this.scene.findAt(position, this.viewport()) : null;
+        this.pressedObject?.onPress?.();
+    }
+
+    private release(): void {
+        this.pressedObject?.onRelease?.();
+        this.pressedObject = null;
     }
 
     private drag(movement: Vector): void {
-        if (this.draggedObject) {
-            this.draggedObject.onDrag?.(this.viewport().getWorldMovement(movement));
+        if (this.pressedObject?.onDrag) {
+            this.pressedObject.onDrag(this.viewport().getWorldMovement(movement));
         } else {
             this.stopMotion();
             this.camera.pan(movement);

@@ -1,0 +1,36 @@
+:host {
+    --hover-overlay-opacity: 35%;
+    --press-overlay-opacity: 45%;
+    --ids-focus-ring-position: absolute;
+    --ids-thumb-overlay-size: calc(var(--ids-focus-ring-offset) + var(--ids-focus-ring-width));
+
+    &.hovered {
+        --ids-thumb-overlay-color: color-mix(in srgb, var(--ids-color-tint) var(--hover-overlay-opacity), transparent);
+    }
+
+    &.pressed {
+        --ids-thumb-overlay-color: color-mix(in srgb, var(--ids-color-tint) var(--press-overlay-opacity), transparent);
+        --ids-thumb-scale: var(--ids-press-scale-mark);
+    }
+
+    &.selected {
+        --ids-focus-ring-opacity: 1;
+    }
+}
+
+:host-context([data-theme='light']) {
+    --hover-overlay-opacity: 20%;
+    --press-overlay-opacity: 30%;
+}
+
+.thumb,
+.selection-ring {
+    position: absolute;
+    translate: -50% -50%;
+}
+
+.selection-ring {
+    width: 1rem;
+    height: 1rem;
+    border-radius: var(--ids-radius-full);
+}

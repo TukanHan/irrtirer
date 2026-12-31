@@ -8,14 +8,7 @@
     display: block;
     --ids-slider-track-size: var(--ids-slider-track-height, 0.25rem);
     --ids-slider-thumb-size: 1rem;
-    --ids-slider-thumb-border-shift: 0.2;
-    --ids-slider-thumb-border-fallback-color: oklch(
-        from var(--ids-slider-thumb-color, var(--ids-color-on-fill)) calc(l + var(--ids-theme-sign) * var(--ids-slider-thumb-border-shift)) c h
-    );
-    --ids-slider-thumb-border: var(--ids-slider-thumb-border-width, var(--ids-border-width)) solid
-        var(--ids-slider-thumb-border-color, var(--ids-slider-thumb-border-fallback-color));
     --ids-slider-tick-size: 0.125rem;
-    --ids-slider-overlay-color: transparent;
     --ids-slider-track-tint-hover: 10%;
 
     .ids-slider-head {
@@ -70,35 +63,12 @@
         }
 
         &::-webkit-slider-thumb {
-            box-sizing: border-box;
-            width: var(--ids-slider-thumb-size);
-            height: var(--ids-slider-thumb-size);
             margin-top: calc((var(--ids-slider-track-size) - var(--ids-slider-thumb-size)) / 2);
-            appearance: none;
-            border: var(--ids-slider-thumb-border);
-            border-radius: var(--ids-radius-full);
-            background: var(--ids-slider-thumb-color, var(--ids-color-on-fill));
-            box-shadow: 0 0 0 var(--ids-size-overlay) var(--ids-slider-overlay-color);
-            transition:
-                box-shadow var(--ids-duration-base) var(--ids-easing-fade),
-                transform var(--ids-duration-press) var(--ids-easing-standard);
-        }
-
-        &::-moz-range-thumb {
-            box-sizing: border-box;
-            width: var(--ids-slider-thumb-size);
-            height: var(--ids-slider-thumb-size);
-            border: var(--ids-slider-thumb-border);
-            border-radius: var(--ids-radius-full);
-            background: var(--ids-slider-thumb-color, var(--ids-color-on-fill));
-            box-shadow: 0 0 0 var(--ids-size-overlay) var(--ids-slider-overlay-color);
-            transition:
-                box-shadow var(--ids-duration-base) var(--ids-easing-fade),
-                transform var(--ids-duration-press) var(--ids-easing-standard);
         }
 
         &:active:not(:disabled, [aria-readonly='true']) {
-            --ids-slider-overlay-color: var(--ids-color-tint-press);
+            --ids-thumb-overlay-color: var(--ids-color-tint-press);
+            --ids-thumb-scale: var(--ids-press-scale-mark);
         }
 
         &:is(:disabled, [aria-readonly='true']) {
@@ -109,16 +79,19 @@
     .ids-slider-body {
         position: relative;
         isolation: isolate;
+        --ids-thumb-color: var(--ids-slider-thumb-color);
+        --ids-thumb-border-color: var(--ids-slider-thumb-border-color);
+        --ids-thumb-border-width: var(--ids-slider-thumb-border-width);
         transition: --ids-slider-track-tint var(--ids-duration-exit) var(--ids-easing-fade);
 
         &:has([aria-readonly='true']) {
             --ids-slider-fill-color: var(--ids-color-text-secondary);
-            --ids-slider-thumb-color: var(--ids-color-text-secondary);
-            --ids-slider-thumb-border: none;
+            --ids-thumb-color: var(--ids-color-text-secondary);
+            --ids-thumb-border-width: 0;
         }
 
         &:has(.ids-slider-control:hover:not(:disabled, [aria-readonly='true'])) {
-            --ids-slider-overlay-color: var(--ids-color-tint-hover);
+            --ids-thumb-overlay-color: var(--ids-color-tint-hover);
             --ids-slider-track-tint: color-mix(in srgb, var(--ids-color-tint) var(--ids-slider-track-tint-hover), transparent);
             transition-duration: var(--ids-duration-base);
         }
@@ -190,14 +163,4 @@
 
 :host:has(.ids-slider-control:disabled) :is(.ids-slider-head, .ids-slider-body) {
     opacity: var(--ids-opacity-disabled);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    :host .ids-slider-control:active:not(:disabled, [aria-readonly='true'])::-webkit-slider-thumb {
-        transform: scale(var(--ids-press-scale-mark));
-    }
-
-    :host .ids-slider-control:active:not(:disabled, [aria-readonly='true'])::-moz-range-thumb {
-        transform: scale(var(--ids-press-scale-mark));
-    }
 }

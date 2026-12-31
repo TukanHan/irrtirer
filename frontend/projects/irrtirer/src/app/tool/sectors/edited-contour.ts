@@ -39,10 +39,9 @@ export class EditedContour {
         this.line.setColor(sector.color);
 
         this.removeMissingVertices(sector.vertices);
-        this.addNewVertices(sector.vertices, sector.color);
+        this.addNewVertices(sector.vertices);
 
         this.vertexObjects.forEach((vertexObject, vertex) => {
-            vertexObject.setColor(sector.color);
             vertexObject.setSelected(vertex === selectedVertex);
         });
     }
@@ -67,10 +66,10 @@ export class EditedContour {
         });
     }
 
-    private addNewVertices(vertices: Vector[], color: string): void {
+    private addNewVertices(vertices: Vector[]): void {
         for (const vertex of vertices) {
             if (!this.vertexObjects.has(vertex)) {
-                const vertexObject = new VertexObject(vertex, color, this.onVertexClicked, (previous, current) => this.moveVertex(previous, current));
+                const vertexObject = new VertexObject(vertex, this.onVertexClicked, (previous, current) => this.moveVertex(previous, current));
                 this.vertexObjects.set(vertex, vertexObject);
                 this.activeCanvas?.addCanvasObject(vertexObject, Layer.Vertices);
             }

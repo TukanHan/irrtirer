@@ -285,15 +285,15 @@ describe('ActiveCanvas', () => {
         function expectHtmlToCoverObject({ activeCanvas }: RenderedCanvas): void {
             const { x, y, width, height } = activeCanvas.viewport().getViewportRect(bounds.toRect());
             const { transform, width: boxWidth, height: boxHeight } = screen.getByText('Lorem ipsum').style;
-            const [boxX, boxY] = transform.match(/-?[\d.]+/g)!.map(Number);
+            const [boxX, boxY, scaleX, scaleY = scaleX] = transform.match(/-?[\d.]+/g)!.map(Number);
 
-            expect(boxX).toBe(Math.round(x));
-            expect(boxY).toBe(Math.round(y));
-            expect(parseFloat(boxWidth)).toBeCloseTo(width);
-            expect(parseFloat(boxHeight)).toBeCloseTo(height);
+            expect(boxX).toBeCloseTo(x);
+            expect(boxY).toBeCloseTo(y);
+            expect(parseFloat(boxWidth) * scaleX).toBeCloseTo(width);
+            expect(parseFloat(boxHeight) * scaleY).toBeCloseTo(height);
         }
 
-        it('covers the object at whole pixels also after the view changes', async () => {
+        it('covers the object also after the view changes', async () => {
             const rendered = await renderWithHtml();
             expectHtmlToCoverObject(rendered);
 
@@ -736,6 +736,8 @@ describe('ActiveCanvas', () => {
                 public override readonly isHit = vi.fn(() => true);
                 public override readonly onHover = vi.fn();
                 public override readonly onLeave = vi.fn();
+                public override readonly onPress = vi.fn();
+                public override readonly onRelease = vi.fn();
                 public override readonly onClick = vi.fn();
             }
 
@@ -753,6 +755,41 @@ describe('ActiveCanvas', () => {
                 expect(top.onClick).toHaveBeenCalledOnce();
                 expect(bottom.onClick).not.toHaveBeenCalled();
                 expect(onClicked).not.toHaveBeenCalled();
+            });
+
+            it.each<{ end: string; finish: (canvas: HTMLCanvasElement) => void }>([
+                { end: 'released', finish: (canvas) => fireEvent.pointerUp(canvas) },
+                {
+                    end: 'released after a drag',
+                    finish: (canvas) => {
+                        fireEvent.pointerMove(canvas, { clientX: cursor.x + 30, clientY: cursor.y });
+                        fireEvent.pointerUp(canvas);
+                    },
+                },
+                { end: 'taken over by the system', finish: (canvas) => fireEvent.pointerCancel(canvas) },
+            ])('tells the object it is pressed until the pointer is $end', async ({ finish }) => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object, 0);
+
+                fireEvent.pointerDown(canvas, { clientX: cursor.x, clientY: cursor.y });
+                expect(object.onPress).toHaveBeenCalledOnce();
+                expect(object.onRelease).not.toHaveBeenCalled();
+                finish(canvas);
+
+                expect(object.onRelease).toHaveBeenCalledOnce();
+            });
+
+            it('does not press the object with the middle button', async () => {
+                const { activeCanvas, canvas } = await renderWithSize();
+                const object = new HitObject();
+                activeCanvas.addCanvasObject(object, 0);
+
+                fireEvent.pointerDown(canvas, { button: 1, clientX: cursor.x, clientY: cursor.y });
+                fireEvent.pointerUp(canvas, { button: 1 });
+
+                expect(object.onPress).not.toHaveBeenCalled();
+                expect(object.onRelease).not.toHaveBeenCalled();
             });
 
             it('draws the object above the others of its layer, but below those of a higher one', async () => {
