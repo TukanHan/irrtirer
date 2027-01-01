@@ -12,21 +12,12 @@ Rework the interactivity of objects around three states:
 
 A mark never changes the content itself (color, shape, size of a tile) and keeps its size on the screen at any zoom.
 
-- [ ] Decide which of the remaining objects are interactive, e.g. sector contours
 - [ ] One way of handling the states, shared by all interactive objects
-
-## Open: Canvas objects
-
-- [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
-
-## Open: Motion
-
-- [ ] Make the canvas world fluid: intermediate states, animated elements
 
 ## Open: Editor
 
 - [ ] Editor options to turn features on and off, e.g. the grid
-- [ ] Link elements of the editor panel with edges on the canvas, so that clicking one triggers the other
+- [ ] Decide whether to show the names of sectors on the canvas, and how
 
 ## Later: Effects
 

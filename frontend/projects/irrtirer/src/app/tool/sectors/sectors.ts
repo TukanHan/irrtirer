@@ -17,7 +17,7 @@ import { EditedContour } from './edited-contour';
 import { EditedSectorContour, EditedSectorWithTriangulationMesh, SectorListChangeEvent } from './sectors-contours.interfaces';
 import { SectorsEventBus } from './sectors-event-bus';
 
-const OPENED_SECTOR_AREA_RATIO = 1.5;
+const SHOWN_SECTOR_AREA_RATIO = 1.5;
 
 @Component({
     selector: 'app-sectors',
@@ -116,8 +116,12 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         this.service.sectorOpened$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sector) => this.travelToSector(sector));
     }
 
+    private subscribeOnSectorSelectedOnList(): void {
+        this.service.sectorSelectedOnList$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sector) => this.travelToSector(sector));
+    }
+
     private travelToSector({ vertices }: SectorSchema): void {
-        this.activeCanvas.showArea(Bounds.ofPoints(vertices).scaledBy(OPENED_SECTOR_AREA_RATIO));
+        this.activeCanvas.showArea(Bounds.ofPoints(vertices).scaledBy(SHOWN_SECTOR_AREA_RATIO));
     }
 
     private onEditedSectorChanged(editedSector: EditedSectorContour | null): void {
@@ -226,5 +230,6 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         }
 
         this.subscribeOnSectorOpened();
+        this.subscribeOnSectorSelectedOnList();
     }
 }

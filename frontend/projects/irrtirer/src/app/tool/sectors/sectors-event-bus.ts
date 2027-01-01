@@ -17,6 +17,10 @@ export class SectorsEventBus {
     /** Empty while the list is not shown. */
     public readonly sectorListChange$ = this.sectorListChanged.asObservable();
 
+    private readonly sectorSelectedOnList = new Subject<SectorSchema>();
+
+    public readonly sectorSelectedOnList$ = this.sectorSelectedOnList.asObservable();
+
     private readonly sectorClickedSub = new Subject<SectorSchema>();
 
     public readonly sectorClicked$ = this.sectorClickedSub.asObservable();
@@ -51,6 +55,10 @@ export class SectorsEventBus {
 
     public emitSectorListChanged(sectorListChangeEvent: SectorListChangeEvent | null): void {
         this.sectorListChanged.next(sectorListChangeEvent);
+    }
+
+    public emitSectorSelectedOnList(sector: SectorSchema): void {
+        this.sectorSelectedOnList.next(sector);
     }
 
     public emitSectorClicked(sector: SectorSchema): void {

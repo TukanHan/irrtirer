@@ -44,7 +44,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
         @if (sectors().length) {
             <div cdkDropList class="flex flex-col gap-1.5" (cdkDropListDropped)="dropSectorBox($event)">
                 @for (sector of sectors(); track sector) {
-                    <div cdkDrag (mousedown)="toggleSector(sector)" (cdkDragStarted)="selectSector(sector)">
+                    <div cdkDrag (mousedown)="toggleSectorOnList(sector)" (cdkDragStarted)="selectSector(sector)">
                         <app-list-item [selected]="sector === selectedSector()">
                             <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector.color"></span>
                             {{ sector.name }}
@@ -153,7 +153,15 @@ export class SectorsContoursList implements OnInit, OnDestroy {
         });
     }
 
-    protected toggleSector(sector: SectorSchema): void {
+    protected toggleSectorOnList(sector: SectorSchema): void {
+        this.toggleSector(sector);
+
+        if (this.selectedSector() === sector) {
+            this.sectorsEventBus.emitSectorSelectedOnList(sector);
+        }
+    }
+
+    private toggleSector(sector: SectorSchema): void {
         this.selectSector(this.selectedSector() === sector ? null : sector);
     }
 

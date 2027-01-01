@@ -30,6 +30,8 @@ const initialState = {
     mosaicProject: { config: { base64Image: '', mosaicWidth: 100 }, sectors: [faceSector] },
 };
 
+const sectorArea = Bounds.ofPoints(faceSector.vertices).scaledBy(1.5);
+
 describe('Sectors', () => {
     let finishImageLoading: () => Promise<void>;
     let navigate: (path: string) => Promise<boolean>;
@@ -198,9 +200,41 @@ describe('Sectors', () => {
         expect(labels).toHaveLength(faceSector.vertices.length + 1);
     });
 
-    describe('opening a sector', () => {
-        const sectorArea = Bounds.ofPoints(faceSector.vertices).scaledBy(1.5);
+    describe('selecting a sector', () => {
+        beforeEach(async () => {
+            await finishImageLoading();
+            await navigate('list');
+            vi.mocked(activeCanvas.showArea).mockClear();
+        });
 
+        it('travels to the sector clicked on the list', async () => {
+            await userEvent.click(screen.getByText(faceSector.name));
+
+            expect(activeCanvas.showArea).toHaveBeenCalledExactlyOnceWith(sectorArea);
+        });
+
+        it('does not move the view when the sector is clicked on the canvas', () => {
+            const contourObject = vi
+                .mocked(activeCanvas.addCanvasObject)
+                .mock.calls.map(([object]) => object)
+                .findLast((object) => object instanceof ClosedContourObject)!;
+
+            contourObject.onClick();
+
+            expect(activeCanvas.showArea).not.toHaveBeenCalled();
+        });
+
+        it('does not move the view when the sector is deselected', async () => {
+            await userEvent.click(screen.getByText(faceSector.name));
+            vi.mocked(activeCanvas.showArea).mockClear();
+
+            await userEvent.click(screen.getByText(faceSector.name));
+
+            expect(activeCanvas.showArea).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('opening a sector', () => {
         it.each([{ edition: 'contour' }, { edition: 'property' }])(
             'travels to the sector when its $edition edition is opened',
             async ({ edition }) => {
