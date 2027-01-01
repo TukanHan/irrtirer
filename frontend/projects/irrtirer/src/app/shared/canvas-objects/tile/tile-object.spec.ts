@@ -105,7 +105,7 @@ describe('TileObject', () => {
         expect(name.style.opacity).toBe('1');
     });
 
-    it('fades out the frame of the selection when it gets too small for details and brings it back when it grows', () => {
+    it('fades out the line of the selection when it gets too small for details and brings it back when it grows', () => {
         tile.setSelected(true);
         drawAfterTransition(closeViewport);
 

@@ -6,7 +6,7 @@ import { TileHighlight } from './tile-highlight';
 
 const PREVIEWED_AREA_RATIO = 2;
 
-/** Tile that gets a frame while it is selected or the pointer is over it, in the latter case with its name underneath. */
+/** Tile that gets a frame with its name while the pointer is over it and a line along its edge while it is selected. */
 export class TileObject extends TransformedObject {
     protected readonly localBounds: Bounds;
 
@@ -81,10 +81,13 @@ export class TileObject extends TransformedObject {
     }
 
     public override createHtml(): ObjectHtml {
+        const outline = this.getWorldVertices();
+
         return {
             component: TileHighlight,
             bindings: [
                 inputBinding('tileId', () => this.tile.id),
+                inputBinding('outline', () => outline),
                 inputBinding('highlightStrength', this.highlightStrength),
                 inputBinding('selectionStrength', this.selectionStrength),
             ],
@@ -121,9 +124,11 @@ export class TileObject extends TransformedObject {
     }
 
     private getShapeArea(): Rect {
-        const worldVertices = this.tile.vertices.map((vertex) => this.getWorldPosition(vertex));
+        return Bounds.ofPoints(this.getWorldVertices()).toRect();
+    }
 
-        return Bounds.ofPoints(worldVertices).toRect();
+    private getWorldVertices(): Vector[] {
+        return this.tile.vertices.map((vertex) => this.getWorldPosition(vertex));
     }
 
     protected drawShape(ctx: CanvasRenderingContext): void {
