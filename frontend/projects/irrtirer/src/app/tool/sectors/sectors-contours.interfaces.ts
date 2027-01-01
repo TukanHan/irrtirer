@@ -19,5 +19,5 @@ export interface EditedSectorWithTriangulationMesh {
 }
 
 export interface SectorListChangeEvent {
-    selectedSector: SectorSchema;
+    selectedSector: SectorSchema | null;
 }

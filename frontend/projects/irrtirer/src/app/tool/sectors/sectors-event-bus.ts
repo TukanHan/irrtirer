@@ -14,7 +14,12 @@ export class SectorsEventBus {
 
     private readonly sectorListChanged = new BehaviorSubject<SectorListChangeEvent | null>(null);
 
+    /** Empty while the list is not shown. */
     public readonly sectorListChange$ = this.sectorListChanged.asObservable();
+
+    private readonly sectorClickedSub = new Subject<SectorSchema>();
+
+    public readonly sectorClicked$ = this.sectorClickedSub.asObservable();
 
     private readonly sectorForPropertyEditionChanged = new BehaviorSubject<EditedSectorWithTriangulationMesh | null>(null);
 
@@ -44,8 +49,12 @@ export class SectorsEventBus {
         this.sectorForPropertyEditionChanged.next(sector);
     }
 
-    public emitSectorListChanged(sectorListChangeEvent: SectorListChangeEvent): void {
+    public emitSectorListChanged(sectorListChangeEvent: SectorListChangeEvent | null): void {
         this.sectorListChanged.next(sectorListChangeEvent);
+    }
+
+    public emitSectorClicked(sector: SectorSchema): void {
+        this.sectorClickedSub.next(sector);
     }
 
     public emitSectorOpened(sector: SectorSchema): void {

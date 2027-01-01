@@ -2,7 +2,6 @@ import { AfterViewInit, Component, DestroyRef, inject, OnInit, signal } from '@a
 import { outputToObservable, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { first } from 'rxjs';
 import { Bounds, CanvasApi, CanvasObject } from 'active-canvas';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
@@ -14,7 +13,7 @@ import { CanvasAction } from '../canvas-actions/canvas-action.interface';
 import { CanvasToolkit } from '../canvas-toolkit';
 import { ToolView, ToolViewInitSetting } from '../tool-view.interface';
 import { EditedContour } from './edited-contour';
-import { EditedSectorContour, EditedSectorWithTriangulationMesh } from './sectors-contours.interfaces';
+import { EditedSectorContour, EditedSectorWithTriangulationMesh, SectorListChangeEvent } from './sectors-contours.interfaces';
 import { SectorsEventBus } from './sectors-event-bus';
 
 const OPENED_SECTOR_AREA_RATIO = 1.5;
@@ -40,6 +39,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     protected readonly sectorForPropertyEdition = toSignal<EditedSectorWithTriangulationMesh | null>(this.service.sectorForPropertyEdition$, {
         requireSync: true,
     });
+
+    private readonly sectorList = toSignal<SectorListChangeEvent | null>(this.service.sectorListChange$, { requireSync: true });
 
     private activeCanvas!: CanvasApi;
 
@@ -142,32 +143,28 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     private drawSectorsContours(): void {
         const editedSectorContour = this.sectorForContourEdition();
         const sectorWithTriangulationMesh = this.sectorForPropertyEdition();
-        let selectedSectorOnList: SectorSchema | undefined;
+        const sectors = this.store
+            .selectSignal(selectSectors)()
+            .filter(({ id }) => id !== editedSectorContour?.sector.id);
 
-        let sectors: SectorSchema[] = this.store.selectSignal(selectSectors)();
-        if (editedSectorContour) {
-            sectors = sectors.filter(({ id }) => id !== editedSectorContour.sector.id);
-        } else {
-            this.service.sectorListChange$.pipe(first()).subscribe((event) => {
-                selectedSectorOnList = event?.selectedSector;
-            });
-        }
-
-        sectors.forEach((sector) => this.drawSectorContour(sector, sectorWithTriangulationMesh, selectedSectorOnList));
+        sectors.forEach((sector) => this.drawSectorContour(sector, sectorWithTriangulationMesh));
     }
 
-    private drawSectorContour(
-        sector: SectorSchema,
-        sectorWithTriangulationMesh: EditedSectorWithTriangulationMesh | null,
-        selectedSectorOnList?: SectorSchema,
-    ): void {
+    private drawSectorContour(sector: SectorSchema, sectorWithTriangulationMesh: EditedSectorWithTriangulationMesh | null): void {
         if (sectorWithTriangulationMesh?.mesh && sector.id === sectorWithTriangulationMesh.sector.id) {
             const { mesh, contour, sector: editedSector } = sectorWithTriangulationMesh;
             this.addVisualElement(new TriangulatedContourObject(mesh, contour!, editedSector.color), Layer.EditedSector);
         } else {
-            const isSelected = sector.id === selectedSectorOnList?.id;
-            this.addVisualElement(new ClosedContourObject([...sector.vertices], sector.color, isSelected), Layer.Sectors);
+            this.addVisualElement(this.createContour(sector), Layer.Sectors);
         }
+    }
+
+    private createContour(sector: SectorSchema): ClosedContourObject {
+        const sectorList = this.sectorList();
+        const isSelected = sector.id === sectorList?.selectedSector?.id;
+        const onClicked = sectorList ? () => this.service.emitSectorClicked(sector) : null;
+
+        return new ClosedContourObject([...sector.vertices], sector.color, isSelected, onClicked);
     }
 
     private addVisualElement(object: CanvasObject, layer: Layer): void {

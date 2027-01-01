@@ -58,6 +58,16 @@ describe('Contour objects', () => {
         expect(object.getBounds()).toEqual(new Bounds(1, -2, 5, 7));
     });
 
+    it.each([
+        { place: 'inside', position: new Vector(3, 1), onClicked: vi.fn(), expected: true },
+        { place: 'outside', position: new Vector(1, 6), onClicked: vi.fn(), expected: false },
+        { place: 'inside without a handler of clicks', position: new Vector(3, 1), onClicked: null, expected: false },
+    ])('ClosedContourObject reacts to the pointer $place: $expected', ({ position, onClicked, expected }) => {
+        const object = new ClosedContourObject(vertices, '#ffffff', false, onClicked);
+
+        expect(object.isHit(viewport.getViewportPosition(position), viewport)).toBe(expected);
+    });
+
     it('OpenedContourObject updates its bounds with the vertices', () => {
         const object = new OpenedContourObject(vertices, '#ffffff');
 

@@ -792,23 +792,19 @@ describe('ActiveCanvas', () => {
                 expect(object.onRelease).not.toHaveBeenCalled();
             });
 
-            it('draws the object above the others of its layer, but below those of a higher one', async () => {
+            it('keeps the drawing order of the objects', async () => {
                 const { activeCanvas, canvas } = await renderWithSize();
-                const [hovered, neighbor, higher] = [new HitObject(), new TestObject(), new TestObject()];
+                const [hovered, neighbor] = [new HitObject(), new TestObject()];
                 const drawn: TestObject[] = [];
-                [hovered, neighbor, higher].forEach((object) => {
+                [hovered, neighbor].forEach((object) => {
                     object.drawObject.mockImplementation(() => drawn.push(object));
+                    activeCanvas.addCanvasObject(object, 0);
                 });
-                activeCanvas.addCanvasObject(hovered, 1);
-                activeCanvas.addCanvasObject(neighbor, 1);
-                activeCanvas.addCanvasObject(higher, 2);
-                vi.advanceTimersToNextFrame();
-                drawn.length = 0;
 
                 fireEvent.pointerMove(canvas, { clientX: cursor.x, clientY: cursor.y });
                 vi.advanceTimersToNextFrame();
 
-                expect(drawn).toEqual([neighbor, hovered, higher]);
+                expect(drawn).toEqual([hovered, neighbor]);
             });
 
             it('passes over a hidden object', async () => {

@@ -1,5 +1,5 @@
 import { CdkDragDrop, CdkDropList, CdkDrag } from '@angular/cdk/drag-drop';
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -44,8 +44,8 @@ import { SectorsEventBus } from '../sectors-event-bus';
         @if (sectors().length) {
             <div cdkDropList class="flex flex-col gap-1.5" (cdkDropListDropped)="dropSectorBox($event)">
                 @for (sector of sectors(); track sector) {
-                    <div cdkDrag (mousedown)="onSectorSelected(sector)">
-                        <app-list-item [selected]="sector === selectedSector">
+                    <div cdkDrag (mousedown)="toggleSector(sector)" (cdkDragStarted)="selectSector(sector)">
+                        <app-list-item [selected]="sector === selectedSector()">
                             <span class="mr-2.5 inline-block size-2.5 rounded-full" [style.background-color]="sector.color"></span>
                             {{ sector.name }}
 
@@ -82,7 +82,7 @@ import { SectorsEventBus } from '../sectors-event-bus';
         }
     `,
 })
-export class SectorsContoursList {
+export class SectorsContoursList implements OnInit, OnDestroy {
     private readonly store = inject(Store);
 
     protected readonly translate = inject(TranslateService);
@@ -93,11 +93,21 @@ export class SectorsContoursList {
 
     private readonly destroyRef = inject(DestroyRef);
 
-    protected selectedSector: SectorSchema | null = null;
+    protected readonly selectedSector = signal<SectorSchema | null>(null);
 
     protected readonly sectors = this.store.selectSignal<SectorSchema[]>(selectSectors);
 
     private readonly sectorsEventBus = inject(SectorsEventBus);
+
+    public ngOnInit(): void {
+        this.selectSector(null);
+        this.sectorsEventBus.sectorClicked$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sector) => this.toggleSector(sector));
+        this.sectorsEventBus.canvasClicked$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.selectSector(null));
+    }
+
+    public ngOnDestroy(): void {
+        this.sectorsEventBus.emitSectorListChanged(null);
+    }
 
     protected openRemoveSectorDialog(sector: SectorSchema): void {
         const dialogData: DialogData = {
@@ -111,10 +121,7 @@ export class SectorsContoursList {
             .subscribe((result) => {
                 if (result) {
                     this.store.dispatch(MosaicProjectActions.sectorRemoved({ sector }));
-                    if (this.selectedSector === sector) {
-                        this.resetSelectedSector();
-                    }
-                    this.sectorsEventBus.emitSectorListChanged({ selectedSector: this.selectedSector! });
+                    this.selectSector(this.selectedSector() === sector ? null : this.selectedSector());
                 }
             });
     }
@@ -146,18 +153,17 @@ export class SectorsContoursList {
         });
     }
 
-    protected onSectorSelected(sector: SectorSchema): void {
-        this.selectedSector = sector;
+    protected toggleSector(sector: SectorSchema): void {
+        this.selectSector(this.selectedSector() === sector ? null : sector);
+    }
+
+    protected selectSector(sector: SectorSchema | null): void {
+        this.selectedSector.set(sector);
         this.sectorsEventBus.emitSectorListChanged({ selectedSector: sector });
     }
 
     protected dropSectorBox(event: CdkDragDrop<string[]>): void {
         this.store.dispatch(MosaicProjectActions.sectorShifted({ prevIndex: event.previousIndex, newIndex: event.currentIndex }));
-        this.sectorsEventBus.emitSectorListChanged({ selectedSector: this.selectedSector! });
-    }
-
-    private resetSelectedSector(): void {
-        const sectors: SectorSchema[] = this.sectors();
-        this.selectedSector = sectors.length ? sectors[0] : null;
+        this.sectorsEventBus.emitSectorListChanged({ selectedSector: this.selectedSector() });
     }
 }

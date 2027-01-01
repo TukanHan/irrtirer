@@ -137,20 +137,11 @@ export class ActiveCanvas implements CanvasApi {
         const object = this.scene.findAt(position, this.viewport());
         if (object !== this.hoveredObject()) {
             this.leaveHoveredObject();
-            this.enterObject(object);
+            this.hoveredObject.set(object);
         }
 
         object?.onHover?.(position, this.viewport());
         this.hovered.emit(object ? null : this.viewport().getWorldPosition(position));
-    }
-
-    private enterObject(object: CanvasObject | null): void {
-        this.hoveredObject.set(object);
-
-        if (object) {
-            this.scene.bringToFront(object);
-            this.redraw();
-        }
     }
 
     private leaveCanvas(): void {

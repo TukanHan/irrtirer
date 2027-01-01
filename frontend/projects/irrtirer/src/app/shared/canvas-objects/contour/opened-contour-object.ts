@@ -1,9 +1,7 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { getEdgeCrossings } from '../../../core/helpers/polygon/edge-crossings';
+import { CONTOUR_THICKNESS_PX, createAccentGradient, FILL_OPACITY, setAccentGlow } from './contour-look';
 
-const LINE_THICKNESS_PX = 5;
-const FILL_OPACITY = 0.15;
-const GLOW_SIZE_PX = 14;
 const OPEN_EDGE_DASH_PX = [8, 6];
 const CROSSING_RADIUS_PX = 20;
 
@@ -92,7 +90,7 @@ export class OpenedContourObject extends CanvasObject {
             return;
         }
 
-        ctx.lineWidth = LINE_THICKNESS_PX;
+        ctx.lineWidth = CONTOUR_THICKNESS_PX;
 
         if (this.isValidArea()) {
             this.drawFill(ctx, viewport);
@@ -120,13 +118,13 @@ export class OpenedContourObject extends CanvasObject {
         const openEdges = this.edges.filter(({ isOpen }) => isOpen);
         const solidEdges = this.edges.filter(({ isOpen }) => !isOpen);
 
-        ctx.strokeStyle = this.createGradient(ctx, viewport);
+        ctx.strokeStyle = createAccentGradient(ctx, viewport, this.bounds);
 
         ctx.setLineDash(OPEN_EDGE_DASH_PX);
         this.strokeEdges(ctx, viewport, openEdges);
 
         ctx.setLineDash([]);
-        OpenedContourObject.setGlow(ctx);
+        setAccentGlow(ctx);
         this.strokeEdges(ctx, viewport, solidEdges);
         OpenedContourObject.removeGlow(ctx);
     }
@@ -150,18 +148,6 @@ export class OpenedContourObject extends CanvasObject {
         ctx.restore();
     }
 
-    private createGradient(ctx: CanvasRenderingContext, viewport: Viewport): CanvasGradient {
-        const { x, y, width, height } = viewport.getViewportRect(this.bounds.toRect());
-        const styles = getComputedStyle(document.body);
-
-        const gradient = ctx.createLinearGradient(x, y, x + width, y + height);
-        gradient.addColorStop(0, styles.getPropertyValue('--color-canvas-contour-start'));
-        gradient.addColorStop(0.5, styles.getPropertyValue('--color-canvas-contour'));
-        gradient.addColorStop(1, styles.getPropertyValue('--color-canvas-contour-end'));
-
-        return gradient;
-    }
-
     private strokeEdges(ctx: CanvasRenderingContext, viewport: Viewport, edges: Edge[]): void {
         if (edges.length === 0) {
             return;
@@ -174,12 +160,6 @@ export class OpenedContourObject extends CanvasObject {
             OpenedContourObject.lineTo(ctx, viewport, isLeavingPointToInsert ? start : end);
         }
         ctx.stroke();
-    }
-
-    /** Shadows ignore the scale of the context, so the size of the glow has to include it. */
-    private static setGlow(ctx: CanvasRenderingContext): void {
-        ctx.shadowColor = getComputedStyle(document.body).getPropertyValue('--color-canvas-contour-glow');
-        ctx.shadowBlur = GLOW_SIZE_PX * ctx.getTransform().a;
     }
 
     private static removeGlow(ctx: CanvasRenderingContext): void {

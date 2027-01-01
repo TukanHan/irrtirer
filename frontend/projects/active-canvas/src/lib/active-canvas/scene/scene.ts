@@ -52,14 +52,6 @@ export class Scene {
         return Bounds.ofAreas(this.placedObjects.map(({ object }) => object.getBounds()));
     }
 
-    /** Draws the object above the others of its layer. */
-    public bringToFront(raisedObject: CanvasObject): void {
-        const raised = this.placedObjects.find(({ object }) => object === raisedObject)!;
-        this.placedObjects = this.placedObjects.filter((placed) => placed !== raised);
-        this.placedObjects.push(raised);
-        this.isOrderOutdated = true;
-    }
-
     public findAt(position: Vector, viewport: Viewport): CanvasObject | null {
         this.sortObjectsWhenOutdated();
 
