@@ -1,5 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Bounds, Vector } from 'active-canvas';
+import { IdsTooltipPanel } from 'irr-design-system/tooltip';
+import { findPolygonInnerCenter } from '../../../core/helpers/polygon/polygon-center';
 import { CONTOUR_THICKNESS_PX } from './contour-look';
 
 const SELECTION_FRAME_THICKNESS_PX = 3;
@@ -7,9 +9,10 @@ const OVERLAP_WITH_LINE_PX = 0.5;
 
 let createdCount = 0;
 
-/** Frame adjoining the outer side of the line of a selected contour, placed over the area of the contour on the canvas. */
+/** Name of a contour under the pointer and a frame adjoining the outer side of the line of a selected one, placed over the area of the contour on the canvas. */
 @Component({
     selector: 'app-contour-ui',
+    imports: [IdsTooltipPanel],
     template: `
         <svg class="frame" aria-hidden="true">
             <mask [id]="maskId">
@@ -42,6 +45,11 @@ let createdCount = 0;
                 </svg>
             </g>
         </svg>
+        @if (name()) {
+            <div class="name" [style.left.%]="namePosition().x" [style.top.%]="namePosition().y">
+                <ids-tooltip-panel [style.opacity]="highlightStrength()" [text]="name()" />
+            </div>
+        }
     `,
     styleUrl: './contour-ui.css',
     host: {
@@ -50,8 +58,13 @@ let createdCount = 0;
     },
 })
 export class ContourUi {
+    public readonly name = input.required<string>();
+
     /** Vertices of the contour in world coordinates. */
     public readonly outline = input.required<Vector[]>();
+
+    /** Opacity of the name. */
+    public readonly highlightStrength = input.required<number>();
 
     public readonly selected = input.required<boolean>();
 
@@ -81,6 +94,14 @@ export class ContourUi {
             .map(({ x, y }) => `${x},${y}`)
             .join(' '),
     );
+
+    /** In percent of the area of the contour. */
+    protected readonly namePosition = computed(() => {
+        const { x: left, y: top, width, height } = this.bounds().toRect();
+        const { x, y } = findPolygonInnerCenter(this.outline());
+
+        return new Vector(((x - left) / width) * 100, ((y - top) / height) * 100);
+    });
 
     protected onFadeEnd(): void {
         if (!this.selected()) {

@@ -197,7 +197,7 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     private createContour(sector: SectorSchema): ClosedContourObject {
         const onClicked = this.sectorList() ? () => this.service.emitSectorClicked(sector) : null;
 
-        return new ClosedContourObject([...sector.vertices], sector.color, onClicked);
+        return new ClosedContourObject([...sector.vertices], sector.color, onClicked, sector.name);
     }
 
     private addVisualElement(object: CanvasObject, layer: Layer): void {

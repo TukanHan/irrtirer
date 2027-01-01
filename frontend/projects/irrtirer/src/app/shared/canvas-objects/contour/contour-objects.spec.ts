@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@testing-library/angular';
+import { fireEvent, render, screen } from '@testing-library/angular';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { activeCanvas } from '../../../../test-data/active-canvas.data';
@@ -132,6 +132,27 @@ describe('Contour objects', () => {
         expect(object.isUiShown()).toBe(true);
 
         fireEvent.transitionEnd(frame);
+        expect(object.isUiShown()).toBe(false);
+    });
+
+    it('ClosedContourObject shows its name only while the pointer is over it', async () => {
+        vi.useFakeTimers({ toFake: ['performance'] });
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const object = new ClosedContourObject(vertices, '#ffffff', vi.fn(), 'Lorem ipsum');
+        object.drawContent(ctx, viewport);
+        expect(object.isUiShown()).toBe(false);
+
+        object.onHover();
+        vi.advanceTimersByTime(1000);
+        object.drawContent(ctx, viewport);
+        const { component, bindings } = object.createUi();
+        await render(component, { bindings });
+        expect(object.isUiShown()).toBe(true);
+        expect(screen.getByText('Lorem ipsum')).toBeTruthy();
+
+        object.onLeave();
+        vi.advanceTimersByTime(1000);
+        object.drawContent(ctx, viewport);
         expect(object.isUiShown()).toBe(false);
     });
 

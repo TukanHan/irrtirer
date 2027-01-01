@@ -13,11 +13,11 @@ Rework the interactivity of objects around three states:
 A mark never changes the content itself (color, shape, size of a tile) and keeps its size on the screen at any zoom.
 
 - [ ] One way of handling the states, shared by all interactive objects
+- [ ] Clean up the code of sectors and tiles on the canvas after the changes of their look and states
 
 ## Open: Editor
 
 - [ ] Editor options to turn features on and off, e.g. the grid
-- [ ] Decide whether to show the names of sectors on the canvas, and how
 
 ## Later: Effects
 

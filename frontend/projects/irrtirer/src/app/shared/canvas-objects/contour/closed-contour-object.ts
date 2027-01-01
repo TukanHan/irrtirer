@@ -11,6 +11,8 @@ export class ClosedContourObject extends CanvasObject {
 
     private readonly highlight = new Transition(() => this.requestRedraw());
 
+    private readonly highlightStrength = signal(0);
+
     private readonly isSelected = signal(false);
 
     private isSelectionFrameShown: boolean = false;
@@ -19,6 +21,7 @@ export class ClosedContourObject extends CanvasObject {
         private readonly vertices: Vector[],
         private readonly hexColor: string,
         private readonly onClicked: (() => void) | null = null,
+        private readonly name: string = '',
     ) {
         super();
         this.bounds = Bounds.ofPoints(vertices);
@@ -63,7 +66,9 @@ export class ClosedContourObject extends CanvasObject {
         return {
             component: ContourUi,
             bindings: [
+                inputBinding('name', () => this.name),
                 inputBinding('outline', () => this.vertices),
+                inputBinding('highlightStrength', this.highlightStrength),
                 inputBinding('selected', this.isSelected),
                 outputBinding('disappeared', () => this.setSelectionFrameShown(false)),
             ],
@@ -71,7 +76,11 @@ export class ClosedContourObject extends CanvasObject {
     }
 
     public override isUiShown(): boolean {
-        return this.isSelectionFrameShown;
+        return this.isSelectionFrameShown || this.isNameShown();
+    }
+
+    private isNameShown(): boolean {
+        return this.name !== '' && this.highlightStrength() > 0;
     }
 
     public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -79,13 +88,18 @@ export class ClosedContourObject extends CanvasObject {
             return;
         }
 
+        this.updateHighlight();
+        this.tracePath(ctx, viewport);
+        this.drawFill(ctx);
+        this.drawLine(ctx);
+    }
+
+    private updateHighlight(): void {
         if (this.highlight.isRunning()) {
             this.requestRedraw();
         }
 
-        this.tracePath(ctx, viewport);
-        this.drawFill(ctx);
-        this.drawLine(ctx);
+        this.highlightStrength.set(this.highlight.getStrength());
     }
 
     private tracePath(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -104,7 +118,7 @@ export class ClosedContourObject extends CanvasObject {
     }
 
     private getFillOpacity(): number {
-        return FILL_OPACITY + (HOVERED_FILL_OPACITY - FILL_OPACITY) * this.highlight.getStrength();
+        return FILL_OPACITY + (HOVERED_FILL_OPACITY - FILL_OPACITY) * this.highlightStrength();
     }
 
     private drawLine(ctx: CanvasRenderingContext): void {
