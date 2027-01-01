@@ -2,11 +2,23 @@
 
 Direction for the library: tailored to what the editor needs, neither a patchwork nor an all-purpose engine. Sections are in the order of work. Remove an item once done.
 
+## Open: UI
+
+Rework the interactivity of objects around three states:
+
+- **hover**: a click will hit this object
+- **active**: the object is held by the pointer; only for objects that can be dragged
+- **selected**: the object being worked on; the strongest mark, never mistaken for the focus of the page
+
+A mark never changes the content itself (color, shape, size of a tile) and keeps its size on the screen at any zoom.
+
+- [ ] New look of selected for tiles and vertices
+- [ ] Decide which of the remaining objects are interactive, e.g. sector contours
+- [ ] One way of handling the states, shared by all interactive objects
+
 ## Open: Canvas objects
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
-- [ ] React to the pointer in the remaining objects: hover, click
-- [ ] Look of the selected tile closer to the focus in the app, if tiles are to have such a mark at all
 - [ ] `ContourPart`: one shared look of sector contours, with common drawing, thicknesses and opacities for the closed, triangulated and edited contour
 
 ## Open: Motion
