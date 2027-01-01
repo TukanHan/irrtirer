@@ -1,8 +1,7 @@
 import { Signal } from '@angular/core';
 import { SchemaPath, validate } from '@angular/forms/signals';
 import { Vector } from 'active-canvas';
-import { areLinesIntersecting } from '../../../core/helpers/polygon/presence-in-polygon-helper';
-import { Line } from '../../../core/models/math/line.model';
+import { getEdgeCrossings } from '../../../core/helpers/polygon/edge-crossings';
 
 export function polygonValidator(field: SchemaPath<Vector[]>): void {
     validate(field, ({ value }) => polygonValidationFunc(value));
@@ -13,31 +12,9 @@ export function polygonValidationFunc(value: Signal<Vector[]>): { kind: string }
         return { kind: 'tooFewVertices' };
     }
 
-    if (arePolygonEdgesIntersecting(value())) {
+    if (getEdgeCrossings(value()).length > 0) {
         return { kind: 'edgesIntersect' };
     }
 
     return null;
-}
-
-function arePolygonEdgesIntersecting(vertices: Vector[]): boolean {
-    const edges: Line[] = [];
-
-    for (let i = 0; i < vertices.length; ++i) {
-        edges.push(new Line(vertices[i], vertices.at(i - 1)!));
-    }
-
-    for (let i = 0; i < vertices.length; ++i) {
-        for (let j = 0; j < vertices.length; ++j) {
-            if (i === j || (i + 1) % vertices.length === j || (j + 1) % vertices.length === i) {
-                continue;
-            }
-
-            if (areLinesIntersecting(edges[i], edges[j])) {
-                return true;
-            }
-        }
-    }
-
-    return false;
 }

@@ -16,9 +16,44 @@
     initial-value: transparent;
 }
 
+@property --color-canvas-contour {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-contour-start {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-contour-end {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-contour-glow {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
+@property --color-canvas-contour-crossing {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+}
+
 :root {
     --color-canvas-frame: oklch(from var(--color-canvas) calc(l + var(--ids-theme-sign) * 0.12) c h);
     --color-canvas-tile-frame: light-dark(var(--ids-palette-gray-light-70), var(--ids-palette-gray-dark-50));
     --color-canvas-caption: var(--ids-color-text-secondary);
     --color-canvas-caption-muted: var(--ids-color-text-muted);
+    --color-canvas-contour: var(--ids-color-accent);
+    --color-canvas-contour-start: light-dark(var(--ids-palette-azure-light-68), var(--color-canvas-contour));
+    --color-canvas-contour-end: light-dark(var(--ids-palette-indigo-light-68), var(--color-canvas-contour));
+    --color-canvas-contour-glow: light-dark(transparent, color-mix(in srgb, var(--color-canvas-contour) 22%, transparent));
+    --color-canvas-contour-crossing: var(--ids-color-danger);
 }

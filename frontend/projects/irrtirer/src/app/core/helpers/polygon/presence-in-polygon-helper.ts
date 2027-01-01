@@ -63,7 +63,7 @@ export function areLinesIntersecting(lineA: Line, lineB: Line): boolean {
     return false;
 }
 
-function isPointOnLine(line: Line, point: Vector): boolean {
+export function isPointOnLine(line: Line, point: Vector): boolean {
     return (
         point.x <= Math.max(line.start.x, line.end.x) &&
         point.x >= Math.min(line.start.x, line.end.x) &&

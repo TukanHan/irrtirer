@@ -10,30 +10,43 @@ const [first, second, third] = vertices;
 
 const viewport = new Viewport(new Vector(0, 0), 1, { width: 800, height: 600 });
 
-interface DrawnLine {
-    points: Vector[];
+interface DrawnEdge {
+    from: Vector;
+    to: Vector;
     isDashed: boolean;
+    /** Center of the red, null for an edge in the accent color */
+    redAt: Vector | null;
 }
 
-function drawLines(object: CanvasObject): DrawnLine[] {
-    const lines: DrawnLine[] = [];
-    let points: Vector[] = [];
+function drawEdges(object: CanvasObject): DrawnEdge[] {
+    const drawnEdges: DrawnEdge[] = [];
+    let path: { from: Vector; to: Vector }[] = [];
+    let position = Vector.zero;
     let isDashed = false;
+    let circleCenter = Vector.zero;
+    let redAt: Vector | null = null;
 
     const ctx = {
-        beginPath: () => (points = []),
-        moveTo: (x: number, y: number) => points.push(new Vector(x, y)),
-        lineTo: (x: number, y: number) => points.push(new Vector(x, y)),
+        beginPath: () => (path = []),
+        moveTo: (x: number, y: number) => (position = new Vector(x, y)),
+        lineTo: (x: number, y: number) => path.push({ from: position, to: new Vector(x, y) }),
         setLineDash: (dash: number[]) => (isDashed = dash.length > 0),
-        stroke: () => lines.push({ points, isDashed }),
+        stroke: () => drawnEdges.push(...path.map((edge) => ({ ...edge, isDashed, redAt }))),
+        createLinearGradient: () => ({ addColorStop: vi.fn() }),
+        fill: vi.fn(),
+        save: vi.fn(),
+        arc: (x: number, y: number) => (circleCenter = new Vector(x, y)),
+        clip: () => (redAt = circleCenter),
+        restore: () => (redAt = null),
+        getTransform: () => new DOMMatrix(),
     };
     object.drawObject(ctx as unknown as CanvasRenderingContext, viewport);
 
-    return lines;
+    return drawnEdges;
 }
 
-function toViewport(points: Vector[]): Vector[] {
-    return points.map((point) => viewport.getViewportPosition(point));
+function toViewportEdge([from, to]: Vector[]): Pick<DrawnEdge, 'from' | 'to'> {
+    return { from: viewport.getViewportPosition(from), to: viewport.getViewportPosition(to) };
 }
 
 describe('Contour objects', () => {
@@ -69,18 +82,46 @@ describe('Contour objects', () => {
     });
 
     it.each([
-        { insertionIndex: 0, dashed: [third, first], solid: [first, second, third] },
-        { insertionIndex: 1, dashed: [first, second], solid: [second, third, first] },
-        { insertionIndex: 2, dashed: [second, third], solid: [third, first, second] },
-        { insertionIndex: 3, dashed: [third, first], solid: [first, second, third] },
+        {
+            insertionIndex: 0,
+            dashed: [third, first],
+            solid: [
+                [first, second],
+                [second, third],
+            ],
+        },
+        {
+            insertionIndex: 1,
+            dashed: [first, second],
+            solid: [
+                [second, third],
+                [third, first],
+            ],
+        },
+        {
+            insertionIndex: 2,
+            dashed: [second, third],
+            solid: [
+                [first, second],
+                [third, first],
+            ],
+        },
+        {
+            insertionIndex: 3,
+            dashed: [third, first],
+            solid: [
+                [first, second],
+                [second, third],
+            ],
+        },
     ])('OpenedContourObject dashes only the edge split at index $insertionIndex', ({ insertionIndex, dashed, solid }) => {
         const object = new OpenedContourObject(vertices, '#ffffff');
 
         object.setInsertionIndex(insertionIndex);
 
-        expect(drawLines(object)).toEqual([
-            { points: toViewport(solid), isDashed: false },
-            { points: toViewport(dashed), isDashed: true },
+        expect(drawEdges(object)).toEqual([
+            { ...toViewportEdge(dashed), isDashed: true, redAt: null },
+            ...solid.map((edge) => ({ ...toViewportEdge(edge), isDashed: false, redAt: null })),
         ]);
     });
 
@@ -97,8 +138,55 @@ describe('Contour objects', () => {
         object.setPointToInsert(point);
 
         const [previous, next] = neighbors;
-        const dashedLines = drawLines(object).filter(({ isDashed }) => isDashed);
-        expect(dashedLines).toEqual([{ points: toViewport([previous, point, next, point]), isDashed: true }]);
+        const dashedEdges = drawEdges(object).filter(({ isDashed, redAt }) => isDashed && !redAt);
+        expect(dashedEdges).toHaveLength(2);
+        expect(dashedEdges).toContainEqual(expect.objectContaining(toViewportEdge([previous, point])));
+        expect(dashedEdges).toContainEqual(expect.objectContaining(toViewportEdge([next, point])));
+    });
+
+    it('OpenedContourObject marks the place where two edges cross in red', () => {
+        const [topLeft, bottomRight, topRight, bottomLeft] = [new Vector(0, 0), new Vector(4, 4), new Vector(4, 0), new Vector(0, 4)];
+
+        const object = new OpenedContourObject([topLeft, bottomRight, topRight, bottomLeft], '#ffffff');
+
+        const redAt = viewport.getViewportPosition(new Vector(2, 2));
+        expect(drawEdges(object).filter((edge) => edge.redAt)).toEqual([
+            { ...toViewportEdge([topLeft, bottomRight]), isDashed: false, redAt },
+            { ...toViewportEdge([topRight, bottomLeft]), isDashed: false, redAt },
+        ]);
+    });
+
+    it('OpenedContourObject marks the crossing that the point to insert would make, as long as there is one', () => {
+        const point = new Vector(3, -5);
+        const object = new OpenedContourObject(vertices, '#ffffff');
+        object.setInsertionIndex(3);
+
+        object.setPointToInsert(point);
+        const redAt = viewport.getViewportPosition(new Vector(3, -1));
+        expect(drawEdges(object).filter((edge) => edge.redAt)).toEqual([
+            { ...toViewportEdge([first, second]), isDashed: false, redAt },
+            { ...toViewportEdge([third, point]), isDashed: true, redAt },
+        ]);
+
+        object.setPointToInsert(null);
+        expect(drawEdges(object).some((edge) => edge.redAt)).toBe(false);
+    });
+
+    it.each([
+        { name: 'two vertices', vertices: [first, second], pointToInsert: null, isFilled: false },
+        { name: 'two vertices and the point to insert', vertices: [first, second], pointToInsert: third, isFilled: true },
+        { name: 'three vertices', vertices, pointToInsert: null, isFilled: true },
+        { name: 'the point to insert making edges cross', vertices, pointToInsert: new Vector(3, -5), isFilled: false },
+    ])('OpenedContourObject with $name is filled: $isFilled', ({ vertices, pointToInsert, isFilled }) => {
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const fill = vi.spyOn(ctx, 'fill').mockClear();
+        const object = new OpenedContourObject(vertices, '#ffffff');
+        object.setInsertionIndex(vertices.length);
+        object.setPointToInsert(pointToInsert);
+
+        object.drawObject(ctx, viewport);
+
+        expect(fill).toHaveBeenCalledTimes(isFilled ? 1 : 0);
     });
 
     it('OpenedContourObject has bounds containing the point to insert as long as there is one', () => {
@@ -117,6 +205,6 @@ describe('Contour objects', () => {
 
         object.setPointToInsert(first);
 
-        expect(drawLines(object)).toEqual([]);
+        expect(drawEdges(object)).toEqual([]);
     });
 });
