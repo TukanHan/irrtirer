@@ -164,6 +164,5 @@ export class SectorsContoursList implements OnInit, OnDestroy {
 
     protected dropSectorBox(event: CdkDragDrop<string[]>): void {
         this.store.dispatch(MosaicProjectActions.sectorShifted({ prevIndex: event.previousIndex, newIndex: event.currentIndex }));
-        this.sectorsEventBus.emitSectorListChanged({ selectedSector: this.selectedSector() });
     }
 }

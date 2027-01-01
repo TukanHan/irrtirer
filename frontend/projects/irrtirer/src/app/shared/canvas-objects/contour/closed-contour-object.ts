@@ -1,21 +1,29 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasObject, CanvasRenderingContext, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { CONTOUR_THICKNESS_PX, createAccentGradient, FILL_OPACITY, setAccentGlow } from './contour-look';
 
 const SELECTED_CONTOUR_THICKNESS_PX = 7;
-const SELECTED_FILL_OPACITY = 0.3;
+const HOVERED_FILL_OPACITY = 0.25;
 
 export class ClosedContourObject extends CanvasObject {
     private readonly bounds: Bounds;
 
+    private isSelected: boolean = false;
+
+    private readonly highlight = new Transition(() => this.requestRedraw());
+
     constructor(
         private readonly vertices: Vector[],
         private readonly hexColor: string,
-        private readonly isSelected: boolean = false,
         private readonly onClicked: (() => void) | null = null,
     ) {
         super();
         this.bounds = Bounds.ofPoints(vertices);
+    }
+
+    public setSelected(isSelected: boolean): void {
+        this.isSelected = isSelected;
+        this.requestRedraw();
     }
 
     public override getBounds(): Readonly<Bounds> {
@@ -27,6 +35,14 @@ export class ClosedContourObject extends CanvasObject {
         return this.onClicked !== null && isPointInsidePolygon(this.vertices, viewport.getWorldPosition(position));
     }
 
+    public override onHover(): void {
+        this.highlight.switchTo(true);
+    }
+
+    public override onLeave(): void {
+        this.highlight.switchTo(false);
+    }
+
     public override onClick(): void {
         this.onClicked?.();
     }
@@ -34,6 +50,10 @@ export class ClosedContourObject extends CanvasObject {
     public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length < 3) {
             return;
+        }
+
+        if (this.highlight.isRunning()) {
+            this.requestRedraw();
         }
 
         this.tracePath(ctx, viewport);
@@ -55,10 +75,14 @@ export class ClosedContourObject extends CanvasObject {
     }
 
     private drawFill(ctx: CanvasRenderingContext): void {
-        ctx.globalAlpha = this.isSelected ? SELECTED_FILL_OPACITY : FILL_OPACITY;
+        ctx.globalAlpha = this.getFillOpacity();
         ctx.fillStyle = this.hexColor;
         ctx.fill();
         ctx.globalAlpha = 1;
+    }
+
+    private getFillOpacity(): number {
+        return FILL_OPACITY + (HOVERED_FILL_OPACITY - FILL_OPACITY) * this.highlight.getStrength();
     }
 
     private drawLine(ctx: CanvasRenderingContext): void {

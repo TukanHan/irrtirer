@@ -2,6 +2,7 @@ import { AfterViewInit, Component, DestroyRef, inject, OnInit, signal } from '@a
 import { outputToObservable, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { distinctUntilChanged, map } from 'rxjs';
 import { Bounds, CanvasApi, CanvasObject } from 'active-canvas';
 import { SectorSchema } from '../../core/models/mosaic-project.model';
 import { selectMosaicConfig, selectSectors } from '../../core/state/mosaic-project/mosaic-project.selectors';
@@ -46,6 +47,8 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
     private visualElements: CanvasObject[] = [];
 
+    private readonly contourObjects = new Map<string, ClosedContourObject>();
+
     private editedContour: EditedContour | null = null;
 
     private imageObject?: ImageObject;
@@ -67,7 +70,9 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
     public ngAfterViewInit(): void {
         this.subscribeOnEditedSectorChange();
         this.subscribeOnEditedSectorPropertiesChange();
-        this.subscribeOnSectorListChange();
+        this.subscribeOnSectorsChange();
+        this.subscribeOnSectorListVisibilityChange();
+        this.subscribeOnSelectedSectorChange();
 
         outputToObservable(this.activeCanvas.clicked)
             .pipe(takeUntilDestroyed(this.destroyRef))
@@ -86,8 +91,25 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
         this.service.sectorForPropertyEdition$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.redrawSectors());
     }
 
-    private subscribeOnSectorListChange(): void {
-        this.service.sectorListChange$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.redrawSectors());
+    private subscribeOnSectorsChange(): void {
+        this.store
+            .select(selectSectors)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(() => this.redrawSectors());
+    }
+
+    private subscribeOnSectorListVisibilityChange(): void {
+        this.service.sectorListChange$
+            .pipe(
+                map((sectorList) => sectorList !== null),
+                distinctUntilChanged(),
+                takeUntilDestroyed(this.destroyRef),
+            )
+            .subscribe(() => this.redrawSectors());
+    }
+
+    private subscribeOnSelectedSectorChange(): void {
+        this.service.sectorListChange$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.markSelectedSector());
     }
 
     private subscribeOnSectorOpened(): void {
@@ -136,8 +158,15 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
 
         this.visualElements.forEach((visualElem) => visualElem.removeObject());
         this.visualElements = [];
+        this.contourObjects.clear();
         this.drawSectorsContours();
+        this.markSelectedSector();
         this.editedContour?.addTo(this.activeCanvas);
+    }
+
+    private markSelectedSector(): void {
+        const selectedSectorId = this.sectorList()?.selectedSector?.id;
+        this.contourObjects.forEach((contourObject, sectorId) => contourObject.setSelected(sectorId === selectedSectorId));
     }
 
     private drawSectorsContours(): void {
@@ -155,16 +184,16 @@ export class Sectors implements OnInit, AfterViewInit, ToolView {
             const { mesh, contour, sector: editedSector } = sectorWithTriangulationMesh;
             this.addVisualElement(new TriangulatedContourObject(mesh, contour!, editedSector.color), Layer.EditedSector);
         } else {
-            this.addVisualElement(this.createContour(sector), Layer.Sectors);
+            const contourObject = this.createContour(sector);
+            this.contourObjects.set(sector.id, contourObject);
+            this.addVisualElement(contourObject, Layer.Sectors);
         }
     }
 
     private createContour(sector: SectorSchema): ClosedContourObject {
-        const sectorList = this.sectorList();
-        const isSelected = sector.id === sectorList?.selectedSector?.id;
-        const onClicked = sectorList ? () => this.service.emitSectorClicked(sector) : null;
+        const onClicked = this.sectorList() ? () => this.service.emitSectorClicked(sector) : null;
 
-        return new ClosedContourObject([...sector.vertices], sector.color, isSelected, onClicked);
+        return new ClosedContourObject([...sector.vertices], sector.color, onClicked);
     }
 
     private addVisualElement(object: CanvasObject, layer: Layer): void {

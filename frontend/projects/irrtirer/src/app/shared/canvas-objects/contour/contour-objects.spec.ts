@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { activeCanvas } from '../../../../test-data/active-canvas.data';
 import { ClosedContourObject } from './closed-contour-object';
@@ -49,7 +49,20 @@ function toViewportEdge([from, to]: Vector[]): Pick<DrawnEdge, 'from' | 'to'> {
     return { from: viewport.getViewportPosition(from), to: viewport.getViewportPosition(to) };
 }
 
+function getFillOpacity(object: CanvasObject): number {
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    let fillOpacity = 0;
+    vi.spyOn(ctx, 'fill').mockImplementation(() => (fillOpacity = ctx.globalAlpha));
+    object.drawContent!(ctx, viewport);
+
+    return fillOpacity;
+}
+
 describe('Contour objects', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     it.each<{ name: string; object: CanvasObject }>([
         { name: 'ClosedContourObject', object: new ClosedContourObject(vertices, '#ffffff') },
         { name: 'OpenedContourObject', object: new OpenedContourObject(vertices, '#ffffff') },
@@ -63,9 +76,42 @@ describe('Contour objects', () => {
         { place: 'outside', position: new Vector(1, 6), onClicked: vi.fn(), expected: false },
         { place: 'inside without a handler of clicks', position: new Vector(3, 1), onClicked: null, expected: false },
     ])('ClosedContourObject reacts to the pointer $place: $expected', ({ position, onClicked, expected }) => {
-        const object = new ClosedContourObject(vertices, '#ffffff', false, onClicked);
+        const object = new ClosedContourObject(vertices, '#ffffff', onClicked);
 
         expect(object.isHit(viewport.getViewportPosition(position), viewport)).toBe(expected);
+    });
+
+    it('ClosedContourObject is redrawn when its selection changes', () => {
+        const object = new ClosedContourObject(vertices, '#ffffff');
+        object.setParent(activeCanvas);
+        vi.mocked(activeCanvas.redraw).mockClear();
+
+        object.setSelected(true);
+
+        expect(activeCanvas.redraw).toHaveBeenCalled();
+    });
+
+    it('ClosedContourObject has a stronger fill while the pointer is over it', () => {
+        vi.useFakeTimers({ toFake: ['performance'] });
+        const object = new ClosedContourObject(vertices, '#ffffff', vi.fn());
+        const normalOpacity = getFillOpacity(object);
+
+        object.onHover();
+        vi.advanceTimersByTime(1000);
+        expect(getFillOpacity(object)).toBeGreaterThan(normalOpacity);
+
+        object.onLeave();
+        vi.advanceTimersByTime(1000);
+        expect(getFillOpacity(object)).toBe(normalOpacity);
+    });
+
+    it('ClosedContourObject keeps its fill when selected', () => {
+        const object = new ClosedContourObject(vertices, '#ffffff', vi.fn());
+        const normalOpacity = getFillOpacity(object);
+
+        object.setSelected(true);
+
+        expect(getFillOpacity(object)).toBe(normalOpacity);
     });
 
     it('OpenedContourObject updates its bounds with the vertices', () => {

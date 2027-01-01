@@ -21,6 +21,7 @@ import { ToolView } from '../tool-view.interface';
 import { SectorContourEdition } from './sector-contour-edition/sector-contour-edition';
 import { SectorPropertyEditor } from './sector-property-editor/sector-property-editor';
 import { Sectors } from './sectors';
+import { SectorsContoursList } from './sectors-contours-list/sectors-contours-list';
 
 @Component({ template: '' })
 class OtherView {}
@@ -54,6 +55,7 @@ describe('Sectors', () => {
                     component: Sectors,
                     children: [
                         { path: '', pathMatch: 'full', component: OtherView },
+                        { path: 'list', component: SectorsContoursList },
                         { path: 'contour', component: SectorContourEdition },
                         { path: ':id/contour', component: SectorContourEdition },
                         { path: ':id/property', component: SectorPropertyEditor },
@@ -118,6 +120,24 @@ describe('Sectors', () => {
             expect(activeCanvas.options().isPickingPoint).toBe(false);
         },
     );
+
+    it('selects the clicked contour in place, without adding it to the canvas again', async () => {
+        const setSelected = vi.spyOn(ClosedContourObject.prototype, 'setSelected');
+        await finishImageLoading();
+        await navigate('list');
+        const contourObject = vi
+            .mocked(activeCanvas.addCanvasObject)
+            .mock.calls.map(([object]) => object)
+            .findLast((object) => object instanceof ClosedContourObject)!;
+        vi.mocked(activeCanvas.addCanvasObject).mockClear();
+        setSelected.mockClear();
+
+        contourObject.onClick();
+
+        expect(setSelected).toHaveBeenCalledExactlyOnceWith(true);
+        expect(setSelected.mock.contexts).toEqual([contourObject]);
+        expect(activeCanvas.addCanvasObject).not.toHaveBeenCalled();
+    });
 
     it('changes the edited contour in place, adding only the new vertex to the canvas', async () => {
         await finishImageLoading();

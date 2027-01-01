@@ -28,10 +28,6 @@ A mark never changes the content itself (color, shape, size of a tile) and keeps
 - [ ] Editor options to turn features on and off, e.g. the grid
 - [ ] Link elements of the editor panel with edges on the canvas, so that clicking one triggers the other
 
-## Later: HTML over the canvas
-
-- [ ] Deep analysis of moving everything beyond drawn curves (labels, tooltips, menus, cards) to HTML placed over the canvas: one look with the design system, staying in step with the canvas while the view moves, performance with many elements, pointer events, saving as an image, the API of the library and of `irr-design-system`
-
 ## Later: Effects
 
 - [ ] Subtle premium effects: shimmering elements, glowing grid
