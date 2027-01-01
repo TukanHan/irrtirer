@@ -39,7 +39,7 @@ export class TilesSetFrameObject extends CanvasObject {
         return this.bounds;
     }
 
-    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const frame = viewport.getViewportRect(this.frameArea);
         const pxScale = viewport.getViewportLength(this.frameScale);
 

@@ -31,7 +31,7 @@ export class ClosedContourObject extends CanvasObject {
         this.onClicked?.();
     }
 
-    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length < 3) {
             return;
         }

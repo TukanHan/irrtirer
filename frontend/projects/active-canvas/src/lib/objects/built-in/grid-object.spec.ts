@@ -10,7 +10,7 @@ describe('GridObject', () => {
         const ctx = document.createElement('canvas').getContext('2d')!;
         const stroke = vi.spyOn(ctx, 'stroke').mockClear();
 
-        new GridObject().drawObject(ctx, new Viewport(position, zoom, { width: 800, height: 600 }));
+        new GridObject().drawContent(ctx, new Viewport(position, zoom, { width: 800, height: 600 }));
 
         expect(stroke.mock.calls.length).toBeLessThan(1000);
     });

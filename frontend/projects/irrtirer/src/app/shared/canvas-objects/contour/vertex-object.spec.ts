@@ -46,10 +46,10 @@ describe('VertexObject', () => {
         expect(activeCanvas.redraw).toHaveBeenCalled();
     });
 
-    it('places its HTML exactly in its position', () => {
+    it('places its UI exactly in its position', () => {
         const { x, y } = viewport.getViewportPosition(position);
 
-        expect(vertex.getHtmlArea(viewport)).toEqual({ x, y, width: 0, height: 0 });
+        expect(vertex.getUiArea(viewport)).toEqual({ x, y, width: 0, height: 0 });
     });
 
     it.each<{ state: string; enter: () => void; leave: () => void }>([
@@ -57,7 +57,7 @@ describe('VertexObject', () => {
         { state: 'pressed', enter: () => vertex.onPress(), leave: () => vertex.onRelease() },
         { state: 'selected', enter: () => vertex.setSelected(true), leave: () => vertex.setSelected(false) },
     ])('looks $state only as long as it is', async ({ state, enter, leave }) => {
-        const { component, bindings } = vertex.createHtml();
+        const { component, bindings } = vertex.createUi();
         const { fixture } = await render(component, { bindings });
         const { classList } = fixture.nativeElement as HTMLElement;
         expect(classList.contains(state)).toBe(false);

@@ -6,13 +6,13 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 import { Bounds } from '../geometry/bounds';
 import { Vector } from '../geometry/vector';
-import { CanvasObject, ObjectHtml } from '../objects/base/canvas-object';
+import { CanvasObject, ObjectUi } from '../objects/base/canvas-object';
 import { CanvasRenderingContext } from '../objects/base/canvas-rendering-context';
 import { Viewport } from '../viewport/viewport';
 import { ActiveCanvas } from './active-canvas';
 
 class TestObject extends CanvasObject {
-    public readonly drawObject = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
+    public override readonly drawContent = vi.fn<(ctx: CanvasRenderingContext, viewport: Viewport) => void>();
 }
 
 @Component({ selector: 'ac-test-label', template: `{{ text() }}` })
@@ -59,7 +59,7 @@ describe('ActiveCanvas', () => {
         const object = new TestObject();
         activeCanvas.addCanvasObject(object, 0);
         vi.advanceTimersToNextFrame();
-        object.drawObject.mockClear();
+        object.drawContent.mockClear();
 
         return { fixture, activeCanvas, object, canvas: container.querySelector('canvas')! };
     }
@@ -94,10 +94,10 @@ describe('ActiveCanvas', () => {
         for (const zoom of [2, 3, 4]) {
             activeCanvas.setViewport(zoom);
         }
-        expect(object.drawObject).not.toHaveBeenCalled();
+        expect(object.drawContent).not.toHaveBeenCalled();
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).toHaveBeenCalledExactlyOnceWith(expect.anything(), activeCanvas.viewport());
+        expect(object.drawContent).toHaveBeenCalledExactlyOnceWith(expect.anything(), activeCanvas.viewport());
     });
 
     it.each<{ change: string; apply: (activeCanvas: ActiveCanvas, object: TestObject) => void }>([
@@ -131,7 +131,7 @@ describe('ActiveCanvas', () => {
         vi.advanceTimersToNextFrame();
 
         expect(redraw).toHaveBeenCalledOnce();
-        expect(object.drawObject).not.toHaveBeenCalled();
+        expect(object.drawContent).not.toHaveBeenCalled();
     });
 
     it('draws and redraws for a removed object after it is added again', async () => {
@@ -143,7 +143,7 @@ describe('ActiveCanvas', () => {
         object.setVisibility(true);
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).toHaveBeenCalledTimes(2);
+        expect(object.drawContent).toHaveBeenCalledTimes(2);
     });
 
     it('draws an object added twice only once', async () => {
@@ -152,7 +152,7 @@ describe('ActiveCanvas', () => {
         activeCanvas.addCanvasObject(object, 0);
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).toHaveBeenCalledOnce();
+        expect(object.drawContent).toHaveBeenCalledOnce();
     });
 
     it('takes over an object from another canvas', async () => {
@@ -170,7 +170,7 @@ describe('ActiveCanvas', () => {
         object.setVisibility(true);
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).toHaveBeenCalledTimes(2);
+        expect(object.drawContent).toHaveBeenCalledTimes(2);
     });
 
     describe('draw order', () => {
@@ -181,7 +181,7 @@ describe('ActiveCanvas', () => {
 
             const addObject = (name: string, layer: number): TestObject => {
                 const object = new TestObject();
-                object.drawObject.mockImplementation(() => drawn.push(name));
+                object.drawContent.mockImplementation(() => drawn.push(name));
                 activeCanvas.addCanvasObject(object, layer);
 
                 return object;
@@ -246,7 +246,7 @@ describe('ActiveCanvas', () => {
             activeCanvas.redraw();
             vi.advanceTimersToNextFrame();
 
-            expect(object.drawObject).toHaveBeenCalledTimes(expectedCalls);
+            expect(object.drawContent).toHaveBeenCalledTimes(expectedCalls);
         });
 
         it('are skipped in a saved image', async () => {
@@ -255,23 +255,23 @@ describe('ActiveCanvas', () => {
 
             await activeCanvas.saveAsImage();
 
-            expect(object.drawObject).not.toHaveBeenCalled();
+            expect(object.drawContent).not.toHaveBeenCalled();
         });
     });
 
-    describe('HTML of an object', () => {
+    describe('UI of an object', () => {
         const bounds = new Bounds(-1, -1, 1, 1);
 
-        function createLabel(text: string): ObjectHtml {
+        function createLabel(text: string): ObjectUi {
             return { component: TestLabel, bindings: [inputBinding('text', () => text)] };
         }
 
-        async function renderWithHtml(): Promise<RenderedCanvas> {
+        async function renderWithUi(): Promise<RenderedCanvas> {
             vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
             const rendered = await renderWithObject();
             vi.spyOn(rendered.object, 'getBounds').mockReturnValue(bounds);
 
-            rendered.object.createHtml = () => createLabel('Lorem ipsum');
+            rendered.object.createUi = () => createLabel('Lorem ipsum');
             rendered.activeCanvas.redraw();
             vi.advanceTimersToNextFrame();
 
@@ -282,7 +282,7 @@ describe('ActiveCanvas', () => {
             return Number(screen.getByText(text).style.zIndex);
         }
 
-        function expectHtmlToCoverObject({ activeCanvas }: RenderedCanvas): void {
+        function expectUiToCoverObject({ activeCanvas }: RenderedCanvas): void {
             const { x, y, width, height } = activeCanvas.viewport().getViewportRect(bounds.toRect());
             const { transform, width: boxWidth, height: boxHeight } = screen.getByText('Lorem ipsum').style;
             const [boxX, boxY, scaleX, scaleY = scaleX] = transform.match(/-?[\d.]+/g)!.map(Number);
@@ -294,19 +294,19 @@ describe('ActiveCanvas', () => {
         }
 
         it('covers the object also after the view changes', async () => {
-            const rendered = await renderWithHtml();
-            expectHtmlToCoverObject(rendered);
+            const rendered = await renderWithUi();
+            expectUiToCoverObject(rendered);
 
             rendered.activeCanvas.setViewport(2, new Vector(1.01, 2.02));
             vi.advanceTimersToNextFrame();
 
-            expectHtmlToCoverObject(rendered);
+            expectUiToCoverObject(rendered);
         });
 
         it('is stacked in the order of the objects also after the order changes', async () => {
-            const { activeCanvas, object } = await renderWithHtml();
+            const { activeCanvas, object } = await renderWithUi();
             const nextObject = new TestObject();
-            nextObject.createHtml = () => createLabel('Dolor sit');
+            nextObject.createUi = () => createLabel('Dolor sit');
             vi.spyOn(nextObject, 'getBounds').mockReturnValue(bounds);
 
             activeCanvas.addCanvasObject(nextObject, 0);
@@ -322,7 +322,7 @@ describe('ActiveCanvas', () => {
             {
                 change: 'no longer showing it',
                 apply: ({ activeCanvas, object }) => {
-                    vi.spyOn(object, 'isHtmlShown').mockReturnValue(false);
+                    vi.spyOn(object, 'isUiShown').mockReturnValue(false);
                     activeCanvas.redraw();
                 },
             },
@@ -330,7 +330,7 @@ describe('ActiveCanvas', () => {
             { change: 'hidden', apply: ({ object }) => object.setVisibility(false) },
             { change: 'outside the view', apply: ({ activeCanvas }) => activeCanvas.setViewport(1, new Vector(1000, 0)) },
         ])('disappears when the object is $change', async ({ apply }) => {
-            const rendered = await renderWithHtml();
+            const rendered = await renderWithUi();
 
             apply(rendered);
             vi.advanceTimersToNextFrame();
@@ -348,7 +348,7 @@ describe('ActiveCanvas', () => {
 
         function recordStates(object: TestObject): DrawnState[] {
             const states: DrawnState[] = [];
-            object.drawObject.mockImplementation((ctx) => {
+            object.drawContent.mockImplementation((ctx) => {
                 const { a, e } = ctx.getTransform();
                 states.push({ scale: a, offset: e, alpha: ctx.globalAlpha });
                 ctx.translate(50, 50);
@@ -380,7 +380,7 @@ describe('ActiveCanvas', () => {
             await activeCanvas.saveAsImage({ scaleFactor: 3 });
 
             expect(states).toEqual([{ scale: 3, offset: 0, alpha: 1 }]);
-            expect(object.drawObject).toHaveBeenCalledExactlyOnceWith(expect.anything(), activeCanvas.viewport());
+            expect(object.drawContent).toHaveBeenCalledExactlyOnceWith(expect.anything(), activeCanvas.viewport());
         });
     });
 
@@ -400,7 +400,7 @@ describe('ActiveCanvas', () => {
         it('scales the drawing of objects', async () => {
             const { activeCanvas, object } = await renderWithObject();
             let scale = 0;
-            object.drawObject.mockImplementation((ctx) => (scale = ctx.getTransform().a));
+            object.drawContent.mockImplementation((ctx) => (scale = ctx.getTransform().a));
 
             activeCanvas.redraw();
             vi.advanceTimersToNextFrame();
@@ -797,7 +797,7 @@ describe('ActiveCanvas', () => {
                 const [hovered, neighbor] = [new HitObject(), new TestObject()];
                 const drawn: TestObject[] = [];
                 [hovered, neighbor].forEach((object) => {
-                    object.drawObject.mockImplementation(() => drawn.push(object));
+                    object.drawContent.mockImplementation(() => drawn.push(object));
                     activeCanvas.addCanvasObject(object, 0);
                 });
 
@@ -998,7 +998,7 @@ describe('ActiveCanvas', () => {
                 }
 
                 expect(frameCount).toBeGreaterThan(10);
-                expect(object.drawObject).toHaveBeenCalledTimes(frameCount);
+                expect(object.drawContent).toHaveBeenCalledTimes(frameCount);
                 expectAreaShown(activeCanvas.viewport());
             });
 
@@ -1010,7 +1010,7 @@ describe('ActiveCanvas', () => {
                 finishMotion();
 
                 expectAreaShown(viewport);
-                expect(object.drawObject).toHaveBeenCalledOnce();
+                expect(object.drawContent).toHaveBeenCalledOnce();
             });
 
             it('shows the area of all objects', async () => {
@@ -1204,7 +1204,7 @@ describe('ActiveCanvas', () => {
         await fixture.whenStable();
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).toHaveBeenCalledOnce();
+        expect(object.drawContent).toHaveBeenCalledOnce();
     });
 
     it('draws immediately on resize and drops the pending frame', async () => {
@@ -1212,10 +1212,10 @@ describe('ActiveCanvas', () => {
 
         activeCanvas.redraw();
         triggerResize();
-        expect(object.drawObject).toHaveBeenCalledOnce();
+        expect(object.drawContent).toHaveBeenCalledOnce();
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).toHaveBeenCalledOnce();
+        expect(object.drawContent).toHaveBeenCalledOnce();
     });
 
     it('does not draw after it is destroyed', async () => {
@@ -1226,6 +1226,6 @@ describe('ActiveCanvas', () => {
         activeCanvas.redraw();
         vi.advanceTimersToNextFrame();
 
-        expect(object.drawObject).not.toHaveBeenCalled();
+        expect(object.drawContent).not.toHaveBeenCalled();
     });
 });

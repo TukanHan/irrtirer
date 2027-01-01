@@ -40,7 +40,7 @@ function drawEdges(object: CanvasObject): DrawnEdge[] {
         restore: () => (redAt = null),
         getTransform: () => new DOMMatrix(),
     };
-    object.drawObject(ctx as unknown as CanvasRenderingContext, viewport);
+    object.drawContent!(ctx as unknown as CanvasRenderingContext, viewport);
 
     return drawnEdges;
 }
@@ -194,7 +194,7 @@ describe('Contour objects', () => {
         object.setInsertionIndex(vertices.length);
         object.setPointToInsert(pointToInsert);
 
-        object.drawObject(ctx, viewport);
+        object.drawContent(ctx, viewport);
 
         expect(fill).toHaveBeenCalledTimes(isFilled ? 1 : 0);
     });

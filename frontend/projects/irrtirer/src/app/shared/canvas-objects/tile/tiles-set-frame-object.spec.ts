@@ -18,7 +18,7 @@ describe('TilesSetFrameObject', () => {
 
     function drawWithZoom(name: string, zoom: number): string[] {
         const viewport = new Viewport(new Vector(0, 0), zoom, { width: 800, height: 600 });
-        new TilesSetFrameObject(name, 150, frame, frameScale).drawObject(ctx, viewport);
+        new TilesSetFrameObject(name, 150, frame, frameScale).drawContent(ctx, viewport);
 
         return vi.mocked(ctx.fillText).mock.calls.map(([text]) => text);
     }

@@ -1,6 +1,6 @@
 import { inputBinding, signal } from '@angular/core';
-import { Bounds, CanvasObject, ObjectHtml, Vector, Viewport } from 'active-canvas';
-import { VertexHandle } from './vertex-handle';
+import { Bounds, CanvasObject, ObjectUi, Vector, Viewport } from 'active-canvas';
+import { VertexUi } from './vertex-ui';
 
 const HIT_RADIUS_PX = 12;
 
@@ -62,12 +62,10 @@ export class VertexObject extends CanvasObject {
         return this.bounds;
     }
 
-    public override createHtml(): ObjectHtml {
+    public override createUi(): ObjectUi {
         return {
-            component: VertexHandle,
+            component: VertexUi,
             bindings: [inputBinding('selected', this.isSelected), inputBinding('hovered', this.isHovered), inputBinding('pressed', this.isPressed)],
         };
     }
-
-    public drawObject(): void {}
 }

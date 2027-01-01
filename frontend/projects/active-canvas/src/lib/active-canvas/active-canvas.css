@@ -43,7 +43,7 @@
         width: 100%;
     }
 
-    .html-container {
+    .ui-container {
         position: absolute;
         inset: 0;
         isolation: isolate;

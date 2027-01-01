@@ -1,8 +1,8 @@
 import { inputBinding, signal, WritableSignal } from '@angular/core';
-import { Bounds, CanvasRenderingContext, ObjectHtml, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasRenderingContext, ObjectUi, Rect, TransformedObject, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
 import { TileModel } from '../../../core/models/mosaic-project.model';
-import { TileHighlight } from './tile-highlight';
+import { TileUi } from './tile-ui';
 
 const PREVIEWED_AREA_RATIO = 2;
 
@@ -80,11 +80,11 @@ export class TileObject extends TransformedObject {
         this.highlight?.switchTo(false);
     }
 
-    public override createHtml(): ObjectHtml {
+    public override createUi(): ObjectUi {
         const outline = this.getWorldVertices();
 
         return {
-            component: TileHighlight,
+            component: TileUi,
             bindings: [
                 inputBinding('tileId', () => this.tile.id),
                 inputBinding('outline', () => outline),
@@ -94,15 +94,15 @@ export class TileObject extends TransformedObject {
         };
     }
 
-    public override getHtmlArea(viewport: Viewport): Rect {
+    public override getUiArea(viewport: Viewport): Rect {
         return viewport.getViewportRect(this.getShapeArea());
     }
 
-    public override isHtmlShown(): boolean {
+    public override isUiShown(): boolean {
         return this.highlightStrength() > 0 || this.selectionStrength() > 0;
     }
 
-    public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.highlight) {
             this.updateStrength(this.highlightStrength, this.highlight);
         }
@@ -112,7 +112,7 @@ export class TileObject extends TransformedObject {
             this.updateStrength(this.selectionStrength, this.selection);
         }
 
-        super.drawObject(ctx, viewport);
+        super.drawContent(ctx, viewport);
     }
 
     private updateStrength(strength: WritableSignal<number>, transition: Transition): void {

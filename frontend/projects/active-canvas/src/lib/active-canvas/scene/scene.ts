@@ -93,7 +93,7 @@ export class Scene {
 
     private static drawObject(object: CanvasObject, canvasContext: CanvasRenderingContext, viewport: Viewport): void {
         canvasContext.save();
-        object.drawObject(canvasContext, viewport);
+        object.drawContent?.(canvasContext, viewport);
         canvasContext.restore();
     }
 

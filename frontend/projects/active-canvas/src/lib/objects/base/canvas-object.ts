@@ -11,8 +11,8 @@ export interface ParentCanvas {
     redraw(): void;
 }
 
-/** Component shown above the canvas for an object. */
-export interface ObjectHtml {
+/** Component showing the UI of an object above the canvas. */
+export interface ObjectUi {
     component: Type<unknown>;
     bindings: Binding[];
 }
@@ -23,8 +23,8 @@ export abstract class CanvasObject {
 
     private isVisible: boolean = true;
 
-    /** Called by the canvas. Implement it to draw the object in CSS pixels. The canvas restores the state of the context afterwards. */
-    public abstract drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void;
+    /** Called by the canvas. Draws the content of the object in CSS pixels. The canvas restores the state of the context afterwards. */
+    public drawContent?(ctx: CanvasRenderingContext, viewport: Viewport): void;
 
     /** Called by the canvas on every draw. World area of the object; outside the view the object is not drawn. Parts sized in pixels, such as lines, may reach up to 50 px beyond it. */
     public getBounds(): Readonly<Bounds> {
@@ -73,16 +73,16 @@ export abstract class CanvasObject {
         this.requestRedraw();
     }
 
-    /** Called by the canvas every time the HTML of the object appears. The component exists only while it is shown. */
-    public createHtml?(): ObjectHtml;
+    /** Called by the canvas every time the UI of the object appears. The component exists only while it is shown. */
+    public createUi?(): ObjectUi;
 
-    /** Called by the canvas on every draw. Area in CSS px covered by the HTML of the object. */
-    public getHtmlArea(viewport: Viewport): Rect {
+    /** Called by the canvas on every draw. Area in CSS px covered by the UI of the object. */
+    public getUiArea(viewport: Viewport): Rect {
         return viewport.getViewportRect(this.getBounds().toRect());
     }
 
     /** Called by the canvas on every draw. */
-    public isHtmlShown(): boolean {
+    public isUiShown(): boolean {
         return true;
     }
 

@@ -7,7 +7,7 @@ export { type CanvasApi, type CanvasToImageOptions } from './lib/active-canvas/c
 export { type CanvasOptions } from './lib/active-canvas/canvas-options';
 
 export { CanvasColor } from './lib/objects/base/canvas-color';
-export { CanvasObject, type ObjectHtml } from './lib/objects/base/canvas-object';
+export { CanvasObject, type ObjectUi } from './lib/objects/base/canvas-object';
 export { type CanvasRenderingContext } from './lib/objects/base/canvas-rendering-context';
 export { TransformedObject } from './lib/objects/base/transformed-object';
 export { FramePart, type FrameStyle } from './lib/objects/parts/frame-part';

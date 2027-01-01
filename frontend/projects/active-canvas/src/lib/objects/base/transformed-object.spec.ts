@@ -59,7 +59,7 @@ describe('TransformedObject', () => {
     it('draws the shape with its position, rotation and scale applied', () => {
         const object = new TestObject({ x: 3, y: -4 }, 90, 3);
 
-        object.drawObject(ctx, createViewport());
+        object.drawContent(ctx, createViewport());
 
         expectDrawnAt(object, { x: 430, y: 320 });
     });
@@ -68,7 +68,7 @@ describe('TransformedObject', () => {
         const object = new TestObject({ x: 3, y: -4 });
         ctx.scale(2, 2);
 
-        object.drawObject(ctx, createViewport());
+        object.drawContent(ctx, createViewport());
 
         expectDrawnAt(object, { x: 900, y: 520 });
     });

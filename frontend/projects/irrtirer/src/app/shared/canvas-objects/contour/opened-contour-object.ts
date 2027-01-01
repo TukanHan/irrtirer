@@ -86,7 +86,7 @@ export class OpenedContourObject extends CanvasObject {
         return this.bounds;
     }
 
-    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length === 0) {
             return;
         }

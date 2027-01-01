@@ -19,7 +19,7 @@ describe('TriangulatedContourObject', () => {
         const moveTo = vi.spyOn(ctx, 'moveTo').mockClear();
         const lineTo = vi.spyOn(ctx, 'lineTo').mockClear();
 
-        new TriangulatedContourObject(mesh, contour, '#ffffff').drawObject(ctx, viewport);
+        new TriangulatedContourObject(mesh, contour, '#ffffff').drawContent(ctx, viewport);
 
         const toCoordinates = (point: Vector): number[] => [viewport.getViewportXPosition(point.x), viewport.getViewportYPosition(point.y)];
         expect(moveTo.mock.calls).toEqual([toCoordinates(topLeft)]);

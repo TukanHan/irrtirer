@@ -2,21 +2,21 @@ import { ComponentRef, ViewContainerRef } from '@angular/core';
 import { CanvasObject } from '../../objects/base/canvas-object';
 import { Viewport } from '../../viewport/viewport';
 
-/** Shows the HTML of objects above the canvas, each component covering its object. */
-export class HtmlLayer {
+/** Shows the UI of objects above the canvas, each component covering its object. */
+export class SceneUi {
     private readonly components = new Map<CanvasObject, ComponentRef<unknown>>();
 
     constructor(private readonly outlet: ViewContainerRef) {}
 
-    /** Shows the HTML of the given objects only, stacked in the order of the objects. */
+    /** Shows the UI of the given objects only, stacked in the order of the objects. */
     public update(objects: CanvasObject[], viewport: Viewport): void {
-        const objectsWithHtml = objects.filter((object) => object.createHtml && object.isHtmlShown());
+        const objectsWithUi = objects.filter((object) => object.createUi && object.isUiShown());
 
-        this.removeOthers(new Set(objectsWithHtml));
+        this.removeOthers(new Set(objectsWithUi));
 
-        objectsWithHtml.forEach((object, order) => {
+        objectsWithUi.forEach((object, order) => {
             const { style } = this.getElement(object);
-            HtmlLayer.placeOverObject(style, object, viewport);
+            SceneUi.placeOverObject(style, object, viewport);
             style.zIndex = `${order}`;
         });
     }
@@ -37,7 +37,7 @@ export class HtmlLayer {
     }
 
     private createComponent(object: CanvasObject): ComponentRef<unknown> {
-        const { component: type, bindings } = object.createHtml!();
+        const { component: type, bindings } = object.createUi!();
         const component = this.outlet.createComponent(type, { bindings });
         component.changeDetectorRef.detectChanges();
 
@@ -53,12 +53,12 @@ export class HtmlLayer {
     }
 
     private static placeOverObject(style: CSSStyleDeclaration, object: CanvasObject, viewport: Viewport): void {
-        const { x, y, width, height } = object.getHtmlArea(viewport);
+        const { x, y, width, height } = object.getUiArea(viewport);
 
         const wholeWidth = Math.ceil(width);
         const wholeHeight = Math.ceil(height);
-        const scaleX = HtmlLayer.getScale(width, wholeWidth);
-        const scaleY = HtmlLayer.getScale(height, wholeHeight);
+        const scaleX = SceneUi.getScale(width, wholeWidth);
+        const scaleY = SceneUi.getScale(height, wholeHeight);
 
         style.width = `${wholeWidth}px`;
         style.height = `${wholeHeight}px`;

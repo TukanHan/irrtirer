@@ -7,7 +7,7 @@ const SURROUNDINGS = '-100% -100%, 200% -100%, 200% 200%, -100% 200%, -100% -100
 
 /** Frame with the name of a tile under the pointer and a line along the edge of a selected one, placed over the area of the tile on the canvas. */
 @Component({
-    selector: 'app-tile-highlight',
+    selector: 'app-tile-ui',
     imports: [IdsTooltipPanel],
     template: `
         <div class="hover-frame" [style.opacity]="highlightStrength()"></div>
@@ -28,9 +28,9 @@ const SURROUNDINGS = '-100% -100%, 200% -100%, 200% 200%, -100% 200%, -100% -100
             <ids-tooltip-panel [style.opacity]="highlightStrength()" [text]="name()" />
         </div>
     `,
-    styleUrl: './tile-highlight.css',
+    styleUrl: './tile-ui.css',
 })
-export class TileHighlight {
+export class TileUi {
     public readonly tileId = input.required<string>();
 
     /** Vertices of the tile in world coordinates. */

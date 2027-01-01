@@ -18,9 +18,9 @@ export class TriangulatedContourObject extends ClosedContourObject {
         this.innerLines = findInnerLines(mesh);
     }
 
-    public override drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         this.drawMesh(ctx, viewport);
-        super.drawObject(ctx, viewport);
+        super.drawContent(ctx, viewport);
     }
 
     private drawMesh(ctx: CanvasRenderingContext, viewport: Viewport): void {

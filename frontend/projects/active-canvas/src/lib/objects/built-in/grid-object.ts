@@ -12,7 +12,7 @@ interface GridLine {
 export class GridObject extends CanvasObject {
     public gridBaseColor: string = '';
 
-    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         const start = viewport.startWorldPos;
         const end = viewport.endWorldPos;
 

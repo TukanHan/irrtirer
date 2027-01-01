@@ -34,7 +34,7 @@ describe('TileObject', () => {
 
     function drawAfter(time: number, currentViewport: Viewport = viewport): void {
         vi.advanceTimersByTime(time);
-        tile.drawObject(document.createElement('canvas').getContext('2d')!, currentViewport);
+        tile.drawContent(document.createElement('canvas').getContext('2d')!, currentViewport);
     }
 
     function drawAfterTransition(currentViewport: Viewport = viewport): void {
@@ -43,7 +43,7 @@ describe('TileObject', () => {
     }
 
     function isHighlightShown(): boolean {
-        return tile.isHtmlShown();
+        return tile.isUiShown();
     }
 
     it('has bounds containing all its vertices around its position', () => {
@@ -93,7 +93,7 @@ describe('TileObject', () => {
     it('shows its name only while the pointer is over it, also when it is selected', async () => {
         tile.setSelected(true);
         drawAfterTransition(closeViewport);
-        const { component, bindings } = tile.createHtml();
+        const { component, bindings } = tile.createUi();
         const { fixture } = await render(component, { bindings });
         const name = screen.getByText('a1b2c3d4');
         expect(name.style.opacity).toBe('0');
@@ -123,7 +123,7 @@ describe('TileObject', () => {
         const currentViewport = new Viewport(new Vector(10, 20), zoom, { width: 800, height: 600 });
         const rotatedTile = new TileObject(tileModel, new Vector(10, 20), 45);
 
-        const { x, y, width, height } = rotatedTile.getHtmlArea(currentViewport);
+        const { x, y, width, height } = rotatedTile.getUiArea(currentViewport);
 
         expect(x).toBeCloseTo(currentViewport.getViewportXPosition(10 - Math.SQRT1_2));
         expect(y).toBeCloseTo(currentViewport.getViewportYPosition(20 - Math.SQRT2));

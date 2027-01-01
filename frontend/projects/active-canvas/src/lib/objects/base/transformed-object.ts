@@ -82,7 +82,7 @@ export abstract class TransformedObject extends CanvasObject {
         return new Vector(cos * x + sin * y, cos * y - sin * x);
     }
 
-    public drawObject(ctx: CanvasRenderingContext, viewport: Viewport): void {
+    public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         this.applyTransform(ctx, viewport);
         this.drawShape(ctx, viewport);
     }
