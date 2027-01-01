@@ -1,5 +1,9 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, FramePart, Rect, TextPart, Viewport } from 'active-canvas';
+import { Bounds, CanvasColor, CanvasObject, CanvasRenderingContext, FramePart, Rect, TextPart, Viewport } from 'active-canvas';
 import { CAPTION_HEIGHT, CORNER_RADIUS, FONT_SIZE, TEXT_CENTER, TEXT_GAP } from './frame-sizes';
+
+const FRAME_COLOR = new CanvasColor('oklch(from var(--color-canvas) calc(l + var(--ids-theme-sign) * 0.12) c h)');
+const NAME_COLOR = new CanvasColor('var(--ids-color-text-secondary)');
+const COUNT_COLOR = new CanvasColor('var(--ids-color-text-muted)');
 
 const MIN_READABLE_FONT_SIZE_PX = 6;
 
@@ -7,7 +11,7 @@ const MIN_READABLE_FONT_SIZE_PX = 6;
 export class TilesSetFrameObject extends CanvasObject {
     private readonly bounds: Bounds;
 
-    private readonly frame = new FramePart({ thickness: 2, color: '--color-canvas-frame' });
+    private readonly frame = new FramePart({ thickness: 2, color: FRAME_COLOR });
 
     private readonly name: TextPart;
 
@@ -20,8 +24,8 @@ export class TilesSetFrameObject extends CanvasObject {
         private readonly frameScale: number,
     ) {
         super();
-        this.name = new TextPart(name, { weight: 400, color: '--color-canvas-caption' });
-        this.count = new TextPart(tilesCount.toString(), { weight: 300, color: '--color-canvas-caption-muted' });
+        this.name = new TextPart(name, { weight: 400, color: NAME_COLOR });
+        this.count = new TextPart(tilesCount.toString(), { weight: 300, color: COUNT_COLOR });
         this.bounds = this.calculateBounds();
     }
 

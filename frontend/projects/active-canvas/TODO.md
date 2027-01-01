@@ -18,7 +18,6 @@ A mark never changes the content itself (color, shape, size of a tile) and keeps
 ## Open: Canvas objects
 
 - [ ] Persistent objects with an identity and changeable state for the remaining objects, instead of recreating them on every change
-- [ ] Consider keeping the colors of canvas objects next to the objects instead of in `canvas.css`, without the `@property` blocks
 
 ## Open: Motion
 

@@ -1,9 +1,10 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
+import { Bounds, CanvasColor, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { getEdgeCrossings } from '../../../core/helpers/polygon/edge-crossings';
 import { CONTOUR_THICKNESS_PX, createAccentGradient, FILL_OPACITY, setAccentGlow } from './contour-look';
 
 const OPEN_EDGE_DASH_PX = [8, 6];
 const CROSSING_RADIUS_PX = 20;
+const CROSSING_COLOR = new CanvasColor('var(--ids-color-danger)');
 
 interface Edge {
     start: Vector;
@@ -138,7 +139,7 @@ export class OpenedContourObject extends CanvasObject {
         ctx.arc(x, y, CROSSING_RADIUS_PX, 0, 2 * Math.PI);
         ctx.clip();
 
-        ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--color-canvas-contour-crossing');
+        ctx.strokeStyle = CROSSING_COLOR.resolve();
 
         for (const edge of edges) {
             ctx.setLineDash(edge.isOpen ? OPEN_EDGE_DASH_PX : []);

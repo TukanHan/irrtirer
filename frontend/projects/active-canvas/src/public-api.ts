@@ -6,6 +6,7 @@ export { ActiveCanvas } from './lib/active-canvas/active-canvas';
 export { type CanvasApi, type CanvasToImageOptions } from './lib/active-canvas/canvas-api';
 export { type CanvasOptions } from './lib/active-canvas/canvas-options';
 
+export { CanvasColor } from './lib/objects/base/canvas-color';
 export { CanvasObject, type ObjectHtml } from './lib/objects/base/canvas-object';
 export { type CanvasRenderingContext } from './lib/objects/base/canvas-rendering-context';
 export { TransformedObject } from './lib/objects/base/transformed-object';

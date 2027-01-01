@@ -1,10 +1,10 @@
 import { Rect } from '../../geometry/rect';
+import { CanvasColor } from '../base/canvas-color';
 import { CanvasRenderingContext } from '../base/canvas-rendering-context';
 
 export interface FrameStyle {
     thickness: number;
-    /** Name of a CSS custom property, e.g. `--color-canvas-frame`. */
-    color: string;
+    color: CanvasColor;
 }
 
 /** Outline of a rectangle with rounded corners. Sizes are in CSS px. */
@@ -15,7 +15,7 @@ export class FramePart {
         ctx.beginPath();
         ctx.roundRect(x, y, width, height, cornerRadius);
         ctx.lineWidth = this.style.thickness;
-        ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue(this.style.color);
+        ctx.strokeStyle = this.style.color.resolve();
         ctx.stroke();
     }
 }

@@ -1,11 +1,11 @@
+import { CanvasColor } from '../base/canvas-color';
 import { CanvasRenderingContext } from '../base/canvas-rendering-context';
 
 const ELLIPSIS = '…';
 
 export interface TextStyle {
     weight: number;
-    /** Name of a CSS custom property, e.g. `--color-canvas-caption`. */
-    color: string;
+    color: CanvasColor;
 }
 
 /** Single line of text in the font of the page. Too long, it is shortened. Sizes are in CSS px. */
@@ -18,7 +18,7 @@ export class TextPart {
     /** Draws the text to the right of `x`, with `y` in the middle of its height. */
     public draw(ctx: CanvasRenderingContext, x: number, y: number, fontSize: number, maxWidth: number = Infinity): void {
         this.setFont(ctx, fontSize);
-        ctx.fillStyle = getComputedStyle(document.body).getPropertyValue(this.style.color);
+        ctx.fillStyle = this.style.color.resolve();
         ctx.textBaseline = 'middle';
         ctx.fillText(this.getVisibleText(ctx, maxWidth), x, y);
     }

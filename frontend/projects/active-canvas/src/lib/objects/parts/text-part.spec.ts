@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CanvasColor } from '../base/canvas-color';
 import { TextPart } from './text-part';
 
 const CHARACTER_WIDTH = 10;
@@ -12,7 +13,7 @@ describe('TextPart', () => {
     });
 
     function createText(text: string): TextPart {
-        return new TextPart(text, { weight: 400, color: '--color' });
+        return new TextPart(text, { weight: 400, color: new CanvasColor('#ff0000') });
     }
 
     it.each([
