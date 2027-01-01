@@ -1,16 +1,19 @@
-import { Bounds, CanvasObject, CanvasRenderingContext, Transition, Vector, Viewport } from 'active-canvas';
+import { inputBinding, outputBinding, signal } from '@angular/core';
+import { Bounds, CanvasObject, CanvasRenderingContext, ObjectUi, Transition, Vector, Viewport } from 'active-canvas';
 import { isPointInsidePolygon } from '../../../core/helpers/polygon/presence-in-polygon-helper';
-import { CONTOUR_THICKNESS_PX, createAccentGradient, FILL_OPACITY, setAccentGlow } from './contour-look';
+import { CONTOUR_THICKNESS_PX, FILL_OPACITY } from './contour-look';
+import { ContourUi } from './contour-ui';
 
-const SELECTED_CONTOUR_THICKNESS_PX = 7;
 const HOVERED_FILL_OPACITY = 0.25;
 
 export class ClosedContourObject extends CanvasObject {
     private readonly bounds: Bounds;
 
-    private isSelected: boolean = false;
-
     private readonly highlight = new Transition(() => this.requestRedraw());
+
+    private readonly isSelected = signal(false);
+
+    private isSelectionFrameShown: boolean = false;
 
     constructor(
         private readonly vertices: Vector[],
@@ -22,7 +25,16 @@ export class ClosedContourObject extends CanvasObject {
     }
 
     public setSelected(isSelected: boolean): void {
-        this.isSelected = isSelected;
+        if (isSelected === this.isSelected()) {
+            return;
+        }
+
+        this.isSelected.set(isSelected);
+        this.setSelectionFrameShown(true);
+    }
+
+    private setSelectionFrameShown(isShown: boolean): void {
+        this.isSelectionFrameShown = isShown;
         this.requestRedraw();
     }
 
@@ -47,6 +59,21 @@ export class ClosedContourObject extends CanvasObject {
         this.onClicked?.();
     }
 
+    public override createUi(): ObjectUi {
+        return {
+            component: ContourUi,
+            bindings: [
+                inputBinding('outline', () => this.vertices),
+                inputBinding('selected', this.isSelected),
+                outputBinding('disappeared', () => this.setSelectionFrameShown(false)),
+            ],
+        };
+    }
+
+    public override isUiShown(): boolean {
+        return this.isSelectionFrameShown;
+    }
+
     public override drawContent(ctx: CanvasRenderingContext, viewport: Viewport): void {
         if (this.vertices.length < 3) {
             return;
@@ -58,12 +85,7 @@ export class ClosedContourObject extends CanvasObject {
 
         this.tracePath(ctx, viewport);
         this.drawFill(ctx);
-
-        if (this.isSelected) {
-            this.drawSelectedLine(ctx, viewport);
-        } else {
-            this.drawLine(ctx);
-        }
+        this.drawLine(ctx);
     }
 
     private tracePath(ctx: CanvasRenderingContext, viewport: Viewport): void {
@@ -89,14 +111,6 @@ export class ClosedContourObject extends CanvasObject {
         ctx.lineJoin = 'round';
         ctx.lineWidth = CONTOUR_THICKNESS_PX;
         ctx.strokeStyle = this.hexColor;
-        ctx.stroke();
-    }
-
-    private drawSelectedLine(ctx: CanvasRenderingContext, viewport: Viewport): void {
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = SELECTED_CONTOUR_THICKNESS_PX;
-        ctx.strokeStyle = createAccentGradient(ctx, viewport, this.bounds);
-        setAccentGlow(ctx);
         ctx.stroke();
     }
 }

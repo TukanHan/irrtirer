@@ -1,3 +1,4 @@
+import { fireEvent, render } from '@testing-library/angular';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { activeCanvas } from '../../../../test-data/active-canvas.data';
@@ -58,6 +59,14 @@ function getFillOpacity(object: CanvasObject): number {
     return fillOpacity;
 }
 
+function countLines(object: CanvasObject): number {
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    const stroke = vi.spyOn(ctx, 'stroke').mockClear();
+    object.drawContent!(ctx, viewport);
+
+    return stroke.mock.calls.length;
+}
+
 describe('Contour objects', () => {
     afterEach(() => {
         vi.useRealTimers();
@@ -103,6 +112,44 @@ describe('Contour objects', () => {
         object.onLeave();
         vi.advanceTimersByTime(1000);
         expect(getFillOpacity(object)).toBe(normalOpacity);
+    });
+
+    it('ClosedContourObject shows the frame of the selection until it fades out', async () => {
+        const object = new ClosedContourObject(vertices, '#ffffff', vi.fn());
+        const { component, bindings } = object.createUi();
+        const { fixture } = await render(component, { bindings });
+        const frame = fixture.nativeElement as HTMLElement;
+
+        object.setSelected(true);
+        await fixture.whenStable();
+        fireEvent.transitionEnd(frame);
+        expect(frame.classList.contains('selected')).toBe(true);
+        expect(object.isUiShown()).toBe(true);
+
+        object.setSelected(false);
+        await fixture.whenStable();
+        expect(frame.classList.contains('selected')).toBe(false);
+        expect(object.isUiShown()).toBe(true);
+
+        fireEvent.transitionEnd(frame);
+        expect(object.isUiShown()).toBe(false);
+    });
+
+    it.each<{ name: string; object: ClosedContourObject }>([
+        { name: 'ClosedContourObject', object: new ClosedContourObject(vertices, '#ffffff') },
+        { name: 'TriangulatedContourObject', object: new TriangulatedContourObject([], vertices, '#ffffff') },
+    ])('$name has no frame without being selected', ({ object }) => {
+        object.setSelected(false);
+
+        expect(object.isUiShown()).toBe(false);
+    });
+
+    it('ClosedContourObject has no frame of the selection in its content', () => {
+        const object = new ClosedContourObject(vertices, '#ffffff');
+
+        object.setSelected(true);
+
+        expect(countLines(object)).toBe(1);
     });
 
     it('ClosedContourObject keeps its fill when selected', () => {

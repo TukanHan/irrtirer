@@ -1,0 +1,64 @@
+:host {
+    --margin: 50px;
+    --fade-duration: var(--ids-duration-base);
+    --glow-color: color-mix(in srgb, var(--ids-color-indicator) 22%, transparent);
+    opacity: 0;
+    transition: opacity var(--fade-duration) ease-out;
+}
+
+:host(.selected) {
+    opacity: 1;
+
+    @starting-style {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host {
+        --fade-duration: 1ms;
+    }
+}
+
+.frame {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.frame,
+.contour {
+    overflow: visible;
+}
+
+.surroundings {
+    x: calc(-1 * var(--margin));
+    y: calc(-1 * var(--margin));
+    width: calc(100% + 2 * var(--margin));
+    height: calc(100% + 2 * var(--margin));
+}
+
+.contour polygon {
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.glow {
+    filter: drop-shadow(0 0 7px var(--glow-color));
+}
+
+:host-context([data-theme='light']) .glow {
+    filter: none;
+}
+
+.gradient-start {
+    stop-color: light-dark(var(--ids-palette-azure-light-68), var(--ids-color-indicator));
+}
+
+.gradient-middle {
+    stop-color: var(--ids-color-indicator);
+}
+
+.gradient-end {
+    stop-color: light-dark(var(--ids-palette-indigo-light-68), var(--ids-color-indicator));
+}
