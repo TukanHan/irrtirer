@@ -1,8 +1,8 @@
 import { Bounds, CanvasObject, CanvasRenderingContext, Vector, Viewport } from 'active-canvas';
 import { getEdgeCrossings } from '../../../core/helpers/polygon/edge-crossings';
-import { FILL_OPACITY } from './contour-look';
 
-const LINE_THICKNESS_PX = 4;
+const LINE_THICKNESS_PX = 5;
+const FILL_OPACITY = 0.15;
 const GLOW_SIZE_PX = 14;
 const OPEN_EDGE_DASH_PX = [8, 6];
 const CROSSING_RADIUS_PX = 20;
